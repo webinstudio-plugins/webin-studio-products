@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Privacy Policy — Webin Studio Products &amp; Extensions</title>
+  <meta name="description" content="Official privacy policy covering all 7 Webin Studio apps, IDE plugins, Chrome extensions, Shopify apps, Apify Actors, and x402 MCP services." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a href="./index.html#protocols">x402 &amp; MCP</a>
+        <a class="active" href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-layout">
+    <div class="container doc-container">
+      <h1>Privacy Policy</h1>
+      <p class="doc-meta">
+        Effective Date: December 12, 2026 &middot; Publisher: <strong>Webin Studio (웹인스튜디오)</strong> &middot; BRN <code class="mono">145-65-00656</code> &middot; Contact: <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
+      </p>
+
+      <div class="callout">
+        <strong>Zero-Data-Sale &amp; Local-First Guarantee:</strong> Webin Studio never sells, rents, or brokers personal data, source code, browsing history, merchant customer lists, or confidential configuration files to third parties or data brokers. We do not embed third-party ad trackers or behavioral analytics SDKs inside any IDE plugin, browser extension, or Shopify checkout function.
+      </div>
+
+      <h2>1. Scope of Products Covered</h2>
+      <p>This Privacy Policy governs all seven commercial software applications, extensions, and data endpoints operated by Webin Studio (<a href="https://apps.webinstudio.co.kr/">https://apps.webinstudio.co.kr/</a>):</p>
+      <ol>
+        <li><strong>MarginShield B2B</strong> (<code>MarginShield: B2B Order Limits</code>) — Shopify App Store</li>
+        <li><strong>AgentShield</strong> (<code>kr.co.webinstudio.agentshield</code>) — JetBrains Marketplace</li>
+        <li><strong>Webin MCP Guard</strong> (<code>webin-studio.webin-mcp-guard</code>) — VS Code Marketplace &amp; Open VSX Registry</li>
+        <li><strong>Webin Margin Auditor</strong> (<code>E-Com Margin, Fee &amp; Pricing Table Auditor</code>) — Chrome Web Store (Manifest V3)</li>
+        <li><strong>SaaS Pricing &amp; Changelog Monitor</strong> (<code>saas-pricing-changelog-monitor</code>) — Apify Store &amp; x402 MCP</li>
+        <li><strong>KR Corporate Public Signals</strong> (<code>kr-corporate-public-signals</code>) — Apify Store &amp; x402 MCP</li>
+        <li><strong>AI Model &amp; MCP Security Intel</strong> (<code>ai-model-mcp-security-intel</code>) — Apify Store &amp; x402 MCP</li>
+      </ol>
+
+      <h2>2. Per-Product Data Practices &amp; Permissions</h2>
+
+      <h3 id="marginshield-privacy">2.1 MarginShield B2B (Shopify App Store)</h3>
+      <ul>
+        <li><strong>Checkout Execution:</strong> Order-limit, mixed-cart MOQ, case-pack step, margin floor, PO# regex, and offline VAT/Tax-ID checksum rules run natively inside Shopify's server-side Functions runtime (<code>cart.validations.generate.run</code>) with zero outbound third-party API calls during checkout.</li>
+        <li><strong>Minimal Merchant Configuration Data:</strong> We store only the merchant's shop domain, encrypted Shopify OAuth session token, subscription plan tier, and merchant-authored validation rules (stored in Shopify metafields and minimal app configuration storage).</li>
+        <li><strong>Zero Customer PII Stored:</strong> MarginShield B2B does not persist buyer names, emails, addresses, phone numbers, or payment instruments.</li>
+        <li><strong>Mandatory Shopify GDPR/CPRA Webhooks:</strong> Our backend enforces HMAC-SHA256 verification and responds promptly to <code>customers/data_request</code>, <code>customers/redact</code>, and <code>shop/redact</code> webhooks. Upon uninstall and <code>shop/redact</code>, all merchant rule records and tokens are permanently deleted.</li>
+      </ul>
+
+      <h3 id="agentshield-privacy">2.2 AgentShield (JetBrains Marketplace)</h3>
+      <ul>
+        <li><strong>100% Offline Static Analysis:</strong> AgentShield makes zero outbound HTTP requests and collects zero telemetry. All scanning of <code>mcp.json</code>, <code>AGENTS.md</code>, <code>CLAUDE.md</code>, <code>SKILL.md</code>, <code>.cursorrules</code>, and QuickFix edits execute deterministically on your local JVM.</li>
+        <li><strong>SARIF 2.1.0 Reports:</strong> Exported audit files are written strictly to the local project directory chosen by the developer.</li>
+        <li><strong>JetBrains Marketplace Licensing:</strong> Pro and Organization entitlements are verified exclusively via IntelliJ Platform's built-in <code>LicensingFacade</code> without transmitting workspace content.</li>
+      </ul>
+
+      <h3 id="mcp-guard-privacy">2.3 Webin MCP Guard (VS Code &amp; Open VSX)</h3>
+      <ul>
+        <li><strong>Local-First Processing:</strong> All MCP JSON schema validation, hardcoded API key scanning, <code>.env</code> reference checks, and LLM token cost projections run locally inside the editor host. Source files and secrets are never transmitted to Webin Studio.</li>
+        <li><strong>Local State:</strong> Optional Pro license validation metadata is stored locally in VS Code <code>globalState</code> with a 7-day offline grace period.</li>
+        <li><strong>Optional Pro Activation:</strong> Only when you explicitly activate, validate, or deactivate a Pro key does the extension communicate solely with Lemon Squeezy's public License API (<code>https://api.lemonsqueezy.com/v1/licenses/*</code>) sending the license key and a non-personal instance label.</li>
+      </ul>
+
+      <h3 id="margin-auditor-privacy">2.4 Webin Margin Auditor (Chrome Web Store MV3)</h3>
+      <ul>
+        <li><strong>Strict Narrow Permissions:</strong> Requests only <code>activeTab</code>, <code>storage</code>, and click-invoked <code>scripting</code>. We request <strong>zero</strong> <code>&lt;all_urls&gt;</code> host permissions, execute <strong>zero</strong> remote code, and run zero background page-content scraping.</li>
+        <li><strong>Explicit User Action Only:</strong> Visible DOM prices and HTML pricing tables are read strictly on the active tab when you click <em>Scan Active Page</em>. All margin calculations, marketplace fee presets, and CSV/JSON exports run 100% locally in your browser.</li>
+        <li><strong>Local Storage:</strong> <code>chrome.storage.local</code> stores only your local daily free export counter (5/day free quota) and optional Lemon Squeezy Pro license state.</li>
+        <li><strong>Chrome Web Store Limited Use Certification:</strong> The use of information received from browser APIs strictly adheres to the Chrome Web Store User Data Policy, including Limited Use requirements. No browsing data is collected, sold, or transferred to third parties.</li>
+      </ul>
+
+      <h3 id="apify-x402-privacy">2.5 Apify PPE Actors &amp; x402 Paid MCP Intelligence Services</h3>
+      <ul>
+        <li><strong>Public Data Sources Only:</strong> <em>SaaS Pricing &amp; Changelog Monitor</em>, <em>KR Corporate Public Signals</em>, and <em>AI Model &amp; MCP Security Intel</em> retrieve strictly public corporate disclosures, public pricing/changelog pages, and public package/advisory registries (KRX KIND, KOSCOM, OpenDART RSS, OpenRouter, Official MCP Registry, OSV.dev, HuggingFace).</li>
+        <li><strong>Request Logs &amp; Payment Receipts:</strong> API/MCP calls process caller-supplied input parameters in-memory to generate JSON responses. For x402 calls, EIP-3009 USDC settlement metadata (payer wallet address, Base transaction hash, timestamp, amount) is retained strictly as required for statutory accounting and tax compliance.</li>
+      </ul>
+
+      <h2>3. Merchant of Record (MoR) &amp; Billing Disclosures</h2>
+      <p>Webin Studio does not collect, store, or process raw credit card numbers. All commercial billing, VAT/GST/Sales Tax compliance, and invoicing are executed by independent Merchant-of-Record platforms:</p>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Platform / MoR</th>
+            <th>Products Covered</th>
+            <th>Data Handled by MoR</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Shopify Billing API</strong></td>
+            <td>MarginShield B2B</td>
+            <td>Merchant Shopify store billing, recurring app subscriptions, and invoices under Shopify's Privacy Policy.</td>
+          </tr>
+          <tr>
+            <td><strong>JetBrains Marketplace Sales System</strong></td>
+            <td>AgentShield</td>
+            <td>Individual/organization subscriptions, global VAT, PO invoices, and license entitlements under JetBrains' Privacy Policy.</td>
+          </tr>
+          <tr>
+            <td><strong>Lemon Squeezy</strong></td>
+            <td>Webin MCP Guard Pro, Webin Margin Auditor Pro</td>
+            <td>Checkout payment processing, global sales tax/VAT, receipt delivery, and public License Key activation under Lemon Squeezy's Privacy Policy.</td>
+          </tr>
+          <tr>
+            <td><strong>Apify Store</strong></td>
+            <td>All 3 Intelligence Actors</td>
+            <td>Pay-Per-Event metering, Apify user billing, and platform execution logs under Apify's Privacy Policy.</td>
+          </tr>
+          <tr>
+            <td><strong>x402 Protocol (Base Mainnet USDC)</strong></td>
+            <td>Direct MCP / REST Intelligence Calls</td>
+            <td>Public on-chain Base (<code>eip155:8453</code>) EIP-3009 USDC settlement transactions verified via the configured x402 facilitator.</td>
+          </tr>
+        </tbody>
+      </table>
+
+      <h2>4. GDPR, CPRA &amp; International Privacy Rights</h2>
+      <p>Depending on your jurisdiction (including the EEA, UK, California, and Republic of Korea under PIPA), you have the right to request access, correction, export, restriction, or erasure of any personal information we may hold (such as support emails or merchant configuration records). Because our extensions and plugins operate local-first, most usage data resides exclusively on your own device and can be erased immediately by uninstalling the extension or clearing browser/IDE storage.</p>
+      <p>To submit a verified privacy or deletion request, email <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a> with the product name and relevant shop domain or license reference. We respond within 5 business days and complete statutory requests within 30 days.</p>
+
+      <h2>5. Security &amp; Retention</h2>
+      <p>Support communications are retained only as long as necessary to resolve technical issues and satisfy statutory business recordkeeping obligations (up to 5 years for Korean commercial tax records where applicable). We apply least-privilege access controls, HTTPS/TLS encryption in transit, and HMAC webhook authentication across all hosted services.</p>
+
+      <h2>6. Policy Updates &amp; Data Controller Contact</h2>
+      <p>Material changes to this policy will be posted on this page with an updated effective date. Data Controller: <strong>Webin Studio (웹인스튜디오)</strong>, BRN <code>145-65-00656</code>, 602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea. Email: <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:0;">
+        <span>&copy; 2026 Webin Studio (BRN 145-65-00656)</span>
+        <span><a href="./index.html">Catalog</a> &middot; <a href="./terms.html">Terms</a> &middot; <a href="./support.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

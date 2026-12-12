@@ -1,0 +1,111 @@
+{
+  "name": "webinstudio-x402-mcp-gateway",
+  "title": "Webin Studio Intelligence MCP Server",
+  "version": "1.0.0",
+  "protocolVersion": "2025-11-25",
+  "provider": {
+    "name": "Webin Studio",
+    "brn": "145-65-00656",
+    "homepage": "https://apps.webinstudio.co.kr/",
+    "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
+    "supportEmail": "support@webinstudio.co.kr"
+  },
+  "endpoint": "https://mcp.webinstudio.co.kr/mcp",
+  "transport": "streamable-http",
+  "paymentProtocol": "x402-v2",
+  "x402Manifest": "https://webinstudio-plugins.github.io/webin-studio-products/.well-known/x402.json",
+  "tools": [
+    {
+      "name": "saas_pricing_changelog_monitor",
+      "description": "Extract structured SaaS pricing tiers, monthly/annual unit prices, usage metrics, feature matrices, recent changelog entries, and JSON drift diffs from public SaaS URLs.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "targets": {
+            "type": "array",
+            "description": "Array of { vendor, pricingUrl, changelogUrl? } objects.",
+            "items": {
+              "type": "object",
+              "properties": {
+                "vendor": { "type": "string" },
+                "pricingUrl": { "type": "string" },
+                "changelogUrl": { "type": "string" }
+              },
+              "required": ["pricingUrl"]
+            }
+          },
+          "maxChangelogEntries": { "type": "integer", "default": 5 },
+          "previousSnapshots": { "type": "object", "default": {} }
+        },
+        "required": ["targets"]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.03,
+          "amountAtomic": "30000"
+        }
+      }
+    },
+    {
+      "name": "kr_corporate_public_signals",
+      "description": "Extract bilingual (EN/KO) South Korean corporate profiles, real-time KRX/KOSCOM regulatory disclosures, 4-year annual financials, valuation ratios, official KRX listed companies directory, KOSPI/KOSDAQ overview, FSS OpenDART RSS, and Korean tech signals.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "tickers": {
+            "type": "array",
+            "items": { "type": "string" },
+            "description": "6-digit KRX stock tickers (e.g. [\"005930\", \"000660\", \"035420\"]).",
+            "default": ["005930", "000660"]
+          },
+          "includeMarketOverview": { "type": "boolean", "default": true },
+          "includeKrxRegistry": { "type": "boolean", "default": false },
+          "registryKeyword": { "type": "string", "default": "" },
+          "includeDartTodayRss": { "type": "boolean", "default": true },
+          "includeKrTechSignals": { "type": "boolean", "default": true },
+          "disclosuresPerTicker": { "type": "integer", "default": 5 },
+          "newsPerTicker": { "type": "integer", "default": 3 }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.04,
+          "amountAtomic": "40000"
+        }
+      }
+    },
+    {
+      "name": "ai_model_mcp_security_intel",
+      "description": "Aggregate live 450+ AI model token prices ($/1M tokens) & context windows (OpenRouter), official MCP Registry servers, npm/PyPI MCP telemetry, HuggingFace trending open-weight models, and live OSV.dev CVE security audits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "includeModelPricing": { "type": "boolean", "default": true },
+          "providerFilter": { "type": "array", "items": { "type": "string" }, "default": [] },
+          "minContextLength": { "type": "integer", "default": 0 },
+          "topModelsLimit": { "type": "integer", "default": 15 },
+          "includeMcpEcosystem": { "type": "boolean", "default": true },
+          "mcpServersLimit": { "type": "integer", "default": 10 },
+          "includeSecurityAudit": { "type": "boolean", "default": true },
+          "includeHuggingFaceTrending": { "type": "boolean", "default": true },
+          "huggingFaceLimit": { "type": "integer", "default": 8 }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.02,
+          "amountAtomic": "20000"
+        }
+      }
+    }
+  ]
+}

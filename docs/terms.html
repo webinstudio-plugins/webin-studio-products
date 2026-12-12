@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Terms of Service — Webin Studio</title>
+  <meta name="description" content="Commercial software license, subscription, refund, acceptable use, and API/x402 terms for Webin Studio products." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a href="./index.html#protocols">x402 &amp; MCP</a>
+        <a href="./privacy.html">Privacy</a>
+        <a class="active" href="./terms.html">Terms</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="doc-layout">
+    <div class="container doc-container">
+      <h1>Terms of Service</h1>
+      <p class="doc-meta">
+        Effective Date: December 12, 2026 &middot; Provider: <strong>Webin Studio (웹인스튜디오)</strong> &middot; BRN <code class="mono">145-65-00656</code> &middot; Mail-Order Reg <code class="mono">2026-경남김해-1621</code>
+      </p>
+
+      <h2>1. Acceptance of Terms</h2>
+      <p>By installing, activating, subscribing to, or calling any software application, IDE plugin, browser extension, Shopify app, Apify Actor, or x402/MCP API endpoint published by <strong>Webin Studio</strong> ("Products"), you agree to these Terms of Service and our <a href="./privacy.html">Privacy Policy</a>. If you use a Product on behalf of a company or organization, you represent that you have authority to bind that organization.</p>
+
+      <h2>2. License Grant &amp; Restrictions</h2>
+      <p>Subject to compliance with these Terms and timely payment of applicable fees, Webin Studio grants you a limited, non-exclusive, non-transferable, revocable license to use the Products for lawful internal business or personal workflows within the device, seat, browser, or shop limits of your active tier.</p>
+      <ul>
+        <li>You may not sublicense, resell, white-label, or redistribute paid Pro license keys or commercial binaries without written authorization.</li>
+        <li>You may not attempt to bypass license verification, abuse rate limits, or use our intelligence tools to circumvent authentication walls or violate applicable law.</li>
+      </ul>
+
+      <h2>3. Subscriptions, Trials &amp; Refunds</h2>
+      <ul>
+        <li><strong>Shopify App Store (MarginShield B2B):</strong> Paid plans include a 7-day free trial and are billed via Shopify Billing API. You may downgrade or uninstall at any time from Shopify Admin to stop future billing cycles.</li>
+        <li><strong>JetBrains Marketplace (AgentShield):</strong> Individual and Organization subscriptions include a 30-day evaluation and are governed by JetBrains Marketplace Sales System billing and refund terms.</li>
+        <li><strong>Lemon Squeezy (Webin MCP Guard Pro &amp; Webin Margin Auditor Pro):</strong> Subscriptions renew automatically unless cancelled prior to the renewal date through your Lemon Squeezy customer portal. We honor a <strong>14-day no-questions-asked refund window</strong> on initial purchases and annual renewals — email <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a> with your order ID.</li>
+        <li><strong>Apify Store Actors:</strong> Billed transparently per Pay-Per-Event execution under Apify's platform billing terms.</li>
+      </ul>
+
+      <h2 id="api-terms">4. x402 Micropayments &amp; Public Data Intelligence</h2>
+      <p>Direct calls to Webin Studio's x402 MCP/REST intelligence endpoints settle atomically in Base Mainnet USDC (<code>eip155:8453</code>) via EIP-3009 authorization. Because blockchain transactions are irreversible once settled on-chain and data payloads are delivered immediately, completed x402 per-call micropayments are non-refundable unless a verified HTTP 5xx server defect prevented payload delivery, in which case we will issue a credit or manual remediation upon proof of transaction hash.</p>
+      <p>All pricing, financial disclosure, and CVE intelligence outputs are provided for informational and engineering automation purposes only and do not constitute legal, tax, financial, or investment advice.</p>
+
+      <h2>5. Security Tools &amp; Merchant Responsibility</h2>
+      <p><strong>AgentShield</strong> and <strong>Webin MCP Guard</strong> provide deterministic static analysis to help surface common MCP/AI configuration risks, but no static analyzer guarantees the absence of all security vulnerabilities. <strong>MarginShield B2B</strong> and <strong>Webin Margin Auditor</strong> rely on merchant-configured rules, COGS inputs, and fee presets; you remain solely responsible for verifying tax compliance, pricing accuracy, and checkout policies in your store before publishing rules live.</p>
+
+      <h2>6. Disclaimer of Warranties &amp; Limitation of Liability</h2>
+      <p>To the maximum extent permitted by applicable law, the Products are provided "AS IS" and "AS AVAILABLE" without warranties of merchantability, fitness for a particular purpose, or non-infringement. Webin Studio's aggregate liability arising out of or relating to any Product shall not exceed the total fees paid by you to Webin Studio for that specific Product during the twelve (12) months preceding the claim.</p>
+
+      <h2>7. Governing Law &amp; Contact</h2>
+      <p>These Terms are governed by the laws of the Republic of Korea, without prejudice to mandatory consumer protection statutes applicable in your jurisdiction. Questions or formal notices may be sent to <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>.</p>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom" style="margin-top:0;padding-top:0;border-top:0;">
+        <span>&copy; 2026 Webin Studio (BRN 145-65-00656)</span>
+        <span><a href="./index.html">Catalog</a> &middot; <a href="./privacy.html">Privacy</a> &middot; <a href="./support.html">Support</a></span>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

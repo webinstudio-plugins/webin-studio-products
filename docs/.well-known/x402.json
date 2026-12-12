@@ -1,0 +1,59 @@
+{
+  "x402Version": 2,
+  "provider": "Webin Studio",
+  "legalEntity": "Webin Studio (BRN 145-65-00656)",
+  "homepage": "https://apps.webinstudio.co.kr/",
+  "catalogUrl": "https://webinstudio-plugins.github.io/webin-studio-products/",
+  "privacyUrl": "https://webinstudio-plugins.github.io/webin-studio-products/privacy.html",
+  "termsUrl": "https://webinstudio-plugins.github.io/webin-studio-products/terms.html",
+  "support": "support@webinstudio.co.kr",
+  "network": "eip155:8453",
+  "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+  "symbol": "USDC",
+  "decimals": 6,
+  "facilitator": "https://x402.org/facilitator",
+  "resources": [
+    {
+      "id": "saas-pricing-changelog-monitor",
+      "toolName": "saas_pricing_changelog_monitor",
+      "name": "SaaS Pricing & Changelog Monitor",
+      "url": "https://mcp.webinstudio.co.kr/v1/saas-pricing",
+      "mcpEndpoint": "https://mcp.webinstudio.co.kr/mcp",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "30000",
+      "priceUsd": 0.03,
+      "apifyPpeSummary": "$0.005 start + $0.025/vendor + $0.01/changelog + $0.01/diff",
+      "description": "Extract structured SaaS pricing tiers, monthly/annual unit prices, usage metrics, feature matrices, recent changelog entries, and JSON drift diffs from public SaaS URLs."
+    },
+    {
+      "id": "kr-corporate-public-signals",
+      "toolName": "kr_corporate_public_signals",
+      "name": "KR Corporate Public Signals",
+      "url": "https://mcp.webinstudio.co.kr/v1/kr-corporate-signals",
+      "mcpEndpoint": "https://mcp.webinstudio.co.kr/mcp",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "40000",
+      "priceUsd": 0.04,
+      "apifyPpeSummary": "$0.005 start + $0.03/company + $0.02/KRX registry + $0.015/market signals",
+      "description": "Extract bilingual (EN/KO) South Korean corporate profiles, KRX/KOSCOM disclosures, 4-year annual financials, valuation ratios, KRX listed company directory, KOSPI/KOSDAQ market signals, and FSS OpenDART RSS."
+    },
+    {
+      "id": "ai-model-mcp-security-intel",
+      "toolName": "ai_model_mcp_security_intel",
+      "name": "AI Model & MCP Security Intel",
+      "url": "https://mcp.webinstudio.co.kr/v1/ai-mcp-intel",
+      "mcpEndpoint": "https://mcp.webinstudio.co.kr/mcp",
+      "scheme": "exact",
+      "network": "eip155:8453",
+      "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "amount": "20000",
+      "priceUsd": 0.02,
+      "apifyPpeSummary": "$0.005 start + $0.02 models + $0.025 CVE audit + $0.015 ecosystem",
+      "description": "Aggregate live 450+ AI model token prices ($/1M tokens) and context windows, Official MCP Registry servers, npm/PyPI MCP telemetry, HuggingFace trending open-weight models, and live OSV.dev CVE security audits."
+    }
+  ]
+}
