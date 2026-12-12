@@ -10,7 +10,7 @@
     "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
     "supportEmail": "support@webinstudio.co.kr"
   },
-  "endpoint": "https://mcp.webinstudio.co.kr/mcp",
+  "endpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
   "transport": "streamable-http",
   "paymentProtocol": "x402-v2",
   "x402Manifest": "https://webinstudio-plugins.github.io/webin-studio-products/.well-known/x402.json",
