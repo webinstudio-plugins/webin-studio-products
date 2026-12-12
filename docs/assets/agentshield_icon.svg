@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 40 40" fill="none">
+  <defs>
+    <linearGradient id="agsh-shield-dark" x1="4" y1="3" x2="36" y2="37" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3B82F6"/>
+      <stop offset="52%" stop-color="#14B8A6"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <!-- Outer Shield (High-Luminance for Darcula / New UI Dark) -->
+  <path d="M20 3L34 8.2V19.6C34 28.4 27.9 35.1 20 37.5C12.1 35.1 6 28.4 6 19.6V8.2L20 3Z" fill="url(#agsh-shield-dark)"/>
+  <path d="M20 5L32 9.5V19.5C32 27 26.8 32.9 20 35.2C13.2 32.9 8 27 8 19.5V9.5L20 5Z" fill="#0F172A" fill-opacity="0.32" stroke="#E0F2FE" stroke-opacity="0.55" stroke-width="1"/>
+  <!-- MCP Circuit Nodes -->
+  <circle cx="14" cy="14.5" r="2.1" fill="#BAE6FD"/>
+  <circle cx="26" cy="14.5" r="2.1" fill="#BAE6FD"/>
+  <circle cx="20" cy="11" r="2.2" fill="#FFFFFF"/>
+  <path d="M15.8 13.5L18.3 12M24.2 13.5L21.7 12M14 16.6V19.5M26 16.6V19.5" stroke="#BAE6FD" stroke-width="1.5" stroke-linecap="round"/>
+  <!-- Verified Checkmark Core -->
+  <path d="M13.8 22.6L18.1 26.9L26.8 18.2" stroke="#FFFFFF" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
