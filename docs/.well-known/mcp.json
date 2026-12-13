@@ -1,43 +1,105 @@
 {
   "name": "webinstudio-x402-mcp-gateway",
-  "title": "Webin Studio Intelligence MCP Server",
-  "version": "1.0.0",
+  "version": "2.2.0",
+  "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "protocolVersion": "2025-11-25",
-  "provider": {
-    "name": "Webin Studio",
-    "brn": "145-65-00656",
-    "homepage": "https://apps.webinstudio.co.kr/",
-    "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
-    "supportEmail": "support@webinstudio.co.kr"
-  },
   "endpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
   "transport": "streamable-http",
   "paymentProtocol": "x402-v2",
-  "x402Manifest": "https://webinstudio-plugins.github.io/webin-studio-products/.well-known/x402.json",
+  "freePreviewTool": "webin_free_sample",
   "tools": [
     {
+      "name": "webin_free_sample",
+      "description": "FREE (no payment required) live sample preview from any of Webin Studio's 8 intelligence & agent utility datasets: \"prompt-injection-scan\", \"github-repo-intel\", \"url-to-markdown\", \"domain-security-audit\", \"package-risk-brief\", \"ai-mcp-intel\", \"kr-corporate-signals\", or \"saas-pricing\". Returns capped live data plus x402 v2 upgrade instructions for full uncapped executions.",
+      "annotations": {
+        "title": "Webin Studio Free Live Sample Preview",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "dataset": {
+            "type": "string",
+            "enum": [
+              "ai-mcp-intel",
+              "kr-corporate-signals",
+              "saas-pricing",
+              "url-to-markdown",
+              "domain-security-audit",
+              "package-risk-brief",
+              "prompt-injection-scan",
+              "github-repo-intel"
+            ],
+            "default": "ai-mcp-intel",
+            "description": "Dataset to preview live for free: \"ai-mcp-intel\" (default), \"kr-corporate-signals\", \"saas-pricing\", \"url-to-markdown\", \"domain-security-audit\", \"package-risk-brief\", \"prompt-injection-scan\", or \"github-repo-intel\"."
+          }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "free": true,
+          "scheme": "free",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0,
+          "amountAtomic": "0"
+        }
+      }
+    },
+    {
       "name": "saas_pricing_changelog_monitor",
-      "description": "Extract structured SaaS pricing tiers, monthly/annual unit prices, usage metrics, feature matrices, recent changelog entries, and JSON drift diffs from public SaaS URLs.",
+      "description": "Extract structured SaaS pricing tiers, monthly/annual unit prices, usage metrics, feature matrices, recent changelog entries, and JSON drift diffs from public SaaS URLs. Paid via x402 Base Mainnet USDC ($0.03/call).",
+      "annotations": {
+        "title": "SaaS Pricing & Changelog Drift Monitor ($0.03 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
           "targets": {
             "type": "array",
-            "description": "Array of { vendor, pricingUrl, changelogUrl? } objects.",
+            "description": "Array of { vendor, pricingUrl, changelogUrl? } objects to extract and diff.",
             "items": {
               "type": "object",
               "properties": {
-                "vendor": { "type": "string" },
-                "pricingUrl": { "type": "string" },
-                "changelogUrl": { "type": "string" }
+                "vendor": {
+                  "type": "string",
+                  "description": "Vendor display name (e.g. \"Linear\", \"GitHub\")."
+                },
+                "pricingUrl": {
+                  "type": "string",
+                  "description": "Public HTTPS URL of the vendor pricing page."
+                },
+                "changelogUrl": {
+                  "type": "string",
+                  "description": "Optional public HTTPS URL of the vendor changelog or release notes."
+                }
               },
-              "required": ["pricingUrl"]
+              "required": [
+                "pricingUrl"
+              ]
             }
           },
-          "maxChangelogEntries": { "type": "integer", "default": 5 },
-          "previousSnapshots": { "type": "object", "default": {} }
+          "maxChangelogEntries": {
+            "type": "integer",
+            "default": 5,
+            "description": "Maximum number of recent changelog items to return per vendor."
+          },
+          "previousSnapshots": {
+            "type": "object",
+            "default": {},
+            "description": "Optional map of vendor name to previous snapshot for SHA-256 price/feature drift diffing."
+          }
         },
-        "required": ["targets"]
+        "required": [
+          "targets"
+        ]
       },
       "_meta": {
         "x402/pricing": {
@@ -51,23 +113,63 @@
     },
     {
       "name": "kr_corporate_public_signals",
-      "description": "Extract bilingual (EN/KO) South Korean corporate profiles, real-time KRX/KOSCOM regulatory disclosures, 4-year annual financials, valuation ratios, official KRX listed companies directory, KOSPI/KOSDAQ overview, FSS OpenDART RSS, and Korean tech signals.",
+      "description": "Extract bilingual (EN/KO) South Korean corporate profiles, real-time KRX/KOSCOM regulatory disclosures, 4-year annual financials, valuation ratios, official KRX listed companies directory, KOSPI/KOSDAQ overview, FSS OpenDART RSS, and Korean tech signals. Paid via x402 Base Mainnet USDC ($0.04/call).",
+      "annotations": {
+        "title": "South Korea KRX/DART Corporate & Market Signals ($0.04 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
           "tickers": {
             "type": "array",
-            "items": { "type": "string" },
+            "items": {
+              "type": "string"
+            },
             "description": "6-digit KRX stock tickers (e.g. [\"005930\", \"000660\", \"035420\"]).",
-            "default": ["005930", "000660"]
+            "default": [
+              "005930",
+              "000660"
+            ]
           },
-          "includeMarketOverview": { "type": "boolean", "default": true },
-          "includeKrxRegistry": { "type": "boolean", "default": false },
-          "registryKeyword": { "type": "string", "default": "" },
-          "includeDartTodayRss": { "type": "boolean", "default": true },
-          "includeKrTechSignals": { "type": "boolean", "default": true },
-          "disclosuresPerTicker": { "type": "integer", "default": 5 },
-          "newsPerTicker": { "type": "integer", "default": 3 }
+          "includeMarketOverview": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include live KOSPI and KOSDAQ indices and market-cap leaders."
+          },
+          "includeKrxRegistry": {
+            "type": "boolean",
+            "default": false,
+            "description": "Include official KRX listed companies directory search."
+          },
+          "registryKeyword": {
+            "type": "string",
+            "default": "",
+            "description": "Optional Korean or English keyword filter when includeKrxRegistry is true."
+          },
+          "includeDartTodayRss": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include FSS OpenDART live corporate filings RSS feed."
+          },
+          "includeKrTechSignals": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include live South Korean developer and tech trend signals."
+          },
+          "disclosuresPerTicker": {
+            "type": "integer",
+            "default": 5,
+            "description": "Maximum regulatory disclosures to fetch per ticker."
+          },
+          "newsPerTicker": {
+            "type": "integer",
+            "default": 3,
+            "description": "Maximum news items to fetch per ticker."
+          }
         }
       },
       "_meta": {
@@ -82,19 +184,65 @@
     },
     {
       "name": "ai_model_mcp_security_intel",
-      "description": "Aggregate live 450+ AI model token prices ($/1M tokens) & context windows (OpenRouter), official MCP Registry servers, npm/PyPI MCP telemetry, HuggingFace trending open-weight models, and live OSV.dev CVE security audits.",
+      "description": "Aggregate live 450+ AI model token prices ($/1M tokens) & context windows (OpenRouter), official MCP Registry servers, npm/PyPI MCP telemetry, HuggingFace trending open-weight models, and live OSV.dev CVE security audits. Paid via x402 Base Mainnet USDC ($0.02/call).",
+      "annotations": {
+        "title": "AI Model Pricing & MCP/OSV Security Intel ($0.02 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
       "inputSchema": {
         "type": "object",
         "properties": {
-          "includeModelPricing": { "type": "boolean", "default": true },
-          "providerFilter": { "type": "array", "items": { "type": "string" }, "default": [] },
-          "minContextLength": { "type": "integer", "default": 0 },
-          "topModelsLimit": { "type": "integer", "default": 15 },
-          "includeMcpEcosystem": { "type": "boolean", "default": true },
-          "mcpServersLimit": { "type": "integer", "default": 10 },
-          "includeSecurityAudit": { "type": "boolean", "default": true },
-          "includeHuggingFaceTrending": { "type": "boolean", "default": true },
-          "huggingFaceLimit": { "type": "integer", "default": 8 }
+          "includeModelPricing": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include live OpenRouter 450+ AI model pricing and context window catalog."
+          },
+          "providerFilter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Optional list of model provider prefixes to filter (e.g. [\"openai\", \"anthropic\"])."
+          },
+          "minContextLength": {
+            "type": "integer",
+            "default": 0,
+            "description": "Minimum context window length in tokens."
+          },
+          "topModelsLimit": {
+            "type": "integer",
+            "default": 15,
+            "description": "Maximum number of models returned in ranked lists."
+          },
+          "includeMcpEcosystem": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include Official MCP Registry servers and npm/PyPI SDK download telemetry."
+          },
+          "mcpServersLimit": {
+            "type": "integer",
+            "default": 10,
+            "description": "Maximum number of Official MCP Registry servers to return."
+          },
+          "includeSecurityAudit": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include live OSV.dev CVE vulnerability audits for popular AI/MCP SDKs."
+          },
+          "includeHuggingFaceTrending": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include live HuggingFace trending open-weight models."
+          },
+          "huggingFaceLimit": {
+            "type": "integer",
+            "default": 8,
+            "description": "Maximum number of HuggingFace trending models to return."
+          }
         }
       },
       "_meta": {
@@ -104,6 +252,207 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "priceUsd": 0.02,
           "amountAtomic": "20000"
+        }
+      }
+    },
+    {
+      "name": "url_to_clean_markdown",
+      "description": "Fetch any public HTTP/HTTPS webpage with strict SSRF protection and extract clean, agent-ready Markdown (headings, paragraphs, lists, fenced code blocks, GFM tables — stripping scripts, styles, navs, footers, and ads) plus metadata (title, description, canonical, ogTitle, wordCount, estimatedTokens, jsonLdCount) and top deduplicated links. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "annotations": {
+        "title": "URL to Clean Agent-Ready Markdown ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "default": "https://webinstudio-plugins.github.io/webin-studio-products/",
+            "description": "Public http:// or https:// URL to fetch and convert to clean Markdown. Private IPs, localhost, and internal hostnames are strictly blocked."
+          },
+          "includeLinks": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to preserve inline Markdown hyperlinks resolved to absolute URLs (default: true)."
+          },
+          "maxChars": {
+            "type": "integer",
+            "default": 12000,
+            "minimum": 200,
+            "maximum": 50000,
+            "description": "Maximum Markdown character length to return (200 to 50000, default: 12000)."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
+        }
+      }
+    },
+    {
+      "name": "domain_dns_email_security_audit",
+      "description": "Audit any public domain via Cloudflare DNS-over-HTTPS (A, AAAA, MX, TXT, _dmarc, CAA, DNSSEC) and live HTTPS security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy). Validates SPF and DMARC enforcement, detects email providers (Google Workspace, Microsoft 365, Proton, Fastmail, etc.), and computes a deterministic 0-100 Email & Web Security Score with prioritized copy-paste remediation actions. Paid via x402 Base Mainnet USDC ($0.01/call).",
+      "annotations": {
+        "title": "Domain DNS, Email & Web Security Audit ($0.01 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "default": "cloudflare.com",
+            "description": "Public domain name to audit (e.g. \"cloudflare.com\", \"github.com\"). URL prefixes are automatically stripped."
+          }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.01,
+          "amountAtomic": "10000"
+        }
+      }
+    },
+    {
+      "name": "package_osv_risk_brief",
+      "description": "Audit any open-source package via live OSV.dev vulnerability intelligence and npm/PyPI registry metadata. Returns exact CVE/GHSA advisories, severity breakdown, deprecation & maintenance signals, latest version, risk score, and minimum safe fixed version recommendation. Paid via x402 Base Mainnet USDC ($0.01/call).",
+      "annotations": {
+        "title": "Package OSV Vulnerability & Risk Brief ($0.01 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "default": "express",
+            "description": "Package name to audit (e.g. \"lodash\", \"@modelcontextprotocol/sdk\", \"requests\")."
+          },
+          "ecosystem": {
+            "type": "string",
+            "enum": [
+              "npm",
+              "PyPI",
+              "Go",
+              "crates.io",
+              "Maven",
+              "NuGet",
+              "RubyGems",
+              "Packagist"
+            ],
+            "default": "npm",
+            "description": "Package ecosystem (default: \"npm\"). Live registry enrichment supports npm and PyPI; OSV.dev supports all listed ecosystems."
+          },
+          "version": {
+            "type": "string",
+            "description": "Optional exact package version to check (e.g. \"4.17.20\"). Omit to inspect all recorded advisories for the package."
+          }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.01,
+          "amountAtomic": "10000"
+        }
+      }
+    },
+    {
+      "name": "prompt_injection_unicode_firewall",
+      "description": "Deterministic edge-CPU firewall (<3ms, zero external calls) that scans untrusted prompts, AGENTS.md/.cursorrules files, or tool outputs (up to 200 KB) for invisible Unicode BiDi overrides (Trojan Source), zero-width chars, and Unicode Tag Block smuggling (U+E0000-U+E007F, decoding hidden ASCII payloads), plus prompt injection override phrases, shell exfiltration commands, hardcoded secrets (strictly masked), and agent sandbox bypass flags. Returns risk_score (0-100), grade, safe_for_llm, decoded hidden_unicode_payloads, structured findings, and sanitized_text. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "annotations": {
+        "title": "Prompt Injection & Unicode Tag Firewall ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Untrusted prompt, Markdown/AGENTS.md rule file, or tool output text to inspect (up to 200 KB)."
+          },
+          "filename": {
+            "type": "string",
+            "default": "AGENTS.md",
+            "description": "Optional logical filename for audit context (e.g. \"AGENTS.md\", \".cursorrules\", \"CLAUDE.md\", \"tool-output.txt\")."
+          },
+          "strict": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable strict firewall mode (default: true). In strict mode, any finding marks safe_for_llm=false."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
+        }
+      }
+    },
+    {
+      "name": "github_repo_due_diligence",
+      "description": "Perform fast live due diligence on any public GitHub repository with strict owner/repo slug validation (zero SSRF). Fetches repository metadata and latest release to return compact (~1.5 KB) agent-ready JSON including stars, forks, open_issues, language, SPDX license, archived status, pushed_at, latest_release, computed health_signals (active_30d, has_license, issue_to_star_ratio), and actionable security_notes. Paid via x402 Base Mainnet USDC ($0.01/call).",
+      "annotations": {
+        "title": "GitHub Repo Due Diligence & Health Intel ($0.01 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "default": "modelcontextprotocol/servers",
+            "description": "Public GitHub repository in strict \"owner/repo\" format (e.g. \"modelcontextprotocol/servers\"). URLs and path traversal are strictly rejected."
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.01,
+          "amountAtomic": "10000"
         }
       }
     }
