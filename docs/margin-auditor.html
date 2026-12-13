@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free E-Commerce Net Margin &amp; Break-Even ROAS Auditor (EN/KR) — Webin Studio</title>
+  <meta name="description" content="100% browser-local bilingual (EN/KO) e-commerce net margin, Break-Even ROAS, Max CPA, and multi-SKU CSV profit leak auditor for Shopify, Amazon FBA, Coupang Wing, Naver SmartStore, and WooCommerce." />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./margin-auditor.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog" data-i18n="navCatalog">Catalog</a>
+        <a href="./scanner.html" data-i18n="navScanner">AI Security Scanner</a>
+        <a class="nav-scanner active" href="./margin-auditor.html" aria-current="page">
+          <span class="nav-scanner-dot" aria-hidden="true"></span>
+          <span data-i18n="navMargin">Free Margin Auditor</span>
+        </a>
+        <a href="./privacy.html" data-i18n="navPrivacy">Privacy</a>
+        <a href="./support.html" data-i18n="navSupport">Support</a>
+        <div class="lang-toggle" role="group" aria-label="Language switcher">
+          <button class="lang-btn" id="btn-lang-en" type="button" data-lang="en" aria-pressed="true">EN</button>
+          <button class="lang-btn" id="btn-lang-ko" type="button" data-lang="ko" aria-pressed="false">한국어</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="auditor-hero">
+      <div class="container">
+        <div class="auditor-hero-row">
+          <div>
+            <h1 id="hero-title">E-Commerce Net Margin &amp; <span class="hero-accent">Break-Even ROAS Auditor</span></h1>
+            <p class="auditor-hero-lead" id="hero-lead">
+              Calculate true net profit per order, Break-Even ROAS, Max Profitable CPA, and multi-SKU profit leakage across Shopify, Amazon FBA, Coupang Wing, Naver SmartStore, and WooCommerce.
+            </p>
+          </div>
+          <div class="privacy-badge" role="status" aria-label="Privacy guarantee">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <div>
+              <span id="privacy-title">100% Browser-Local — Zero bytes sent over the network</span>
+              <span class="privacy-badge-sub" id="privacy-sub">Pure static ES modules · Zero external requests · Verify in DevTools Network tab</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="mode-tabs-wrap">
+          <div class="mode-tablist" role="tablist" aria-label="Margin Auditor Modes">
+            <button class="mode-tab" id="tab-single" type="button" role="tab" aria-selected="true" aria-controls="panel-single" data-mode="single">
+              <span class="mode-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="12" y1="1" x2="12" y2="23"/>
+                  <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                </svg>
+              </span>
+              <span>
+                <span class="mode-tab-title" id="tab-single-title">Single SKU Simulator</span>
+                <span class="mode-tab-sub" id="tab-single-sub">Real marketplace fee presets, VAT inclusive/exclusive toggle, profit waterfall &amp; Break-Even ROAS</span>
+              </span>
+            </button>
+
+            <button class="mode-tab" id="tab-batch" type="button" role="tab" aria-selected="false" aria-controls="panel-batch" data-mode="batch">
+              <span class="mode-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 3v18h18"/>
+                  <path d="m19 9-5 5-4-4-3 3"/>
+                </svg>
+              </span>
+              <span>
+                <span class="mode-tab-title" id="tab-batch-title">Batch SKU CSV Leak Auditor</span>
+                <span class="mode-tab-sub" id="tab-batch-sub">Paste or drop a multi-SKU CSV to expose cash-bleeding SKUs &amp; total monthly profit leakage</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 1: SINGLE SKU SIMULATOR -->
+    <section class="workbench-section" id="panel-single" role="tabpanel" aria-labelledby="tab-single">
+      <div class="container">
+        <div class="workbench-grid">
+          <!-- Left: Marketplace Presets & Editable Economics Form -->
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="4" y="2" width="16" height="20" rx="2"/>
+                  <line x1="8" y1="6" x2="16" y2="6"/>
+                  <line x1="8" y1="10" x2="16" y2="10"/>
+                  <line x1="8" y1="14" x2="12" y2="14"/>
+                </svg>
+                <span id="input-panel-title">Unit Economics &amp; Marketplace Fees</span>
+              </h2>
+              <button class="btn btn-ghost btn-xs" id="btn-reset-preset" type="button">Reset Preset</button>
+            </div>
+
+            <div class="sample-strip">
+              <span class="strip-label" id="sample-strip-label">1-Click Real-World Samples</span>
+              <div class="sample-buttons" role="group" aria-label="Sample scenarios">
+                <button class="sample-pill is-active" type="button" data-sample="shopify_dtc">Shopify $49 DTC</button>
+                <button class="sample-pill" type="button" data-sample="amazon_fba">Amazon $39 FBA</button>
+                <button class="sample-pill" type="button" data-sample="coupang_kr">쿠팡 29,900원 로켓/윙</button>
+                <button class="sample-pill" type="button" data-sample="smartstore_kr">네이버 스마트스토어 35,000원</button>
+              </div>
+            </div>
+
+            <div class="panel-body">
+              <div>
+                <div class="form-section-title">
+                  <span id="lbl-preset-section">Marketplace Fee Preset</span>
+                </div>
+                <div class="preset-grid" id="single-preset-grid" role="group" aria-label="Marketplace presets">
+                  <button class="preset-btn" type="button" data-preset="shopify" aria-pressed="true">Shopify + Stripe</button>
+                  <button class="preset-btn" type="button" data-preset="amazon_fba" aria-pressed="false">Amazon FBA</button>
+                  <button class="preset-btn" type="button" data-preset="coupang" aria-pressed="false">Coupang Wing</button>
+                  <button class="preset-btn" type="button" data-preset="smartstore" aria-pressed="false">SmartStore</button>
+                  <button class="preset-btn" type="button" data-preset="woocommerce" aria-pressed="false">WooCommerce + PG</button>
+                  <button class="preset-btn" type="button" data-preset="custom" aria-pressed="false">Custom</button>
+                </div>
+                <p class="preset-note" id="preset-note" style="margin-top:8px;"></p>
+              </div>
+
+              <div>
+                <div class="form-section-title">
+                  <span id="lbl-rev-section">Revenue &amp; Target Volume</span>
+                </div>
+                <div class="input-grid-2">
+                  <div class="field">
+                    <label for="inp-sku" id="lbl-sku">Product / SKU Label</label>
+                    <input class="text-input" id="inp-sku" type="text" value="Ergonomic Desk Lamp (DTC)" placeholder="Optional SKU name" />
+                  </div>
+                  <div class="field">
+                    <label for="inp-currency" id="lbl-currency">Currency</label>
+                    <select class="select-input" id="inp-currency">
+                      <option value="USD">USD ($)</option>
+                      <option value="KRW">KRW (₩)</option>
+                      <option value="EUR">EUR (€)</option>
+                      <option value="GBP">GBP (£)</option>
+                      <option value="JPY">JPY (¥)</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="inp-price" id="lbl-price">Selling Price (Gross)</label>
+                    <div class="input-wrap">
+                      <span class="input-affix prefix" id="affix-price">$</span>
+                      <input class="num-input has-prefix" id="inp-price" type="number" min="0" step="any" value="49" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-monthly-orders" id="lbl-monthly-orders">Monthly Orders</label>
+                    <input class="num-input" id="inp-monthly-orders" type="number" min="0" step="10" value="400" />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="form-section-title">
+                  <span id="lbl-cost-section">Direct Unit Costs &amp; Ad Spend</span>
+                </div>
+                <div class="input-grid-2">
+                  <div class="field">
+                    <label for="inp-cogs" id="lbl-cogs">Product COGS</label>
+                    <div class="input-wrap">
+                      <span class="input-affix prefix" id="affix-cogs">$</span>
+                      <input class="num-input has-prefix" id="inp-cogs" type="number" min="0" step="any" value="12" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-shipping" id="lbl-shipping">Shipping &amp; Packaging</label>
+                    <div class="input-wrap">
+                      <span class="input-affix prefix" id="affix-shipping">$</span>
+                      <input class="num-input has-prefix" id="inp-shipping" type="number" min="0" step="any" value="5.5" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-fulfillment" id="lbl-fulfillment">Fulfillment / FBA Fee</label>
+                    <div class="input-wrap">
+                      <span class="input-affix prefix" id="affix-fulfillment">$</span>
+                      <input class="num-input has-prefix" id="inp-fulfillment" type="number" min="0" step="any" value="0" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-ad-cpa" id="lbl-ad-cpa">Ad Spend / CPA</label>
+                    <div class="input-wrap">
+                      <span class="input-affix prefix" id="affix-ad-cpa">$</span>
+                      <input class="num-input has-prefix" id="inp-ad-cpa" type="number" min="0" step="any" value="14" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <div class="form-section-title">
+                  <span id="lbl-fees-section">Marketplace, PG, FX &amp; Tax Rules</span>
+                  <button class="fx-quick-btn" id="btn-fx-toggle" type="button" aria-pressed="false">+1.5% FX Fee</button>
+                </div>
+                <div class="input-grid-3">
+                  <div class="field">
+                    <label for="inp-platform-fee" id="lbl-platform-fee">Platform / Referral</label>
+                    <div class="input-wrap">
+                      <input class="num-input has-suffix" id="inp-platform-fee" type="number" min="0" max="100" step="0.1" value="0" />
+                      <span class="input-affix suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-payment-fee" id="lbl-payment-fee">Payment / PG Fee</label>
+                    <div class="input-wrap">
+                      <input class="num-input has-suffix" id="inp-payment-fee" type="number" min="0" max="100" step="0.1" value="2.9" />
+                      <span class="input-affix suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-fixed-fee" id="lbl-fixed-fee">Fixed PG Fee</label>
+                    <div class="input-wrap">
+                      <span class="input-affix prefix" id="affix-fixed-fee">$</span>
+                      <input class="num-input has-prefix" id="inp-fixed-fee" type="number" min="0" step="any" value="0.3" />
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-fx-fee" id="lbl-fx-fee">FX Conversion Fee</label>
+                    <div class="input-wrap">
+                      <input class="num-input has-suffix" id="inp-fx-fee" type="number" min="0" max="100" step="0.1" value="0" />
+                      <span class="input-affix suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-return-rate" id="lbl-return-rate">Returns / Refunds</label>
+                    <div class="input-wrap">
+                      <input class="num-input has-suffix" id="inp-return-rate" type="number" min="0" max="100" step="0.5" value="3" />
+                      <span class="input-affix suffix">%</span>
+                    </div>
+                  </div>
+                  <div class="field">
+                    <label for="inp-vat-pct" id="lbl-vat-pct">VAT / GST Rate</label>
+                    <div class="input-wrap">
+                      <input class="num-input has-suffix" id="inp-vat-pct" type="number" min="0" max="100" step="0.5" value="0" />
+                      <span class="input-affix suffix">%</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="field" style="margin-top:11px;">
+                  <label id="lbl-vat-mode">VAT / GST Pricing Basis</label>
+                  <div class="segmented-toggle" role="group" aria-label="VAT pricing basis">
+                    <button class="seg-btn" id="btn-vat-inclusive" type="button" data-vat-mode="inclusive" aria-pressed="false">VAT Inclusive (Deducted from Price)</button>
+                    <button class="seg-btn" id="btn-vat-exclusive" type="button" data-vat-mode="exclusive" aria-pressed="true">VAT Exclusive (Added at Checkout)</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Live Verdict, Big KPI Cards, Waterfall & Line-Item Breakdown -->
+          <div class="results-stack" aria-live="polite">
+            <div class="verdict-card status-healthy" id="verdict-card">
+              <div class="verdict-main">
+                <div class="verdict-left">
+                  <span class="verdict-pill" id="verdict-pill">HEALTHY</span>
+                  <p class="verdict-message" id="verdict-message">Strong unit economics ready to scale.</p>
+                </div>
+              </div>
+              <div class="verdict-toolbar">
+                <button class="btn btn-md-report btn-sm" id="btn-copy-md-single" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span id="btn-copy-md-single-label">Copy Markdown / Slack Report</span>
+                </button>
+                <span class="toolbar-note" id="single-toolbar-note">100% local · Slack / Notion / PR ready</span>
+              </div>
+            </div>
+
+            <div class="kpi-grid">
+              <div class="kpi-card">
+                <span class="kpi-label" id="lbl-kpi-profit">Net Profit / Order</span>
+                <span class="kpi-value val-healthy" id="kpi-net-profit">$0.00</span>
+                <span class="kpi-sub" id="kpi-net-profit-sub">Profit before ads: $0.00</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" id="lbl-kpi-margin">Net Margin %</span>
+                <span class="kpi-value val-healthy" id="kpi-net-margin">0.0%</span>
+                <span class="kpi-sub" id="kpi-net-margin-sub">Capital ROI: 0.0%</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" id="lbl-kpi-roas">Break-Even ROAS</span>
+                <span class="kpi-value" id="kpi-be-roas">0.00x</span>
+                <span class="kpi-sub" id="kpi-be-roas-sub">Current ROAS: 0.00x</span>
+              </div>
+              <div class="kpi-card">
+                <span class="kpi-label" id="lbl-kpi-cpa">Max Profitable CPA</span>
+                <span class="kpi-value" id="kpi-be-cpa">$0.00</span>
+                <span class="kpi-sub" id="kpi-be-cpa-sub">Ad CPA headroom: $0.00</span>
+              </div>
+              <div class="kpi-card is-wide">
+                <div>
+                  <span class="kpi-label" id="lbl-kpi-monthly">Monthly Net Profit</span>
+                  <div class="kpi-value val-healthy" id="kpi-monthly-profit">$0.00</div>
+                  <span class="kpi-sub" id="kpi-monthly-orders-sub">At 400 orders / month</span>
+                </div>
+                <div class="kpi-wide-meta">
+                  <span class="kpi-sub" id="kpi-monthly-rev">Monthly Revenue: $0.00</span>
+                  <span class="kpi-sub" id="kpi-be-price">Break-Even Price: $0.00</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Interactive Profit Waterfall Bar -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="2"/>
+                    <line x1="9" y1="3" x2="9" y2="21"/>
+                    <line x1="15" y1="3" x2="15" y2="21"/>
+                  </svg>
+                  <span id="lbl-waterfall-title">Live Profit Waterfall (% of Selling Price)</span>
+                </h3>
+                <span class="badge badge-platform mono" id="waterfall-price-pill">$49.00</span>
+              </div>
+              <div class="panel-body" style="gap:12px;">
+                <div class="waterfall-bar-track" id="waterfall-bar" role="img" aria-label="Profit waterfall distribution"></div>
+                <div class="waterfall-overflow-banner" id="waterfall-overflow" hidden></div>
+                <div class="waterfall-legend" id="waterfall-legend"></div>
+              </div>
+            </div>
+
+            <!-- Detailed Line-Item Breakdown -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="8" y1="6" x2="21" y2="6"/>
+                    <line x1="8" y1="12" x2="21" y2="12"/>
+                    <line x1="8" y1="18" x2="21" y2="18"/>
+                    <line x1="3" y1="6" x2="3.01" y2="6"/>
+                    <line x1="3" y1="12" x2="3.01" y2="12"/>
+                    <line x1="3" y1="18" x2="3.01" y2="18"/>
+                  </svg>
+                  <span id="lbl-breakdown-title">Per-Order P&amp;L Breakdown</span>
+                </h3>
+                <span class="toolbar-note" id="breakdown-vat-tag">VAT Exclusive</span>
+              </div>
+              <table class="breakdown-table" aria-label="Unit economics breakdown">
+                <tbody id="breakdown-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: BATCH SKU CSV LEAK AUDITOR -->
+    <section class="workbench-section" id="panel-batch" role="tabpanel" aria-labelledby="tab-batch" hidden>
+      <div class="container">
+        <div class="batch-grid">
+          <div class="panel">
+            <div class="panel-header">
+              <h2 class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <polyline points="14 2 14 8 20 8"/>
+                  <line x1="8" y1="13" x2="16" y2="13"/>
+                  <line x1="8" y1="17" x2="16" y2="17"/>
+                </svg>
+                <span id="batch-input-title">Paste or Drop Multi-SKU CSV (100% Local)</span>
+              </h2>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+                <button class="btn btn-ghost btn-xs" id="btn-csv-sample-usd" type="button">Load 6-SKU US DTC Sample</button>
+                <button class="btn btn-ghost btn-xs" id="btn-csv-sample-krw" type="button">쿠팡/스토어 6-SKU 샘플</button>
+                <button class="btn btn-ghost btn-xs" id="btn-csv-clear" type="button">Clear</button>
+              </div>
+            </div>
+
+            <div class="sample-strip">
+              <span class="strip-label" id="batch-preset-label">Active Marketplace Fee Rules Applied to All SKUs</span>
+              <div class="preset-grid" id="batch-preset-grid" role="group" aria-label="Batch marketplace presets">
+                <button class="preset-btn" type="button" data-batch-preset="shopify" aria-pressed="true">Shopify + Stripe</button>
+                <button class="preset-btn" type="button" data-batch-preset="amazon_fba" aria-pressed="false">Amazon FBA</button>
+                <button class="preset-btn" type="button" data-batch-preset="coupang" aria-pressed="false">Coupang Wing</button>
+                <button class="preset-btn" type="button" data-batch-preset="smartstore" aria-pressed="false">SmartStore</button>
+                <button class="preset-btn" type="button" data-batch-preset="woocommerce" aria-pressed="false">WooCommerce + PG</button>
+                <button class="preset-btn" type="button" data-batch-preset="custom" aria-pressed="false">Custom</button>
+              </div>
+            </div>
+
+            <div class="csv-dropzone" id="csv-dropzone">
+              <label class="sr-only" for="csv-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Multi-SKU CSV input</label>
+              <textarea
+                id="csv-input"
+                class="csv-textarea"
+                spellcheck="false"
+                placeholder="sku,price,cogs,shipping,ad_cpa,monthly_orders"
+              ></textarea>
+            </div>
+
+            <div class="csv-footer">
+              <span class="mono" id="csv-stats">0 SKUs parsed · Columns: sku,price,cogs,shipping,ad_cpa,monthly_orders</span>
+              <label class="file-upload-label">
+                <input id="csv-file-input" type="file" accept=".csv,.tsv,.txt,text/csv" />
+                <span id="lbl-csv-upload">Drop or open local CSV (FileReader API)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="batch-kpi-strip" aria-live="polite">
+            <div class="kpi-card">
+              <span class="kpi-label" id="lbl-bkpi-skus">SKUs Audited</span>
+              <span class="kpi-value" id="batch-kpi-skus">0</span>
+              <span class="kpi-sub" id="batch-kpi-skus-sub">0 healthy · 0 thin</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" id="lbl-bkpi-bleeding">Bleeding SKUs</span>
+              <span class="kpi-value val-bleeding" id="batch-kpi-bleeding">0</span>
+              <span class="kpi-sub" id="batch-kpi-bleeding-sub">Negative net profit</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" id="lbl-bkpi-leakage">Monthly Profit Leakage</span>
+              <span class="kpi-value val-bleeding" id="batch-kpi-leakage">$0.00</span>
+              <span class="kpi-sub" id="batch-kpi-leakage-sub">Cash lost on bleeding SKUs</span>
+            </div>
+            <div class="kpi-card">
+              <span class="kpi-label" id="lbl-bkpi-net">Portfolio Monthly Net</span>
+              <span class="kpi-value val-healthy" id="batch-kpi-net">$0.00</span>
+              <span class="kpi-sub" id="batch-kpi-net-sub">Total monthly revenue: $0</span>
+            </div>
+          </div>
+
+          <div class="waterfall-overflow-banner" id="batch-bleeding-callout" hidden></div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <h3 class="panel-title">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <line x1="12" y1="8" x2="12" y2="12"/>
+                  <line x1="12" y1="16" x2="12.01" y2="16"/>
+                </svg>
+                <span id="batch-table-title">Audited SKU Breakdown</span>
+              </h3>
+              <button class="btn btn-md-report btn-sm" id="btn-copy-md-batch" type="button">
+                <span id="btn-copy-md-batch-label">Copy Batch Markdown Report</span>
+              </button>
+            </div>
+
+            <div class="batch-table-wrap">
+              <table class="batch-table" aria-label="Batch SKU margin audit table">
+                <thead>
+                  <tr>
+                    <th id="th-sku">SKU</th>
+                    <th class="num" id="th-price">Price</th>
+                    <th class="num" id="th-profit">Net Profit / Order</th>
+                    <th class="num" id="th-margin">Net Margin</th>
+                    <th class="num" id="th-roas">BE-ROAS</th>
+                    <th class="num" id="th-orders">Orders / Mo</th>
+                    <th class="num" id="th-monthly">Monthly Net</th>
+                    <th id="th-status">Verdict</th>
+                  </tr>
+                </thead>
+                <tbody id="batch-tbody"></tbody>
+              </table>
+            </div>
+
+            <div class="batch-pro-gate" id="batch-pro-gate" hidden>
+              <div>
+                <h4 id="batch-gate-title">Showing 3 of 6 SKUs (Free Browser Preview)</h4>
+                <p id="batch-gate-desc">
+                  Unlock unlimited multi-store SKU audits, Excel UTF-8 BOM CSV/JSON exports, reverse target-margin pricing, and 1-click live product &amp; order-page auto-overlay in Chrome with Webin Margin Auditor Pro.
+                </p>
+              </div>
+              <a class="btn btn-primary" id="btn-gate-polar" href="https://buy.polar.sh/polar_cl_Sy0oduKiBI0uABFL0tc7uFMutfrALLs1fTFoT1apujZ" target="_blank" rel="noopener">
+                Unlock Margin Auditor Pro — $29 Lifetime
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- NON-INTRUSIVE CONVERSION CTA & CROSS-LINKS -->
+    <section class="cta-section" aria-label="Webin Margin Auditor Pro">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <span class="badge badge-mor" id="cta-badge" style="margin-bottom:10px;">CHROME MV3 EXTENSION · POLAR.SH MOR</span>
+            <h2 id="cta-title">Audit live Shopify, Amazon, Coupang &amp; SmartStore pages in 1 click</h2>
+            <p id="cta-desc">
+              Stop copying numbers into spreadsheets. <strong>Webin Margin Auditor Pro</strong> overlays real-time net profit, Break-Even ROAS, and reverse target-margin pricing directly on supplier, product, and checkout pages — 100% locally inside Chrome with zero page-data uploads.
+            </p>
+            <ul class="cta-features">
+              <li id="cta-feat-1">1-click live price &amp; multi-tier HTML table extraction on any product page</li>
+              <li id="cta-feat-2">Unlimited multi-SKU CSV (UTF-8 BOM Excel-ready) &amp; JSON exports</li>
+              <li id="cta-feat-3">Reverse Target-Margin Price Solver + 5 global &amp; Korea marketplace presets</li>
+              <li id="cta-feat-4">Zero <code>&lt;all_urls&gt;</code> tracking · Offline 7-day license cache · 3 machines</li>
+            </ul>
+          </div>
+
+          <div class="cta-price-box">
+            <div class="cta-price-head">
+              <strong id="cta-plan-name">Webin Margin Auditor Pro</strong>
+              <span class="cta-price-tag">$29</span>
+            </div>
+            <span class="badge badge-platform" id="cta-once-pill" style="align-self:flex-start;">One-Time Lifetime License · Zero Subscription</span>
+            <a class="btn btn-primary" id="cta-polar-main" href="https://buy.polar.sh/polar_cl_Sy0oduKiBI0uABFL0tc7uFMutfrALLs1fTFoT1apujZ" target="_blank" rel="noopener" style="width:100%;">
+              Buy Lifetime Pro ($29 once)
+            </a>
+            <a class="btn btn-secondary" id="cta-details-link" href="./index.html#margin-auditor" style="width:100%;">
+              Inspect Product &amp; Permissions
+            </a>
+            <p class="cta-meta-note" id="cta-meta-note">
+              Instant license key delivery via Polar.sh Merchant of Record · Global VAT invoices included.
+            </p>
+          </div>
+        </div>
+
+        <div class="cross-links-bar">
+          <span id="cross-link-text">Also built by Webin Studio — 100% browser-local developer &amp; commerce tools:</span>
+          <div class="cross-links-actions">
+            <a class="btn btn-ghost btn-sm" href="./scanner.html" id="cross-link-scanner">Free AI Config Security Scanner</a>
+            <a class="btn btn-ghost btn-sm" href="./index.html" id="cross-link-portal">Webin Studio Product Portal</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0 0 8px;">Mail-Order Registration: <code class="mono">2026-경남김해-1621</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">Legal &amp; Compliance</p>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="./support.html">Support &amp; SLA</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Tools &amp; Discovery</p>
+          <ul class="footer-links">
+            <li><a href="./index.html">Commercial Product Catalog</a></li>
+            <li><a href="./margin-auditor.html">Free E-Commerce Margin Auditor</a></li>
+            <li><a href="./scanner.html">Free AI Config Security Scanner</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>100% browser-local execution · Zero telemetry · Zero data resale</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/margin-ui.js"></script>
+</body>
+</html>
