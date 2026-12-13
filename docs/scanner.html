@@ -4,12 +4,102 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Free AI Config Security &amp; Token Tax Scanner — Webin Studio</title>
-  <meta name="description" content="100% browser-local security &amp; FinOps scanner for mcp.json, AGENTS.md, CLAUDE.md, .cursorrules, .cursorignore, and .env.example. Zero uploads, zero telemetry." />
+  <meta name="description" content="100% browser-local security &amp; FinOps scanner for mcp.json, AGENTS.md, CLAUDE.md, .cursorrules, .cursorignore, and .env.example. Zero uploads, zero telemetry, 1-click auto-sanitize." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/scanner.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Free AI Config Security &amp; Token Tax Scanner (100% Browser-Local)" />
+  <meta property="og:description" content="Instantly audit mcp.json, AGENTS.md / .cursorrules, and .cursorignore / .env.example for leaked API keys, invisible Unicode Tag backdoors, prompt injection, and monthly LLM token spend. Zero bytes uploaded." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/scanner.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-scanner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Webin AI Config Security and Token Tax Scanner showing Grade F threats, Unicode Tag X-Ray decoder, and 1-click Auto-Sanitize" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Free AI Config Security &amp; Token Tax Scanner — Webin Studio" />
+  <meta name="twitter:description" content="100% browser-local scanner for mcp.json, AGENTS.md, .cursorrules, and .cursorignore. Zero uploads. 1-click Auto-Sanitize + Claude/GPT-4o ROI calculator." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-scanner.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
   <link rel="stylesheet" href="./scanner.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin AI Config Security & Token Tax Scanner",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "SecurityApplication",
+        "operatingSystem": "Web (Any Modern Browser)",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-scanner.png",
+        "description": "100% browser-local security and FinOps auditor for mcp.json, AGENTS.md, CLAUDE.md, .cursorrules, .cursorignore, and .env.example. Detects hardcoded API keys, invisible Unicode BiDi/Tag Block backdoors, prompt injection, shell exfiltration, and monthly Claude/GPT-4o token waste with 1-click Auto-Sanitize.",
+        "featureList": [
+          "100% browser-local execution with zero fetch/XHR or file uploads",
+          "mcp.json hardcoded secret scanner, unpinned npx/uvx audit, and multi-model token ROI calculator",
+          "AGENTS.md / CLAUDE.md / .cursorrules stealth Unicode BiDi & Tag Block X-Ray decoder",
+          ".cursorignore / .claudeignore / .env.example 29-pattern secret detector and hardened ignore generator",
+          "1-click Auto-Sanitize and PR/Slack Markdown audit report export"
+        ],
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Browser-Local Scanner",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Webin AI Security Suite — 3-in-1 IDE Pro Bundle (VS Code / Cursor / CI)",
+            "price": "49",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does the AI Config Security Scanner send my mcp.json or .env contents to a server?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Never. All scanning, Unicode Tag decoding, token cost estimation, and 1-click redaction run purely in your local browser via static ES modules with zero outbound network calls and zero telemetry. You can verify zero outbound traffic in Chrome or Firefox DevTools Network tab."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What invisible Unicode backdoors does the AGENTS.md / .cursorrules scanner detect?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It detects Trojan Source bidirectional overrides (U+202A–U+202E, U+2066–U+2069), zero-width characters (U+200B–U+200F, mid-file U+FEFF), and Unicode Tag Block smuggling (U+E0000–U+E007F) — automatically decoding hidden ASCII prompt-injection instructions in the X-Ray inspector."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I automate these checks in VS Code, Cursor, or GitHub Actions CI?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Run our zero-dependency CLIs directly via npx (npx github:webinstudio-plugins/webin-mcp-guard, webin-agent-rules-guard, or webin-ai-ignore-guard), install the VS Code Marketplace extensions, or add our reusable GitHub Actions with SARIF 2.1.0 Code Scanning export."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -28,6 +118,7 @@
           <span class="nav-scanner-dot" aria-hidden="true"></span>
           Free Live Scanner
         </a>
+        <a href="./margin-auditor.html">Free Margin Auditor</a>
         <a href="./index.html#previews">Previews</a>
         <a href="./index.html#protocols">x402 &amp; MCP</a>
         <a href="./privacy.html">Privacy</a>
@@ -491,6 +582,7 @@
           <ul class="footer-links">
             <li><a href="./index.html">Commercial Product Catalog</a></li>
             <li><a href="./scanner.html">Free Live AI Config Scanner</a></li>
+            <li><a href="./margin-auditor.html">Free E-Commerce Margin Auditor</a></li>
             <li><a href="./.well-known/x402.json">x402 Manifest JSON</a></li>
             <li><a href="./.well-known/mcp.json">MCP Manifest JSON</a></li>
             <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>

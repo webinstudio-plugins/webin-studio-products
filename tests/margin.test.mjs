@@ -303,11 +303,65 @@ test('Zero-Upload Privacy Guarantee: ZERO network APIs or external CDN scripts/l
     false,
     'margin-auditor.html must never load external CDN scripts'
   );
+  // Allow only passive <link rel="canonical" ...>; forbid any external CDN stylesheet/font/preconnect/preload link
+  const externalLinks = [...html.matchAll(/<link\b[^>]*href=["']https?:\/\/[^"']+["'][^>]*>/gi)].map((m) => m[0]);
+  const nonCanonicalExternalLinks = externalLinks.filter((tag) => !/\brel=["']canonical["']/i.test(tag));
   assert.equal(
-    /<link[^>]+href=["']https?:\/\//i.test(html),
-    false,
-    'margin-auditor.html must never load external CDN stylesheets/fonts'
+    nonCanonicalExternalLinks.length,
+    0,
+    `margin-auditor.html must never load external CDN stylesheets/fonts: ${nonCanonicalExternalLinks.join(', ')}`
   );
+});
+
+test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.3.0 portal metadata integrity', () => {
+  const robots = fs.readFileSync(path.join(DOCS_DIR, 'robots.txt'), 'utf8');
+  const sitemap = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(robots.includes('Sitemap: https://webinstudio-plugins.github.io/webin-studio-products/sitemap.xml'));
+
+  for (const loc of [
+    'index.html',
+    'scanner.html',
+    'margin-auditor.html',
+    'privacy.html',
+    'terms.html',
+    'support.html',
+    '.well-known/x402.json',
+    '.well-known/mcp.json',
+  ]) {
+    assert.ok(sitemap.includes(`https://webinstudio-plugins.github.io/webin-studio-products/${loc}`), `sitemap.xml missing ${loc}`);
+  }
+
+  for (const [pageFile, ogImg] of [
+    ['index.html', 'og-portal.png'],
+    ['scanner.html', 'og-scanner.png'],
+    ['margin-auditor.html', 'og-margin-auditor.png'],
+  ]) {
+    const html = fs.readFileSync(path.join(DOCS_DIR, pageFile), 'utf8');
+    assert.ok(html.includes('<link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/'), `${pageFile} missing canonical`);
+    assert.ok(html.includes(`content="https://webinstudio-plugins.github.io/webin-studio-products/assets/${ogImg}"`), `${pageFile} missing og:image ${ogImg}`);
+    assert.ok(html.includes('name="twitter:card" content="summary_large_image"'), `${pageFile} missing twitter summary_large_image`);
+    assert.ok(html.includes('type="application/ld+json"'), `${pageFile} missing JSON-LD`);
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `${pageFile} JSON-LD parseable block missing`);
+    const ld = JSON.parse(ldMatch[1]);
+    const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+    assert.ok(types.includes('SoftwareApplication'), `${pageFile} JSON-LD missing SoftwareApplication`);
+    assert.ok(types.includes('FAQPage'), `${pageFile} JSON-LD missing FAQPage`);
+
+    // Verify PNG header magic + exact 1200x630 dimensions
+    const pngBuf = fs.readFileSync(path.join(DOCS_DIR, 'assets', ogImg));
+    assert.equal(pngBuf.subarray(0, 8).toString('hex'), '89504e470d0a1a0a', `${ogImg} must be valid PNG`);
+    assert.equal(pngBuf.readUInt32BE(16), 1200, `${ogImg} width must be 1200`);
+    assert.equal(pngBuf.readUInt32BE(20), 630, `${ogImg} height must be 630`);
+  }
+
+  // Ensure index.html has zero stale v2.2 / 8 routes / 9 tools references and highlights v2.3.0 + $49 bundle
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('v2.3.0'), 'index.html must reference x402 v2.3.0');
+  assert.ok(indexHtml.includes('10 paid') || indexHtml.includes('10 Routes'), 'index.html must reference 10 paid routes');
+  assert.ok(indexHtml.includes('12 MCP tools') || indexHtml.includes('12 MCP Tools'), 'index.html must reference 12 MCP tools');
+  assert.ok(indexHtml.includes('https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp'), 'index.html must feature $49 3-in-1 bundle checkout');
+  assert.equal(/v2\.2\.0|8 routes|9 tools/i.test(indexHtml), false, 'index.html must not contain stale v2.2.0 / 8 routes / 9 tools metrics');
 });
 
 test('Polar.sh $29 Lifetime CTA, bilingual controls, 4 sample buttons, and portal cross-links are intact', () => {

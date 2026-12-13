@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://webinstudio-plugins.github.io/webin-studio-products/sitemap.xml
