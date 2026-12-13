@@ -230,15 +230,15 @@
               <img class="product-thumb" src="./assets/vscode_mcp_guard_promo_1_diagnostics.png" alt="Webin MCP Guard Diagnostics Preview" loading="lazy" width="1280" height="800" />
               <div class="price-grid">
                 <div class="price-line">
-                  <span class="price-tier">Free Core Validator</span>
-                  <span class="price-value">Free</span>
+                  <span class="price-tier">Free Core + 14-Day Pro Trial</span>
+                  <span class="price-value">Free (No Card)</span>
                 </div>
                 <div class="price-line">
-                  <span class="price-tier">Pro License (Polar.sh MoR)</span>
+                  <span class="price-tier">Lifetime Pro License (Polar.sh MoR)</span>
                   <span class="price-value">$29 once</span>
                 </div>
               </div>
-              <p class="spec-note">Extension ID: <code>webin-studio.webin-mcp-guard</code>.</p>
+              <p class="spec-note">Extension ID: <code>webin-studio.webin-mcp-guard</code> · <a href="https://github.com/webinstudio-plugins/webin-mcp-guard" target="_blank" rel="noopener">GitHub Docs</a>.</p>
             </aside>
           </article>
 
@@ -479,6 +479,21 @@
               </thead>
               <tbody>
                 <tr>
+                  <td><a class="mono" href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ai-mcp-intel" target="_blank" rel="noopener">/v1/preview/ai-mcp-intel</a></td>
+                  <td>Live Free Preview (JSON / MCP)</td>
+                  <td class="mono">Free ($0)</td>
+                </tr>
+                <tr>
+                  <td><a class="mono" href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/llms.txt" target="_blank" rel="noopener">/llms.txt</a> &amp; <a class="mono" href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/.well-known/agent.json" target="_blank" rel="noopener">agent.json</a></td>
+                  <td>AI Agent &amp; LLM Discovery</td>
+                  <td class="mono">Free</td>
+                </tr>
+                <tr>
+                  <td><a class="mono" href="https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway" target="_blank" rel="noopener">Glama MCP Connector</a> &amp; <a class="mono" href="https://registry.modelcontextprotocol.io/v0.1/servers?search=webinstudio" target="_blank" rel="noopener">Official Registry</a></td>
+                  <td>MCP Directory Listing</td>
+                  <td class="mono">Verified</td>
+                </tr>
+                <tr>
                   <td><a class="mono" href="./.well-known/x402.json">/.well-known/x402.json</a></td>
                   <td>x402 v2 (Base USDC)</td>
                   <td class="mono">Free</td>
@@ -511,17 +526,16 @@
               <span>Agent Discovery Quickstart</span>
               <span class="mono">curl · JSON</span>
             </div>
-            <pre><code># 1. Live Cloudflare Workers x402 v2 &amp; MCP Streamable HTTP Gateway
-curl -sS https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/health
+            <pre><code># 1. Try LIVE for FREE (zero API keys, zero payment)
+curl -sS https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ai-mcp-intel
 
-# 2. Discover x402 v2 Base Mainnet USDC pricing &amp; resources
-curl -sS https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/.well-known/x402.json
+# 2. Discover x402 v2 Base Mainnet USDC pricing &amp; llms.txt
+curl -sS https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/llms.txt
 
-# 3. Discover MCP Streamable HTTP tools &amp; JSON inputSchemas
-curl -sS https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/.well-known/mcp.json
-
-# 4. Open-source Metaculus FutureEval forecasting research bot
-# https://github.com/webinstudio-plugins/metaculus-futureeval-bot</code></pre>
+# 3. Connect Streamable HTTP MCP (includes free webin_free_sample tool)
+# URL: https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp
+# Official MCP Registry: io.github.webinstudio-plugins/x402-intelligence-gateway
+# Glama Connector: https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway</code></pre>
           </div>
         </div>
       </div>
@@ -550,6 +564,8 @@ curl -sS https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/.well-kno
           <ul class="footer-links">
             <li><a href="./.well-known/x402.json">x402 Manifest JSON</a></li>
             <li><a href="./.well-known/mcp.json">MCP Manifest JSON</a></li>
+            <li><a href="https://glama.ai/mcp/connectors/io.github.webinstudio-plugins/x402-intelligence-gateway" target="_blank" rel="noopener">Glama MCP Connector</a></li>
+            <li><a href="https://github.com/webinstudio-plugins/webin-x402-mcp-gateway" target="_blank" rel="noopener">x402 Gateway GitHub</a></li>
             <li><a href="https://apps.webinstudio.co.kr/">apps.webinstudio.co.kr</a></li>
             <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
           </ul>
