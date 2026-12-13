@@ -1,16 +1,65 @@
 {
   "name": "webinstudio-x402-mcp-gateway",
-  "version": "2.2.0",
+  "version": "2.3.0",
   "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "protocolVersion": "2025-11-25",
   "endpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
   "transport": "streamable-http",
   "paymentProtocol": "x402-v2",
+  "instructions": "Webin Studio x402 Paid MCP Intelligence Gateway (v2.3.0) exposes 12 read-only MCP tools: 2 FREE discovery/preview tools and 10 paid Base Mainnet USDC (x402 v2, eip155:8453) tools priced from $0.005 to $0.04 per call.\n1) START FREE (no wallet or API key required): Call `list_gateway_capabilities` first to retrieve the complete structured catalog of all 10 paid APIs, USDC pricing, free preview URLs, and input schemas. Call `webin_free_sample` (datasets: url-safety-check, json-repair-validate, prompt-injection-scan, url-to-markdown, github-repo-intel, domain-security-audit, package-risk-brief, ai-mcp-intel, saas-pricing, kr-corporate-signals) to verify live response format and data quality before paying.\n2) CALL PAID x402 TOOLS ($0.005-$0.04 Base USDC) for full uncapped production inputs: Use $0.005 pure-edge <1ms-<3ms zero-network CPU guardrails (`url_phishing_ssrf_safety_check`, `llm_json_repair_and_validate`, `prompt_injection_unicode_firewall`) before fetching URLs, parsing LLM outputs, or trusting prompts; use $0.005-$0.04 live intelligence tools (`url_to_clean_markdown`, `github_repo_due_diligence`, `domain_dns_email_security_audit`, `package_osv_risk_brief`, `ai_model_mcp_security_intel`, `saas_pricing_changelog_monitor`, `kr_corporate_public_signals`) for live web, DNS, CVE, AI pricing, SaaS drift, and Korea KRX/DART market data.\n3) PAYMENT PROTOCOL: Calling any paid tool without payment returns HTTP 402 with a Base64 `PAYMENT-REQUIRED` header (Base Mainnet USDC, PayAI facilitator). Sign an exact EIP-3009 authorization and retry with `PAYMENT-SIGNATURE` header or MCP `params._meta[\"x402/payment\"]`. Settlement strictly follows verify -> execute -> settle so invalid inputs or failed upstreams are never charged.",
+  "catalogTool": "list_gateway_capabilities",
   "freePreviewTool": "webin_free_sample",
   "tools": [
     {
+      "name": "list_gateway_capabilities",
+      "description": "FREE (no payment required) structured discovery catalog listing all 10 Webin Studio paid x402 APIs, exact Base Mainnet USDC pricing ($0.005-$0.04/call), free live preview URLs, edge-CPU latency tiers, and full JSON input schemas. Supports optional filtering by category (\"security\", \"agent-utility\", \"intelligence\") or maxPriceUsd.",
+      "annotations": {
+        "title": "List Gateway Capabilities, Pricing & Schemas (Free)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "category": {
+            "type": "string",
+            "enum": [
+              "all",
+              "security",
+              "agent-utility",
+              "intelligence"
+            ],
+            "default": "all",
+            "description": "Optional capability category filter: \"all\" (default), \"security\", \"agent-utility\", or \"intelligence\"."
+          },
+          "maxPriceUsd": {
+            "type": "number",
+            "minimum": 0,
+            "description": "Optional maximum per-call price filter in USD (e.g. 0.005 to list only $0.005 tools)."
+          },
+          "includeSchemas": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include full JSON inputSchema definitions for each paid API (default: true)."
+          }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "free": true,
+          "scheme": "free",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0,
+          "amountAtomic": "0"
+        }
+      }
+    },
+    {
       "name": "webin_free_sample",
-      "description": "FREE (no payment required) live sample preview from any of Webin Studio's 8 intelligence & agent utility datasets: \"prompt-injection-scan\", \"github-repo-intel\", \"url-to-markdown\", \"domain-security-audit\", \"package-risk-brief\", \"ai-mcp-intel\", \"kr-corporate-signals\", or \"saas-pricing\". Returns capped live data plus x402 v2 upgrade instructions for full uncapped executions.",
+      "description": "FREE (no payment required) live sample preview from any of Webin Studio's 10 intelligence, security & agent utility datasets: \"url-safety-check\", \"json-repair-validate\", \"prompt-injection-scan\", \"github-repo-intel\", \"url-to-markdown\", \"domain-security-audit\", \"package-risk-brief\", \"ai-mcp-intel\", \"kr-corporate-signals\", or \"saas-pricing\". Returns capped live data plus x402 v2 upgrade instructions for full uncapped executions.",
       "annotations": {
         "title": "Webin Studio Free Live Sample Preview",
         "readOnlyHint": true,
@@ -31,10 +80,12 @@
               "domain-security-audit",
               "package-risk-brief",
               "prompt-injection-scan",
-              "github-repo-intel"
+              "github-repo-intel",
+              "url-safety-check",
+              "json-repair-validate"
             ],
             "default": "ai-mcp-intel",
-            "description": "Dataset to preview live for free: \"ai-mcp-intel\" (default), \"kr-corporate-signals\", \"saas-pricing\", \"url-to-markdown\", \"domain-security-audit\", \"package-risk-brief\", \"prompt-injection-scan\", or \"github-repo-intel\"."
+            "description": "Dataset to preview live for free: \"ai-mcp-intel\" (default), \"url-safety-check\", \"json-repair-validate\", \"prompt-injection-scan\", \"github-repo-intel\", \"url-to-markdown\", \"domain-security-audit\", \"package-risk-brief\", \"kr-corporate-signals\", or \"saas-pricing\"."
           }
         }
       },
@@ -453,6 +504,80 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "priceUsd": 0.01,
           "amountAtomic": "10000"
+        }
+      }
+    },
+    {
+      "name": "url_phishing_ssrf_safety_check",
+      "description": "Deterministic <1ms pure edge-CPU URL phishing & SSRF firewall (zero outbound network calls). Detects private/loopback/link-local/cloud-metadata IPv4 & IPv6 targets (127.0.0.0/8, 10/8, 172.16/12, 192.168/16, 169.254.169.254, ::1, fc00::/7, fe80::/10, IPv4-mapped IPv6), octal/hex/decimal/shorthand IP obfuscation, dangerous schemes (javascript:, data:, file:, gopher:, dict:), userinfo \"@\" authority spoofing, Punycode/IDN mixed-script Unicode homograph confusables, exposed credential query params, and suspicious open-redirect parameters. Returns riskScore (0-100), verdict (SAFE|CAUTION|BLOCK), findings[], and normalized canonicalUrl. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "annotations": {
+        "title": "URL Phishing & SSRF Safety Check ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 8192,
+            "description": "Untrusted URL string to inspect statically for SSRF, IP obfuscation, dangerous schemes, phishing, IDN homographs, exposed credentials, and open redirects (zero network I/O)."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
+        }
+      }
+    },
+    {
+      "name": "llm_json_repair_and_validate",
+      "description": "Deterministic <1ms pure edge-CPU LLM JSON repair and schema validation utility (zero external API calls). Safely extracts JSON from markdown code fences and surrounding prose, strips // and /* */ comments without corrupting URLs inside strings, fixes trailing/missing commas, converts single-quoted keys/strings, quotes unquoted object keys, replaces Python True/False/None, balances unclosed brackets/braces, parses cleanly, and checks optional requiredKeys (including dot-paths). Returns repairedJson, parsed, fixesApplied[], missingRequiredKeys[], and valid. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "annotations": {
+        "title": "LLM JSON Repair & Schema Validator ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "raw": {
+            "type": "string",
+            "maxLength": 204800,
+            "description": "Raw or malformed JSON / LLM output text to extract, repair, and parse (up to 200 KB POST / 8 KB GET)."
+          },
+          "requiredKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Optional list of required top-level or dot-notation keys (e.g. [\"status\", \"data.items\"]) to validate against the parsed object."
+          }
+        },
+        "required": [
+          "raw"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
         }
       }
     }

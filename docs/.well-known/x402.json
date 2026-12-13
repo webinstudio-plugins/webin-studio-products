@@ -1,6 +1,6 @@
 {
   "x402Version": 2,
-  "version": "2.2.0",
+  "version": "2.3.0",
   "provider": "Webin Studio",
   "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "support": "support@webinstudio.co.kr",
@@ -96,6 +96,28 @@
       "maxAmountRequired": "10000",
       "priceUsd": 0.01,
       "description": "Live GitHub repository due diligence (strict owner/repo validation, zero SSRF) returning stars, forks, open issues, license, archived status, latest release, 30-day activity/health signals, and security notes in ~1.5 KB agent-ready JSON."
+    },
+    {
+      "toolName": "url_phishing_ssrf_safety_check",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/url-safety-check",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/url-safety-check",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "description": "Deterministic <1ms pure edge-CPU URL phishing & SSRF safety check (zero network calls): detects private/loopback/cloud-metadata IPs, octal/hex/decimal IP obfuscation, dangerous schemes (javascript:/data:/file:/gopher:/dict:), userinfo @ authority spoofing, Punycode/IDN mixed-script homographs, credential query params & open redirects."
+    },
+    {
+      "toolName": "llm_json_repair_and_validate",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/json-repair-validate",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/json-repair-validate",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "description": "Deterministic <1ms pure edge-CPU LLM JSON repair & schema validator (zero external calls): strips markdown fences & prose, removes // and /* */ comments safely without mangling URLs, fixes trailing commas, single quotes, unquoted keys, Python True/False/None, balances unclosed braces/brackets, parses cleanly, and checks requiredKeys."
     }
   ]
 }
