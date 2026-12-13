@@ -1,18 +1,18 @@
 {
   "name": "webinstudio-x402-mcp-gateway",
-  "version": "2.3.0",
+  "version": "2.5.0",
   "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "protocolVersion": "2025-11-25",
   "endpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
   "transport": "streamable-http",
   "paymentProtocol": "x402-v2",
-  "instructions": "Webin Studio x402 Paid MCP Intelligence Gateway (v2.3.0) exposes 12 read-only MCP tools: 2 FREE discovery/preview tools and 10 paid Base Mainnet USDC (x402 v2, eip155:8453) tools priced from $0.005 to $0.04 per call.\n1) START FREE (no wallet or API key required): Call `list_gateway_capabilities` first to retrieve the complete structured catalog of all 10 paid APIs, USDC pricing, free preview URLs, and input schemas. Call `webin_free_sample` (datasets: url-safety-check, json-repair-validate, prompt-injection-scan, url-to-markdown, github-repo-intel, domain-security-audit, package-risk-brief, ai-mcp-intel, saas-pricing, kr-corporate-signals) to verify live response format and data quality before paying.\n2) CALL PAID x402 TOOLS ($0.005-$0.04 Base USDC) for full uncapped production inputs: Use $0.005 pure-edge <1ms-<3ms zero-network CPU guardrails (`url_phishing_ssrf_safety_check`, `llm_json_repair_and_validate`, `prompt_injection_unicode_firewall`) before fetching URLs, parsing LLM outputs, or trusting prompts; use $0.005-$0.04 live intelligence tools (`url_to_clean_markdown`, `github_repo_due_diligence`, `domain_dns_email_security_audit`, `package_osv_risk_brief`, `ai_model_mcp_security_intel`, `saas_pricing_changelog_monitor`, `kr_corporate_public_signals`) for live web, DNS, CVE, AI pricing, SaaS drift, and Korea KRX/DART market data.\n3) PAYMENT PROTOCOL: Calling any paid tool without payment returns HTTP 402 with a Base64 `PAYMENT-REQUIRED` header (Base Mainnet USDC, PayAI facilitator). Sign an exact EIP-3009 authorization and retry with `PAYMENT-SIGNATURE` header or MCP `params._meta[\"x402/payment\"]`. Settlement strictly follows verify -> execute -> settle so invalid inputs or failed upstreams are never charged.",
+  "instructions": "Webin Studio x402 Paid MCP Intelligence Gateway (v2.5.0) exposes 17 Grade-A read-only MCP tools (2 FREE + 15 paid) backing 29 paid Base Mainnet USDC (x402 v2, eip155:8453) REST APIs ($0.001-$0.04/call) and 29 free live previews.\n1) FREE TOOLS (zero wallet or API key): Call `list_gateway_capabilities` for the full 29-API catalog, USDC prices, free preview URLs, and JSON schemas. Call `webin_free_sample` to preview any of the 29 datasets before paying.\n2) REAL-TIME ONCHAIN, MARKET & VERIFICATION ($0.001-$0.005 REST / $0.005 MCP router): `realtime_market_onchain_intel` (mode=\"token_risk\" | \"evm_gas\" | \"funding_pulse\" | \"crypto_news\" | \"fx_stablecoin\" backing /v1/token-risk-verdict, /v1/evm-wallet-gas-intel, /v1/crypto-funding-pulse, /v1/crypto-news-digest, /v1/fx-stablecoin-rates) and `live_web_verify_and_lookup` (mode=\"email_verify\" | \"weather_alerts\" | \"domain_rdap\" | \"sec_ofac\" backing /v1/email-verify, /v1/weather-alerts, /v1/domain-whois-rdap, /v1/sec-ofac-compliance).\n3) EDGE GUARDS ($0.005-$0.01, <1ms zero-network CPU): `prompt_injection_unicode_firewall`, `pii_secret_redactor` (38+ secrets, Luhn cards, SSN/KR-RRN), `sql_and_jwt_security_guard` (mode=\"sql\" | \"jwt\"), `url_phishing_ssrf_safety_check`, `llm_json_repair_and_validate`, and `mcp_and_regex_security_audit` (mode=\"mcp_config\" | \"regex_redos\" | \"dependencies\").\n4) LIVE WEB & B2B INTEL ($0.002-$0.04 Base USDC): `url_to_clean_markdown` ($0.002), `domain_dns_email_security_audit` ($0.005), `github_repo_due_diligence` ($0.01), `package_osv_risk_brief` ($0.01), `ai_model_mcp_security_intel` ($0.02), `saas_pricing_changelog_monitor` ($0.03), `kr_corporate_public_signals` ($0.04).\n5) PAYMENT PROTOCOL: Calling any paid tool without payment returns HTTP 402 with Base64 `PAYMENT-REQUIRED` (Base Mainnet USDC + Coinbase Bazaar Draft 2020-12 schema). Sign EIP-3009 and retry with `PAYMENT-SIGNATURE` header or MCP `params._meta[\"x402/payment\"]`. Settlement strictly follows verify -> execute -> settle so invalid inputs or failed upstreams are never charged.",
   "catalogTool": "list_gateway_capabilities",
   "freePreviewTool": "webin_free_sample",
   "tools": [
     {
       "name": "list_gateway_capabilities",
-      "description": "FREE (no payment required) structured discovery catalog listing all 10 Webin Studio paid x402 APIs, exact Base Mainnet USDC pricing ($0.005-$0.04/call), free live preview URLs, edge-CPU latency tiers, and full JSON input schemas. Supports optional filtering by category (\"security\", \"agent-utility\", \"intelligence\") or maxPriceUsd.",
+      "description": "Returns a free structured discovery catalog of all 29 paid x402 APIs, Base Mainnet USDC pricing ($0.001-$0.04/call), free preview URLs, edge latency tiers, and JSON input schemas (zero wallet or payment required). Use first to discover endpoints or filter by category or maxPriceUsd.",
       "annotations": {
         "title": "List Gateway Capabilities, Pricing & Schemas (Free)",
         "readOnlyHint": true,
@@ -27,17 +27,19 @@
             "type": "string",
             "enum": [
               "all",
+              "onchain-market",
+              "data-enrichment",
               "security",
               "agent-utility",
               "intelligence"
             ],
             "default": "all",
-            "description": "Optional capability category filter: \"all\" (default), \"security\", \"agent-utility\", or \"intelligence\"."
+            "description": "Optional capability category filter: \"all\" (default), \"onchain-market\", \"data-enrichment\", \"security\", \"agent-utility\", or \"intelligence\"."
           },
           "maxPriceUsd": {
             "type": "number",
             "minimum": 0,
-            "description": "Optional maximum per-call price filter in USD (e.g. 0.005 to list only $0.005 tools)."
+            "description": "Optional maximum per-call price filter in USD (e.g. 0.005 to list only <= $0.005 tools)."
           },
           "includeSchemas": {
             "type": "boolean",
@@ -59,7 +61,7 @@
     },
     {
       "name": "webin_free_sample",
-      "description": "FREE (no payment required) live sample preview from any of Webin Studio's 10 intelligence, security & agent utility datasets: \"url-safety-check\", \"json-repair-validate\", \"prompt-injection-scan\", \"github-repo-intel\", \"url-to-markdown\", \"domain-security-audit\", \"package-risk-brief\", \"ai-mcp-intel\", \"kr-corporate-signals\", or \"saas-pricing\". Returns capped live data plus x402 v2 upgrade instructions for full uncapped executions.",
+      "description": "Returns a capped free preview sample of one dataset across all 29 APIs (zero wallet or payment required) so you can inspect response structure and live data before calling paid x402 tools.",
       "annotations": {
         "title": "Webin Studio Free Live Sample Preview",
         "readOnlyHint": true,
@@ -73,19 +75,38 @@
           "dataset": {
             "type": "string",
             "enum": [
-              "ai-mcp-intel",
-              "kr-corporate-signals",
-              "saas-pricing",
+              "token-risk-verdict",
+              "email-verify",
+              "evm-wallet-gas-intel",
+              "crypto-funding-pulse",
+              "crypto-news-digest",
+              "weather-alerts",
+              "fx-stablecoin-rates",
+              "domain-whois-rdap",
+              "sec-ofac-compliance",
+              "prompt-injection-scan",
+              "pii-secret-redact",
+              "sql-safety-lint",
+              "jwt-inspect-audit",
+              "url-safety-check",
+              "mcp-config-audit",
+              "regex-redos-audit",
+              "dependency-manifest-audit",
+              "json-repair-validate",
+              "cron-schedule-explain",
+              "markdown-table-to-json",
               "url-to-markdown",
+              "robots-llms-audit",
+              "http-headers-audit",
+              "github-repo-intel",
               "domain-security-audit",
               "package-risk-brief",
-              "prompt-injection-scan",
-              "github-repo-intel",
-              "url-safety-check",
-              "json-repair-validate"
+              "ai-mcp-intel",
+              "saas-pricing",
+              "kr-corporate-signals"
             ],
-            "default": "ai-mcp-intel",
-            "description": "Dataset to preview live for free: \"ai-mcp-intel\" (default), \"url-safety-check\", \"json-repair-validate\", \"prompt-injection-scan\", \"github-repo-intel\", \"url-to-markdown\", \"domain-security-audit\", \"package-risk-brief\", \"kr-corporate-signals\", or \"saas-pricing\"."
+            "default": "token-risk-verdict",
+            "description": "Dataset slug to preview live for free (default: \"token-risk-verdict\"). Supports all 29 Webin Studio dataset slugs."
           }
         }
       },
@@ -97,6 +118,331 @@
           "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
           "priceUsd": 0,
           "amountAtomic": "0"
+        }
+      }
+    },
+    {
+      "name": "prompt_injection_unicode_firewall",
+      "description": "Scans untrusted prompts, AGENTS.md/.cursorrules files, or tool outputs (<1ms pure edge CPU, zero external calls) for invisible Unicode BiDi overrides (Trojan Source), zero-width chars, and Unicode Tag Block smuggling (U+E0000-U+E007F, decoding hidden ASCII payloads), plus prompt injection overrides, shell exfiltration, masked secrets, and sandbox bypass flags. Returns risk_score (0-100), grade, safe_for_llm, decoded hidden_unicode_payloads, findings, and sanitized_text. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "annotations": {
+        "title": "Prompt Injection & Unicode Tag Firewall ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "Untrusted prompt, Markdown/AGENTS.md rule file, or tool output text to inspect (up to 200 KB)."
+          },
+          "filename": {
+            "type": "string",
+            "default": "AGENTS.md",
+            "description": "Optional logical filename for audit context (e.g. \"AGENTS.md\", \".cursorrules\", \"CLAUDE.md\", \"tool-output.txt\")."
+          },
+          "strict": {
+            "type": "boolean",
+            "default": true,
+            "description": "Enable strict firewall mode (default: true). In strict mode, any finding marks safe_for_llm=false."
+          }
+        },
+        "required": [
+          "text"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
+        }
+      }
+    },
+    {
+      "name": "url_phishing_ssrf_safety_check",
+      "description": "Inspects an untrusted URL statically (<1ms pure edge CPU, zero outbound network calls) for SSRF targets (private/loopback/link-local/cloud-metadata IPv4 & IPv6), octal/hex/decimal/shorthand IP obfuscation, dangerous schemes (javascript:, data:, file:, gopher:, dict:), userinfo \"@\" authority spoofing, Punycode/IDN mixed-script Unicode homograph confusables, exposed credential query params, and open redirects. Returns riskScore (0-100), verdict (SAFE|CAUTION|BLOCK), findings[], and normalized canonicalUrl. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "annotations": {
+        "title": "URL Phishing & SSRF Safety Check ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "maxLength": 8192,
+            "description": "Untrusted URL string to inspect statically for SSRF, IP obfuscation, dangerous schemes, phishing, IDN homographs, exposed credentials, and open redirects (zero network I/O)."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
+        }
+      }
+    },
+    {
+      "name": "llm_json_repair_and_validate",
+      "description": "Deterministically extracts, repairs, and validates broken LLM JSON outputs (<1ms pure edge CPU, zero external calls). Strips markdown fences and prose, removes // and /* */ comments without corrupting URLs inside strings, fixes trailing commas, single quotes, unquoted keys, Python True/False/None, balances unclosed braces/brackets, parses cleanly, and checks optional requiredKeys (including dot-paths). Returns repairedJson, parsed, fixesApplied[], missingRequiredKeys[], and valid. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "annotations": {
+        "title": "LLM JSON Repair & Schema Validator ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "raw": {
+            "type": "string",
+            "maxLength": 204800,
+            "description": "Raw or malformed JSON / LLM output text to extract, repair, and parse (up to 200 KB POST / 8 KB GET)."
+          },
+          "requiredKeys": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Optional list of required top-level or dot-notation keys (e.g. [\"status\", \"data.items\"]) to validate against the parsed object."
+          }
+        },
+        "required": [
+          "raw"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
+        }
+      }
+    },
+    {
+      "name": "url_to_clean_markdown",
+      "description": "Fetch any public HTTP/HTTPS webpage with strict SSRF protection and extract clean, agent-ready Markdown (headings, paragraphs, lists, fenced code blocks, GFM tables — stripping scripts, styles, navs, footers, and ads) plus metadata (title, description, canonical, ogTitle, wordCount, estimatedTokens, jsonLdCount) and top deduplicated links. Paid via x402 Base Mainnet USDC ($0.002/call).",
+      "annotations": {
+        "title": "URL to Clean Agent-Ready Markdown ($0.002 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "format": "uri",
+            "default": "https://webinstudio-plugins.github.io/webin-studio-products/",
+            "description": "Public http:// or https:// URL to fetch and convert to clean Markdown. Private IPs, localhost, and internal hostnames are strictly blocked."
+          },
+          "includeLinks": {
+            "type": "boolean",
+            "default": true,
+            "description": "Whether to preserve inline Markdown hyperlinks resolved to absolute URLs (default: true)."
+          },
+          "maxChars": {
+            "type": "integer",
+            "default": 12000,
+            "minimum": 200,
+            "maximum": 50000,
+            "description": "Maximum Markdown character length to return (200 to 50000, default: 12000)."
+          }
+        },
+        "required": [
+          "url"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.002,
+          "amountAtomic": "2000"
+        }
+      }
+    },
+    {
+      "name": "github_repo_due_diligence",
+      "description": "Perform fast live due diligence on any public GitHub repository with strict owner/repo slug validation (zero SSRF). Fetches repository metadata and latest release to return compact (~1.5 KB) agent-ready JSON including stars, forks, open_issues, language, SPDX license, archived status, pushed_at, latest_release, computed health_signals (active_30d, has_license, issue_to_star_ratio), and actionable security_notes. Paid via x402 Base Mainnet USDC ($0.01/call).",
+      "annotations": {
+        "title": "GitHub Repo Due Diligence & Health Intel ($0.01 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "repo": {
+            "type": "string",
+            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+            "default": "modelcontextprotocol/servers",
+            "description": "Public GitHub repository in strict \"owner/repo\" format (e.g. \"modelcontextprotocol/servers\"). URLs and path traversal are strictly rejected."
+          }
+        },
+        "required": [
+          "repo"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.01,
+          "amountAtomic": "10000"
+        }
+      }
+    },
+    {
+      "name": "domain_dns_email_security_audit",
+      "description": "Audit any public domain via Cloudflare DNS-over-HTTPS (A, AAAA, MX, TXT, _dmarc, CAA, DNSSEC) and live HTTPS security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy). Validates SPF and DMARC enforcement, detects email providers (Google Workspace, Microsoft 365, Proton, Fastmail, etc.), and computes a deterministic 0-100 Email & Web Security Score with prioritized copy-paste remediation actions. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "annotations": {
+        "title": "Domain DNS, Email & Web Security Audit ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "default": "cloudflare.com",
+            "description": "Public domain name to audit (e.g. \"cloudflare.com\", \"github.com\"). URL prefixes are automatically stripped."
+          }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
+        }
+      }
+    },
+    {
+      "name": "package_osv_risk_brief",
+      "description": "Audits a single open-source package (and optional pinned version) via live OSV.dev vulnerability intelligence and npm/PyPI registry metadata. For macro AI model pricing and ecosystem-wide MCP advisories, use `ai_model_mcp_security_intel` instead. Returns exact CVE/GHSA advisories, severity breakdown, deprecation & maintenance signals, latest version, risk score, and minimum safe fixed version recommendation. Paid via x402 Base Mainnet USDC ($0.01/call).",
+      "annotations": {
+        "title": "Package OSV Vulnerability & Risk Brief ($0.01 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "default": "express",
+            "description": "Package name to audit (e.g. \"lodash\", \"@modelcontextprotocol/sdk\", \"requests\")."
+          },
+          "ecosystem": {
+            "type": "string",
+            "enum": [
+              "npm",
+              "PyPI",
+              "Go",
+              "crates.io",
+              "Maven",
+              "NuGet",
+              "RubyGems",
+              "Packagist"
+            ],
+            "default": "npm",
+            "description": "Package ecosystem (default: \"npm\"). Live registry enrichment supports npm and PyPI; OSV.dev supports all listed ecosystems."
+          },
+          "version": {
+            "type": "string",
+            "description": "Optional exact package version to check (e.g. \"4.17.20\"). Omit to inspect all recorded advisories for the package."
+          }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.01,
+          "amountAtomic": "10000"
+        }
+      }
+    },
+    {
+      "name": "ai_model_mcp_security_intel",
+      "description": "Returns macro AI model pricing/release benchmarks and ecosystem-wide MCP security advisories. For single-package version CVE lookups, use `package_osv_risk_brief` instead. Aggregates 450+ live OpenRouter LLM $/1M token prices and context windows, Official MCP Registry listings, HuggingFace trending open-weight models, and ecosystem-level OSV.dev advisory summaries. Paid via x402 Base Mainnet USDC ($0.02/call).",
+      "annotations": {
+        "title": "AI Model Pricing & MCP/OSV Security Intel ($0.02 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "providerFilter": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "Optional list of AI provider prefixes to filter model pricing (e.g. [\"openai\", \"anthropic\", \"google\"]). Omit or pass [] for all providers."
+          },
+          "topModelsLimit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 15,
+            "description": "Maximum number of ranked AI models to return per benchmark list (1-50, default: 15)."
+          },
+          "includeMcpEcosystem": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include Official MCP Registry servers, npm/PyPI MCP SDK download telemetry, and HuggingFace trending open-weight models (default: true)."
+          },
+          "includeSecurityAudit": {
+            "type": "boolean",
+            "default": true,
+            "description": "Include ecosystem-wide OSV.dev advisory summary across major AI/MCP SDKs (default: true). For a single package/version lookup, call `package_osv_risk_brief`."
+          }
+        }
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.02,
+          "amountAtomic": "20000"
         }
       }
     },
@@ -164,7 +510,7 @@
     },
     {
       "name": "kr_corporate_public_signals",
-      "description": "Extract bilingual (EN/KO) South Korean corporate profiles, real-time KRX/KOSCOM regulatory disclosures, 4-year annual financials, valuation ratios, official KRX listed companies directory, KOSPI/KOSDAQ overview, FSS OpenDART RSS, and Korean tech signals. Paid via x402 Base Mainnet USDC ($0.04/call).",
+      "description": "Returns bilingual (English/Korean) South Korean public-company intelligence including KRX/KOSCOM regulatory disclosures, 4-year annual financials, valuation ratios, KRX listed-company directory search, and live KOSPI/KOSDAQ & FSS OpenDART market signals. Paid via x402 Base Mainnet USDC ($0.04/call).",
       "annotations": {
         "title": "South Korea KRX/DART Corporate & Market Signals ($0.04 USDC)",
         "readOnlyHint": true,
@@ -178,48 +524,31 @@
           "tickers": {
             "type": "array",
             "items": {
-              "type": "string"
+              "type": "string",
+              "pattern": "^[0-9]{6}$"
             },
-            "description": "6-digit KRX stock tickers (e.g. [\"005930\", \"000660\", \"035420\"]).",
             "default": [
               "005930",
               "000660"
-            ]
+            ],
+            "description": "6-digit South Korean KRX stock tickers to profile (e.g. [\"005930\", \"000660\", \"035420\"] for Samsung Electronics, SK Hynix, NAVER; default: [\"005930\", \"000660\"])."
           },
           "includeMarketOverview": {
             "type": "boolean",
             "default": true,
-            "description": "Include live KOSPI and KOSDAQ indices and market-cap leaders."
-          },
-          "includeKrxRegistry": {
-            "type": "boolean",
-            "default": false,
-            "description": "Include official KRX listed companies directory search."
+            "description": "Include live KOSPI/KOSDAQ index closes, market-cap leaders, FSS OpenDART filings RSS, and Korean tech trend signals (default: true)."
           },
           "registryKeyword": {
             "type": "string",
             "default": "",
-            "description": "Optional Korean or English keyword filter when includeKrxRegistry is true."
-          },
-          "includeDartTodayRss": {
-            "type": "boolean",
-            "default": true,
-            "description": "Include FSS OpenDART live corporate filings RSS feed."
-          },
-          "includeKrTechSignals": {
-            "type": "boolean",
-            "default": true,
-            "description": "Include live South Korean developer and tech trend signals."
+            "description": "Optional Korean or English keyword to search the official 2,700+ KRX listed-companies directory (e.g. \"삼성\" or \"Bio\"). Automatically enables KRX directory lookup when non-empty (default: \"\")."
           },
           "disclosuresPerTicker": {
             "type": "integer",
+            "minimum": 1,
+            "maximum": 20,
             "default": 5,
-            "description": "Maximum regulatory disclosures to fetch per ticker."
-          },
-          "newsPerTicker": {
-            "type": "integer",
-            "default": 3,
-            "description": "Maximum news items to fetch per ticker."
+            "description": "Maximum recent KRX/KOSCOM regulatory disclosures to return per ticker (1-20, default: 5)."
           }
         }
       },
@@ -234,208 +563,10 @@
       }
     },
     {
-      "name": "ai_model_mcp_security_intel",
-      "description": "Aggregate live 450+ AI model token prices ($/1M tokens) & context windows (OpenRouter), official MCP Registry servers, npm/PyPI MCP telemetry, HuggingFace trending open-weight models, and live OSV.dev CVE security audits. Paid via x402 Base Mainnet USDC ($0.02/call).",
+      "name": "pii_secret_redactor",
+      "description": "Detects and redacts 38+ API keys/credentials (OpenAI, Anthropic, AWS, GitHub, Stripe, Slack, Google, PEM private keys, JWTs, DB URIs) plus Luhn-validated credit cards, emails, phone numbers, US SSNs, and Korean RRNs (<1ms edge CPU, zero external calls). Returns redactedText, findingCount, masked findings[], and safeForLlm. Paid via x402 Base Mainnet USDC ($0.005/call).",
       "annotations": {
-        "title": "AI Model Pricing & MCP/OSV Security Intel ($0.02 USDC)",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "includeModelPricing": {
-            "type": "boolean",
-            "default": true,
-            "description": "Include live OpenRouter 450+ AI model pricing and context window catalog."
-          },
-          "providerFilter": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "default": [],
-            "description": "Optional list of model provider prefixes to filter (e.g. [\"openai\", \"anthropic\"])."
-          },
-          "minContextLength": {
-            "type": "integer",
-            "default": 0,
-            "description": "Minimum context window length in tokens."
-          },
-          "topModelsLimit": {
-            "type": "integer",
-            "default": 15,
-            "description": "Maximum number of models returned in ranked lists."
-          },
-          "includeMcpEcosystem": {
-            "type": "boolean",
-            "default": true,
-            "description": "Include Official MCP Registry servers and npm/PyPI SDK download telemetry."
-          },
-          "mcpServersLimit": {
-            "type": "integer",
-            "default": 10,
-            "description": "Maximum number of Official MCP Registry servers to return."
-          },
-          "includeSecurityAudit": {
-            "type": "boolean",
-            "default": true,
-            "description": "Include live OSV.dev CVE vulnerability audits for popular AI/MCP SDKs."
-          },
-          "includeHuggingFaceTrending": {
-            "type": "boolean",
-            "default": true,
-            "description": "Include live HuggingFace trending open-weight models."
-          },
-          "huggingFaceLimit": {
-            "type": "integer",
-            "default": 8,
-            "description": "Maximum number of HuggingFace trending models to return."
-          }
-        }
-      },
-      "_meta": {
-        "x402/pricing": {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "priceUsd": 0.02,
-          "amountAtomic": "20000"
-        }
-      }
-    },
-    {
-      "name": "url_to_clean_markdown",
-      "description": "Fetch any public HTTP/HTTPS webpage with strict SSRF protection and extract clean, agent-ready Markdown (headings, paragraphs, lists, fenced code blocks, GFM tables — stripping scripts, styles, navs, footers, and ads) plus metadata (title, description, canonical, ogTitle, wordCount, estimatedTokens, jsonLdCount) and top deduplicated links. Paid via x402 Base Mainnet USDC ($0.005/call).",
-      "annotations": {
-        "title": "URL to Clean Agent-Ready Markdown ($0.005 USDC)",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "url": {
-            "type": "string",
-            "format": "uri",
-            "default": "https://webinstudio-plugins.github.io/webin-studio-products/",
-            "description": "Public http:// or https:// URL to fetch and convert to clean Markdown. Private IPs, localhost, and internal hostnames are strictly blocked."
-          },
-          "includeLinks": {
-            "type": "boolean",
-            "default": true,
-            "description": "Whether to preserve inline Markdown hyperlinks resolved to absolute URLs (default: true)."
-          },
-          "maxChars": {
-            "type": "integer",
-            "default": 12000,
-            "minimum": 200,
-            "maximum": 50000,
-            "description": "Maximum Markdown character length to return (200 to 50000, default: 12000)."
-          }
-        },
-        "required": [
-          "url"
-        ]
-      },
-      "_meta": {
-        "x402/pricing": {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "priceUsd": 0.005,
-          "amountAtomic": "5000"
-        }
-      }
-    },
-    {
-      "name": "domain_dns_email_security_audit",
-      "description": "Audit any public domain via Cloudflare DNS-over-HTTPS (A, AAAA, MX, TXT, _dmarc, CAA, DNSSEC) and live HTTPS security headers (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy). Validates SPF and DMARC enforcement, detects email providers (Google Workspace, Microsoft 365, Proton, Fastmail, etc.), and computes a deterministic 0-100 Email & Web Security Score with prioritized copy-paste remediation actions. Paid via x402 Base Mainnet USDC ($0.01/call).",
-      "annotations": {
-        "title": "Domain DNS, Email & Web Security Audit ($0.01 USDC)",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "domain": {
-            "type": "string",
-            "default": "cloudflare.com",
-            "description": "Public domain name to audit (e.g. \"cloudflare.com\", \"github.com\"). URL prefixes are automatically stripped."
-          }
-        }
-      },
-      "_meta": {
-        "x402/pricing": {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "priceUsd": 0.01,
-          "amountAtomic": "10000"
-        }
-      }
-    },
-    {
-      "name": "package_osv_risk_brief",
-      "description": "Audit any open-source package via live OSV.dev vulnerability intelligence and npm/PyPI registry metadata. Returns exact CVE/GHSA advisories, severity breakdown, deprecation & maintenance signals, latest version, risk score, and minimum safe fixed version recommendation. Paid via x402 Base Mainnet USDC ($0.01/call).",
-      "annotations": {
-        "title": "Package OSV Vulnerability & Risk Brief ($0.01 USDC)",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "name": {
-            "type": "string",
-            "default": "express",
-            "description": "Package name to audit (e.g. \"lodash\", \"@modelcontextprotocol/sdk\", \"requests\")."
-          },
-          "ecosystem": {
-            "type": "string",
-            "enum": [
-              "npm",
-              "PyPI",
-              "Go",
-              "crates.io",
-              "Maven",
-              "NuGet",
-              "RubyGems",
-              "Packagist"
-            ],
-            "default": "npm",
-            "description": "Package ecosystem (default: \"npm\"). Live registry enrichment supports npm and PyPI; OSV.dev supports all listed ecosystems."
-          },
-          "version": {
-            "type": "string",
-            "description": "Optional exact package version to check (e.g. \"4.17.20\"). Omit to inspect all recorded advisories for the package."
-          }
-        }
-      },
-      "_meta": {
-        "x402/pricing": {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "priceUsd": 0.01,
-          "amountAtomic": "10000"
-        }
-      }
-    },
-    {
-      "name": "prompt_injection_unicode_firewall",
-      "description": "Deterministic edge-CPU firewall (<3ms, zero external calls) that scans untrusted prompts, AGENTS.md/.cursorrules files, or tool outputs (up to 200 KB) for invisible Unicode BiDi overrides (Trojan Source), zero-width chars, and Unicode Tag Block smuggling (U+E0000-U+E007F, decoding hidden ASCII payloads), plus prompt injection override phrases, shell exfiltration commands, hardcoded secrets (strictly masked), and agent sandbox bypass flags. Returns risk_score (0-100), grade, safe_for_llm, decoded hidden_unicode_payloads, structured findings, and sanitized_text. Paid via x402 Base Mainnet USDC ($0.005/call).",
-      "annotations": {
-        "title": "Prompt Injection & Unicode Tag Firewall ($0.005 USDC)",
+        "title": "PII & 38+ API Secret Redactor ($0.005 USDC)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -446,17 +577,27 @@
         "properties": {
           "text": {
             "type": "string",
-            "description": "Untrusted prompt, Markdown/AGENTS.md rule file, or tool output text to inspect (up to 200 KB)."
+            "maxLength": 204800,
+            "description": "Raw text, transcript, log, or prompt to scan and redact before sending to an LLM (up to 200 KB)."
           },
-          "filename": {
+          "mode": {
             "type": "string",
-            "default": "AGENTS.md",
-            "description": "Optional logical filename for audit context (e.g. \"AGENTS.md\", \".cursorrules\", \"CLAUDE.md\", \"tool-output.txt\")."
+            "enum": [
+              "all",
+              "secrets_only",
+              "pii_only"
+            ],
+            "default": "all",
+            "description": "Redaction scope: \"all\" (secrets + PII, default), \"secrets_only\", or \"pii_only\"."
           },
-          "strict": {
-            "type": "boolean",
-            "default": true,
-            "description": "Enable strict firewall mode (default: true). In strict mode, any finding marks safe_for_llm=false."
+          "placeholderStyle": {
+            "type": "string",
+            "enum": [
+              "typed",
+              "masked"
+            ],
+            "default": "typed",
+            "description": "Replacement style: \"typed\" (e.g. [REDACTED:OPENAI_API_KEY], default) or \"masked\" (partial mask)."
           }
         },
         "required": [
@@ -474,44 +615,10 @@
       }
     },
     {
-      "name": "github_repo_due_diligence",
-      "description": "Perform fast live due diligence on any public GitHub repository with strict owner/repo slug validation (zero SSRF). Fetches repository metadata and latest release to return compact (~1.5 KB) agent-ready JSON including stars, forks, open_issues, language, SPDX license, archived status, pushed_at, latest_release, computed health_signals (active_30d, has_license, issue_to_star_ratio), and actionable security_notes. Paid via x402 Base Mainnet USDC ($0.01/call).",
+      "name": "sql_and_jwt_security_guard",
+      "description": "Deterministic <1ms edge-CPU security guard supporting two modes: mode=\"sql\" audits Text-to-SQL queries for read-only safety (blocking stacked queries, DDL/DML writes, INTO OUTFILE, executable comments & tautologies); mode=\"jwt\" decodes and audits JWTs offline (alg=none, empty signature, exp/nbf/iat clock checks, kid traversal/SQLi, jku/x5u SSRF & sensitive payload leaks). Paid via x402 Base Mainnet USDC ($0.005/call).",
       "annotations": {
-        "title": "GitHub Repo Due Diligence & Health Intel ($0.01 USDC)",
-        "readOnlyHint": true,
-        "destructiveHint": false,
-        "idempotentHint": true,
-        "openWorldHint": true
-      },
-      "inputSchema": {
-        "type": "object",
-        "properties": {
-          "repo": {
-            "type": "string",
-            "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
-            "default": "modelcontextprotocol/servers",
-            "description": "Public GitHub repository in strict \"owner/repo\" format (e.g. \"modelcontextprotocol/servers\"). URLs and path traversal are strictly rejected."
-          }
-        },
-        "required": [
-          "repo"
-        ]
-      },
-      "_meta": {
-        "x402/pricing": {
-          "scheme": "exact",
-          "network": "eip155:8453",
-          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
-          "priceUsd": 0.01,
-          "amountAtomic": "10000"
-        }
-      }
-    },
-    {
-      "name": "url_phishing_ssrf_safety_check",
-      "description": "Deterministic <1ms pure edge-CPU URL phishing & SSRF firewall (zero outbound network calls). Detects private/loopback/link-local/cloud-metadata IPv4 & IPv6 targets (127.0.0.0/8, 10/8, 172.16/12, 192.168/16, 169.254.169.254, ::1, fc00::/7, fe80::/10, IPv4-mapped IPv6), octal/hex/decimal/shorthand IP obfuscation, dangerous schemes (javascript:, data:, file:, gopher:, dict:), userinfo \"@\" authority spoofing, Punycode/IDN mixed-script Unicode homograph confusables, exposed credential query params, and suspicious open-redirect parameters. Returns riskScore (0-100), verdict (SAFE|CAUTION|BLOCK), findings[], and normalized canonicalUrl. Paid via x402 Base Mainnet USDC ($0.005/call).",
-      "annotations": {
-        "title": "URL Phishing & SSRF Safety Check ($0.005 USDC)",
+        "title": "SQL Read-Only Guard & Offline JWT Auditor ($0.005 USDC)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -520,14 +627,35 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "url": {
+          "mode": {
             "type": "string",
-            "maxLength": 8192,
-            "description": "Untrusted URL string to inspect statically for SSRF, IP obfuscation, dangerous schemes, phishing, IDN homographs, exposed credentials, and open redirects (zero network I/O)."
+            "enum": [
+              "sql",
+              "jwt"
+            ],
+            "default": "sql",
+            "description": "Audit mode: \"sql\" for Text-to-SQL read-only guard (/v1/sql-safety-lint) or \"jwt\" for offline JWT security audit (/v1/jwt-inspect-audit)."
+          },
+          "input": {
+            "type": "string",
+            "maxLength": 102400,
+            "description": "Raw SQL query string (when mode=\"sql\") or raw JWT string (when mode=\"jwt\")."
+          },
+          "dialect": {
+            "type": "string",
+            "enum": [
+              "postgres",
+              "mysql",
+              "sqlite",
+              "ansi"
+            ],
+            "default": "postgres",
+            "description": "SQL dialect hint when mode=\"sql\" (default: \"postgres\"). Ignored when mode=\"jwt\"."
           }
         },
         "required": [
-          "url"
+          "mode",
+          "input"
         ]
       },
       "_meta": {
@@ -541,10 +669,10 @@
       }
     },
     {
-      "name": "llm_json_repair_and_validate",
-      "description": "Deterministic <1ms pure edge-CPU LLM JSON repair and schema validation utility (zero external API calls). Safely extracts JSON from markdown code fences and surrounding prose, strips // and /* */ comments without corrupting URLs inside strings, fixes trailing/missing commas, converts single-quoted keys/strings, quotes unquoted object keys, replaces Python True/False/None, balances unclosed brackets/braces, parses cleanly, and checks optional requiredKeys (including dot-paths). Returns repairedJson, parsed, fixesApplied[], missingRequiredKeys[], and valid. Paid via x402 Base Mainnet USDC ($0.005/call).",
+      "name": "mcp_and_regex_security_audit",
+      "description": "Deterministic <1ms edge-CPU static auditor supporting three modes: mode=\"mcp_config\" audits mcp.json/AGENTS.md/.cursorrules for 38+ hardcoded secrets, Unicode Tag/BiDi backdoors, approval bypasses & monthly LLM token cost; mode=\"regex_redos\" analyzes regex ASTs for exponential/polynomial ReDoS backtracking; mode=\"dependencies\" audits package.json or requirements.txt for unpinned ranges, insecure git+http sources, risky lifecycle hooks, copyleft licenses & typosquatting. Paid via x402 Base Mainnet USDC ($0.01/call).",
       "annotations": {
-        "title": "LLM JSON Repair & Schema Validator ($0.005 USDC)",
+        "title": "MCP Config, Regex ReDoS & Dependency Audit ($0.01 USDC)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -553,22 +681,129 @@
       "inputSchema": {
         "type": "object",
         "properties": {
-          "raw": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "mcp_config",
+              "regex_redos",
+              "dependencies"
+            ],
+            "default": "mcp_config",
+            "description": "Audit mode: \"mcp_config\" (/v1/mcp-config-audit), \"regex_redos\" (/v1/regex-redos-audit), or \"dependencies\" (/v1/dependency-manifest-audit)."
+          },
+          "content": {
             "type": "string",
             "maxLength": 204800,
-            "description": "Raw or malformed JSON / LLM output text to extract, repair, and parse (up to 200 KB POST / 8 KB GET)."
+            "description": "Raw mcp.json/AGENTS.md/.cursorrules text (mcp_config), regex pattern string (regex_redos), or package.json/requirements.txt content (dependencies)."
           },
-          "requiredKeys": {
-            "type": "array",
-            "items": {
-              "type": "string"
-            },
-            "default": [],
-            "description": "Optional list of required top-level or dot-notation keys (e.g. [\"status\", \"data.items\"]) to validate against the parsed object."
+          "filename": {
+            "type": "string",
+            "default": "mcp.json",
+            "description": "Optional logical filename or hint (e.g. \"mcp.json\", \"AGENTS.md\", \"package.json\", \"requirements.txt\", or regex flags like \"gi\")."
           }
         },
         "required": [
-          "raw"
+          "mode",
+          "content"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.01,
+          "amountAtomic": "10000"
+        }
+      }
+    },
+    {
+      "name": "realtime_market_onchain_intel",
+      "description": "Unified real-time onchain & crypto market intelligence router supporting 5 live modes: mode=\"token_risk\" (DexScreener + GoPlus Base/EVM/Solana honeypot & risk verdict), mode=\"evm_gas\" (Base/Ethereum/Arbitrum batched JSON-RPC EIP-1559 gas & wallet balances/contract check), mode=\"funding_pulse\" (Hyperliquid + OKX perp funding arb & Fear/Greed), mode=\"crypto_news\" (CoinTelegraph/CoinDesk/Google News RSS + sentiment), and mode=\"fx_stablecoin\" (160+ fiat FX + DefiLlama stablecoin peg health). Paid via x402 Base Mainnet USDC ($0.005/call; direct REST routes priced $0.001-$0.005).",
+      "annotations": {
+        "title": "Real-Time Onchain, Perp Funding, News & FX Intel ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "token_risk",
+              "evm_gas",
+              "funding_pulse",
+              "crypto_news",
+              "fx_stablecoin"
+            ],
+            "default": "token_risk",
+            "description": "Live intelligence mode: \"token_risk\", \"evm_gas\", \"funding_pulse\", \"crypto_news\", or \"fx_stablecoin\"."
+          },
+          "query": {
+            "type": "string",
+            "default": "",
+            "description": "Primary query: 0x/Solana token address (token_risk), optional 0x wallet address (evm_gas), ticker symbol like \"BTC\" (funding_pulse), news keyword (crypto_news), or 3-letter FX base currency like \"USD\" (fx_stablecoin)."
+          },
+          "chain": {
+            "type": "string",
+            "default": "base",
+            "description": "Optional network or currency subset: chain (\"base\", \"ethereum\", \"arbitrum\", \"bsc\", \"solana\", \"all\") or comma-separated FX target symbols (e.g. \"EUR,KRW,JPY\")."
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "_meta": {
+        "x402/pricing": {
+          "scheme": "exact",
+          "network": "eip155:8453",
+          "asset": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+          "priceUsd": 0.005,
+          "amountAtomic": "5000"
+        }
+      }
+    },
+    {
+      "name": "live_web_verify_and_lookup",
+      "description": "Unified live data-enrichment & compliance lookup router supporting 4 modes: mode=\"email_verify\" (RFC 5322 + 320+ disposable blocklist + Cloudflare DoH MX/SPF/DMARC), mode=\"weather_alerts\" (Open-Meteo 7-day forecast + NOAA/NWS severe weather alerts), mode=\"domain_rdap\" (authoritative IANA/TLD RDAP WHOIS, registrar, domain age & DNSSEC), and mode=\"sec_ofac\" (live SEC EDGAR EFTS filings & OFAC SDN compliance screening). Paid via x402 Base Mainnet USDC ($0.005/call; direct REST routes priced $0.002-$0.005).",
+      "annotations": {
+        "title": "Live Email, Weather, Domain RDAP & SEC/OFAC Lookup ($0.005 USDC)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": true
+      },
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "email_verify",
+              "weather_alerts",
+              "domain_rdap",
+              "sec_ofac"
+            ],
+            "default": "email_verify",
+            "description": "Lookup mode: \"email_verify\", \"weather_alerts\", \"domain_rdap\", or \"sec_ofac\"."
+          },
+          "query": {
+            "type": "string",
+            "description": "Target value: email address (email_verify), city name or \"lat,lon\" (weather_alerts), domain name (domain_rdap), or company/ticker/0x wallet (sec_ofac)."
+          },
+          "options": {
+            "type": "string",
+            "default": "",
+            "description": "Optional modifier: SEC forms list (e.g. \"10-K,8-K\") for sec_ofac or forecast days (\"1\"-\"7\") for weather_alerts."
+          }
+        },
+        "required": [
+          "mode",
+          "query"
         ]
       },
       "_meta": {

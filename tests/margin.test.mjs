@@ -313,7 +313,7 @@ test('Zero-Upload Privacy Guarantee: ZERO network APIs or external CDN scripts/l
   );
 });
 
-test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.3.0 portal metadata integrity', () => {
+test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.5.0 portal metadata integrity', () => {
   const robots = fs.readFileSync(path.join(DOCS_DIR, 'robots.txt'), 'utf8');
   const sitemap = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
   assert.ok(robots.includes('Sitemap: https://webinstudio-plugins.github.io/webin-studio-products/sitemap.xml'));
@@ -355,13 +355,37 @@ test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.3.0 p
     assert.equal(pngBuf.readUInt32BE(20), 630, `${ogImg} height must be 630`);
   }
 
-  // Ensure index.html has zero stale v2.2 / 8 routes / 9 tools references and highlights v2.3.0 + $49 bundle
+  // Ensure index.html & well-known manifests reflect v2.5.0 (29 paid APIs, 29 previews, 17 MCP tools, 106/106 x402scan, Bazaar Draft 2020-12)
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
-  assert.ok(indexHtml.includes('v2.3.0'), 'index.html must reference x402 v2.3.0');
-  assert.ok(indexHtml.includes('10 paid') || indexHtml.includes('10 Routes'), 'index.html must reference 10 paid routes');
-  assert.ok(indexHtml.includes('12 MCP tools') || indexHtml.includes('12 MCP Tools'), 'index.html must reference 12 MCP tools');
+  assert.ok(indexHtml.includes('v2.5.0'), 'index.html must reference x402 v2.5.0');
+  assert.ok(indexHtml.includes('29 paid') || indexHtml.includes('29 Paid') || indexHtml.includes('29 APIs'), 'index.html must reference 29 paid routes');
+  assert.ok(indexHtml.includes('17 Grade-A MCP tools') || indexHtml.includes('17 MCP Tools'), 'index.html must reference 17 MCP tools');
+  assert.ok(indexHtml.includes('106/106 x402scan'), 'index.html must reference 106/106 x402scan');
+  assert.ok(indexHtml.includes('Bazaar Draft 2020-12'), 'index.html must reference Coinbase Bazaar Draft 2020-12');
   assert.ok(indexHtml.includes('https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp'), 'index.html must feature $49 3-in-1 bundle checkout');
-  assert.equal(/v2\.2\.0|8 routes|9 tools/i.test(indexHtml), false, 'index.html must not contain stale v2.2.0 / 8 routes / 9 tools metrics');
+  assert.equal(/v2\.2\.0|v2\.3\.0|v2\.4\.0|8 routes|9 tools|10 paid|10 routes|12 MCP tools/i.test(indexHtml), false, 'index.html must not contain stale v2.2/v2.3/v2.4 route or tool metrics');
+
+  for (const route of [
+    '/v1/token-risk-verdict',
+    '/v1/email-verify',
+    '/v1/evm-wallet-gas-intel',
+    '/v1/crypto-funding-pulse',
+    '/v1/crypto-news-digest',
+    '/v1/weather-alerts',
+    '/v1/fx-stablecoin-rates',
+    '/v1/domain-whois-rdap',
+    '/v1/sec-ofac-compliance',
+  ]) {
+    assert.ok(indexHtml.includes(route), `index.html missing v2.5.0 flagship route ${route}`);
+  }
+
+  const x402Manifest = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
+  assert.equal(x402Manifest.version, '2.5.0', 'x402.json version must be 2.5.0');
+  assert.equal(x402Manifest.resources.length, 29, 'x402.json must declare 29 paid resources');
+
+  const mcpManifest = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'mcp.json'), 'utf8'));
+  assert.equal(mcpManifest.version, '2.5.0', 'mcp.json version must be 2.5.0');
+  assert.equal(mcpManifest.tools.length, 17, 'mcp.json must declare 17 MCP tools');
 });
 
 test('Polar.sh $29 Lifetime CTA, bilingual controls, 4 sample buttons, and portal cross-links are intact', () => {

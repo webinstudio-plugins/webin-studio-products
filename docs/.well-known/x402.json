@@ -1,7 +1,9 @@
 {
   "x402Version": 2,
-  "version": "2.3.0",
+  "version": "2.5.0",
+  "serviceName": "Webin Studio",
   "provider": "Webin Studio",
+  "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/actor3_ai_mcp_intel_256.png",
   "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "support": "support@webinstudio.co.kr",
   "network": "eip155:8453",
@@ -10,70 +12,158 @@
   "facilitator": "https://facilitator.payai.network",
   "resources": [
     {
-      "toolName": "saas_pricing_changelog_monitor",
-      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/saas-pricing",
-      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/saas-pricing",
-      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
-      "scheme": "exact",
-      "amount": "30000",
-      "maxAmountRequired": "30000",
-      "priceUsd": 0.03,
-      "description": "Extract structured SaaS pricing tiers, usage rates, changelogs, and JSON drift diffs."
-    },
-    {
-      "toolName": "kr_corporate_public_signals",
-      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr-corporate-signals",
-      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr-corporate-signals",
-      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
-      "scheme": "exact",
-      "amount": "40000",
-      "maxAmountRequired": "40000",
-      "priceUsd": 0.04,
-      "description": "Extract bilingual Korea corporate profiles, KRX disclosures, 4Y financials, KRX registry, and KOSPI/KOSDAQ signals."
-    },
-    {
-      "toolName": "ai_model_mcp_security_intel",
-      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/ai-mcp-intel",
-      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ai-mcp-intel",
-      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
-      "scheme": "exact",
-      "amount": "20000",
-      "maxAmountRequired": "20000",
-      "priceUsd": 0.02,
-      "description": "Aggregate live 450+ AI model pricing/context windows, Official MCP Registry, HuggingFace trending, and OSV.dev CVE audits."
-    },
-    {
-      "toolName": "url_to_clean_markdown",
-      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/url-to-markdown",
-      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/url-to-markdown",
+      "toolName": "token_risk_verdict",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/token-risk-verdict",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/token-risk-verdict",
       "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
       "scheme": "exact",
       "amount": "5000",
       "maxAmountRequired": "5000",
       "priceUsd": 0.005,
-      "description": "Fetch any public URL with strict SSRF protection and extract clean agent-ready Markdown, metadata, token count, and top links."
+      "tags": [
+        "onchain",
+        "base",
+        "token-security",
+        "defi"
+      ],
+      "description": "Live Base/ETH/BSC/Arbitrum/Solana token risk verdict combining DexScreener liquidity/FDV/24h volume + GoPlus honeypot/mintable/proxy/tax audit into a 0-100 riskScore and SAFE/CAUTION/HIGH_RISK verdict."
     },
     {
-      "toolName": "domain_dns_email_security_audit",
-      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/domain-security-audit",
-      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/domain-security-audit",
+      "toolName": "email_deliverability_verify",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/email-verify",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/email-verify",
       "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
       "scheme": "exact",
-      "amount": "10000",
-      "maxAmountRequired": "10000",
-      "priceUsd": 0.01,
-      "description": "Audit domain DNS (A/AAAA/MX/TXT/CAA), SPF/DMARC email auth, provider detection, and HTTPS security headers with a 0-100 score and copy-paste fixes."
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "data-enrichment",
+        "email",
+        "dns",
+        "verification"
+      ],
+      "description": "Real-time email deliverability verifier: RFC 5322 syntax, 320+ disposable domain blocklist, role-account & typo detection, plus live Cloudflare DoH MX, SPF, and DMARC lookup with 0-100 deliverability score."
     },
     {
-      "toolName": "package_osv_risk_brief",
-      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/package-risk-brief",
-      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/package-risk-brief",
+      "toolName": "evm_wallet_gas_intel",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/evm-wallet-gas-intel",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/evm-wallet-gas-intel",
       "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
       "scheme": "exact",
-      "amount": "10000",
-      "maxAmountRequired": "10000",
-      "priceUsd": 0.01,
-      "description": "Audit npm/PyPI/OSV packages for live OSV.dev CVEs, severity breakdown, deprecation/maintenance signals, and minimum safe fixed version recommendation."
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "onchain",
+        "base",
+        "ethereum",
+        "gas",
+        "rpc"
+      ],
+      "description": "Live batched JSON-RPC oracle across Base, Ethereum, and Arbitrum: EIP-1559 baseFee/priorityFee Gwei, block height, and optional wallet native ETH balance, USDC balance, nonce, and EOA vs smart-contract/proxy detection."
+    },
+    {
+      "toolName": "crypto_funding_pulse",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/crypto-funding-pulse",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/crypto-funding-pulse",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "3000",
+      "maxAmountRequired": "3000",
+      "priceUsd": 0.003,
+      "tags": [
+        "market-data",
+        "crypto",
+        "perp-funding",
+        "defi"
+      ],
+      "description": "Live perpetual funding rates & cross-venue arbitrage pulse combining Hyperliquid metaAndAssetCtxs, OKX perpetual swap funding rates, and Alternative.me Crypto Fear & Greed Index with annualized APR rankings."
+    },
+    {
+      "toolName": "crypto_news_digest",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/crypto-news-digest",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/crypto-news-digest",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "1000",
+      "maxAmountRequired": "1000",
+      "priceUsd": 0.001,
+      "tags": [
+        "news",
+        "crypto",
+        "sentiment",
+        "rss"
+      ],
+      "description": "Live deduplicated crypto & market news digest aggregating CoinTelegraph RSS, CoinDesk RSS, and optional keyword Google News RSS, timestamp-sorted with lightweight bullish/bearish/neutral sentiment tagging."
+    },
+    {
+      "toolName": "weather_alerts",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/weather-alerts",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/weather-alerts",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "geospatial",
+        "weather",
+        "alerts",
+        "noaa"
+      ],
+      "description": "Live global weather forecast & severe alerts combining Open-Meteo geocoding + 7-day forecast with NOAA/NWS active severe weather alerts for US coordinates in crisp structured JSON."
+    },
+    {
+      "toolName": "fx_stablecoin_rates",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/fx-stablecoin-rates",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/fx-stablecoin-rates",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "market-data",
+        "fx",
+        "stablecoins",
+        "defi"
+      ],
+      "description": "Live 160+ fiat FX conversion rates (Open ER-API with Frankfurter/ECB fallback) plus real-time DefiLlama USD stablecoin peg health & bps deviation check (USDC, USDT, DAI, USDe, FDUSD, PYUSD)."
+    },
+    {
+      "toolName": "domain_whois_rdap",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/domain-whois-rdap",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/domain-whois-rdap",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "data-enrichment",
+        "whois",
+        "rdap",
+        "domains"
+      ],
+      "description": "Live authoritative IANA/TLD RDAP WHOIS lookup + Cloudflare DoH NS/A/AAAA check returning registrar, creation/expiry dates, domain age in days, DNSSEC signing, and registration availability hint."
+    },
+    {
+      "toolName": "sec_ofac_compliance",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/sec-ofac-compliance",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/sec-ofac-compliance",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "compliance",
+        "sec-edgar",
+        "ofac",
+        "sanctions"
+      ],
+      "description": "Live SEC EDGAR EFTS corporate filings & enforcement search combined with OFAC SDN crypto-wallet & sanctioned-entity indicator screening returning structured compliance verdict and risk score."
     },
     {
       "toolName": "prompt_injection_unicode_firewall",
@@ -84,18 +174,13 @@
       "amount": "5000",
       "maxAmountRequired": "5000",
       "priceUsd": 0.005,
-      "description": "Scan untrusted prompts, AGENTS.md, or tool outputs (<3ms edge CPU) for invisible Unicode BiDi/zero-width/Tag Block smuggling (with ASCII decoding), prompt injection overrides, shell exfiltration, hardcoded secrets (masked), and sandbox bypass flags."
-    },
-    {
-      "toolName": "github_repo_due_diligence",
-      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/github-repo-intel",
-      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/github-repo-intel",
-      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
-      "scheme": "exact",
-      "amount": "10000",
-      "maxAmountRequired": "10000",
-      "priceUsd": 0.01,
-      "description": "Live GitHub repository due diligence (strict owner/repo validation, zero SSRF) returning stars, forks, open issues, license, archived status, latest release, 30-day activity/health signals, and security notes in ~1.5 KB agent-ready JSON."
+      "tags": [
+        "security",
+        "prompt-injection",
+        "unicode",
+        "guardrails"
+      ],
+      "description": "Scan untrusted prompts, AGENTS.md, or tool outputs (<1ms edge CPU) for invisible Unicode BiDi/zero-width/Tag Block smuggling (with ASCII decoding), prompt injection overrides, shell exfiltration, hardcoded secrets (masked), and sandbox bypass flags."
     },
     {
       "toolName": "url_phishing_ssrf_safety_check",
@@ -106,6 +191,12 @@
       "amount": "5000",
       "maxAmountRequired": "5000",
       "priceUsd": 0.005,
+      "tags": [
+        "security",
+        "ssrf",
+        "phishing",
+        "guardrails"
+      ],
       "description": "Deterministic <1ms pure edge-CPU URL phishing & SSRF safety check (zero network calls): detects private/loopback/cloud-metadata IPs, octal/hex/decimal IP obfuscation, dangerous schemes (javascript:/data:/file:/gopher:/dict:), userinfo @ authority spoofing, Punycode/IDN mixed-script homographs, credential query params & open redirects."
     },
     {
@@ -117,7 +208,291 @@
       "amount": "5000",
       "maxAmountRequired": "5000",
       "priceUsd": 0.005,
+      "tags": [
+        "dev-tools",
+        "json",
+        "llm-utility"
+      ],
       "description": "Deterministic <1ms pure edge-CPU LLM JSON repair & schema validator (zero external calls): strips markdown fences & prose, removes // and /* */ comments safely without mangling URLs, fixes trailing commas, single quotes, unquoted keys, Python True/False/None, balances unclosed braces/brackets, parses cleanly, and checks requiredKeys."
+    },
+    {
+      "toolName": "url_to_clean_markdown",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/url-to-markdown",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/url-to-markdown",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "search-web",
+        "markdown",
+        "scraping",
+        "web-read"
+      ],
+      "description": "Fetch any public URL with strict SSRF protection and extract clean agent-ready Markdown, metadata, token count, and top links ($0.002 Base USDC)."
+    },
+    {
+      "toolName": "github_repo_due_diligence",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/github-repo-intel",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/github-repo-intel",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
+      "priceUsd": 0.01,
+      "tags": [
+        "dev-tools",
+        "github",
+        "due-diligence"
+      ],
+      "description": "Live GitHub repository due diligence (strict owner/repo validation, zero SSRF) returning stars, forks, open issues, license, archived status, latest release, 30-day activity/health signals, and security notes in ~1.5 KB agent-ready JSON."
+    },
+    {
+      "toolName": "domain_dns_email_security_audit",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/domain-security-audit",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/domain-security-audit",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "data-enrichment",
+        "dns",
+        "security",
+        "email"
+      ],
+      "description": "Audit domain DNS (A/AAAA/MX/TXT/CAA), SPF/DMARC email auth, provider detection, and HTTPS security headers with a 0-100 score and copy-paste fixes ($0.005 Base USDC)."
+    },
+    {
+      "toolName": "package_osv_risk_brief",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/package-risk-brief",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/package-risk-brief",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
+      "priceUsd": 0.01,
+      "tags": [
+        "security",
+        "osv",
+        "cve",
+        "supply-chain"
+      ],
+      "description": "Audit a single npm/PyPI/OSV package (and optional pinned version) for live OSV.dev CVEs, severity breakdown, deprecation signals, and minimum safe fixed version."
+    },
+    {
+      "toolName": "ai_model_mcp_security_intel",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/ai-mcp-intel",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ai-mcp-intel",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "20000",
+      "maxAmountRequired": "20000",
+      "priceUsd": 0.02,
+      "tags": [
+        "market-data",
+        "ai-models",
+        "mcp",
+        "security"
+      ],
+      "description": "Macro AI model pricing/release benchmarks (450+ OpenRouter LLMs) and ecosystem-wide MCP Registry, HuggingFace trending & OSV.dev advisories."
+    },
+    {
+      "toolName": "saas_pricing_changelog_monitor",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/saas-pricing",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/saas-pricing",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "30000",
+      "maxAmountRequired": "30000",
+      "priceUsd": 0.03,
+      "tags": [
+        "data-enrichment",
+        "saas",
+        "pricing",
+        "competitive-intel"
+      ],
+      "description": "Extract structured SaaS pricing tiers, usage rates, changelogs, and JSON drift diffs."
+    },
+    {
+      "toolName": "kr_corporate_public_signals",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr-corporate-signals",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr-corporate-signals",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "40000",
+      "maxAmountRequired": "40000",
+      "priceUsd": 0.04,
+      "tags": [
+        "market-data",
+        "korea",
+        "krx",
+        "financials"
+      ],
+      "description": "Bilingual (EN/KO) South Korean corporate profiles, KRX disclosures, 4Y financials, KRX directory search, and live KOSPI/KOSDAQ & OpenDART signals."
+    },
+    {
+      "toolName": "pii_secret_redactor",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/pii-secret-redact",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/pii-secret-redact",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "security",
+        "pii",
+        "secrets",
+        "dlp"
+      ],
+      "description": "Deterministic <1ms edge-CPU PII & secret redactor (38+ API key/credential rules including OpenAI, Anthropic, AWS, GitHub, Stripe, Slack, Google, PEM, JWT, Luhn-valid credit cards, emails, phone numbers, US SSN & Korean RRN)."
+    },
+    {
+      "toolName": "sql_safety_lint",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/sql-safety-lint",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/sql-safety-lint",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "security",
+        "sql",
+        "guardrails"
+      ],
+      "description": "Deterministic <1ms read-only SQL guard for Text-to-SQL AI agents: blocks stacked queries (;), DDL/DML writes (DROP/DELETE/UPDATE/INSERT/ALTER/TRUNCATE/GRANT/ATTACH/COPY/INTO OUTFILE), executable comments & boolean tautologies."
+    },
+    {
+      "toolName": "cron_schedule_explain",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/cron-schedule-explain",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/cron-schedule-explain",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "dev-tools",
+        "cron",
+        "scheduling"
+      ],
+      "description": "Deterministic <1ms 5-field cron validator & explainer: human-readable English schedule, next 10 UTC firing ISO timestamps (pure JS stepper), min interval in minutes & high-frequency trap warnings."
+    },
+    {
+      "toolName": "jwt_inspect_audit",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/jwt-inspect-audit",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/jwt-inspect-audit",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "security",
+        "jwt",
+        "auth"
+      ],
+      "description": "Deterministic <1ms offline Base64URL JWT header/payload decoder & security auditor: checks alg=none, empty signature, exp/nbf/iat clock validity, kid traversal/SQLi, jku/x5u SSRF URLs & leaked PII/secrets in unencrypted payload."
+    },
+    {
+      "toolName": "markdown_table_to_json",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/markdown-table-to-json",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/markdown-table-to-json",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "dev-tools",
+        "markdown",
+        "json"
+      ],
+      "description": "Deterministic <1ms GFM Markdown table & fenced code block extractor: parses all Markdown tables into typed JSON objects (numbers, booleans, nulls) and extracts fenced code blocks with nearest section headings."
+    },
+    {
+      "toolName": "regex_redos_audit",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/regex-redos-audit",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/regex-redos-audit",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
+      "priceUsd": 0.01,
+      "tags": [
+        "security",
+        "regex",
+        "redos"
+      ],
+      "description": "Deterministic <1ms static ReDoS catastrophic-backtracking AST analyzer for JS/Python regex patterns: detects nested quantifiers, overlapping alternations, unbounded dot-star overlap & returns riskScore, verdict & linear rewrite hint."
+    },
+    {
+      "toolName": "robots_llms_audit",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/robots-llms-audit",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/robots-llms-audit",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
+      "priceUsd": 0.01,
+      "tags": [
+        "search-web",
+        "robots-txt",
+        "llms-txt"
+      ],
+      "description": "SSRF-guarded live edge fetch of a domain robots.txt, llms.txt & sitemap.xml: parses AI crawler directives (GPTBot, ClaudeBot, Anthropic-ai, Google-Extended, PerplexityBot, CCBot), crawl-delay, sitemap URLs & AI readiness score."
+    },
+    {
+      "toolName": "http_headers_audit",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/http-headers-audit",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/http-headers-audit",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
+      "priceUsd": 0.01,
+      "tags": [
+        "security",
+        "http-headers",
+        "cors"
+      ],
+      "description": "SSRF-guarded live edge HTTP/HTTPS security header audit grading HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, Permissions-Policy, CORS wildcard+credentials & Server/X-Powered-By disclosure (A+ to F + fixes)."
+    },
+    {
+      "toolName": "dependency_manifest_audit",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/dependency-manifest-audit",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/dependency-manifest-audit",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
+      "priceUsd": 0.01,
+      "tags": [
+        "security",
+        "supply-chain",
+        "dependencies"
+      ],
+      "description": "Deterministic <1ms static auditor for pasted package.json or requirements.txt: detects unpinned/wildcard ranges (*, latest), insecure git+http:// sources, risky postinstall hooks, copyleft licenses & top-100 typosquatting edit distance."
+    },
+    {
+      "toolName": "mcp_config_audit",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/mcp-config-audit",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/mcp-config-audit",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
+      "priceUsd": 0.01,
+      "tags": [
+        "security",
+        "mcp",
+        "guardrails"
+      ],
+      "description": "Remote API edition of Webin MCP Guard (<1ms edge CPU): audits pasted mcp.json, AGENTS.md or .cursorrules for 38+ hardcoded secrets, invisible Unicode Tag/BiDi backdoors, approval-bypass flags & estimates monthly LLM token cost."
     }
   ]
 }
