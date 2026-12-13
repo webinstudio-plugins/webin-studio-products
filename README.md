@@ -20,5 +20,5 @@ Published by **Webin Studio (`웹인스튜디오`, BRN `145-65-00656`)** · Supp
 - Privacy Policy: `/privacy.html`
 - Terms of Service: `/terms.html`
 - Support & SLA: `/support.html`
-- x402 v2.5.0 Discovery Manifest (`29` Base Mainnet USDC APIs `$0.001–$0.04`, `106/106` x402scan, Coinbase Bazaar Draft 2020-12): `/.well-known/x402.json`
-- MCP 2025-11-25 Discovery Manifest (`17` Grade-A MCP Tools: `2` Free + `15` Paid): `/.well-known/mcp.json`
+- x402 v2.6.0 Discovery Manifest (`39` Base Mainnet USDC APIs `$0.001–$0.04`, `39` free previews, `136/136` x402scan resources, Official MCP Registry `2.6.0`, Coinbase Bazaar Draft 2020-12, live Base Mainnet USDC verified): `/.well-known/x402.json`
+- MCP 2025-11-25 Discovery Manifest (`19` Grade-A MCP Tools: `2` Free + `17` Paid, `version: "2.6.0"`): `/.well-known/mcp.json`

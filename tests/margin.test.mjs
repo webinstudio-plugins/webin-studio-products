@@ -313,10 +313,11 @@ test('Zero-Upload Privacy Guarantee: ZERO network APIs or external CDN scripts/l
   );
 });
 
-test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.5.0 portal metadata integrity', () => {
+test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.6.0 portal metadata integrity', () => {
   const robots = fs.readFileSync(path.join(DOCS_DIR, 'robots.txt'), 'utf8');
   const sitemap = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
   assert.ok(robots.includes('Sitemap: https://webinstudio-plugins.github.io/webin-studio-products/sitemap.xml'));
+  assert.ok(sitemap.includes('<lastmod>2026-12-14</lastmod>'), 'sitemap.xml must have updated lastmod 2026-12-14');
 
   for (const loc of [
     'index.html',
@@ -355,17 +356,30 @@ test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.5.0 p
     assert.equal(pngBuf.readUInt32BE(20), 630, `${ogImg} height must be 630`);
   }
 
-  // Ensure index.html & well-known manifests reflect v2.5.0 (29 paid APIs, 29 previews, 17 MCP tools, 106/106 x402scan, Bazaar Draft 2020-12)
+  // Ensure index.html & well-known manifests reflect v2.6.0 (39 paid APIs, 39 previews, 19 MCP tools, 136/136 x402scan, Official MCP Registry 2.6.0, Live Base Mainnet USDC verified)
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
-  assert.ok(indexHtml.includes('v2.5.0'), 'index.html must reference x402 v2.5.0');
-  assert.ok(indexHtml.includes('29 paid') || indexHtml.includes('29 Paid') || indexHtml.includes('29 APIs'), 'index.html must reference 29 paid routes');
-  assert.ok(indexHtml.includes('17 Grade-A MCP tools') || indexHtml.includes('17 MCP Tools'), 'index.html must reference 17 MCP tools');
-  assert.ok(indexHtml.includes('106/106 x402scan'), 'index.html must reference 106/106 x402scan');
+  assert.ok(indexHtml.includes('v2.6.0'), 'index.html must reference x402 v2.6.0');
+  assert.ok(indexHtml.includes('39 paid') || indexHtml.includes('39 Paid') || indexHtml.includes('39 APIs'), 'index.html must reference 39 paid routes');
+  assert.ok(indexHtml.includes('39 free') || indexHtml.includes('39 Free') || indexHtml.includes('39 Previews'), 'index.html must reference 39 free previews');
+  assert.ok(indexHtml.includes('19 Grade-A MCP tools') || indexHtml.includes('19 Grade-A MCP Tools') || indexHtml.includes('19 MCP Tools'), 'index.html must reference 19 MCP tools');
+  assert.ok(indexHtml.includes('136/136 x402scan'), 'index.html must reference 136/136 x402scan');
+  assert.ok(indexHtml.includes('Official MCP Registry 2.6.0'), 'index.html must reference Official MCP Registry 2.6.0');
+  assert.ok(/live Base Mainnet USDC verified/i.test(indexHtml), 'index.html must highlight live Base Mainnet USDC verification');
   assert.ok(indexHtml.includes('Bazaar Draft 2020-12'), 'index.html must reference Coinbase Bazaar Draft 2020-12');
   assert.ok(indexHtml.includes('https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp'), 'index.html must feature $49 3-in-1 bundle checkout');
-  assert.equal(/v2\.2\.0|v2\.3\.0|v2\.4\.0|8 routes|9 tools|10 paid|10 routes|12 MCP tools/i.test(indexHtml), false, 'index.html must not contain stale v2.2/v2.3/v2.4 route or tool metrics');
+  assert.equal(/\b(?:v2\.2\.0|v2\.3\.0|v2\.4\.0|v2\.5\.0|8 routes|9 tools|10 paid|10 routes|12 MCP tools|29 paid|29 APIs|29 free|17 Grade-A|17 MCP|106\/106)\b/i.test(indexHtml), false, 'index.html must not contain stale v2.2-v2.5 route, tool, or x402scan metrics');
 
   for (const route of [
+    '/v1/web-batch-extract',
+    '/v1/prediction-market-odds',
+    '/v1/defi-yield-tvl',
+    '/v1/solana-wallet-intel',
+    '/v1/tech-research-search',
+    '/v1/osv-vuln-lookup',
+    '/v1/ip-asn-threat-intel',
+    '/v1/ens-basename-resolve',
+    '/v1/evm-tx-receipt-decode',
+    '/v1/github-release-pulse',
     '/v1/token-risk-verdict',
     '/v1/email-verify',
     '/v1/evm-wallet-gas-intel',
@@ -376,16 +390,16 @@ test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.5.0 p
     '/v1/domain-whois-rdap',
     '/v1/sec-ofac-compliance',
   ]) {
-    assert.ok(indexHtml.includes(route), `index.html missing v2.5.0 flagship route ${route}`);
+    assert.ok(indexHtml.includes(route), `index.html missing live route ${route}`);
   }
 
   const x402Manifest = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
-  assert.equal(x402Manifest.version, '2.5.0', 'x402.json version must be 2.5.0');
-  assert.equal(x402Manifest.resources.length, 29, 'x402.json must declare 29 paid resources');
+  assert.equal(x402Manifest.version, '2.6.0', 'x402.json version must be 2.6.0');
+  assert.equal(x402Manifest.resources.length, 39, 'x402.json must declare 39 paid resources');
 
   const mcpManifest = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'mcp.json'), 'utf8'));
-  assert.equal(mcpManifest.version, '2.5.0', 'mcp.json version must be 2.5.0');
-  assert.equal(mcpManifest.tools.length, 17, 'mcp.json must declare 17 MCP tools');
+  assert.equal(mcpManifest.version, '2.6.0', 'mcp.json version must be 2.6.0');
+  assert.equal(mcpManifest.tools.length, 19, 'mcp.json must declare 19 MCP tools');
 });
 
 test('Polar.sh $29 Lifetime CTA, bilingual controls, 4 sample buttons, and portal cross-links are intact', () => {

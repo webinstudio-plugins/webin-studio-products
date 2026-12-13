@@ -1,6 +1,6 @@
 {
   "x402Version": 2,
-  "version": "2.5.0",
+  "version": "2.6.0",
   "serviceName": "Webin Studio",
   "provider": "Webin Studio",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/actor3_ai_mcp_intel_256.png",
@@ -11,6 +11,181 @@
   "payTo": "0xbcb931f98f736bda1896644d34be817cdde63887",
   "facilitator": "https://facilitator.payai.network",
   "resources": [
+    {
+      "toolName": "web_batch_extract",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/web-batch-extract",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/web-batch-extract",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "search-web",
+        "markdown",
+        "scraping",
+        "agent-utility"
+      ],
+      "description": "SSRF-safe parallel extraction of 1-5 public URLs into clean agent-ready Markdown plus title, meta description, canonical, top deduplicated links, JSON-LD blocks, and token budget estimates (4x cheaper than $0.02 batch extractors)."
+    },
+    {
+      "toolName": "prediction_market_odds",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/prediction-market-odds",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-market-odds",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "prediction-markets",
+        "polymarket",
+        "kalshi",
+        "market-data"
+      ],
+      "description": "Live cross-market prediction odds consensus combining Polymarket Gamma, Kalshi v2 (_dollars/_fp pricing), Manifold binary markets, and Metaculus into weighted consensus probability, spread, volume & liquidity."
+    },
+    {
+      "toolName": "defi_yield_tvl",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/defi-yield-tvl",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/defi-yield-tvl",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "3000",
+      "maxAmountRequired": "3000",
+      "priceUsd": 0.003,
+      "tags": [
+        "defi",
+        "yields",
+        "tvl",
+        "defillama",
+        "onchain"
+      ],
+      "description": "Live DefiLlama risk-filtered DeFi yields & protocol TVL intelligence filtered by chain, protocol, stablecoinOnly, minTvl & APY range with base vs reward APY split, IL risk tier & chain TVL overview."
+    },
+    {
+      "toolName": "solana_wallet_intel",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/solana-wallet-intel",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/solana-wallet-intel",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "solana",
+        "onchain",
+        "wallet",
+        "rpc"
+      ],
+      "description": "Live Solana Mainnet public RPC wallet intelligence returning SOL balance, USDC/USDT & top SPL token holdings, recent transaction signatures with status, and cluster slot/epoch health."
+    },
+    {
+      "toolName": "tech_research_search",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/tech-research-search",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/tech-research-search",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "3000",
+      "maxAmountRequired": "3000",
+      "priceUsd": 0.003,
+      "tags": [
+        "search-web",
+        "research",
+        "arxiv",
+        "hacker-news",
+        "wikipedia"
+      ],
+      "description": "Keyless multi-source technical research meta-search combining Hacker News Algolia, arXiv (with HuggingFace/CrossRef fallback), and Wikipedia API into deduplicated, structured results for AI research agents."
+    },
+    {
+      "toolName": "osv_vuln_lookup",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/osv-vuln-lookup",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/osv-vuln-lookup",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "security",
+        "osv",
+        "cve",
+        "supply-chain"
+      ],
+      "description": "Live Google OSV.dev CVE & GHSA vulnerability lookup for npm, PyPI, Go, crates.io, Maven & NuGet packages returning severity breakdown, fixed versions, risk score, verdict & upgrade recommendation."
+    },
+    {
+      "toolName": "ip_asn_threat_intel",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/ip-asn-threat-intel",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ip-asn-threat-intel",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "security",
+        "ip-intel",
+        "asn",
+        "network",
+        "threat-intel"
+      ],
+      "description": "Live IPv4/IPv6 ASN, BGP prefix, RIR, geolocation, RFC1918/bogon/private detection, and cloud-provider/VPN classification combining RIPEstat network-info/as-overview/rir with ipwho.is."
+    },
+    {
+      "toolName": "ens_basename_resolve",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/ens-basename-resolve",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ens-basename-resolve",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "1000",
+      "maxAmountRequired": "1000",
+      "priceUsd": 0.001,
+      "tags": [
+        "onchain",
+        "base",
+        "ens",
+        "basenames",
+        "identity"
+      ],
+      "description": "Resolve .eth ENS names, .base.eth Basenames, or 0x EVM reverse lookups (including direct on-chain Base L2ReverseRegistrar resolution) with avatar & text records ($0.001 discovery magnet)."
+    },
+    {
+      "toolName": "evm_tx_receipt_decode",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/evm-tx-receipt-decode",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/evm-tx-receipt-decode",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "onchain",
+        "base",
+        "ethereum",
+        "arbitrum",
+        "tx-decoder"
+      ],
+      "description": "Live Base, Ethereum & Arbitrum transaction + receipt fetcher & decoder: execution status, gas/L1 fee breakdown, 4-byte method signature (built-in + OpenChain), and decoded ERC-20/ERC-721 Transfer/Approval/EIP-3009 logs."
+    },
+    {
+      "toolName": "github_release_pulse",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/github-release-pulse",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/github-release-pulse",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "2000",
+      "maxAmountRequired": "2000",
+      "priceUsd": 0.002,
+      "tags": [
+        "dev-tools",
+        "github",
+        "releases",
+        "supply-chain"
+      ],
+      "description": "Live GitHub repository release cadence, latest tags, asset download counts, prerelease & breaking-change/security-fix signals via GitHub REST with automatic zero-rate-limit releases.atom & tags.atom fallback."
+    },
     {
       "toolName": "token_risk_verdict",
       "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/token-risk-verdict",
