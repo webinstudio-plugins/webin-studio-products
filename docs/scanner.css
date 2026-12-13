@@ -537,11 +537,59 @@
   background: var(--bg-elevated);
   border: 1px solid var(--border);
   border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.grade-card-main {
   padding: 18px 20px;
   display: flex;
   align-items: center;
   gap: 18px;
   flex-wrap: wrap;
+}
+
+.results-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  padding: 11px 16px;
+  background: #0a101e;
+  border-top: 1px solid var(--border);
+}
+
+.btn-md-report {
+  background: var(--indigo-dim);
+  color: #e0e7ff;
+  border: 1px solid var(--indigo-border);
+}
+
+.btn-md-report:hover {
+  background: rgba(99, 102, 241, 0.28);
+  color: #ffffff;
+  border-color: var(--indigo-bright);
+}
+
+.btn.is-copied {
+  background: var(--emerald-dim) !important;
+  color: #a7f3d0 !important;
+  border-color: var(--emerald) !important;
+}
+
+.btn-xs {
+  padding: 4px 10px;
+  font-size: 0.74rem;
+  border-radius: 7px;
+  line-height: 1.25;
+}
+
+.results-toolbar-note {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
 }
 
 .grade-badge {
@@ -933,6 +981,257 @@
   font-size: 0.86rem;
 }
 
+/* Live Monthly LLM Token Waste ROI Calculator */
+.roi-calculator-box {
+  background: linear-gradient(135deg, rgba(10, 16, 30, 0.96), rgba(14, 29, 38, 0.92));
+  border: 1px solid var(--emerald-border);
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.roi-header-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.roi-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--text);
+  letter-spacing: -0.01em;
+}
+
+.roi-subtitle {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.roi-team-pills {
+  display: inline-flex;
+  gap: 5px;
+  background: #060a13;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 3px;
+}
+
+.roi-team-pill {
+  appearance: none;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background-color 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+
+.roi-team-pill:hover {
+  color: var(--text);
+}
+
+.roi-team-pill[aria-pressed="true"] {
+  background: var(--emerald-dim);
+  border-color: var(--emerald);
+  color: #d1fae5;
+}
+
+.roi-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 12px;
+  align-items: stretch;
+}
+
+.roi-costs-col {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.roi-cost-tile {
+  background: #060a13;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.roi-model-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.roi-model-name {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.roi-model-rate {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.roi-cost-amount {
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: var(--amber-bright);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.roi-cost-sub {
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.roi-cta-col {
+  background: rgba(15, 23, 42, 0.85);
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.roi-eyebrow {
+  display: inline-block;
+  font-size: 0.69rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--emerald-bright);
+}
+
+.roi-payback-note {
+  margin: 0;
+  font-size: 0.8rem;
+  line-height: 1.42;
+  color: var(--text-secondary);
+}
+
+.roi-cta-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.roi-cta-actions .btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+.roi-cta-foot {
+  font-size: 0.69rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
+/* Automate in CI / CLI Snippet Drawer */
+.ci-drawer {
+  border-color: var(--border-strong);
+}
+
+.ci-drawer-summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.ci-drawer-summary::-webkit-details-marker {
+  display: none;
+}
+
+.ci-drawer-repo {
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--emerald-bright);
+  background: var(--emerald-dim);
+  border: 1px solid var(--emerald-border);
+  padding: 2px 7px;
+  border-radius: 6px;
+}
+
+.ci-drawer-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ci-chevron {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  transition: transform 160ms ease;
+}
+
+.ci-drawer[open] .ci-chevron {
+  transform: rotate(180deg);
+}
+
+.ci-drawer-body {
+  padding: 14px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ci-snippet-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ci-snippet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ci-snippet-label {
+  font-size: 0.76rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.ci-code-pre {
+  margin: 0;
+  padding: 10px 12px;
+  background: #060a13;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  line-height: 1.52;
+  color: #86efac;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.ci-yaml-pre {
+  color: #c7d2fe;
+}
+
 /* Hardened Ignore Preview Box (Tab 3) */
 .hardened-output-box {
   padding: 14px 16px;
@@ -1059,7 +1358,8 @@
 }
 
 @media (max-width: 640px) {
-  .finops-controls {
+  .finops-controls,
+  .roi-grid {
     grid-template-columns: 1fr;
   }
 

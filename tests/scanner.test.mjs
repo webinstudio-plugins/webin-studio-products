@@ -6,10 +6,14 @@ import { fileURLToPath } from 'node:url';
 
 import {
   buildDemoSamples,
+  BUNDLE_CTA,
   calculateModelCosts,
   decodeUnicodeTags,
   encodeUnicodeTags,
+  estimateMonthlyTokenCost,
+  formatMarkdownReport,
   generateHardenedIgnore,
+  getCiSnippets,
   INVISIBLE_UNICODE_REGEX,
   PRODUCT_CTAS,
   redactEnvTemplate,
@@ -18,6 +22,7 @@ import {
   scanAgentRules,
   scanIgnoreOrEnv,
   scanMcpConfig,
+  SCANNER_ATTRIBUTION_FOOTER,
   SECRET_PATTERNS,
 } from '../docs/js/scanner-engine.js';
 
@@ -211,18 +216,21 @@ test('Tab 3 (.env.example / Compose): supports 25+ secret patterns, catches all 
 // PRIVACY, ZERO-TELEMETRY & PORTAL INTEGRATION ASSERTIONS
 // =========================================================================
 
-test('Zero-Upload Privacy Guarantee: zero fetch/XHR/WebSocket/sendBeacon in scanner HTML & JS', () => {
-  const filesToAudit = [
-    path.join(DOCS_DIR, 'scanner.html'),
-    path.join(DOCS_DIR, 'js', 'scanner-engine.js'),
-    path.join(DOCS_DIR, 'js', 'scanner-ui.js'),
-  ];
+test('Zero-Upload Privacy Guarantee: zero fetch/XHR/WebSocket/sendBeacon or external CDN scripts in docs/js/ & scanner.html', () => {
+  const jsDir = path.join(DOCS_DIR, 'js');
+  const jsFiles = fs
+    .readdirSync(jsDir)
+    .filter((f) => f.endsWith('.js') || f.endsWith('.mjs'))
+    .map((f) => path.join(jsDir, f));
+  assert.ok(jsFiles.length >= 2, 'Expected scanner JS modules inside docs/js/');
+
+  const filesToAudit = [path.join(DOCS_DIR, 'scanner.html'), ...jsFiles];
 
   const forbiddenNetworkCalls = [
     /\bfetch\s*\(/,
     /\bXMLHttpRequest\b/,
     /\bnew\s+WebSocket\s*\(/,
-    /\bsendBeacon\s*\(/,
+    /\bsendBeacon\b/,
     /\bnew\s+EventSource\s*\(/,
   ];
 
@@ -236,6 +244,13 @@ test('Zero-Upload Privacy Guarantee: zero fetch/XHR/WebSocket/sendBeacon in scan
       );
     }
   }
+
+  const scannerHtml = fs.readFileSync(path.join(DOCS_DIR, 'scanner.html'), 'utf8');
+  assert.equal(
+    /<script[^>]+src=["']https?:\/\//i.test(scannerHtml),
+    false,
+    'scanner.html must never load external CDN scripts'
+  );
 });
 
 test('Conversion CTAs, Privacy Badge, and index.html navigation & hero integration are intact', () => {
@@ -333,4 +348,133 @@ test('DOM Integrity: every element ID referenced by scanner-ui.js exists in scan
       `DOM ID "${id}" referenced by scanner-ui.js is missing from scanner.html`
     );
   }
+});
+
+// =========================================================================
+// VIRAL MARKDOWN REPORT, CI/CLI DRAWER & TOKEN WASTE ROI CALCULATOR TESTS
+// =========================================================================
+
+test('formatMarkdownReport: generates PR/Slack Markdown summary table across all 3 tabs with attribution footer & zero leaked secrets', () => {
+  const expectedFooter =
+    '> Audited 100% locally in-browser (zero uploads) with [Webin AI Config Security Scanner](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html)';
+  assert.equal(SCANNER_ATTRIBUTION_FOOTER, expectedFooter);
+
+  // Tab 1: mcp.json vulnerable sample
+  const mcpRes = scanMcpConfig(SAMPLES.mcpVulnerable, { teamSize: 5, turnsPerDay: 80 });
+  const mcpMd = formatMarkdownReport('mcp', mcpRes);
+  assert.ok(mcpMd.includes('| Grade | Score | Critical | High | Medium | Low / Info | Est. Tokens / Turn |'));
+  assert.ok(mcpMd.includes(`| **${mcpRes.summary.grade}** | ${mcpRes.summary.score}/100 |`));
+  assert.ok(mcpMd.includes('`MCP-SEC-001`'), 'Must include top finding rule IDs');
+  assert.ok(/\|\s*L\d+\s*\|/.test(mcpMd), 'Must include finding line numbers');
+  assert.ok(mcpMd.includes('tok/turn'), 'Must include token estimate');
+  assert.ok(mcpMd.endsWith(expectedFooter), 'Must end with official attribution footer');
+
+  // Verify raw secrets from mcpVulnerable never appear in Markdown
+  const rawAnthropic = ['sk', 'ant', 'api03', '9xK2mP7qR4vW8zL1nB5cT6yH0jF3wQ8eR'].join('-');
+  const rawGithub = ['ghp', '9xK2mP7qR4vW8zL1nB5cT6yH0jF3aB2cD4eF'].join('_');
+  const rawStripe = ['sk', 'live', '9xK2mP7qR4vW8zL1nB5cT6yH0jF3'].join('_');
+  const rawPolar = ['polar', 'oat', '9xK2mP7qR4vW8zL1nB5cT6yH0jF3wQ8e'].join('_');
+  assert.equal(mcpMd.includes(rawAnthropic), false, 'Raw Anthropic key must never leak in Markdown report');
+  assert.equal(mcpMd.includes(rawGithub), false, 'Raw GitHub PAT must never leak in Markdown report');
+  assert.equal(mcpMd.includes(rawStripe), false, 'Raw Stripe key must never leak in Markdown report');
+  assert.equal(mcpMd.includes(rawPolar), false, 'Raw Polar token must never leak in Markdown report');
+
+  // Tab 2: AGENTS.md trojan sample (also verify invisible Unicode is stripped from report)
+  const rulesRes = scanAgentRules(SAMPLES.rulesTrojan, { teamSize: 5, turnsPerDay: 80 });
+  const rulesMd = formatMarkdownReport('rules', rulesRes);
+  assert.ok(rulesMd.includes('AGENTS.md / CLAUDE.md'));
+  assert.ok(rulesMd.includes('`ARG-001`'));
+  assert.equal(INVISIBLE_UNICODE_REGEX.test(rulesMd), false, 'Markdown report must strip invisible Unicode characters');
+  assert.ok(rulesMd.endsWith(expectedFooter));
+
+  // Tab 3: .env.example risky sample + clean Grade A sample
+  const envRes = scanIgnoreOrEnv(SAMPLES.envRisky, 'auto');
+  const envMd = formatMarkdownReport('ignore', envRes);
+  assert.ok(envMd.includes('.env.example / Compose'));
+  assert.ok(envMd.includes('`AIG-002`'));
+  assert.equal(envMd.includes('k9M2pQ7xR4vW8zL1nB5cT6yH0jF3wQ8e'), false, 'High-entropy secret must remain masked');
+  assert.ok(envMd.endsWith(expectedFooter));
+
+  const cleanRes = scanIgnoreOrEnv(generateHardenedIgnore(''), 'ignore');
+  const cleanMd = formatMarkdownReport('ignore', cleanRes);
+  assert.ok(cleanMd.includes('| **A** | 100/100 | 0 | 0 | 0 |'));
+  assert.ok(cleanMd.includes('Clean — zero security threats detected.'));
+  assert.ok(cleanMd.endsWith(expectedFooter));
+
+  // Defense-in-depth: even if a raw unmasked secret is passed directly inside a synthetic finding, formatMarkdownReport masks it
+  const syntheticRawSecret = ['sk', 'proj', '7vK9mQ2pW4zL8nB1cT5yH3jF6xD0aR9e'].join('-');
+  const syntheticHighEntropy = 'k9M2pQ7xR4vW8zL1nB5cT6yH0jF3wQ8e';
+  const syntheticMd = formatMarkdownReport('mcp', {
+    totalTokens: 4200,
+    findings: [
+      {
+        ruleId: 'MCP-SEC-001',
+        severity: 'critical',
+        line: 7,
+        title: `Leaked key ${syntheticRawSecret}`,
+        preview: `SESSION_SIGNING_SECRET=${syntheticHighEntropy}`,
+      },
+    ],
+  });
+  assert.equal(syntheticMd.includes(syntheticRawSecret), false, 'Raw synthetic secret must be masked');
+  assert.equal(syntheticMd.includes(syntheticHighEntropy), false, 'Raw high-entropy secret must be masked');
+  assert.ok(syntheticMd.includes('••••'), 'Masked secret placeholder must appear');
+  assert.ok(syntheticMd.includes('L7'), 'Line number must appear');
+});
+
+test('estimateMonthlyTokenCost: computes exact Claude Sonnet 4 ($3/1M) and GPT-4o ($2.50/1M) monthly costs and scales across 1/5/20 devs', () => {
+  // Default: 5 devs × 80 turns/day × 22 workdays = 8,800 monthly turns
+  // 10,000 tokens × 8,800 turns = 88,000,000 tokens (88M)
+  // Claude Sonnet 4 @ $3/1M = $264.00/mo; GPT-4o @ $2.50/1M = $220.00/mo
+  const default5 = estimateMonthlyTokenCost(10_000);
+  assert.equal(default5.devs, 5);
+  assert.equal(default5.turnsPerDay, 80);
+  assert.equal(default5.workdaysPerMonth, 22);
+  assert.equal(default5.monthlyTurns, 8_800);
+  assert.equal(default5.monthlyTokens, 88_000_000);
+  assert.ok(Math.abs(default5.claudeSonnet4Usd - 264) < 1e-9);
+  assert.ok(Math.abs(default5.gpt4oUsd - 220) < 1e-9);
+  assert.equal(default5.singleProPriceUsd, 29);
+  assert.equal(default5.bundleProPriceUsd, 49);
+
+  // Team size presets: 1 dev, 5 devs, 20 devs scale strictly linearly
+  const cost1 = estimateMonthlyTokenCost(10_000, 80, 1);
+  const cost20 = estimateMonthlyTokenCost(10_000, 80, 20);
+  assert.ok(Math.abs(cost1.claudeSonnet4Usd - 52.8) < 1e-9);
+  assert.ok(Math.abs(cost1.gpt4oUsd - 44.0) < 1e-9);
+  assert.ok(Math.abs(cost20.claudeSonnet4Usd - cost1.claudeSonnet4Usd * 20) < 1e-9);
+  assert.ok(Math.abs(cost20.gpt4oUsd - cost1.gpt4oUsd * 20) < 1e-9);
+
+  // Zero / invalid input resilience
+  const zero = estimateMonthlyTokenCost(0, 80, 5);
+  assert.equal(zero.claudeSonnet4Usd, 0);
+  assert.equal(zero.gpt4oUsd, 0);
+  const neg = estimateMonthlyTokenCost(-500, 80, 5);
+  assert.equal(neg.claudeSonnet4Usd, 0);
+  assert.equal(neg.gpt4oUsd, 0);
+});
+
+test('CI/CLI Drawer Snippets & Polar.sh Checkout URLs remain intact across all 3 tabs', () => {
+  const scannerHtml = fs.readFileSync(path.join(DOCS_DIR, 'scanner.html'), 'utf8');
+
+  const expectedRepos = {
+    mcp: 'webin-mcp-guard',
+    rules: 'webin-agent-rules-guard',
+    ignore: 'webin-ai-ignore-guard',
+  };
+
+  for (const [tab, repo] of Object.entries(expectedRepos)) {
+    const ci = getCiSnippets(tab);
+    assert.equal(ci.repoName, repo);
+    assert.equal(ci.cliCommand, `npx github:webinstudio-plugins/${repo}`);
+    assert.ok(ci.githubActionYaml.includes(`uses: webinstudio-plugins/${repo}@v1`));
+    assert.ok(ci.githubActionYaml.includes('sarif-file:'));
+    assert.ok(ci.githubActionYaml.includes('comment-pr: true'));
+  }
+
+  // Verify all 4 Polar.sh checkout URLs (3 single $29 + 1 3-in-1 bundle $49) are intact
+  assert.equal(BUNDLE_CTA.polarUrl, 'https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp');
+  assert.ok(scannerHtml.includes(BUNDLE_CTA.polarUrl), 'scanner.html must keep the $49 3-in-1 bundle Polar checkout URL');
+  assert.ok(scannerHtml.includes(PRODUCT_CTAS.mcp.polarUrl), 'scanner.html must keep the $29 MCP Guard Polar checkout URL');
+  assert.ok(scannerHtml.includes('data-roi-devs="1"') && scannerHtml.includes('data-roi-devs="5"') && scannerHtml.includes('data-roi-devs="20"'));
 });

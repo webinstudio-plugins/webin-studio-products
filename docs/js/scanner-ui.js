@@ -5,8 +5,12 @@
 
 import {
   buildDemoSamples,
+  BUNDLE_CTA,
+  estimateMonthlyTokenCost,
+  formatMarkdownReport,
   formatUsd,
   generateHardenedIgnore,
+  getCiSnippets,
   PRODUCT_CTAS,
   redactEnvTemplate,
   sanitizeAgentRules,
@@ -49,7 +53,7 @@ const state = {
   activeTab: 'mcp',
   ignoreSubMode: 'auto',
   teamSize: 5,
-  turnsPerDay: 60,
+  turnsPerDay: 80,
   buffers: {
     mcp: SAMPLES.mcpVulnerable,
     rules: SAMPLES.rulesTrojan,
@@ -81,6 +85,34 @@ function showToast(message) {
   toastTimer = window.setTimeout(() => {
     el.classList.remove('is-visible');
   }, 2600);
+}
+
+const copiedTimers = new WeakMap();
+function flashCopiedButton(buttonEl, labelEl, copiedText = 'Copied!', fallbackText = '') {
+  if (!buttonEl) return;
+  const target = labelEl || buttonEl;
+  const original = buttonEl.dataset.originalLabel || fallbackText || target.textContent;
+  buttonEl.dataset.originalLabel = original;
+
+  target.textContent = copiedText;
+  buttonEl.classList.add('is-copied');
+
+  const prev = copiedTimers.get(buttonEl);
+  if (prev) window.clearTimeout(prev);
+  const timer = window.setTimeout(() => {
+    target.textContent = buttonEl.dataset.originalLabel || original;
+    buttonEl.classList.remove('is-copied');
+    copiedTimers.delete(buttonEl);
+  }, 2000);
+  copiedTimers.set(buttonEl, timer);
+}
+
+function formatTokenVolume(monthlyTokens) {
+  if (!Number.isFinite(monthlyTokens) || monthlyTokens <= 0) return '0 tok';
+  if (monthlyTokens >= 1_000_000_000) return `${(monthlyTokens / 1_000_000_000).toFixed(2)}B tok`;
+  if (monthlyTokens >= 1_000_000) return `${(monthlyTokens / 1_000_000).toFixed(1)}M tok`;
+  if (monthlyTokens >= 1_000) return `${(monthlyTokens / 1_000).toFixed(1)}K tok`;
+  return `${Math.round(monthlyTokens)} tok`;
 }
 
 async function copyText(text, successMsg) {
@@ -200,6 +232,31 @@ function renderFinOps(result) {
   getEl('finops-token-badge').textContent = `~${tokens.toLocaleString('en-US')} tokens / turn`;
   getEl('slider-team-val').textContent = `${state.teamSize} ${state.teamSize === 1 ? 'dev' : 'devs'}`;
   getEl('slider-turns-val').textContent = `${state.turnsPerDay} turns/day`;
+
+  // Live Monthly LLM Token Waste ROI Calculator (Claude Sonnet 4 @ $3/1M & GPT-4o @ $2.50/1M)
+  const roi = estimateMonthlyTokenCost(tokens, state.turnsPerDay, state.teamSize, 22);
+  getEl('roi-context-note').textContent =
+    `${roi.devs} ${roi.devs === 1 ? 'dev' : 'devs'} · ${roi.turnsPerDay} turns/day · ${roi.workdaysPerMonth}d · ${formatTokenVolume(roi.monthlyTokens)}/mo`;
+  getEl('roi-sonnet-monthly').textContent = `${formatUsd(roi.claudeSonnet4Usd)}/mo`;
+  getEl('roi-sonnet-annual').textContent = `${formatUsd(roi.claudeSonnet4AnnualUsd)}/yr team spend`;
+  getEl('roi-gpt4o-monthly').textContent = `${formatUsd(roi.gpt4oUsd)}/mo`;
+  getEl('roi-gpt4o-annual').textContent = `${formatUsd(roi.gpt4oAnnualUsd)}/yr team spend`;
+
+  const contextSubject = state.activeTab === 'mcp' ? 'Bloated MCP schemas' : 'Always-loaded AGENTS.md rules';
+  const paybackEl = getEl('roi-payback-note');
+  if (roi.claudeSonnet4Usd >= roi.bundleProPriceUsd) {
+    paybackEl.textContent = `${contextSubject} cost ${formatUsd(roi.claudeSonnet4Usd)}/mo on Claude Sonnet 4 — more than our $49 3-in-1 Lifetime Bundle every month.`;
+  } else if (roi.claudeSonnet4Usd >= roi.singleProPriceUsd) {
+    paybackEl.textContent = `${contextSubject} cost ${formatUsd(roi.claudeSonnet4Usd)}/mo on Claude Sonnet 4 — a $29 Lifetime Pro license pays for itself in month 1.`;
+  } else if (tokens > 0) {
+    paybackEl.textContent = `${contextSubject} add ${formatUsd(roi.claudeSonnet4AnnualUsd)}/yr on Sonnet 4 (${formatUsd(roi.gpt4oAnnualUsd)}/yr on GPT-4o) — enforce lean token budgets permanently.`;
+  } else {
+    paybackEl.textContent = 'Paste your config to calculate live monthly Claude Sonnet 4 & GPT-4o input-token overhead.';
+  }
+
+  const cta = PRODUCT_CTAS[state.activeTab];
+  getEl('roi-cta-single').href = cta.polarUrl;
+  getEl('roi-cta-bundle').href = BUNDLE_CTA.polarUrl;
 
   const tbody = getEl('cost-table-body');
   tbody.innerHTML = (result.modelCosts || [])
@@ -386,6 +443,13 @@ function updateTab3DynamicLabels(result) {
   }
 }
 
+function renderCiDrawer() {
+  const ci = getCiSnippets(state.activeTab);
+  getEl('ci-repo-badge').textContent = ci.repoName;
+  getEl('ci-drawer-cli').textContent = ci.cliCommand;
+  getEl('ci-drawer-yaml').textContent = ci.githubActionYaml;
+}
+
 function renderContextualCta() {
   const cta = PRODUCT_CTAS[state.activeTab];
   getEl('cta-title').textContent = `Automate this in VS Code, Cursor & CI with ${cta.productName}`;
@@ -404,6 +468,7 @@ function renderContextualCta() {
   secondaryBtn.textContent = cta.secondaryLabel;
 
   getEl('cta-cli-cmd').textContent = cta.cliCommand;
+  renderCiDrawer();
 }
 
 function switchTab(tabId, updateHash = true) {
@@ -583,17 +648,51 @@ function init() {
     });
   });
 
-  // Copy Hardened .cursorignore button
-  getEl('btn-copy-hardened').addEventListener('click', () => {
-    const out = state.lastResult?.hardenedIgnorePreview || generateHardenedIgnore('');
-    copyText(out, 'Copied hardened .cursorignore / .claudeignore template!');
+  // Copy Markdown Audit Report (PR / Slack) across all 3 tabs
+  const mdBtn = getEl('btn-copy-markdown');
+  const mdBtnLabel = getEl('btn-copy-markdown-label');
+  mdBtn.addEventListener('click', () => {
+    const markdown = formatMarkdownReport(state.activeTab, state.lastResult, {
+      turnsPerDay: state.turnsPerDay,
+      devs: state.teamSize,
+    });
+    copyText(markdown, 'Copied PR / Slack Markdown Audit Report (secrets masked)!');
+    flashCopiedButton(mdBtn, mdBtnLabel, 'Copied!', 'Copy Markdown Report');
   });
 
-  // FinOps Sliders
+  // Copy Hardened .cursorignore button
+  const copyHardenedBtn = getEl('btn-copy-hardened');
+  copyHardenedBtn.addEventListener('click', () => {
+    const out = state.lastResult?.hardenedIgnorePreview || generateHardenedIgnore('');
+    copyText(out, 'Copied hardened .cursorignore / .claudeignore template!');
+    flashCopiedButton(copyHardenedBtn, null, 'Copied!', 'Copy Hardened Ignore');
+  });
+
+  // ROI Team Size Preset Pills (1 dev, 5 devs, 20 devs) + FinOps Sliders
   const teamSlider = getEl('slider-team');
   const turnsSlider = getEl('slider-turns');
+  const updateRoiTeamPills = () => {
+    document.querySelectorAll('.roi-team-pill').forEach((pill) => {
+      const preset = Number(pill.dataset.roiDevs);
+      pill.setAttribute('aria-pressed', preset === state.teamSize ? 'true' : 'false');
+    });
+  };
+  document.querySelectorAll('.roi-team-pill').forEach((pill) => {
+    pill.addEventListener('click', () => {
+      state.teamSize = Number(pill.dataset.roiDevs);
+      teamSlider.value = String(state.teamSize);
+      updateRoiTeamPills();
+      runAudit();
+    });
+  });
+
+  teamSlider.value = String(state.teamSize);
+  turnsSlider.value = String(state.turnsPerDay);
+  updateRoiTeamPills();
+
   teamSlider.addEventListener('input', () => {
     state.teamSize = Number(teamSlider.value);
+    updateRoiTeamPills();
     runAudit();
   });
   turnsSlider.addEventListener('input', () => {
@@ -601,10 +700,27 @@ function init() {
     runAudit();
   });
 
-  // Copy CLI Command
-  getEl('btn-copy-cli').addEventListener('click', () => {
+  // Automate in CI / CLI Drawer Copy Buttons
+  const copyDrawerCliBtn = getEl('btn-copy-drawer-cli');
+  copyDrawerCliBtn.addEventListener('click', () => {
+    const cmd = getCiSnippets(state.activeTab).cliCommand;
+    copyText(cmd, `Copied CLI: ${cmd}`);
+    flashCopiedButton(copyDrawerCliBtn, null, 'Copied!', 'Copy CLI');
+  });
+
+  const copyDrawerYamlBtn = getEl('btn-copy-drawer-yaml');
+  copyDrawerYamlBtn.addEventListener('click', () => {
+    const yaml = getCiSnippets(state.activeTab).githubActionYaml;
+    copyText(yaml, 'Copied GitHub Action YAML (SARIF + PR comment)!');
+    flashCopiedButton(copyDrawerYamlBtn, null, 'Copied!', 'Copy YAML');
+  });
+
+  // Copy CLI Command (Bottom Conversion Bar)
+  const copyCliBtn = getEl('btn-copy-cli');
+  copyCliBtn.addEventListener('click', () => {
     const cmd = PRODUCT_CTAS[state.activeTab].cliCommand;
     copyText(cmd, `Copied: ${cmd}`);
+    flashCopiedButton(copyCliBtn, null, 'Copied!', 'Copy Command');
   });
 
   switchTab(initialTab, false);

@@ -203,17 +203,29 @@
           <!-- Right Column: Grade, FinOps Matrix, Coverage, Findings -->
           <div class="report-stack">
             <div class="grade-card" aria-live="polite">
-              <div class="grade-badge grade-F" id="grade-badge">
-                <span class="grade-letter" id="grade-letter">F</span>
-                <span class="grade-score" id="grade-score">0/100</span>
+              <div class="grade-card-main">
+                <div class="grade-badge grade-F" id="grade-badge">
+                  <span class="grade-letter" id="grade-letter">F</span>
+                  <span class="grade-score" id="grade-score">0/100</span>
+                </div>
+                <div class="grade-meta">
+                  <h3 class="grade-status" id="grade-status">Scanning locally...</h3>
+                  <div class="severity-counts" id="severity-counts"></div>
+                </div>
               </div>
-              <div class="grade-meta">
-                <h3 class="grade-status" id="grade-status">Scanning locally...</h3>
-                <div class="severity-counts" id="severity-counts"></div>
+              <div class="results-toolbar" aria-label="Share and export audit results">
+                <button class="btn btn-md-report btn-sm" id="btn-copy-markdown" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                  </svg>
+                  <span id="btn-copy-markdown-label">Copy Markdown Report</span>
+                </button>
+                <span class="results-toolbar-note">PR / Slack ready · Secrets auto-masked</span>
               </div>
             </div>
 
-            <!-- Multi-Model Token Tax Calculator (Tab 1 & Tab 2) -->
+            <!-- Multi-Model Token Tax & ROI Calculator (Tab 1 & Tab 2) -->
             <div class="panel" id="finops-panel">
               <div class="panel-header">
                 <h3 class="panel-title">
@@ -221,11 +233,62 @@
                     <line x1="12" y1="1" x2="12" y2="23"/>
                     <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
                   </svg>
-                  <span>Multi-Model Token Tax Calculator</span>
+                  <span>Monthly LLM Token Waste ROI Calculator</span>
                 </h3>
                 <span class="sev-pill sev-info" id="finops-token-badge">~0 tokens / turn</span>
               </div>
               <div class="finops-body">
+                <div class="roi-calculator-box">
+                  <div class="roi-header-row">
+                    <div>
+                      <div class="roi-title">Estimated Monthly Input-Token Overhead</div>
+                      <div class="roi-subtitle mono" id="roi-context-note">5 devs · 80 turns/day · 22 workdays</div>
+                    </div>
+                    <div class="roi-team-pills" role="group" aria-label="Team size presets">
+                      <button class="roi-team-pill" type="button" data-roi-devs="1" aria-pressed="false">1 dev</button>
+                      <button class="roi-team-pill" type="button" data-roi-devs="5" aria-pressed="true">5 devs</button>
+                      <button class="roi-team-pill" type="button" data-roi-devs="20" aria-pressed="false">20 devs</button>
+                    </div>
+                  </div>
+
+                  <div class="roi-grid">
+                    <div class="roi-costs-col">
+                      <div class="roi-cost-tile">
+                        <div class="roi-model-row">
+                          <span class="roi-model-name">Claude Sonnet 4</span>
+                          <span class="roi-model-rate mono">$3/1M in</span>
+                        </div>
+                        <div class="roi-cost-amount mono" id="roi-sonnet-monthly">$0.00/mo</div>
+                        <div class="roi-cost-sub mono" id="roi-sonnet-annual">$0.00/yr team spend</div>
+                      </div>
+                      <div class="roi-cost-tile">
+                        <div class="roi-model-row">
+                          <span class="roi-model-name">GPT-4o</span>
+                          <span class="roi-model-rate mono">$2.50/1M in</span>
+                        </div>
+                        <div class="roi-cost-amount mono" id="roi-gpt4o-monthly">$0.00/mo</div>
+                        <div class="roi-cost-sub mono" id="roi-gpt4o-annual">$0.00/yr team spend</div>
+                      </div>
+                    </div>
+
+                    <div class="roi-cta-col">
+                      <span class="roi-eyebrow">Pay once, save every month</span>
+                      <p class="roi-payback-note" id="roi-payback-note">
+                        Cut recurring MCP &amp; rule-file token waste automatically in IDE &amp; CI.
+                      </p>
+                      <div class="roi-cta-actions">
+                        <a class="btn btn-primary btn-sm" id="roi-cta-bundle" href="https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp" target="_blank" rel="noopener">
+                          3-in-1 Bundle ($49 once)
+                        </a>
+                        <a class="btn btn-indigo btn-sm" id="roi-cta-single" href="https://buy.polar.sh/polar_cl_F4OL9JsOeBCUx5C12rX39E6rtABakB5QuoEPn0oB9b0" target="_blank" rel="noopener">
+                          Single Pro ($29 once)
+                        </a>
+                      </div>
+                      <span class="roi-cta-foot mono">Lifetime license · Zero subscription · 100% offline</span>
+                    </div>
+                  </div>
+                </div>
+
                 <div class="finops-controls">
                   <div class="slider-group">
                     <div class="slider-label-row">
@@ -237,9 +300,9 @@
                   <div class="slider-group">
                     <div class="slider-label-row">
                       <label for="slider-turns">Turns / Dev / Day</label>
-                      <span class="slider-value" id="slider-turns-val">60 turns/day</span>
+                      <span class="slider-value" id="slider-turns-val">80 turns/day</span>
                     </div>
-                    <input class="slider-input" id="slider-turns" type="range" min="10" max="250" step="10" value="60" />
+                    <input class="slider-input" id="slider-turns" type="range" min="10" max="250" step="10" value="80" />
                   </div>
                 </div>
 
@@ -292,6 +355,47 @@
               </div>
               <div class="findings-list" id="findings-list"></div>
             </div>
+
+            <!-- Automate in CI / CLI Snippet Drawer (All 3 Tabs) -->
+            <details class="panel ci-drawer" id="ci-drawer" open>
+              <summary class="panel-header ci-drawer-summary">
+                <span class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="4 17 10 11 4 5"/>
+                    <line x1="12" y1="19" x2="20" y2="19"/>
+                  </svg>
+                  <span>Automate in CI / CLI</span>
+                  <span class="ci-drawer-repo mono" id="ci-repo-badge">webin-mcp-guard</span>
+                </span>
+                <span class="ci-drawer-right">
+                  <span class="sev-pill sev-info">Zero-dep CLI + GitHub Action</span>
+                  <svg class="ci-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="6 9 12 15 18 9"/>
+                  </svg>
+                </span>
+              </summary>
+              <div class="ci-drawer-body">
+                <div class="ci-snippet-block">
+                  <div class="ci-snippet-top">
+                    <span class="ci-snippet-label">1-Line Zero-Dep CLI (Run Locally or in CI)</span>
+                    <button class="btn btn-ghost btn-xs" id="btn-copy-drawer-cli" type="button">Copy CLI</button>
+                  </div>
+                  <pre class="ci-code-pre"><code id="ci-drawer-cli">npx github:webinstudio-plugins/webin-mcp-guard</code></pre>
+                </div>
+
+                <div class="ci-snippet-block">
+                  <div class="ci-snippet-top">
+                    <span class="ci-snippet-label">Reusable GitHub Action (SARIF + PR Comment)</span>
+                    <button class="btn btn-ghost btn-xs" id="btn-copy-drawer-yaml" type="button">Copy YAML</button>
+                  </div>
+                  <pre class="ci-code-pre ci-yaml-pre"><code id="ci-drawer-yaml">- name: Audit mcp.json (Webin MCP Guard)
+  uses: webinstudio-plugins/webin-mcp-guard@v1
+  with:
+    sarif-file: webin-mcp-guard.sarif
+    comment-pr: true</code></pre>
+                </div>
+              </div>
+            </details>
 
             <!-- Tab 3: Copyable Hardened .cursorignore / .claudeignore Box -->
             <div class="panel" id="hardened-panel" hidden>

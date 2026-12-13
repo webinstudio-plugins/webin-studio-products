@@ -248,6 +248,61 @@ export function formatUsd(amount) {
   return `$${amount.toFixed(2)}`;
 }
 
+export const ROI_MODEL_RATES = Object.freeze({
+  claudeSonnet4PerMillionUsd: 3.0,
+  gpt4oPerMillionUsd: 2.5,
+});
+
+/**
+ * Pure FinOps ROI helper: estimates monthly input-token overhead across
+ * Claude Sonnet 4 ($3/1M input) and GPT-4o ($2.50/1M input).
+ * Defaults: 5 devs × 80 turns/day × 22 workdays/month.
+ */
+export function estimateMonthlyTokenCost(tokens, turnsPerDay = 80, devs = 5, workdaysPerMonth = 22) {
+  const safeTokens = Math.max(0, Number.isFinite(Number(tokens)) ? Number(tokens) : 0);
+  const safeTurns = Math.max(1, Number.isFinite(Number(turnsPerDay)) ? Number(turnsPerDay) : 80);
+  const safeDevs = Math.max(1, Number.isFinite(Number(devs)) ? Number(devs) : 5);
+  const safeWorkdays = Math.max(1, Number.isFinite(Number(workdaysPerMonth)) ? Number(workdaysPerMonth) : 22);
+
+  const monthlyTurns = safeTurns * safeWorkdays * safeDevs;
+  const monthlyTokens = safeTokens * monthlyTurns;
+  const millionsPerMonth = monthlyTokens / 1_000_000;
+
+  const claudeSonnet4Usd = millionsPerMonth * ROI_MODEL_RATES.claudeSonnet4PerMillionUsd;
+  const gpt4oUsd = millionsPerMonth * ROI_MODEL_RATES.gpt4oPerMillionUsd;
+
+  return {
+    tokens: safeTokens,
+    turnsPerDay: safeTurns,
+    devs: safeDevs,
+    workdaysPerMonth: safeWorkdays,
+    monthlyTurns,
+    monthlyTokens,
+    claudeSonnet4Usd,
+    gpt4oUsd,
+    claudeSonnet4AnnualUsd: claudeSonnet4Usd * 12,
+    gpt4oAnnualUsd: gpt4oUsd * 12,
+    singleProPriceUsd: 29,
+    bundleProPriceUsd: 49,
+    models: [
+      {
+        id: 'claude-sonnet-4',
+        label: 'Claude Sonnet 4',
+        inputPerMillionUsd: ROI_MODEL_RATES.claudeSonnet4PerMillionUsd,
+        monthlyUsd: claudeSonnet4Usd,
+        annualUsd: claudeSonnet4Usd * 12,
+      },
+      {
+        id: 'gpt-4o',
+        label: 'GPT-4o',
+        inputPerMillionUsd: ROI_MODEL_RATES.gpt4oPerMillionUsd,
+        monthlyUsd: gpt4oUsd,
+        annualUsd: gpt4oUsd * 12,
+      },
+    ],
+  };
+}
+
 // ---------------------------------------------------------------------------
 // 2. Shared Severity Grading, Line Lookup, and 29+ Secret Detectors
 // ---------------------------------------------------------------------------
@@ -2436,13 +2491,165 @@ export function buildDemoSamples() {
   });
 }
 
+// ---------------------------------------------------------------------------
+// 7. Markdown PR/Slack Report Formatter & CI / Product Conversion Metadata
+// ---------------------------------------------------------------------------
+
+export const SCANNER_ATTRIBUTION_FOOTER =
+  '> Audited 100% locally in-browser (zero uploads) with [Webin AI Config Security Scanner](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html)';
+
+function maskSecretsInText(input) {
+  let out = stripInvisibleUnicode(String(input ?? ''));
+  for (const spec of SECRET_PATTERNS) {
+    const rx = new RegExp(spec.regex.source, spec.regex.flags);
+    out = out.replace(rx, (fullMatch, ...args) => {
+      const target = spec.captureGroup ? String(args[spec.captureGroup - 1] || '') : fullMatch;
+      if (!target || isPlaceholderValue(target, spec.id)) return fullMatch;
+      const masked = maskSecret(target);
+      if (spec.captureGroup) {
+        return fullMatch.replace(target, masked);
+      }
+      return masked;
+    });
+  }
+  out = out.replace(
+    /\b([A-Za-z_][A-Za-z0-9_]*)\s*([:=])\s*["']?([^\s"'`,;)}]{14,})["']?/g,
+    (fullMatch, key, sep, val) => {
+      if (
+        !SENSITIVE_KEY_NAME_RE.test(key) ||
+        val.includes('••••') ||
+        isPlaceholderValue(val) ||
+        !/[a-zA-Z]/.test(val) ||
+        !/[0-9_\-/+=.]/.test(val) ||
+        shannonEntropy(val) < 3.1
+      ) {
+        return fullMatch;
+      }
+      return `${key}${sep}${maskSecret(val)}`;
+    }
+  );
+  return out;
+}
+
+function escapeMarkdownCell(input) {
+  return maskSecretsInText(input)
+    .replace(/\r?\n/g, ' ')
+    .replace(/\|/g, '\\|')
+    .replace(/`/g, "'")
+    .trim();
+}
+
+/**
+ * Formats a crisp, PR/Slack-ready Markdown audit summary with guaranteed masked secrets
+ * and the official 100% browser-local attribution footer.
+ */
+export function formatMarkdownReport(tab, result, options = {}) {
+  const safeTab = String(tab || result?.kind || 'mcp').toLowerCase();
+  const safeResult = result && typeof result === 'object' ? result : {};
+  const findings = Array.isArray(safeResult.findings) ? safeResult.findings : [];
+  const summary = safeResult.summary || computeGrade(findings);
+
+  const tabTitle =
+    safeTab === 'rules'
+      ? 'AGENTS.md / CLAUDE.md'
+      : safeTab === 'ignore'
+        ? safeResult.mode === 'env'
+          ? '.env.example / Compose'
+          : '.cursorignore / .claudeignore'
+        : 'mcp.json';
+
+  const grade = summary.grade || 'A';
+  const score = typeof summary.score === 'number' ? summary.score : 100;
+  const criticalCount = Number(summary.criticalCount ?? 0);
+  const highCount = Number(summary.highCount ?? 0);
+  const mediumCount = Number(summary.mediumCount ?? 0);
+  const lowCount = Number(summary.lowCount ?? 0) + Number(summary.infoCount ?? 0);
+
+  const hasTokens = typeof safeResult.totalTokens === 'number';
+  const tokenDisplay = hasTokens
+    ? `~${safeResult.totalTokens.toLocaleString('en-US')} tok/turn`
+    : 'N/A';
+
+  const lines = [
+    `### Webin AI Config Security Audit — ${tabTitle}`,
+    '',
+    '| Grade | Score | Critical | High | Medium | Low / Info | Est. Tokens / Turn |',
+    '| :---: | :---: | :---: | :---: | :---: | :---: | :---: |',
+    `| **${escapeMarkdownCell(grade)}** | ${score}/100 | ${criticalCount} | ${highCount} | ${mediumCount} | ${lowCount} | ${tokenDisplay} |`,
+  ];
+
+  if (hasTokens && safeResult.totalTokens > 0) {
+    const roi = estimateMonthlyTokenCost(
+      safeResult.totalTokens,
+      options.turnsPerDay ?? 80,
+      options.devs ?? 5,
+      options.workdaysPerMonth ?? 22
+    );
+    lines.push(
+      '',
+      `**Est. Monthly Token Cost (${roi.devs} ${roi.devs === 1 ? 'dev' : 'devs'} · ${roi.turnsPerDay} turns/day · ${roi.workdaysPerMonth}d):** ${formatUsd(roi.claudeSonnet4Usd)}/mo (Claude Sonnet 4) · ${formatUsd(roi.gpt4oUsd)}/mo (GPT-4o)`
+    );
+  }
+
+  lines.push('');
+
+  if (findings.length === 0) {
+    lines.push('**Status:** Clean — zero security threats detected.');
+  } else {
+    const maxFindings = 10;
+    const topFindings = findings.slice(0, maxFindings);
+    lines.push(
+      '#### Top Findings',
+      '',
+      '| Severity | Rule | Line | Finding |',
+      '| :--- | :--- | :---: | :--- |'
+    );
+    for (const f of topFindings) {
+      const sev = escapeMarkdownCell(String(f.severity || 'info').toUpperCase());
+      const ruleId = escapeMarkdownCell(f.ruleId || 'RULE');
+      const lineNum = Number.isFinite(Number(f.line)) ? Number(f.line) : 1;
+      const title = escapeMarkdownCell(f.title || f.message || 'Security finding');
+      const previewRaw = f.preview ? escapeMarkdownCell(f.preview) : '';
+      const previewClipped =
+        previewRaw.length > 64 ? `${previewRaw.slice(0, 61)}...` : previewRaw;
+      const detail =
+        previewClipped && !title.includes(previewClipped)
+          ? `${title} (\`${previewClipped}\`)`
+          : title;
+      lines.push(`| ${sev} | \`${ruleId}\` | L${lineNum} | ${detail} |`);
+    }
+    if (findings.length > maxFindings) {
+      lines.push('', `_...and ${findings.length - maxFindings} more findings._`);
+    }
+  }
+
+  lines.push('', SCANNER_ATTRIBUTION_FOOTER);
+  return lines.join('\n');
+}
+
+export const BUNDLE_CTA = Object.freeze({
+  productName: 'Webin AI Security Suite — Complete 3-in-1 Lifetime Bundle',
+  priceUsd: 49,
+  originalPriceUsd: 87,
+  polarLabel: '3-in-1 Bundle ($49 once)',
+  polarUrl: 'https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp',
+});
+
 export const PRODUCT_CTAS = Object.freeze({
   mcp: Object.freeze({
     productName: 'Webin MCP Guard',
+    repoName: 'webin-mcp-guard',
     tagline: 'Continuous inline diagnostics, 1-click ${ENV_VAR} QuickFixes & multi-model FinOps matrix inside VS Code, Cursor, Windsurf & CI.',
     marketplaceLabel: 'Install Webin MCP Guard (VS Code)',
     marketplaceUrl: 'https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-mcp-guard',
     cliCommand: 'npx github:webinstudio-plugins/webin-mcp-guard',
+    githubActionYaml: [
+      '- name: Audit mcp.json (Webin MCP Guard)',
+      '  uses: webinstudio-plugins/webin-mcp-guard@v1',
+      '  with:',
+      '    sarif-file: webin-mcp-guard.sarif',
+      '    comment-pr: true',
+    ].join('\n'),
     polarLabel: 'Buy Lifetime Pro ($29 once)',
     polarUrl: 'https://buy.polar.sh/polar_cl_F4OL9JsOeBCUx5C12rX39E6rtABakB5QuoEPn0oB9b0',
     secondaryUrl: './index.html#mcp-guard',
@@ -2450,10 +2657,18 @@ export const PRODUCT_CTAS = Object.freeze({
   }),
   rules: Object.freeze({
     productName: 'Webin AgentRules Guard',
+    repoName: 'webin-agent-rules-guard',
     tagline: 'Real-time IDE linter for AGENTS.md, CLAUDE.md, .cursorrules & SKILL.md — blocks BiDi/Unicode Tag backdoors & token bloat before merge.',
     marketplaceLabel: 'Install Webin AgentRules Guard (VS Code)',
     marketplaceUrl: 'https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-agent-rules-guard',
     cliCommand: 'npx github:webinstudio-plugins/webin-agent-rules-guard',
+    githubActionYaml: [
+      '- name: Audit AGENTS.md & CLAUDE.md (Webin AgentRules Guard)',
+      '  uses: webinstudio-plugins/webin-agent-rules-guard@v1',
+      '  with:',
+      '    sarif-file: webin-agent-rules-guard.sarif',
+      '    comment-pr: true',
+    ].join('\n'),
     polarLabel: 'Buy Lifetime Pro ($29 once)',
     polarUrl: 'https://buy.polar.sh/polar_cl_OBsPMwzGGaSoEtEifBAFsbfSSKu5Pm7IHC9CD3zvTx2',
     secondaryUrl: './index.html#agent-rules-guard',
@@ -2461,13 +2676,33 @@ export const PRODUCT_CTAS = Object.freeze({
   }),
   ignore: Object.freeze({
     productName: 'Webin AI Ignore & Env Leak Guard',
+    repoName: 'webin-ai-ignore-guard',
     tagline: 'Automatically audits & syncs .cursorignore, .claudeignore, .aiignore, .copilotignore & .windsurfignore + scans 29 live secret patterns.',
     marketplaceLabel: 'Download / Install AI Ignore Guard',
     marketplaceUrl: 'https://webinstudio-plugins.github.io/webin-studio-products/#ai-ignore-guard',
-    cliCommand: 'code --install-extension webin-studio.webin-ai-ignore-guard',
+    cliCommand: 'npx github:webinstudio-plugins/webin-ai-ignore-guard',
+    githubActionYaml: [
+      '- name: Audit AI Ignore & .env Leaks (Webin AI Ignore Guard)',
+      '  uses: webinstudio-plugins/webin-ai-ignore-guard@v1',
+      '  with:',
+      '    sarif-file: webin-ai-ignore-guard.sarif',
+      '    comment-pr: true',
+    ].join('\n'),
     polarLabel: 'Buy Lifetime Pro ($29 once)',
     polarUrl: 'https://buy.polar.sh/polar_cl_0g9MlWAQZ5mzpJSMwdy9Q5JqF067i3Ljxpiqy2CxeBy',
     secondaryUrl: './downloads/webin-ai-ignore-guard-1.0.0.vsix',
     secondaryLabel: 'Download VSIX (v1.0.0)',
   }),
 });
+
+export function getCiSnippets(tab) {
+  const key = PRODUCT_CTAS[tab] ? tab : 'mcp';
+  const entry = PRODUCT_CTAS[key];
+  return {
+    tab: key,
+    productName: entry.productName,
+    repoName: entry.repoName,
+    cliCommand: entry.cliCommand,
+    githubActionYaml: entry.githubActionYaml,
+  };
+}
