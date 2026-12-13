@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free AI Config Security &amp; Token Tax Scanner — Webin Studio</title>
+  <meta name="description" content="100% browser-local security &amp; FinOps scanner for mcp.json, AGENTS.md, CLAUDE.md, .cursorrules, .cursorignore, and .env.example. Zero uploads, zero telemetry." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./scanner.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner active" href="./scanner.html" aria-current="page">
+          <span class="nav-scanner-dot" aria-hidden="true"></span>
+          Free Live Scanner
+        </a>
+        <a href="./index.html#previews">Previews</a>
+        <a href="./index.html#protocols">x402 &amp; MCP</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="scanner-hero">
+      <div class="container">
+        <div class="scanner-hero-row">
+          <div>
+            <h1>Interactive AI Config Security &amp; <span class="hero-accent">Token Tax Scanner</span></h1>
+            <p class="scanner-hero-lead">
+              Instantly audit <code>mcp.json</code>, <code>AGENTS.md</code> / <code>CLAUDE.md</code> / <code>.cursorrules</code>, and <code>.cursorignore</code> / <code>.env.example</code> for hardcoded API keys, invisible Unicode Tag backdoors, prompt injection, and monthly LLM token spend.
+            </p>
+          </div>
+          <div class="privacy-badge" role="status" aria-label="Privacy guarantee">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              <path d="m9 12 2 2 4-4"/>
+            </svg>
+            <div>
+              <span>100% Browser-Local — Zero bytes sent over the network</span>
+              <span class="privacy-badge-sub">Pure static ES modules · Zero fetch/XHR · Verify in DevTools Network tab</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="scanner-tabs-wrap">
+          <div class="scanner-tablist" role="tablist" aria-label="AI Config Audit Modes">
+            <button class="scanner-tab" id="tab-mcp" type="button" role="tab" aria-selected="true" aria-controls="workbench-panel" data-tab="mcp">
+              <span class="scanner-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="6" rx="2"/>
+                  <rect x="3" y="14" width="18" height="6" rx="2"/>
+                  <path d="M7 7h.01M7 17h.01"/>
+                </svg>
+              </span>
+              <span>
+                <span class="scanner-tab-title">mcp.json Security &amp; Token Cost</span>
+                <span class="scanner-tab-sub">Secrets, unpinned npx/uvx, shell wrappers, broad mounts &amp; monthly spend</span>
+              </span>
+            </button>
+
+            <button class="scanner-tab" id="tab-rules" type="button" role="tab" aria-selected="false" aria-controls="workbench-panel" data-tab="rules">
+              <span class="scanner-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 3 4 7v6c0 5 3.5 7.5 8 9 4.5-1.5 8-4 8-9V7l-8-4z"/>
+                  <path d="M12 9v4M12 17h.01"/>
+                </svg>
+              </span>
+              <span>
+                <span class="scanner-tab-title">AGENTS.md / CLAUDE.md Backdoor Scanner</span>
+                <span class="scanner-tab-sub">Invisible BiDi &amp; Unicode Tag X-Ray decoder, prompt injection &amp; exfil</span>
+              </span>
+            </button>
+
+            <button class="scanner-tab" id="tab-ignore" type="button" role="tab" aria-selected="false" aria-controls="workbench-panel" data-tab="ignore">
+              <span class="scanner-tab-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                  <path d="M14 2v6h6"/>
+                  <path d="M9 15l2 2 4-4"/>
+                </svg>
+              </span>
+              <span>
+                <span class="scanner-tab-title">.cursorignore &amp; .env.example Auditor</span>
+                <span class="scanner-tab-sub">Missing secret shields, !.env negations, 29 live key detectors &amp; generator</span>
+              </span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="workbench-section" id="workbench-panel" role="tabpanel">
+      <div class="container">
+        <div class="workbench-grid">
+          <!-- Left Column: Editor + X-Ray -->
+          <div>
+            <div class="panel">
+              <div class="panel-header">
+                <h2 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <polyline points="16 18 22 12 16 6"/>
+                    <polyline points="8 6 2 12 8 18"/>
+                  </svg>
+                  <span id="editor-panel-title">mcp.json / claude_desktop_config.json</span>
+                </h2>
+                <div style="display:flex;gap:8px;align-items:center;">
+                  <button class="btn btn-ghost btn-sm" id="btn-copy-editor" type="button">Copy Output</button>
+                  <button class="btn btn-ghost btn-sm" id="btn-clear" type="button">Clear</button>
+                </div>
+              </div>
+
+              <div class="submode-bar" id="submode-bar" hidden>
+                <div class="submode-pills" role="group" aria-label="Tab 3 audit mode">
+                  <button class="submode-pill" type="button" data-submode="auto" aria-pressed="true">Auto-Detect</button>
+                  <button class="submode-pill" type="button" data-submode="ignore" aria-pressed="false">.cursorignore / .gitignore</button>
+                  <button class="submode-pill" type="button" data-submode="env" aria-pressed="false">.env.example / Compose</button>
+                </div>
+                <span class="detected-pill" id="detected-mode-pill">Mode: .cursorignore / .gitignore</span>
+              </div>
+
+              <div class="editor-toolbar">
+                <button class="btn btn-danger-soft btn-sm" id="btn-load-sample" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                  <span id="btn-sample-label">Load Vulnerable Sample</span>
+                </button>
+
+                <button class="btn btn-ghost btn-sm" id="btn-env-sample" type="button" hidden>
+                  Load Risky .env.example
+                </button>
+
+                <button class="btn btn-sanitize btn-sm" id="btn-sanitize" type="button">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <path d="m9 12 2 2 4-4"/>
+                  </svg>
+                  <span id="btn-sanitize-label">1-Click Auto-Sanitize (Redact to ${ENV_VAR})</span>
+                </button>
+              </div>
+
+              <div class="editor-dropzone" id="editor-dropzone">
+                <label class="sr-only" for="scanner-input" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);">Configuration input</label>
+                <textarea
+                  id="scanner-input"
+                  class="code-input"
+                  spellcheck="false"
+                  autocomplete="off"
+                  autocorrect="off"
+                  autocapitalize="off"
+                  placeholder="Paste your configuration file here..."
+                ></textarea>
+              </div>
+
+              <div class="editor-footer">
+                <div class="editor-stats">
+                  <span id="stat-lines">0 lines</span>
+                  <span id="stat-bytes">0 B</span>
+                  <span id="stat-tokens">~0 tok/turn</span>
+                </div>
+                <label class="file-upload-label">
+                  <input id="local-file-input" type="file" accept=".json,.md,.mdc,.txt,.yml,.yaml,.env,.cursorrules,.cursorignore,.claudeignore,.gitignore,*" />
+                  <span>Open local file (FileReader API)</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- Tab 2: Invisible Unicode X-Ray Inspector -->
+            <div class="xray-card" id="xray-card" hidden>
+              <div class="xray-header">
+                <h3 class="xray-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" width="16" height="16" aria-hidden="true">
+                    <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"/>
+                    <circle cx="12" cy="12" r="3"/>
+                  </svg>
+                  <span id="xray-title-text">Stealth Unicode X-Ray</span>
+                </h3>
+                <span class="sev-pill sev-critical" id="xray-badge">ARG-001</span>
+              </div>
+              <div class="xray-body" id="xray-body"></div>
+            </div>
+          </div>
+
+          <!-- Right Column: Grade, FinOps Matrix, Coverage, Findings -->
+          <div class="report-stack">
+            <div class="grade-card" aria-live="polite">
+              <div class="grade-badge grade-F" id="grade-badge">
+                <span class="grade-letter" id="grade-letter">F</span>
+                <span class="grade-score" id="grade-score">0/100</span>
+              </div>
+              <div class="grade-meta">
+                <h3 class="grade-status" id="grade-status">Scanning locally...</h3>
+                <div class="severity-counts" id="severity-counts"></div>
+              </div>
+            </div>
+
+            <!-- Multi-Model Token Tax Calculator (Tab 1 & Tab 2) -->
+            <div class="panel" id="finops-panel">
+              <div class="panel-header">
+                <h3 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="1" x2="12" y2="23"/>
+                    <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+                  </svg>
+                  <span>Multi-Model Token Tax Calculator</span>
+                </h3>
+                <span class="sev-pill sev-info" id="finops-token-badge">~0 tokens / turn</span>
+              </div>
+              <div class="finops-body">
+                <div class="finops-controls">
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <label for="slider-team">Team Size</label>
+                      <span class="slider-value" id="slider-team-val">5 devs</span>
+                    </div>
+                    <input class="slider-input" id="slider-team" type="range" min="1" max="50" step="1" value="5" />
+                  </div>
+                  <div class="slider-group">
+                    <div class="slider-label-row">
+                      <label for="slider-turns">Turns / Dev / Day</label>
+                      <span class="slider-value" id="slider-turns-val">60 turns/day</span>
+                    </div>
+                    <input class="slider-input" id="slider-turns" type="range" min="10" max="250" step="10" value="60" />
+                  </div>
+                </div>
+
+                <table class="cost-table" aria-label="Estimated LLM token overhead cost">
+                  <thead>
+                    <tr>
+                      <th>Model (22 workdays/mo)</th>
+                      <th class="num">1k Turns</th>
+                      <th class="num">Cached 1k</th>
+                      <th class="num">Monthly Team</th>
+                    </tr>
+                  </thead>
+                  <tbody id="cost-table-body"></tbody>
+                </table>
+
+                <div id="mcp-servers-wrap" hidden>
+                  <div style="font-size:0.76rem;font-weight:600;color:var(--text-muted);margin-bottom:6px;">Per-Server Estimated Tool Schema Overhead:</div>
+                  <div class="server-chips" id="mcp-server-chips"></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab 3: Critical Secret Protection Matrix -->
+            <div class="panel" id="coverage-panel" hidden>
+              <div class="panel-header">
+                <h3 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                  </svg>
+                  <span>Secret File Protection Matrix</span>
+                </h3>
+                <span class="sev-pill sev-info" id="coverage-summary">0 / 9 protected</span>
+              </div>
+              <div class="coverage-grid" id="coverage-grid"></div>
+            </div>
+
+            <!-- Findings Panel -->
+            <div class="panel">
+              <div class="panel-header">
+                <h3 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    <line x1="12" y1="8" x2="12" y2="12"/>
+                    <line x1="12" y1="16" x2="12.01" y2="16"/>
+                  </svg>
+                  <span>Audit Findings</span>
+                </h3>
+                <span class="sev-pill" id="findings-count">0 findings</span>
+              </div>
+              <div class="findings-list" id="findings-list"></div>
+            </div>
+
+            <!-- Tab 3: Copyable Hardened .cursorignore / .claudeignore Box -->
+            <div class="panel" id="hardened-panel" hidden>
+              <div class="panel-header">
+                <h3 class="panel-title">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 11l3 3L22 4"/>
+                    <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
+                  </svg>
+                  <span>Hardened .cursorignore / .claudeignore Template</span>
+                </h3>
+                <button class="btn btn-sanitize btn-sm" id="btn-copy-hardened" type="button">Copy Hardened Ignore</button>
+              </div>
+              <div class="hardened-output-box">
+                <pre class="hardened-pre" id="hardened-preview"></pre>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contextual High-Conversion Product Bar -->
+    <section class="cta-section" aria-label="Install Webin Studio Guard">
+      <div class="container">
+        <div class="cta-card">
+          <div>
+            <h2 id="cta-title">Automate this in VS Code, Cursor &amp; CI with Webin MCP Guard</h2>
+            <p id="cta-tagline">
+              Continuous inline diagnostics, 1-click ${ENV_VAR} QuickFixes &amp; multi-model FinOps matrix inside VS Code, Cursor, Windsurf &amp; CI.
+            </p>
+            <div class="cta-buttons">
+              <a class="btn btn-primary" id="cta-marketplace" href="https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-mcp-guard" target="_blank" rel="noopener">
+                Install Webin MCP Guard (VS Code)
+              </a>
+              <a class="btn btn-indigo" id="cta-polar" href="https://buy.polar.sh/polar_cl_F4OL9JsOeBCUx5C12rX39E6rtABakB5QuoEPn0oB9b0" target="_blank" rel="noopener">
+                Buy Lifetime Pro ($29 once)
+              </a>
+              <a class="btn btn-secondary" id="cta-secondary" href="./index.html#mcp-guard">
+                Product Details
+              </a>
+            </div>
+          </div>
+
+          <div class="cli-box">
+            <div class="cli-box-top">
+              <span class="mono">Zero-Install CLI / CI Gate</span>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-cli" type="button">Copy Command</button>
+            </div>
+            <pre class="cli-cmd"><code id="cta-cli-cmd">npx github:webinstudio-plugins/webin-mcp-guard</code></pre>
+            <p class="cta-meta-note">14-day zero-card Pro trial included · Lifetime Pro ($29 once, 3 machine activations, Polar.sh MoR) · SARIF 2.1.0 CI export.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0 0 8px;">Mail-Order Registration: <code class="mono">2026-경남김해-1621</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">Legal &amp; Compliance</p>
+          <ul class="footer-links">
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="./support.html">Support &amp; SLA</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">Discovery &amp; Contact</p>
+          <ul class="footer-links">
+            <li><a href="./index.html">Commercial Product Catalog</a></li>
+            <li><a href="./scanner.html">Free Live AI Config Scanner</a></li>
+            <li><a href="./.well-known/x402.json">x402 Manifest JSON</a></li>
+            <li><a href="./.well-known/mcp.json">MCP Manifest JSON</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>100% browser-local execution · Zero telemetry · Zero data resale</span>
+      </div>
+    </div>
+  </footer>
+
+  <div class="toast-banner" id="toast-banner" role="status" aria-live="polite"></div>
+
+  <script type="module" src="./js/scanner-ui.js"></script>
+</body>
+</html>

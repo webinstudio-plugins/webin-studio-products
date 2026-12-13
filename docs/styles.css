@@ -160,6 +160,34 @@ pre,
   border-color: var(--emerald);
 }
 
+.nav-scanner {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 6px 13px;
+  border-radius: 999px;
+  background: var(--emerald-dim);
+  border: 1px solid rgba(34, 197, 139, 0.4);
+  color: #86efac !important;
+  font-size: 0.86rem !important;
+  font-weight: 600 !important;
+}
+
+.nav-scanner:hover,
+.nav-scanner.active {
+  background: rgba(34, 197, 139, 0.22);
+  border-color: var(--emerald);
+  color: #d1fae5 !important;
+}
+
+.nav-scanner-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--emerald);
+  flex-shrink: 0;
+}
+
 /* Hero */
 .hero {
   padding: 64px 0 56px;
