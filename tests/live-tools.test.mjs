@@ -166,10 +166,10 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 });
 
 // =========================================================================
-// 3. v2.8.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
+// 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.8.0 Portal Parity: index.html links both live playgrounds & manifests declare 41 paid routes', () => {
+test('v2.9.0 Portal Parity: index.html links SEC EDGAR flagship, 3 starter bots & manifests declare 46 paid routes', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   assert.ok(indexHtml.includes('href="./arbitrage.html"'), 'index.html must link to arbitrage.html');
   assert.ok(indexHtml.includes('href="./guardrail.html"'), 'index.html must link to guardrail.html');
@@ -177,33 +177,40 @@ test('v2.8.0 Portal Parity: index.html links both live playgrounds & manifests d
   assert.ok(indexHtml.includes('MCPize $0/$9/$29/$79'), 'index.html must highlight MCPize $0/$9/$29/$79');
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must highlight HOL Verified');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must highlight 5 Vertical OpenAPI Specs');
+  assert.ok(indexHtml.includes('sec-edgar-insider-trading-13f-gaap-financials'), 'index.html must highlight Flagship SEC EDGAR RapidAPI #6');
+  assert.ok(indexHtml.includes('sec-13f-insider-tracker'), 'index.html must link starter bot #1');
+  assert.ok(indexHtml.includes('krx-foreign-flow-screener'), 'index.html must link starter bot #2');
+  assert.ok(indexHtml.includes('polymarket-kalshi-orderbook-arb'), 'index.html must link starter bot #3');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
-  assert.equal(x402.version, '2.8.0');
-  assert.equal(x402.resources.length, 41);
+  assert.equal(x402.version, '2.9.0');
+  assert.equal(x402.resources.length, 46);
   const toolNames = new Set(x402.resources.map((r) => r.toolName));
-  assert.ok(toolNames.has('guardrail_batch'), 'x402.json must include v2.8.0 guardrail_batch');
-  assert.ok(toolNames.has('structured_web_extract'), 'x402.json must include v2.8.0 structured_web_extract');
+  assert.ok(toolNames.has('prediction_arb_live'), 'x402.json must include v2.9.0 prediction_arb_live');
+  assert.ok(toolNames.has('kr_investor_flow'), 'x402.json must include v2.9.0 kr_investor_flow');
+  assert.ok(toolNames.has('guardrail_batch'), 'x402.json must include guardrail_batch');
+  assert.ok(toolNames.has('structured_web_extract'), 'x402.json must include structured_web_extract');
   assert.ok(toolNames.has('prediction_market_odds'), 'x402.json must include prediction_market_odds');
   assert.ok(toolNames.has('crypto_funding_pulse'), 'x402.json must include crypto_funding_pulse');
 
   const mcp = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'mcp.json'), 'utf8'));
-  assert.equal(mcp.version, '2.8.0');
+  assert.equal(mcp.version, '2.9.0');
   assert.equal(mcp.tools.length, 19);
 
   const agentCard = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'agent-card.json'), 'utf8'));
   assert.equal(agentCard.protocolVersion, '0.3.0');
-  assert.equal(agentCard.version, '2.8.1');
+  assert.equal(agentCard.version, '2.9.0');
   assert.equal(agentCard.provider.organization, 'Webin Studio');
   assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
-  assert.equal(agentCard.storefronts.rapidapi.length, 5);
+  assert.equal(agentCard.storefronts.rapidapi.length, 6);
   assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
   assert.ok(agentCard.playgrounds.arbitrage.endsWith('/arbitrage.html'));
   assert.ok(agentCard.playgrounds.guardrail.endsWith('/guardrail.html'));
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
-  assert.equal(agentCard.skills.length, 5);
+  assert.equal(agentCard.skills.length, 6);
+  assert.equal(agentCard.starterRepos.length, 3);
 });
 
 test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs anywhere in docs/', () => {

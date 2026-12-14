@@ -360,11 +360,11 @@ test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.8.0 p
     assert.equal(pngBuf.readUInt32BE(20), 630, `${ogImg} height must be 630`);
   }
 
-  // Ensure index.html & well-known manifests reflect v2.8.0 (41 paid APIs, 41 previews, 5 Vertical OpenAPI Specs, 19 MCP tools, HOL Verified)
+  // Ensure index.html & well-known manifests reflect v2.9.0 (46 gateway paid APIs + 6 SEC EDGAR, 5 Vertical OpenAPI Specs, 19 MCP tools, HOL Verified)
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
-  assert.ok(indexHtml.includes('v2.8.0'), 'index.html must reference x402 v2.8.0');
-  assert.ok(indexHtml.includes('41 paid') || indexHtml.includes('41 Paid') || indexHtml.includes('41 APIs'), 'index.html must reference 41 paid routes');
-  assert.ok(indexHtml.includes('41 free') || indexHtml.includes('41 Free') || indexHtml.includes('41 Previews'), 'index.html must reference 41 free previews');
+  assert.ok(indexHtml.includes('v2.9.0'), 'index.html must reference x402 v2.9.0');
+  assert.ok(indexHtml.includes('46 paid') || indexHtml.includes('46 Gateway') || indexHtml.includes('46 APIs'), 'index.html must reference 46 gateway paid routes');
+  assert.ok(indexHtml.includes('46 Free') || indexHtml.includes('46 Previews') || indexHtml.includes('52 free'), 'index.html must reference 46+ free previews');
   assert.ok(indexHtml.includes('19 Grade-A MCP tools') || indexHtml.includes('19 Grade-A MCP Tools') || indexHtml.includes('19 MCP Tools'), 'index.html must reference 19 MCP tools');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must reference 5 Vertical OpenAPI Specs');
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must reference HOL Verified');
@@ -375,6 +375,10 @@ test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.8.0 p
   assert.equal(/\b(?:v2\.2\.0|v2\.3\.0|v2\.4\.0|v2\.5\.0|v2\.6\.0|v2\.6\.1|8 routes|9 tools|10 paid|10 routes|12 MCP tools|29 paid|29 APIs|29 free|39 paid|39 APIs|39 free|17 Grade-A|17 MCP|106\/106)\b/i.test(indexHtml), false, 'index.html must not contain stale v2.2-v2.6 route, tool, or x402scan metrics');
 
   for (const route of [
+    '/v1/sec/insider-trades',
+    '/v1/sec/13f-holdings',
+    '/v1/prediction-arb-live',
+    '/v1/kr/investor-flow',
     '/v1/guardrail-batch',
     '/v1/structured-web-extract',
     '/v1/web-batch-extract',
@@ -401,11 +405,11 @@ test('SEO, OpenGraph (1200x630 PNG), robots.txt, sitemap.xml, JSON-LD & v2.8.0 p
   }
 
   const x402Manifest = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
-  assert.equal(x402Manifest.version, '2.8.0', 'x402.json version must be 2.8.0');
-  assert.equal(x402Manifest.resources.length, 41, 'x402.json must declare 41 paid resources');
+  assert.equal(x402Manifest.version, '2.9.0', 'x402.json version must be 2.9.0');
+  assert.equal(x402Manifest.resources.length, 46, 'x402.json must declare 46 paid resources');
 
   const mcpManifest = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'mcp.json'), 'utf8'));
-  assert.equal(mcpManifest.version, '2.8.0', 'mcp.json version must be 2.8.0');
+  assert.equal(mcpManifest.version, '2.9.0', 'mcp.json version must be 2.9.0');
   assert.equal(mcpManifest.tools.length, 19, 'mcp.json must declare 19 MCP tools');
 });
 

@@ -1,6 +1,6 @@
 {
   "x402Version": 2,
-  "version": "2.8.0",
+  "version": "2.9.0",
   "serviceName": "Webin Studio",
   "provider": "Webin Studio",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/actor3_ai_mcp_intel_256.png",
@@ -11,6 +11,96 @@
   "payTo": "0xbcb931f98f736bda1896644d34be817cdde63887",
   "facilitator": "https://facilitator.payai.network",
   "resources": [
+    {
+      "toolName": "prediction_arb_live",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/prediction-arb-live",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-arb-live",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "prediction-markets",
+        "arbitrage",
+        "polymarket",
+        "kalshi",
+        "orderbook"
+      ],
+      "description": "Zero-query live Polymarket vs Kalshi v2 & Manifold orderbook arbitrage scanner computing real VWAP fill prices for $100/$1,000 clips, Kalshi curved taker fees (0.07 * P * (1 - P)), netExecutableEdgeBps & resolution risk flags."
+    },
+    {
+      "toolName": "kr_stock_quote",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/quote",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/quote",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "market-data",
+        "korea",
+        "krx",
+        "kospi",
+        "equities"
+      ],
+      "description": "Bilingual EN/KO South Korea KRX/KOSPI/KOSDAQ real-time stock quote & USD/KRW normalized valuation (accepts 6-digit ticker, English name like \"Samsung\" / \"SK Hynix\", or Korean name) with numeric marketCapKrw, marketCapUsd, PER/PBR, foreign ownership & analyst target price."
+    },
+    {
+      "toolName": "kr_investor_flow",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/investor-flow",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/investor-flow",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "market-data",
+        "korea",
+        "krx",
+        "investor-flow",
+        "institutional"
+      ],
+      "description": "South Korea KRX daily Foreigner, Institutional & Retail Net Buy/Sell Flow (수급) + foreign ownership ratio, 5D/20D cumulative USD/KRW flow, foreign streak days & accumulation/distribution signal."
+    },
+    {
+      "toolName": "kr_stock_financials",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/financials",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/financials",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "market-data",
+        "korea",
+        "krx",
+        "financials",
+        "fundamentals"
+      ],
+      "description": "Bilingual English-keyed South Korea KRX annual and quarterly GAAP financials (Revenue, Operating Income, Net Income, ROE, Margins, Debt Ratio, EPS, BPS, Consensus Estimates) with live USD/KRW normalization."
+    },
+    {
+      "toolName": "kr_stock_ohlcv",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/ohlcv",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/ohlcv",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "3000",
+      "maxAmountRequired": "3000",
+      "priceUsd": 0.003,
+      "tags": [
+        "market-data",
+        "korea",
+        "krx",
+        "ohlcv",
+        "historical"
+      ],
+      "description": "Multi-day South Korea KRX/KOSPI/KOSDAQ daily OHLCV candlestick history (up to 120 trading days in <200ms) with USD close conversion, period high/low, period return % & average daily volume."
+    },
     {
       "toolName": "guardrail_batch",
       "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/guardrail-batch",
