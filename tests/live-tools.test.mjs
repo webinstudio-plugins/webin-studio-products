@@ -146,6 +146,36 @@ import {
   VENDOR_PRESETS,
 } from '../docs/live/cve-triage-app.js';
 
+import {
+  buildMacroEndpointUrl,
+  COUNTRY_PRESETS,
+  defaultFxSymbolsForBase,
+  FALLBACK_COUNTRY_MACRO,
+  FALLBACK_FED_LIQUIDITY,
+  FALLBACK_FX_RATES,
+  FALLBACK_POLICY_RATES,
+  FALLBACK_TREASURY_DEBT,
+  formatBillions,
+  formatBps,
+  formatFxRate,
+  formatPct as formatMacroPct,
+  formatTrillions,
+  FX_BASE_PRESETS,
+  getMacroCodeSnippets,
+  LIQUIDITY_DAY_PRESETS,
+  liquidityBannerClass,
+  liquidityPillClass,
+  MACRO_API_ORIGIN,
+  MACRO_CTAS,
+  renderCountryMacroRows,
+  renderFxMatrixRows,
+  renderLiquiditySeriesRows,
+  renderPolicyRatesRows,
+  renderTreasuryRatesRows,
+  stressPillClass,
+  unwrapMacroPayload,
+} from '../docs/live/macro-liquidity-app.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -287,8 +317,9 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 7 starter bots, 7/7 Official MCP Registry, 10 RapidAPI, 6 MCPize, 8 playgrounds & 76 paid APIs', () => {
+test('v2.9.0 Portal Parity: index.html links Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 8 starter bots, 8/8 Official MCP Registry, 11 RapidAPI, 7 MCPize, 9 playgrounds & 82 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('href="./macro-liquidity.html"'), 'index.html must link to macro-liquidity.html');
   assert.ok(indexHtml.includes('href="./cve-triage.html"'), 'index.html must link to cve-triage.html');
   assert.ok(indexHtml.includes('href="./govcon-radar.html"'), 'index.html must link to govcon-radar.html');
   assert.ok(indexHtml.includes('href="./kyb-screener.html"'), 'index.html must link to kyb-screener.html');
@@ -298,6 +329,7 @@ test('v2.9.0 Portal Parity: index.html links CVE/KEV/OSV, GovCon Recompete, Glob
   assert.ok(indexHtml.includes('MCPize $0/$9/$29/$79'), 'index.html must highlight MCPize $0/$9/$29/$79');
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must highlight HOL Verified');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must highlight 5 Vertical OpenAPI Specs');
+  assert.ok(indexHtml.includes('us-fed-liquidity-treasury-fx-global-macro-api'), 'index.html must highlight Flagship Fed Liquidity RapidAPI #11');
   assert.ok(indexHtml.includes('cve-cisa-kev-epss-osv-vulnerability-triage-api'), 'index.html must highlight Flagship CVE/KEV RapidAPI #10');
   assert.ok(indexHtml.includes('us-federal-contracts-defense-awards-govcon-api'), 'index.html must highlight Flagship GovCon RapidAPI #9');
   assert.ok(indexHtml.includes('global-corporate-kyb-lei-ofac-sanctions-api'), 'index.html must highlight Flagship Global KYB/OFAC RapidAPI #8');
@@ -308,6 +340,7 @@ test('v2.9.0 Portal Parity: index.html links CVE/KEV/OSV, GovCon Recompete, Glob
   assert.ok(indexHtml.includes('global-kyb-lei-ofac-sanctions-mcp'), 'index.html must link MCPize #4 Global KYB/OFAC');
   assert.ok(indexHtml.includes('us-federal-contracts-govcon-mcp'), 'index.html must link MCPize #5 GovCon');
   assert.ok(indexHtml.includes('cve-cisa-kev-epss-osv-mcp'), 'index.html must link MCPize #6 CVE/KEV');
+  assert.ok(indexHtml.includes('us-fed-liquidity-treasury-macro-mcp'), 'index.html must link MCPize #7 Fed Macro');
   assert.ok(indexHtml.includes('sec-13f-insider-tracker'), 'index.html must link starter bot #1');
   assert.ok(indexHtml.includes('krx-foreign-flow-screener'), 'index.html must link starter bot #2');
   assert.ok(indexHtml.includes('polymarket-kalshi-orderbook-arb'), 'index.html must link starter bot #3');
@@ -315,7 +348,8 @@ test('v2.9.0 Portal Parity: index.html links CVE/KEV/OSV, GovCon Recompete, Glob
   assert.ok(indexHtml.includes('kyb-sanctions-screener'), 'index.html must link starter bot #5');
   assert.ok(indexHtml.includes('govcon-recompete-radar'), 'index.html must link starter bot #6');
   assert.ok(indexHtml.includes('cve-kev-sbom-scanner'), 'index.html must link starter bot #7');
-  assert.ok(indexHtml.includes('76'), 'index.html must reference 76 paid APIs');
+  assert.ok(indexHtml.includes('fed-liquidity-macro-tracker'), 'index.html must link starter bot #8');
+  assert.ok(indexHtml.includes('82'), 'index.html must reference 82 paid APIs');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -337,11 +371,12 @@ test('v2.9.0 Portal Parity: index.html links CVE/KEV/OSV, GovCon Recompete, Glob
   assert.equal(agentCard.version, '2.9.0');
   assert.equal(agentCard.provider.organization, 'Webin Studio');
   assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
-  assert.equal(agentCard.storefronts.rapidapi.length, 10);
+  assert.equal(agentCard.storefronts.rapidapi.length, 11);
   assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
-  assert.equal(agentCard.storefronts.mcpizeServers.length, 6);
+  assert.equal(agentCard.storefronts.mcpizeServers.length, 7);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.macroLiquidity.endsWith('/macro-liquidity.html'));
   assert.ok(agentCard.playgrounds.cveTriage.endsWith('/cve-triage.html'));
   assert.ok(agentCard.playgrounds.govconRadar.endsWith('/govcon-radar.html'));
   assert.ok(agentCard.playgrounds.kybScreener.endsWith('/kyb-screener.html'));
@@ -350,20 +385,22 @@ test('v2.9.0 Portal Parity: index.html links CVE/KEV/OSV, GovCon Recompete, Glob
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
   assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
   assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
-  assert.equal(agentCard.skills.length, 10);
-  assert.equal(agentCard.starterRepos.length, 7);
-  assert.equal(agentCard.mcpRegistryIds.length, 7);
+  assert.equal(agentCard.skills.length, 11);
+  assert.equal(agentCard.starterRepos.length, 8);
+  assert.equal(agentCard.mcpRegistryIds.length, 8);
 
   // All live playgrounds linked across index.html, sitemap.xml, and llms.txt
   assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
   assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
   const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/macro-liquidity.html'), 'sitemap.xml must include macro-liquidity.html');
   assert.ok(sitemapXml.includes('/cve-triage.html'), 'sitemap.xml must include cve-triage.html');
   assert.ok(sitemapXml.includes('/govcon-radar.html'), 'sitemap.xml must include govcon-radar.html');
   assert.ok(sitemapXml.includes('/kyb-screener.html'), 'sitemap.xml must include kyb-screener.html');
   assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
   assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
   const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/macro-liquidity.html'), 'llms.txt must include macro-liquidity.html');
   assert.ok(llmsTxt.includes('/cve-triage.html'), 'llms.txt must include cve-triage.html');
   assert.ok(llmsTxt.includes('/govcon-radar.html'), 'llms.txt must include govcon-radar.html');
   assert.ok(llmsTxt.includes('/kyb-screener.html'), 'llms.txt must include kyb-screener.html');
@@ -372,6 +409,7 @@ test('v2.9.0 Portal Parity: index.html links CVE/KEV/OSV, GovCon Recompete, Glob
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/kyb-sanctions-mcp@1.0.0'), 'llms.txt must list KYB Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0'), 'llms.txt must list GovCon Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/cve-kev-intel-mcp@1.0.0'), 'llms.txt must list CVE/KEV Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0'), 'llms.txt must list Macro Liquidity Official MCP Registry ID');
 });
 
 // =========================================================================
@@ -886,7 +924,134 @@ test('DOM Integrity (cve-triage.html): every element ID referenced by cve-triage
 });
 
 // =========================================================================
-// 9. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
+// 9. US FED LIQUIDITY, TREASURY DEBT, ECB FX & GLOBAL MACRO (macro-liquidity.html)
+// =========================================================================
+
+test('macro-liquidity.html: live endpoints, CTAs, presets, URL builder, 5 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
+  assert.equal(MACRO_API_ORIGIN, 'https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev');
+  assert.deepEqual(FX_BASE_PRESETS, ['USD', 'EUR', 'KRW', 'JPY', 'GBP']);
+  assert.deepEqual(
+    COUNTRY_PRESETS.map((c) => c.countries),
+    ['USA,KOR,JPN,DEU', 'USA,CHN,IND,GBR', 'FRA,ITA,ESP,CAN']
+  );
+  assert.deepEqual(LIQUIDITY_DAY_PRESETS, ['10', '30', '90', '180']);
+  assert.equal(defaultFxSymbolsForBase('USD'), 'EUR,KRW,JPY,GBP,CNY');
+  assert.equal(defaultFxSymbolsForBase('EUR'), 'USD,KRW,JPY,GBP,CNY');
+
+  // Preview vs uncapped paid URL builder
+  assert.equal(
+    buildMacroEndpointUrl('fed-liquidity', { days: '30' }, ''),
+    'https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/fed-liquidity?days=30'
+  );
+  assert.equal(
+    buildMacroEndpointUrl('fx-rates', { base: 'EUR', symbols: 'USD,KRW,JPY' }, 'WEBIN_API_DEMO'),
+    'https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/macro/fx-rates?base=EUR&symbols=USD%2CKRW%2CJPY'
+  );
+
+  // Unwrap, formatting & badge helpers
+  const unwrappedLiq = unwrapMacroPayload(FALLBACK_FED_LIQUIDITY);
+  assert.equal(unwrappedLiq.isTruncated, true);
+  assert.equal(unwrappedLiq.data.liquidityRegime, 'EXPANSIONARY');
+  assert.equal(unwrappedLiq.data.latest.netLiquidityBillions, 5559.12);
+  assert.equal(formatBillions(5559.12), '$5,559.12B');
+  assert.equal(formatBillions(234.867, 2, true), '+$234.87B');
+  assert.equal(formatBillions(-16.11, 2, true), '-$16.11B');
+  assert.equal(formatBillions(null), '—');
+  assert.equal(formatTrillions(40.8068, 3), '$40.807T');
+  assert.equal(formatMacroPct(4.15, 2), '4.15%');
+  assert.equal(formatBps(1), '+1 bps');
+  assert.equal(formatBps(-10), '-10 bps');
+  assert.equal(formatFxRate(1325.5), '1,325.50');
+  assert.equal(formatFxRate(0.924214), '0.9242');
+  assert.equal(liquidityBannerClass('EXPANSIONARY'), 'verdict-CLEAR');
+  assert.equal(liquidityBannerClass('DRAINING'), 'verdict-BLOCK');
+  assert.equal(liquidityPillClass('DRAINING'), 'signal-sell');
+  assert.equal(stressPillClass('STRESSED'), 'signal-sell');
+  assert.equal(stressPillClass('ELEVATED'), 'signal-warn');
+  assert.equal(stressPillClass('NORMAL'), 'signal-buy');
+
+  // All 5 HTML table renderers (including null World Bank indicator): ZERO undefined or NaN!
+  const liqHtml = renderLiquiditySeriesRows(FALLBACK_FED_LIQUIDITY.data.series);
+  const ratesHtml = renderPolicyRatesRows(FALLBACK_POLICY_RATES.data);
+  const debtHtml = renderTreasuryRatesRows(FALLBACK_TREASURY_DEBT.data.averageInterestRates.bySecurity);
+  const fxHtml = renderFxMatrixRows(FALLBACK_FX_RATES.data.summaryTable);
+  const countryHtml = renderCountryMacroRows([
+    ...FALLBACK_COUNTRY_MACRO.data.profiles,
+    {
+      iso3: 'FRA',
+      countryName: 'France',
+      gdpBillionsUsd: { value: 3366.32, year: 2025 },
+      gdpGrowthPct: { value: 0.84, year: 2025 },
+      cpiInflationPct: { value: 0.94, year: 2025 },
+      unemploymentPct: { value: 7.54, year: 2025 },
+      centralGovDebtPctGdp: { value: null, year: null },
+      currentAccountPctGdp: { value: -0.33, year: 2025 },
+    },
+  ]);
+  for (const [label, rendered] of [
+    ['fedLiquidity', liqHtml],
+    ['policyRates', ratesHtml],
+    ['treasuryRates', debtHtml],
+    ['fxMatrix', fxHtml],
+    ['countryMacro', countryHtml],
+  ]) {
+    assert.ok(rendered.length > 60, `${label} rendered output must be non-empty`);
+    assert.equal(/\bundefined\b/i.test(rendered), false, `${label} rendered HTML must contain ZERO "undefined"`);
+    assert.equal(/\bNaN\b/.test(rendered), false, `${label} rendered HTML must contain ZERO "NaN"`);
+  }
+  assert.ok(liqHtml.includes('$5,559.12B') && liqHtml.includes('$805.54B'));
+  assert.ok(ratesHtml.includes('SOFR') && ratesHtml.includes('4.15%') && ratesHtml.includes('$3,303B'));
+  assert.ok(debtHtml.includes('Treasury Bills') && debtHtml.includes('4.101%'));
+  assert.ok(fxHtml.includes('USD/KRW') && fxHtml.includes('1,325.50'));
+  assert.ok(countryHtml.includes('United States') && countryHtml.includes('Korea, Rep.') && countryHtml.includes('France'));
+
+  // Synced copy-paste snippets
+  const snippets = getMacroCodeSnippets({
+    liquidityDays: '90',
+    fxBase: 'EUR',
+    fxSymbols: 'USD,KRW,JPY',
+    countries: 'USA,CHN,IND,GBR',
+  });
+  assert.ok(snippets.curl.includes('days=90') && snippets.curl.includes('base=EUR') && snippets.curl.includes('USA%2CCHN%2CIND%2CGBR'));
+  assert.ok(snippets.python.includes('"base": "EUR"') && snippets.python.includes('USA,CHN,IND,GBR'));
+  assert.ok(snippets.mcp.includes('us-fed-liquidity-treasury-macro-mcp.mcpize.run/mcp') && snippets.mcp.includes('macro-liquidity-mcp@1.0.0'));
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'macro-liquidity.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/macro-liquidity.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(MACRO_CTAS.rapidApiUrl), 'macro-liquidity.html missing RapidAPI #11 CTA');
+  assert.ok(html.includes(MACRO_CTAS.polarProApiUrl), 'macro-liquidity.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(MACRO_CTAS.mcpizeUrl), 'macro-liquidity.html missing MCPize #7 CTA');
+  assert.ok(html.includes(MACRO_CTAS.starterBotUrl), 'macro-liquidity.html missing Python Starter Bot #8 CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'macro-liquidity.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'macro-liquidity.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'macro-liquidity.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'macro-liquidity.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'macro-liquidity.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (macro-liquidity.html): every element ID referenced by macro-liquidity-app.js exists in macro-liquidity.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'macro-liquidity.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'macro-liquidity-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 60, `Expected >= 60 DOM IDs in macro-liquidity-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by macro-liquidity-app.js is missing from macro-liquidity.html`);
+  }
+});
+
+// =========================================================================
+// 10. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
 // =========================================================================
 
 test('JS Syntax Check: node --check passes on all live modules and extracted inline <script> blocks', () => {
@@ -898,6 +1063,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'kyb-screener-app.js'),
     path.join(DOCS_DIR, 'live', 'govcon-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'cve-triage-app.js'),
+    path.join(DOCS_DIR, 'live', 'macro-liquidity-app.js'),
   ];
   for (const modPath of liveModules) {
     assert.ok(fs.existsSync(modPath), `Expected live module ${modPath}`);
@@ -907,7 +1073,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');

@@ -1,7 +1,7 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Webin Studio — 76 Edge APIs: Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
-  "description": "76 production APIs across six live Cloudflare Workers gateways operated by Webin Studio: (1) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (2) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register Intelligence API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (3) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (4) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (5) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (6) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Pay via Base Mainnet USDC (x402 v2) or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 6 gateways, 10 RapidAPI Hub storefronts, 6 MCPize servers, 15 Zyla API Hub listings, API.market).",
+  "name": "Webin Studio — 82 Edge APIs: US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
+  "description": "82 production APIs across seven live Cloudflare Workers gateways operated by Webin Studio: (1) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (2) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (3) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register Intelligence API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (4) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (5) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (6) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (7) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Pay via Base Mainnet USDC (x402 v2) or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 7 gateways, 11 RapidAPI Hub storefronts, 7 MCPize servers, 15 Zyla API Hub listings, API.market).",
   "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev",
   "preferredTransport": "HTTP+JSON",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/app_icon_1200x1200.png",
@@ -17,6 +17,7 @@
     "pushNotifications": false,
     "stateTransitionHistory": false,
     "mcp": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+    "macroLiquidityMcp": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/mcp",
     "cveKevIntelMcp": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/mcp",
     "govconIntelMcp": "https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/mcp",
     "kybSanctionsMcp": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/mcp",
@@ -54,12 +55,12 @@
     },
     "polarProApiKey": {
       "header": "X-Webin-Api-Key",
-      "price": "$19/mo unlimited All-Access across ALL 6 gateways (6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 76 paid APIs)",
+      "price": "$19/mo unlimited All-Access across ALL 7 gateways (6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 82 paid APIs)",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
     },
     "rapidapi": {
       "header": "X-RapidAPI-Key",
-      "storefrontCount": 10
+      "storefrontCount": 11
     }
   },
   "securitySchemes": {
@@ -73,16 +74,24 @@
       "type": "apiKey",
       "in": "header",
       "name": "X-Webin-Api-Key",
-      "description": "Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 6 gateways (CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 76 paid APIs)."
+      "description": "Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 7 gateways (US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 82 paid APIs)."
     },
     "rapidApiKey": {
       "type": "apiKey",
       "in": "header",
       "name": "X-RapidAPI-Key",
-      "description": "RapidAPI Hub subscription key for any of Webin Studio's 10 live vertical storefronts."
+      "description": "RapidAPI Hub subscription key for any of Webin Studio's 11 live vertical storefronts."
     }
   },
   "additionalInterfaces": [
+    {
+      "transport": "MCP-Streamable-HTTP-MACRO-LIQUIDITY",
+      "url": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/mcp"
+    },
+    {
+      "transport": "REST-OpenAPI-3.1-MACRO-LIQUIDITY",
+      "url": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/openapi.json"
+    },
     {
       "transport": "MCP-Streamable-HTTP-CVE-KEV-INTEL",
       "url": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/mcp"
@@ -138,6 +147,12 @@
   ],
   "storefronts": {
     "rapidapi": [
+      {
+        "slug": "us-fed-liquidity-treasury-fx-global-macro-api",
+        "name": "US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro API (Flagship #11)",
+        "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api",
+        "pricing": "$0 · $29/mo · $79/mo · $199/mo"
+      },
       {
         "slug": "cve-cisa-kev-epss-osv-vulnerability-triage-api",
         "name": "CVE, CISA KEV, EPSS & OSV Vulnerability Triage API (Flagship #10)",
@@ -200,7 +215,7 @@
       }
     ],
     "zylaPublicListings": 15,
-    "zeroXyzEndpoints": 76,
+    "zeroXyzEndpoints": 82,
     "apimarket": "https://api.market/store/webinstudio",
     "mcpize": {
       "url": "https://mcpize.com/mcp/webin-intelligence-security-suite",
@@ -244,6 +259,12 @@
         "url": "https://mcpize.com/mcp/cve-cisa-kev-epss-osv-mcp",
         "tools": 6,
         "plans": "$0 · Paid Tiers"
+      },
+      {
+        "name": "US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro MCP (#7)",
+        "url": "https://mcpize.com/mcp/us-fed-liquidity-treasury-macro-mcp",
+        "tools": 6,
+        "plans": "$0 · Paid Tiers"
       }
     ],
     "mcpMarketplaceApproved": [
@@ -253,6 +274,11 @@
     "polarProCheckout": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
   },
   "starterRepos": [
+    {
+      "name": "fed-liquidity-macro-tracker",
+      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker",
+      "description": "Zero-dependency Python CLI for US Fed Net Liquidity (SOMA - TGA - ON RRP), NY Fed SOFR/EFFR policy rates & funding stress, US Sovereign Debt ($40.8T), official ECB FX cross-rates, World Bank sovereign macro comparator & Slack/Discord DRAINING/ELEVATED/STRESSED webhooks"
+    },
     {
       "name": "cve-kev-sbom-scanner",
       "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cve-kev-sbom-scanner",
@@ -290,6 +316,7 @@
     }
   ],
   "playgrounds": {
+    "macroLiquidity": "https://webinstudio-plugins.github.io/webin-studio-products/macro-liquidity.html",
     "cveTriage": "https://webinstudio-plugins.github.io/webin-studio-products/cve-triage.html",
     "govconRadar": "https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html",
     "kybScreener": "https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html",
@@ -299,6 +326,7 @@
     "guardrail": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
     "scanner": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
     "gateway": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
+    "macroLiquidityApi": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/",
     "cveKevIntelApi": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/",
     "govconIntelApi": "https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/",
     "kybSanctionsApi": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/",
@@ -308,6 +336,8 @@
   "links": {
     "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
     "llmsTxt": "https://webinstudio-plugins.github.io/webin-studio-products/llms.txt",
+    "macroLiquidityOrigin": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/",
+    "macroLiquidityX402": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/.well-known/x402",
     "cveKevIntelOrigin": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/",
     "cveKevIntelX402": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/.well-known/x402",
     "govconIntelOrigin": "https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/",
@@ -331,9 +361,35 @@
     "io.github.webinstudio-plugins/fda-clinical-mcp@1.0.0",
     "io.github.webinstudio-plugins/kyb-sanctions-mcp@1.0.0",
     "io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0",
-    "io.github.webinstudio-plugins/cve-kev-intel-mcp@1.0.0"
+    "io.github.webinstudio-plugins/cve-kev-intel-mcp@1.0.0",
+    "io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0"
   ],
   "skills": [
+    {
+      "id": "us-fed-liquidity-treasury-ecb-fx-global-macro",
+      "name": "Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro",
+      "description": "Official central-bank & sovereign macro intelligence joining NY Fed SOMA/ON RRP/SOFR/EFFR/OBFR, US Treasury Fiscal Data TGA & Debt to the Penny ($40.8T) + average Treasury rates, European Central Bank SDMX cross-currency FX & volatility, World Bank v2 sovereign fundamentals & single-call Macro Regime Dashboard.",
+      "tags": [
+        "fed-liquidity",
+        "tga",
+        "on-rrp",
+        "sofr",
+        "treasury-debt",
+        "ecb-fx",
+        "world-bank",
+        "macro"
+      ],
+      "endpoint": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/macro/macro-dashboard",
+      "freePreview": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/macro-dashboard?base=USD&country=USA",
+      "playground": "https://webinstudio-plugins.github.io/webin-studio-products/macro-liquidity.html",
+      "starterRepo": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker",
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
     {
       "id": "cve-triage-cisa-kev-epss-osv-sbom",
       "name": "Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM",
