@@ -1,7 +1,7 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Webin Studio — Flagship SEC EDGAR Form 4/13F/GAAP, KRX Foreign Flow, Prediction Orderbook Arb & AI Security APIs",
-  "description": "52 production APIs across two live Cloudflare Workers gateways operated by Webin Studio: (1) Flagship Standalone SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + Zero.xyz + MCP) and (2) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Pay via Base Mainnet USDC (x402 v2) or credit card (Polar $19/mo All-Access Pro Key unlocking BOTH gateways, 6 RapidAPI Hub storefronts, 15 Zyla API Hub listings, API.market, MCPize Stripe).",
+  "name": "Webin Studio — 58 Edge APIs: SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
+  "description": "58 production APIs across three live Cloudflare Workers gateways operated by Webin Studio: (1) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry), (2) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry), and (3) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Pay via Base Mainnet USDC (x402 v2, 62 Zero.xyz endpoints) or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 3 gateways, 7 RapidAPI Hub storefronts, 3 MCPize servers, 15 Zyla API Hub listings, API.market).",
   "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev",
   "preferredTransport": "HTTP+JSON",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/app_icon_1200x1200.png",
@@ -18,6 +18,7 @@
     "stateTransitionHistory": false,
     "mcp": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
     "secEdgarMcp": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/mcp",
+    "fdaClinicalMcp": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/mcp",
     "x402": true
   },
   "defaultInputModes": [
@@ -50,12 +51,12 @@
     },
     "polarProApiKey": {
       "header": "X-Webin-Api-Key",
-      "price": "$19/mo unlimited All-Access across BOTH gateways (6 SEC EDGAR + 46 x402 Gateway = 52 paid APIs)",
+      "price": "$19/mo unlimited All-Access across ALL 3 gateways (6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 58 paid APIs)",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
     },
     "rapidapi": {
       "header": "X-RapidAPI-Key",
-      "storefrontCount": 6
+      "storefrontCount": 7
     }
   },
   "securitySchemes": {
@@ -69,13 +70,13 @@
       "type": "apiKey",
       "in": "header",
       "name": "X-Webin-Api-Key",
-      "description": "Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking BOTH SEC EDGAR API and x402 Gateway v2.9.0."
+      "description": "Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 3 gateways (SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 58 paid APIs)."
     },
     "rapidApiKey": {
       "type": "apiKey",
       "in": "header",
       "name": "X-RapidAPI-Key",
-      "description": "RapidAPI Hub subscription key for any of Webin Studio's 6 live vertical storefronts."
+      "description": "RapidAPI Hub subscription key for any of Webin Studio's 7 live vertical storefronts."
     }
   },
   "additionalInterfaces": [
@@ -86,6 +87,14 @@
     {
       "transport": "REST-OpenAPI-3.1-SEC-EDGAR",
       "url": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/openapi.json"
+    },
+    {
+      "transport": "MCP-Streamable-HTTP-FDA-CLINICAL",
+      "url": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/mcp"
+    },
+    {
+      "transport": "REST-OpenAPI-3.1-FDA-CLINICAL",
+      "url": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/openapi.json"
     },
     {
       "transport": "MCP-Streamable-HTTP",
@@ -107,6 +116,12 @@
         "name": "SEC EDGAR Insider Trading, 13F & GAAP Financials (Flagship #6)",
         "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials",
         "pricing": "$0 · $29/mo · $79/mo · $199/mo"
+      },
+      {
+        "slug": "us-fda-drug-approvals-safety-clinicaltrials-api",
+        "name": "US FDA Drug Approvals, Safety & ClinicalTrials API (Flagship #7)",
+        "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api",
+        "pricing": "$0 · Paid Tiers"
       },
       {
         "slug": "prediction-market-arbitrage-perp-funding",
@@ -140,7 +155,7 @@
       }
     ],
     "zylaPublicListings": 15,
-    "zeroXyzEndpoints": 54,
+    "zeroXyzEndpoints": 62,
     "apimarket": "https://api.market/store/webinstudio",
     "mcpize": {
       "url": "https://mcpize.com/mcp/webin-intelligence-security-suite",
@@ -148,6 +163,30 @@
       "tools": 21,
       "plans": "$0/$9/$29/$79"
     },
+    "mcpizeServers": [
+      {
+        "name": "Webin Intelligence & Security MCP Suite (#1)",
+        "url": "https://mcpize.com/mcp/webin-intelligence-security-suite",
+        "tools": 21,
+        "plans": "$0/$9/$29/$79"
+      },
+      {
+        "name": "SEC EDGAR Insider Trading, 13F & GAAP MCP (#2)",
+        "url": "https://mcpize.com/mcp/sec-edgar-insider-13f-gaap",
+        "tools": 6,
+        "plans": "$0/$19/$49/$149"
+      },
+      {
+        "name": "US FDA Drug Approvals & ClinicalTrials MCP (#3)",
+        "url": "https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp",
+        "tools": 6,
+        "plans": "$0 · Paid Tiers"
+      }
+    ],
+    "mcpMarketplaceApproved": [
+      "https://mcp-marketplace.io/server/webin-sec-edgar-form-4-insider-trading-13f-gaap-mcp",
+      "https://mcp-marketplace.io/server/webin-us-fda-drug-approvals-safety-clinicaltrials-mcp"
+    ],
     "polarProCheckout": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
   },
   "starterRepos": [
@@ -165,6 +204,11 @@
       "name": "polymarket-kalshi-orderbook-arb",
       "url": "https://github.com/webinstudio-plugins/polymarket-kalshi-orderbook-arb",
       "description": "Zero-dependency Python CLI for live Polymarket x Kalshi orderbook VWAP net-edge bps & 4-venue perp funding carry"
+    },
+    {
+      "name": "fda-biotech-catalyst-tracker",
+      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker",
+      "description": "Zero-dependency Python CLI for ClinicalTrials.gov v2 Phase 2/3 biotech catalysts, Drugs@FDA approvals, FAERS serious ratios, Class I recalls & SPL boxed warnings"
     }
   ],
   "playgrounds": {
@@ -172,13 +216,16 @@
     "guardrail": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
     "scanner": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
     "gateway": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
-    "secEdgarApi": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/"
+    "secEdgarApi": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/",
+    "fdaClinicalApi": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/"
   },
   "links": {
     "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
     "llmsTxt": "https://webinstudio-plugins.github.io/webin-studio-products/llms.txt",
     "secEdgarOrigin": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/",
     "secEdgarX402": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/.well-known/x402.json",
+    "fdaClinicalOrigin": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/",
+    "fdaClinicalX402": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/.well-known/x402.json",
     "gatewayLlmsTxt": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/llms.txt",
     "gatewayAgentCard": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/.well-known/agent-card.json",
     "mcpManifest": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/.well-known/mcp.json",
@@ -186,8 +233,10 @@
     "openApiSpec": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/openapi.json"
   },
   "mcpRegistryIds": [
-    "io.github.webinstudio-plugins/x402-intelligence-gateway@2.8.0",
-    "io.github.webinstudio-plugins/webin-mcpize-intel-server@2.8.0"
+    "io.github.webinstudio-plugins/x402-intelligence-gateway@2.9.0",
+    "io.github.webinstudio-plugins/webin-mcpize-intel-server@2.8.0",
+    "io.github.webinstudio-plugins/sec-edgar-mcp@1.0.0",
+    "io.github.webinstudio-plugins/fda-clinical-mcp@1.0.0"
   ],
   "skills": [
     {
@@ -204,6 +253,28 @@
       "endpoint": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades",
       "freePreview": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/insider-trades?ticker=TSLA",
       "starterRepo": "https://github.com/webinstudio-plugins/sec-13f-insider-tracker",
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
+    {
+      "id": "us-fda-drug-approvals-clinicaltrials-biotech",
+      "name": "US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalysts",
+      "description": "Upcoming ClinicalTrials.gov v2 Phase 2/3 industry readout catalyst calendar, trial search, openFDA Drugs@FDA NDA/BLA approvals, FAERS pharmacovigilance serious ratios, Class I/II/III recalls & SPL black-box warning checks.",
+      "tags": [
+        "fda",
+        "clinical-trials",
+        "biotech-catalysts",
+        "faers",
+        "drug-approvals",
+        "boxed-warning"
+      ],
+      "endpoint": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/fda/catalyst-calendar",
+      "freePreview": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/catalyst-calendar?monthsAhead=6&phase=PHASE3",
+      "starterRepo": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker",
       "inputModes": [
         "application/json"
       ],

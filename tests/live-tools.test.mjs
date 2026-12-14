@@ -169,7 +169,7 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links SEC EDGAR flagship, 3 starter bots & manifests declare 46 paid routes', () => {
+test('v2.9.0 Portal Parity: index.html links SEC EDGAR & US FDA flagships, 4 starter bots, 4/4 Official MCP Registry & 58 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   assert.ok(indexHtml.includes('href="./arbitrage.html"'), 'index.html must link to arbitrage.html');
   assert.ok(indexHtml.includes('href="./guardrail.html"'), 'index.html must link to guardrail.html');
@@ -178,9 +178,13 @@ test('v2.9.0 Portal Parity: index.html links SEC EDGAR flagship, 3 starter bots 
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must highlight HOL Verified');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must highlight 5 Vertical OpenAPI Specs');
   assert.ok(indexHtml.includes('sec-edgar-insider-trading-13f-gaap-financials'), 'index.html must highlight Flagship SEC EDGAR RapidAPI #6');
+  assert.ok(indexHtml.includes('us-fda-drug-approvals-safety-clinicaltrials-api'), 'index.html must highlight Flagship US FDA RapidAPI #7');
+  assert.ok(indexHtml.includes('sec-edgar-insider-13f-gaap'), 'index.html must link MCPize #2 SEC EDGAR');
+  assert.ok(indexHtml.includes('us-fda-clinical-trials-biotech-mcp'), 'index.html must link MCPize #3 US FDA');
   assert.ok(indexHtml.includes('sec-13f-insider-tracker'), 'index.html must link starter bot #1');
   assert.ok(indexHtml.includes('krx-foreign-flow-screener'), 'index.html must link starter bot #2');
   assert.ok(indexHtml.includes('polymarket-kalshi-orderbook-arb'), 'index.html must link starter bot #3');
+  assert.ok(indexHtml.includes('fda-biotech-catalyst-tracker'), 'index.html must link starter bot #4');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -202,15 +206,17 @@ test('v2.9.0 Portal Parity: index.html links SEC EDGAR flagship, 3 starter bots 
   assert.equal(agentCard.version, '2.9.0');
   assert.equal(agentCard.provider.organization, 'Webin Studio');
   assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
-  assert.equal(agentCard.storefronts.rapidapi.length, 6);
+  assert.equal(agentCard.storefronts.rapidapi.length, 7);
   assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
+  assert.equal(agentCard.storefronts.mcpizeServers.length, 3);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
   assert.ok(agentCard.playgrounds.arbitrage.endsWith('/arbitrage.html'));
   assert.ok(agentCard.playgrounds.guardrail.endsWith('/guardrail.html'));
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
-  assert.equal(agentCard.skills.length, 6);
-  assert.equal(agentCard.starterRepos.length, 3);
+  assert.equal(agentCard.skills.length, 7);
+  assert.equal(agentCard.starterRepos.length, 4);
+  assert.equal(agentCard.mcpRegistryIds.length, 4);
 });
 
 test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs anywhere in docs/', () => {
