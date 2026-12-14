@@ -1,6 +1,20 @@
-# Webin Studio — 82 Edge APIs Across 7 Gateways: US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR Form 4/13F/GAAP, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security + 8/8 Official MCP Registry
+# Webin Studio — 88 Edge APIs Across 8 Gateways: Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR Form 4/13F/GAAP, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security + 9/9 Official MCP Registry
 
-> Official catalog of production APIs, Model Context Protocol (MCP) servers, 8 zero-dependency open-source Python starter bots, 9 interactive browser playgrounds, and IDE security extensions built and operated by Webin Studio (`support@webinstudio.co.kr`). All **82 paid edge APIs** across our **7 live Cloudflare Workers gateways** support instant credit-card subscriptions (**RapidAPI Hub 11 storefronts**, **Polar.sh `$19/mo` All-Access Pro Key unlocking ALL 7 gateways**, **MCPize 7 storefronts**, **Zyla API Hub 15 listings**, **API.market**, **MCP Marketplace Approved 8.0**) AND autonomous pay-per-call **Base Mainnet USDC (`x402 v2`, Zero.xyz & x402scan)**.
+> Official catalog of production APIs, Model Context Protocol (MCP) servers, 9 zero-dependency open-source Python starter bots, 10 interactive browser playgrounds, 1-Click 25-Call Instant Free Trial Key (`POST /v1/trial-key`), and IDE security extensions built and operated by Webin Studio (`support@webinstudio.co.kr`). All **88 paid edge APIs** across our **8 live Cloudflare Workers gateways** support instant zero-card free trial keys (**25 calls / 24h across all 8 gateways**), credit-card subscriptions (**RapidAPI Hub 12 storefronts**, **Polar.sh `$19/mo` All-Access Pro Key unlocking ALL 8 gateways**, **MCPize 8 storefronts**, **Zyla API Hub 15 listings**, **API.market**, **MCP Marketplace Approved 8.0**) AND autonomous pay-per-call **Base Mainnet USDC (`x402 v2`, Zero.xyz & x402scan)**.
+
+## #0 Flagship Standalone API: Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN (`v1.0.0`)
+- **Live Edge Origin:** `https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/net/*` routes + `POST /v1/trial-key` + `POST /mcp`)
+- **Live Zero-Signup Playground #10:** [Domain Security, Email Auth (SPF/DMARC/BIMI), RDAP WHOIS & BGP/RPKI Workbench](https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html)
+- **Subscribe via RapidAPI Hub (#12):** [Domain Security, Email Auth, RDAP & BGP/RPKI API](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api) (`$0` Basic · `$29/mo` Pro · `$79/mo` Ultra · `$199/mo` Mega)
+- **Subscribe via MCPize (#8):** [Domain Email Auth, RDAP & BGP/RPKI MCP](https://mcpize.com/mcp/domain-email-auth-rdap-bgp-mcp) (`6` live MCP tools)
+- **Official MCP Registry (#9):** `io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0`
+- **Endpoints:**
+  - `GET /v1/net/email-deliverability` (`/v1/preview/net/email-deliverability?domain=stripe.com`) — Live Cloudflare DoH email deliverability grader auditing MX, SPF (RFC 7208 10-lookup check), DMARC (`p/sp/pct/rua`), MTA-STS, BIMI/VMC & DKIM selectors (`stripe.com 92/A`, `cloudflare.com 100/A+`)
+  - `GET /v1/net/domain-whois` (`/v1/preview/net/domain-whois?domain=stripe.com`) — Official ICANN RDAP domain WHOIS registration age (`11,416d`), expiry countdown, registrar IANA ID, EPP transfer/delete locks, DNSSEC DS & CAA issuers
+  - `GET /v1/net/ip-bgp-intel` (`/v1/preview/net/ip-bgp-intel?ip=1.1.1.1`) — Live RIPE Stat BGP origin ASN (`AS13335`), announced prefix (`1.1.1.0/24`), RPKI ROA validation (`valid`/`invalid`/`unknown`), RIR RDAP allocation, abuse contacts & hosting classification
+  - `GET /v1/net/asn-profile` (`/v1/preview/net/asn-profile?asn=AS13335`) — Autonomous System routing profile returning IPv4/IPv6 announced prefix counts (`5,931`), sample prefixes, RIR, IANA block, scale tier & abuse contacts
+  - `GET /v1/net/dns-security-audit` (`/v1/preview/net/dns-security-audit?domain=stripe.com`) — Parallel DNSSEC, CAA, IPv6 readiness, NS redundancy & CDN/WAF posture audit with `0-100` score
+  - `GET /v1/net/domain-risk-triage` (`/v1/preview/net/domain-risk-triage?domain=stripe.com`) — Unified SOC / anti-phishing / KYB risk verdict (`ESTABLISHED_TRUSTED` .. `HIGH_RISK_PHISHING`) fusing RDAP age + email auth + DNS security + resolved IP BGP/RPKI
 
 ## #1 Flagship Standalone API: US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro (`v1.0.0`)
 - **Live Edge Origin:** `https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/macro/*` routes + `POST /mcp`)
@@ -86,7 +100,8 @@
   - `GET /v1/fda/drug-recalls` (`/v1/preview/fda/drug-recalls?classification=Class+I&status=Ongoing`) — Newest-first FDA Class I/II/III enforcement recalls
   - `GET /v1/fda/drug-label` (`/v1/preview/fda/drug-label?drug=Ozempic`) — Structured FDA SPL prescribing labels, indications, contraindications & `hasBoxedWarning` black-box check
 
-## 8 Open-Source Zero-Dependency Python Starter Bots (Python 3.9+ stdlib-only · Zero Signup Preview Mode)
+## 9 Open-Source Zero-Dependency Python Starter Bots (Python 3.9+ stdlib-only · Zero Signup Preview Mode + `--trial-key`)
+- [domain-email-bgp-auditor](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/domain-email-bgp-auditor): Runnable CLI (`domain_auditor.py`) for SPF/DMARC/DKIM/BIMI email deliverability grading, ICANN RDAP WHOIS age & transfer locks, RIPE Stat IP BGP & RPKI ROA validation, ASN profiles, DNS security posture, unified SOC phishing risk triage, `--trial-key` 25-call cross-gateway minting & Slack/Discord `HIGH_RISK_PHISHING`/`ELEVATED_RISK`/`RPKI invalid`/email grade `D`/`F` webhooks.
 - [fed-liquidity-macro-tracker](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker): Runnable CLI (`macro_tracker.py`) for US Fed Net Liquidity (`SOMA - TGA - ON RRP`, `$5,559B`), NY Fed SOFR/EFFR funding stress, US `$40.8T` Treasury Debt, ECB FX cross-rates (`USD/KRW 1,325.50`), World Bank sovereign macro comparator & Slack/Discord `DRAINING`/`ELEVATED`/`STRESSED` webhooks.
 - [cve-kev-sbom-scanner](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cve-kev-sbom-scanner): Runnable CLI (`cve_scanner.py`) for real-time CVE triage (`CVE-2021-44228 P0_ACTIVE_KEV`), CISA KEV ransomware feeds, FIRST EPSS top CVEs, Google OSV package audits, local `requirements.txt` & `package.json` SBOM scanning, vendor risk profiles & Slack/Discord `P0_ACTIVE_KEV` / `UPGRADE_IMMEDIATELY` alerts.
 - [govcon-recompete-radar](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/govcon-recompete-radar): Runnable CLI (`govcon_radar.py`) for USASpending.gov v2 defense awards, GovCon expiring contract recompete radar, Palantir/SpaceX/Lockheed Martin contractor profiles, agency budgets, Federal Register AI rules & Slack/Discord `IMMINENT_30D`/`MEGA_100M` webhooks.
@@ -96,7 +111,8 @@
 - [krx-foreign-flow-screener](https://github.com/webinstudio-plugins/krx-foreign-flow-screener): Bilingual EN/KO CLI (`krx_screener.py`) for South Korea KRX/KOSPI/KOSDAQ daily foreign/institutional/retail net flow (`수급`), quotes, GAAP financials & OHLCV.
 - [polymarket-kalshi-orderbook-arb](https://github.com/webinstudio-plugins/polymarket-kalshi-orderbook-arb): Runnable CLI (`arb_scanner.py`) for live Polymarket × Kalshi orderbook VWAP net-edge bps after Kalshi curved taker fees (`$100`/`$1,000` clips) + 4-venue perp funding carry (Hyperliquid/OKX/dYdX/Bybit).
 
-## 9 Interactive Browser Playgrounds (Free, Zero Signup)
+## 10 Interactive Browser Playgrounds (Free, Zero Signup + 1-Click 25-Call Instant Free Trial Key)
+- [Live Domain Security, Email Deliverability (SPF/DMARC/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI Workbench](https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html): Zero-signup SecOps & deliverability workbench auditing SPF 10-lookup/DMARC/MTA-STS/BIMI/DKIM (`stripe.com 92/A`, `cloudflare.com 100/A+`), ICANN RDAP WHOIS age & transfer locks, RIPE Stat IP BGP/RPKI ROAs (`1.1.1.1 AS13335 valid`), ASN prefix profiles & unified SOC phishing triage.
 - [Live US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Terminal](https://webinstudio-plugins.github.io/webin-studio-products/macro-liquidity.html): Zero-signup central-bank & sovereign macro terminal tracking US Dollar Net Liquidity (`SOMA - TGA - ON RRP`, `$5,559B`), NY Fed SOFR/EFFR policy rates & bps funding stress, US Sovereign Debt (`$40.8T`) & Treasury yields, official ECB FX cross-rate matrix (`USD/EUR/KRW/JPY/GBP`) & World Bank v2 sovereign macro comparator.
 - [Live Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & OSV SBOM Workbench](https://webinstudio-plugins.github.io/webin-studio-products/cve-triage.html): Zero-signup DevSecOps & SOC workbench for live `CVE-2021-44228` P0 Active KEV triage, CISA KEV ransomware feed (1,826 catalog), global FIRST EPSS leaderboard, Google OSV package audits (`npm:lodash@4.17.20`, `PyPI:urllib3@1.26.4`) & enterprise vendor risk profiles (`Microsoft`, `Cisco`, `Ivanti`, `Fortinet`).
 - [Live US Federal Contracts, Defense Awards & GovCon Recompete Radar](https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html): Zero-signup GovCon capture & defense equity workbench for expiring NAICS 541511/541715/336411 recompetes (`IMMINENT_30D`), prime contractor 360 profiles (Palantir `$1.97B`, SpaceX, Lockheed Martin, Booz Allen), DoD prime leaderboards, `$14.14T` agency spending & live Federal Register AI/regulatory rules.
@@ -108,7 +124,8 @@
 - [100% Local Browser AI Config & Secret Auditor](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html): Zero-upload browser audit for `.cursorrules`, `CLAUDE.md`, `mcp.json`, and `.env` files.
 - [46-Route Interactive API Playground (`v2.9.0`)](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/): Try all 46 `/v1/preview/*` live datasets with zero authentication.
 
-## RapidAPI Hub — 11 Live Credit-Card API Storefronts
+## RapidAPI Hub — 12 Live Credit-Card API Storefronts
+- [Domain Security, Email Auth, RDAP & BGP/RPKI API (#12 Flagship)](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api): Cloudflare DoH email deliverability grader (MX/SPF/DMARC/MTA-STS/BIMI/DKIM), ICANN RDAP WHOIS age & transfer locks, RIPE Stat IP BGP/RPKI validation, ASN prefix profiles, DNS security audit & unified SOC phishing/KYB risk triage (`$0` · `$29/mo` · `$79/mo` · `$199/mo`).
 - [US Fed Liquidity, Treasury, FX & Global Macro API (#11 Flagship)](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api): Live US Dollar Net Liquidity (`SOMA - TGA - ON RRP`), NY Fed SOFR/EFFR/OBFR policy rates & funding stress, US Sovereign Debt (`$40.8T`) & Treasury average rates, official ECB FX cross-rates & volatility, World Bank v2 sovereign comparator & Macro Regime Dashboard (`$0` · `$29/mo` · `$79/mo` · `$199/mo`).
 - [CVE, CISA KEV, EPSS & OSV Vulnerability Triage API (#10 Flagship)](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/cve-cisa-kev-epss-osv-vulnerability-triage-api): Real-time MITRE CVE triage, CISA KEV active exploits & ransomware feed (1,826+ catalog), FIRST EPSS 30-day probability, Google OSV package audits, 25-package SBOM batch scanner & enterprise vendor risk profiles (`$0` · `$29/mo` · `$79/mo` · `$199/mo`).
 - [US Federal Contracts, Defense Awards & GovCon API (#9 Flagship)](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api): Official USASpending.gov v2 prime defense & federal awards, expiring contract recompete radar, prime contractor 360 profiles, cabinet agency budgets & Federal Register rules (`$0` · `$29/mo` · `$79/mo` · `$199/mo`).
@@ -121,8 +138,9 @@
 - [DeFi Token Risk & Multi-Chain RPC Intel (#4)](https://rapidapi.com/webinstudioplugins/api/defi-token-risk-multi-chain-rpc-intel): Base, Ethereum, Arbitrum & Solana token honeypot verdict (Honeypot.is + GoPlus + RugCheck), DefiLlama yields, multi-RPC gas/wallets, ENS/Basenames & tx decoder (`$0` · `$19/mo` · `$59/mo` · `$149/mo`).
 - [Agent Web Extractor, Email & Domain Intel (#5)](https://rapidapi.com/webinstudioplugins/api/agent-web-extractor-email-domain-intel): SSRF-safe structured webpage JSON/price/table extractor, URL-to-Markdown, MX/SPF/DMARC email verify, RDAP WHOIS, IP/ASN & OSV CVE (`$0` · `$9/mo` · `$29/mo` · `$79/mo`).
 
-## Direct Credit-Card, Multi-Marketplace & x402 Rails
-- [Polar.sh All-Access Pro API Key (`$19/mo` — Unlocks ALL 7 Gateways · 82 Paid APIs)](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K): One `X-Webin-Api-Key` unlocks all **6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA/ClinicalTrials + 46 x402 MCP Gateway v2.9.0 endpoints (`82` paid APIs total)** with flat `$19/mo` billing.
+## Direct Credit-Card, Instant Free Trial, Multi-Marketplace & x402 Rails
+- **1-Click Instant Free 25-Call Trial Key (`POST /v1/trial-key`):** Zero credit card, 25 paid calls / 24h working seamlessly across **all 8 edge gateways (`88` paid APIs + `/mcp`)**.
+- [Polar.sh All-Access Pro API Key (`$19/mo` — Unlocks ALL 8 Gateways · 88 Paid APIs)](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K): One `X-Webin-Api-Key` unlocks all **6 Domain Security/Email Auth/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA/ClinicalTrials + 46 x402 MCP Gateway v2.9.0 endpoints (`88` paid APIs total)** with flat `$19/mo` billing.
 - [MCPize #1 Storefront (`v2.8.0`, 21 Live MCP Tools)](https://mcpize.com/mcp/webin-intelligence-security-suite): 1-click install for Claude Desktop, Cursor & VS Code (`$0` Free 50/mo · `$9/mo` Pro · `$29/mo` Team · `$79/mo` Scale via Stripe, or `x402` Base USDC).
 - [MCPize #2 SEC EDGAR Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/sec-edgar-insider-13f-gaap): Form 4 insider trading, 30-manager 13F diffs & XBRL GAAP (`$0 / $19 / $49 / $149`).
 - [MCPize #3 US FDA Biotech Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp): ClinicalTrials.gov v2 catalysts, Drugs@FDA approvals, FAERS & recalls.
@@ -130,14 +148,15 @@
 - [MCPize #5 US Federal Contracts & GovCon Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/us-federal-contracts-govcon-mcp): USASpending.gov v2 defense awards, GovCon recompete radar, contractor 360 profiles, cabinet budgets & Federal Register rules.
 - [MCPize #6 CVE, CISA KEV, EPSS & OSV SBOM Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/cve-cisa-kev-epss-osv-mcp): Real-time CVE triage, CISA KEV ransomware feed, FIRST EPSS top, Google OSV package audits, 25-package SBOM scans & vendor risk profiles.
 - [MCPize #7 US Fed Liquidity & Treasury Macro Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/us-fed-liquidity-treasury-macro-mcp): US Dollar Net Liquidity (`SOMA - TGA - ON RRP`), NY Fed SOFR/EFFR policy rates, US `$40.8T` Treasury Debt, ECB FX cross-rates & World Bank sovereign macro comparator.
+- [MCPize #8 Domain Email Auth, RDAP & BGP/RPKI Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/domain-email-auth-rdap-bgp-mcp): Email deliverability (MX/SPF/DMARC/MTA-STS/BIMI/DKIM), ICANN RDAP WHOIS age & transfer locks, RIPE Stat IP BGP/RPKI validation, ASN prefix profiles, DNS security & unified SOC phishing triage.
 - [API.market Seller Store (`webinstudio`)](https://api.market/store/webinstudio): REST + native MCP auto-converted endpoints across all verticals.
-- **Zyla API Hub (`15` Public Listings)** · **Zero.xyz (`82+` Live Endpoints)** · **MCP Marketplace (`Approved 8.0` on SEC EDGAR & US FDA)**.
+- **Zyla API Hub (`15` Public Listings)** · **Zero.xyz (`88+` Live Endpoints)** · **MCP Marketplace (`Approved 8.0` on SEC EDGAR & US FDA)**.
 - [Autonomous Agent `x402` Gateway (`v2.9.0`)](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/llms.txt): Full 46-endpoint REST & 19-tool Streamable HTTP MCP specification for Base Mainnet USDC (`$0.001–$0.04/call`).
 
-## 1-Click Starter Kits & Official MCP Registry (`8/8` Live)
-- [1-Click Starter Kits + Fed Liquidity Macro Tracker, CVE/KEV SBOM Scanner, GovCon Radar, KYB Screener & FDA Biotech Tracker (`webin-mcp-starter-kits`)](https://github.com/webinstudio-plugins/webin-mcp-starter-kits)
+## 1-Click Starter Kits & Official MCP Registry (`9/9` Live)
+- [1-Click Starter Kits + Domain/Email/BGP Auditor, Fed Liquidity Macro Tracker, CVE/KEV SBOM Scanner, GovCon Radar, KYB Screener & FDA Biotech Tracker (`webin-mcp-starter-kits`)](https://github.com/webinstudio-plugins/webin-mcp-starter-kits)
 - [Open-Source Gateway Showcase (`webin-x402-mcp-gateway` v2.9.0)](https://github.com/webinstudio-plugins/webin-x402-mcp-gateway)
-- **Official MCP Registry (`8/8` live at `https://registry.modelcontextprotocol.io/v0/servers?search=webinstudio`):**
+- **Official MCP Registry (`9/9` live at `https://registry.modelcontextprotocol.io/v0/servers?search=webinstudio`):**
   - `io.github.webinstudio-plugins/x402-intelligence-gateway@2.9.0`
   - `io.github.webinstudio-plugins/webin-mcpize-intel-server@2.8.0`
   - `io.github.webinstudio-plugins/sec-edgar-mcp@1.0.0`
@@ -146,6 +165,7 @@
   - `io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0`
   - `io.github.webinstudio-plugins/cve-kev-intel-mcp@1.0.0`
   - `io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0`
+  - `io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0`
 
 ## VS Code Security Extensions (Webin Studio)
 - [MCP Guard](https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-mcp-guard)

@@ -1,7 +1,7 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Webin Studio — 82 Edge APIs: US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
-  "description": "82 production APIs across seven live Cloudflare Workers gateways operated by Webin Studio: (1) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (2) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (3) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register Intelligence API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (4) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (5) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (6) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (7) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Pay via Base Mainnet USDC (x402 v2) or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 7 gateways, 11 RapidAPI Hub storefronts, 7 MCPize servers, 15 Zyla API Hub listings, API.market).",
+  "name": "Webin Studio — 88 Edge APIs: Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
+  "description": "88 production APIs across eight live Cloudflare Workers gateways operated by Webin Studio: (0) Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (6 endpoints, RapidAPI #12 + MCPize #8 + Official MCP Registry #9), (1) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (2) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (3) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register Intelligence API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (4) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (5) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (6) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (7) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Includes 1-Click 25-Call Instant Free Trial Key (POST /v1/trial-key across all 8 gateways), Base Mainnet USDC (x402 v2), or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 8 gateways, 12 RapidAPI Hub storefronts, 8 MCPize servers, 15 Zyla API Hub listings, API.market).",
   "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev",
   "preferredTransport": "HTTP+JSON",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/app_icon_1200x1200.png",
@@ -17,6 +17,7 @@
     "pushNotifications": false,
     "stateTransitionHistory": false,
     "mcp": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+    "domainBgpIntelMcp": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/mcp",
     "macroLiquidityMcp": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/mcp",
     "cveKevIntelMcp": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/mcp",
     "govconIntelMcp": "https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/mcp",
@@ -53,14 +54,23 @@
         "max": 0.04
       }
     },
+    "instantFreeTrial": {
+      "endpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key",
+      "method": "POST",
+      "calls": 25,
+      "ttlHours": 24,
+      "gatewaysUnlocked": 8,
+      "paidEndpointsUnlocked": 88,
+      "noCreditCard": true
+    },
     "polarProApiKey": {
       "header": "X-Webin-Api-Key",
-      "price": "$19/mo unlimited All-Access across ALL 7 gateways (6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 82 paid APIs)",
+      "price": "$19/mo unlimited All-Access across ALL 8 gateways (6 Domain/Email/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 88 paid APIs)",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
     },
     "rapidapi": {
       "header": "X-RapidAPI-Key",
-      "storefrontCount": 11
+      "storefrontCount": 12
     }
   },
   "securitySchemes": {
@@ -74,16 +84,24 @@
       "type": "apiKey",
       "in": "header",
       "name": "X-Webin-Api-Key",
-      "description": "Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 7 gateways (US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 82 paid APIs)."
+      "description": "Instant Free 25-Call Trial Key (WEBIN_TRIAL_...) or Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 8 gateways (Domain/Email/RDAP/BGP + US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 88 paid APIs)."
     },
     "rapidApiKey": {
       "type": "apiKey",
       "in": "header",
       "name": "X-RapidAPI-Key",
-      "description": "RapidAPI Hub subscription key for any of Webin Studio's 11 live vertical storefronts."
+      "description": "RapidAPI Hub subscription key for any of Webin Studio's 12 live vertical storefronts."
     }
   },
   "additionalInterfaces": [
+    {
+      "transport": "MCP-Streamable-HTTP-DOMAIN-BGP-INTEL",
+      "url": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/mcp"
+    },
+    {
+      "transport": "REST-OpenAPI-3.1-DOMAIN-BGP-INTEL",
+      "url": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/openapi.json"
+    },
     {
       "transport": "MCP-Streamable-HTTP-MACRO-LIQUIDITY",
       "url": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/mcp"
@@ -147,6 +165,12 @@
   ],
   "storefronts": {
     "rapidapi": [
+      {
+        "slug": "domain-security-email-auth-rdap-bgp-rpki-api",
+        "name": "Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (Flagship #12)",
+        "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api",
+        "pricing": "$0 · $29/mo · $79/mo · $199/mo"
+      },
       {
         "slug": "us-fed-liquidity-treasury-fx-global-macro-api",
         "name": "US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro API (Flagship #11)",
@@ -215,7 +239,7 @@
       }
     ],
     "zylaPublicListings": 15,
-    "zeroXyzEndpoints": 82,
+    "zeroXyzEndpoints": 88,
     "apimarket": "https://api.market/store/webinstudio",
     "mcpize": {
       "url": "https://mcpize.com/mcp/webin-intelligence-security-suite",
@@ -265,6 +289,12 @@
         "url": "https://mcpize.com/mcp/us-fed-liquidity-treasury-macro-mcp",
         "tools": 6,
         "plans": "$0 · Paid Tiers"
+      },
+      {
+        "name": "Domain Security, Email Auth (SPF/DMARC/BIMI), ICANN RDAP & RIPE BGP/RPKI MCP (#8)",
+        "url": "https://mcpize.com/mcp/domain-email-auth-rdap-bgp-mcp",
+        "tools": 6,
+        "plans": "$0 · Paid Tiers"
       }
     ],
     "mcpMarketplaceApproved": [
@@ -274,6 +304,11 @@
     "polarProCheckout": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
   },
   "starterRepos": [
+    {
+      "name": "domain-email-bgp-auditor",
+      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/domain-email-bgp-auditor",
+      "description": "Zero-dependency Python CLI for SPF/DMARC/DKIM/BIMI email deliverability grading, ICANN RDAP WHOIS age & transfer locks, RIPE Stat IP BGP/RPKI validation, ASN routing profiles, DNS security audit, unified SOC phishing risk triage, --trial-key 25-call cross-gateway minting & Slack/Discord alerts"
+    },
     {
       "name": "fed-liquidity-macro-tracker",
       "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker",
@@ -316,6 +351,7 @@
     }
   ],
   "playgrounds": {
+    "domainAudit": "https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html",
     "macroLiquidity": "https://webinstudio-plugins.github.io/webin-studio-products/macro-liquidity.html",
     "cveTriage": "https://webinstudio-plugins.github.io/webin-studio-products/cve-triage.html",
     "govconRadar": "https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html",
@@ -326,6 +362,7 @@
     "guardrail": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
     "scanner": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
     "gateway": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
+    "domainBgpIntelApi": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/",
     "macroLiquidityApi": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/",
     "cveKevIntelApi": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/",
     "govconIntelApi": "https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/",
@@ -336,6 +373,8 @@
   "links": {
     "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
     "llmsTxt": "https://webinstudio-plugins.github.io/webin-studio-products/llms.txt",
+    "domainBgpIntelOrigin": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/",
+    "domainBgpIntelX402": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/.well-known/x402",
     "macroLiquidityOrigin": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/",
     "macroLiquidityX402": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/.well-known/x402",
     "cveKevIntelOrigin": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/",
@@ -362,9 +401,36 @@
     "io.github.webinstudio-plugins/kyb-sanctions-mcp@1.0.0",
     "io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0",
     "io.github.webinstudio-plugins/cve-kev-intel-mcp@1.0.0",
-    "io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0"
+    "io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0",
+    "io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0"
   ],
   "skills": [
+    {
+      "id": "domain-security-email-auth-rdap-bgp-rpki",
+      "name": "Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN",
+      "description": "Cloudflare DoH email deliverability grader (MX/SPF 10-lookup/DMARC/MTA-STS/BIMI/DKIM), official ICANN RDAP domain WHOIS age & transfer locks, RIPE Stat IP BGP origin ASN & RPKI ROA validation, ASN IPv4/IPv6 prefix profiles, parallel DNS security audit & unified SOC phishing/KYB risk triage.",
+      "tags": [
+        "domain-security",
+        "email-deliverability",
+        "spf",
+        "dmarc",
+        "dkim",
+        "bimi",
+        "rdap-whois",
+        "bgp-rpki",
+        "asn"
+      ],
+      "endpoint": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/net/domain-risk-triage",
+      "freePreview": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/preview/net/domain-risk-triage?domain=stripe.com",
+      "playground": "https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html",
+      "starterRepo": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/domain-email-bgp-auditor",
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
     {
       "id": "us-fed-liquidity-treasury-ecb-fx-global-macro",
       "name": "Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro",

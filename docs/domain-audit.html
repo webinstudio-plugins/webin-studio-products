@@ -1,0 +1,796 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS &amp; RIPE BGP/RPKI Playground — Webin Studio</title>
+  <meta name="description" content="Zero-signup live domain security &amp; network intelligence workbench: Email Deliverability Grader (SPF 10-lookup, DMARC, MTA-STS, BIMI, DKIM), ICANN RDAP WHOIS age &amp; transfer locks, RIPE Stat IP BGP &amp; RPKI ROA validation, ASN routing profiles, and unified SOC phishing risk triage." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Live Domain Security, Email Deliverability (SPF/DMARC/BIMI), RDAP WHOIS &amp; BGP/RPKI Workbench" />
+  <meta property="og:description" content="Audit live SPF/DMARC/DKIM/MTA-STS/BIMI email deliverability, ICANN RDAP WHOIS age &amp; locks, RIPE Stat IP BGP/RPKI ROAs, ASN prefix counts &amp; unified SOC phishing risk triage — zero signup + 1-click free 25-call trial key." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live Domain Security, Email Auth, RDAP WHOIS &amp; BGP/RPKI Playground — Webin Studio" />
+  <meta name="twitter:description" content="Zero-signup SPF/DMARC/DKIM/BIMI email grader, ICANN RDAP WHOIS, RIPE Stat BGP/RPKI validation, ASN profiles &amp; unified SOC risk triage." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./live-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio Live Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI Playground",
+        "applicationCategory": "SecurityApplication",
+        "applicationSubCategory": "DomainEmailNetworkSecurityAPI",
+        "operatingSystem": "Web, REST API, MCP, Python",
+        "softwareVersion": "1.0.0",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
+        "description": "Zero-signup live domain security, email authentication (SPF/DMARC/DKIM/MTA-STS/BIMI), ICANN RDAP WHOIS, RIPE Stat BGP/RPKI ROA validation, ASN routing profile, and unified SOC phishing/KYB risk triage workbench.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Live Edge Preview & 1-Click 25-Call Instant Trial Key",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Polar $19/mo All-Access Direct API Key (88 APIs across 8 Gateways)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          },
+          {
+            "@type": "Offer",
+            "name": "RapidAPI #12 Domain Security, Email Auth, RDAP & BGP/RPKI API Plans",
+            "price": "29",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api"
+          },
+          {
+            "@type": "Offer",
+            "name": "MCPize #8 Domain Email Auth, RDAP & BGP/RPKI MCP",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://mcpize.com/mcp/domain-email-auth-rdap-bgp-mcp"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What upstream sources power Webin Studio's Domain Security, Email Auth, RDAP & BGP/RPKI API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every call queries official Cloudflare DNS-over-HTTPS (MX, TXT/SPF, DMARC, MTA-STS, BIMI, DKIM, A, AAAA, NS, CAA, DS), the ICANN/RIR RDAP bootstrap service (rdap.org), and the official RIPE Stat Data API (network-info, as-overview, announced-prefixes, rpki-validation, abuse-contact-finder) in parallel at the edge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I unlock full uncapped /v1/net/* responses without entering a credit card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click the 1-Click Free 25-Call API Key button above (or POST /v1/trial-key) to mint an instant WEBIN_TRIAL_... key valid for 24 hours across all 8 Webin Studio gateways (88 paid APIs). For production volume, upgrade to the Polar $19/mo All-Access Pro Key, RapidAPI #12, MCPize #8, or x402 Base Mainnet USDC."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner active" href="./domain-audit.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>Domain &amp; BGP</a>
+        <a class="nav-scanner" href="./macro-liquidity.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Fed Macro</a>
+        <a class="nav-scanner" href="./cve-triage.html"><span class="nav-scanner-dot" aria-hidden="true"></span>CVE &amp; KEV</a>
+        <a class="nav-scanner" href="./govcon-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>GovCon Radar</a>
+        <a class="nav-scanner" href="./kyb-screener.html"><span class="nav-scanner-dot" aria-hidden="true"></span>KYB &amp; OFAC</a>
+        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC Radar</a>
+        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
+        <a href="./arbitrage.html">Arb Radar</a>
+        <a href="./guardrail.html">Guardrail</a>
+        <a href="./scanner.html">Scanner</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="tool-hero-row">
+          <div>
+            <h1>Domain <span class="hero-accent">Security, Email Deliverability (SPF/DMARC/BIMI), RDAP WHOIS &amp; BGP/RPKI</span> Workbench</h1>
+            <p class="tool-hero-lead">
+              Zero-signup live SecOps, deliverability &amp; network intelligence terminal joining <strong>Cloudflare DoH (MX/SPF/DMARC/MTA-STS/BIMI/DKIM/CAA/DNSSEC)</strong>, <strong>official ICANN RDAP WHOIS age &amp; transfer locks</strong>, <strong>RIPE Stat IP BGP origin ASN &amp; RPKI ROA validation</strong>, <strong>ASN prefix profiles</strong>, and <strong>unified SOC phishing / KYB domain risk triage</strong> via <code>webinstudio-domain-bgp-intel-api</code>.
+            </p>
+          </div>
+          <div class="live-status-card" role="status" aria-live="polite">
+            <div class="live-status-row">
+              <span class="status-pill status-pill-loading" id="domain-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
+              </span>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">Domain/BGP v1.0</span>
+            </div>
+            <div class="mono" id="domain-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Querying SPF/DMARC/BIMI deliverability, ICANN RDAP WHOIS, RIPE Stat BGP/RPKI, ASN profile &amp; SOC triage...</div>
+          </div>
+        </div>
+
+        <div class="tool-controls-bar">
+          <div class="control-group">
+            <button class="btn btn-primary btn-sm" id="btn-domain-refresh-all" type="button">Refresh All 5 Audits</button>
+            <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api" target="_blank" rel="noopener">RapidAPI #12 ($0–$199)</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/domain-email-bgp-auditor" target="_blank" rel="noopener">Python CLI Bot #9 (MIT)</a>
+          </div>
+          <div class="control-group">
+            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (88 APIs)</a>
+            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/domain-email-auth-rdap-bgp-mcp" target="_blank" rel="noopener">MCPize #8 (Claude / Cursor MCP)</a>
+          </div>
+        </div>
+
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/net/email-deliverability?domain=stripe.com"></div>
+
+        <!-- Optional In-Memory-Only X-Webin-Api-Key Drawer (Auto-populated by 1-Click Free Trial Key widget!) -->
+        <details class="api-key-drawer">
+          <summary>
+            <span>&#128273; Unlock Full Uncapped SPF/DMARC/DKIM, RDAP, BGP/RPKI &amp; SOC Triage Arrays with <code>X-Webin-Api-Key</code> (auto-filled by 1-Click Free Trial Key or Polar $19/mo Pro Key)</span>
+            <span class="badge badge-x402" id="domain-key-mode-badge">Free Preview Mode (Trimmed Records)</span>
+          </summary>
+          <div class="api-key-drawer-body">
+            <div class="api-key-row">
+              <input class="field-input" id="input-domain-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_TRIAL_... or WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped Domain Security, Email Auth, RDAP WHOIS and BGP/RPKI data" />
+              <button class="btn btn-primary btn-sm" id="btn-apply-domain-key" type="button">Unlock Full Data</button>
+              <button class="btn btn-ghost btn-sm" id="btn-clear-domain-key" type="button">Clear Key</button>
+            </div>
+            <p class="api-key-note">
+              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies or localStorage, never logged, and sent only as the <code>X-Webin-Api-Key</code> header directly to <code>webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev</code>. Need unlimited daily calls? <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access Key (all 88 APIs across 8 gateways)</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tool-main">
+      <div class="container tool-stack">
+        <!-- Global Error / Offline Notice -->
+        <div class="notice-box notice-box-warn" id="domain-error-banner" hidden role="alert">
+          <span id="domain-error-msg">Unable to reach Domain Security &amp; BGP Intelligence edge worker.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-domain-retry" type="button">Retry Live Edge</button>
+        </div>
+
+        <!-- ===============================================================
+             PANEL 1: EMAIL DELIVERABILITY GRADER (SPF/DMARC/MTA-STS/BIMI/DKIM)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-domain-email">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-domain-email">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+              <span>Panel 1 · Email Deliverability Grader (SPF 10-Lookup · DMARC · MTA-STS · BIMI · DKIM)</span>
+            </h2>
+            <span class="badge badge-mor mono" id="domain-email-badge">Email Auth · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-email-domain" type="text" value="stripe.com" placeholder="Domain to audit (e.g. stripe.com, cloudflare.com, github.com)" aria-label="Target domain for email deliverability audit" />
+              <input class="field-input" id="input-email-dkim" type="text" value="" style="flex:0 1 210px;" placeholder="Optional DKIM selector (e.g. google)" aria-label="Optional custom DKIM selector" />
+              <button class="btn btn-primary btn-sm" id="btn-email-load" type="button">Audit Email Auth</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Email deliverability presets">
+              <span class="preset-chips-label">Domain Presets:</span>
+              <button class="chip-btn is-active" type="button" data-email-preset="stripe.com">stripe.com</button>
+              <button class="chip-btn" type="button" data-email-preset="cloudflare.com">cloudflare.com</button>
+              <button class="chip-btn" type="button" data-email-preset="github.com">github.com</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-CLEAR" id="domain-email-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="domain-email-grade-badge">GRADE A</span>
+              <div class="verdict-meta">
+                <h3 id="domain-email-title">Auditing email authentication records...</h3>
+                <p id="domain-email-sub">Querying MX, TXT/SPF, _dmarc, _mta-sts, default._bimi &amp; DKIM via Cloudflare DoH...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Score</span>
+                <span class="verdict-stat-val" id="domain-email-score-val">--</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">DMARC</span>
+                <span class="verdict-stat-val" id="domain-email-dmarc-val">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">SPF (RFC 7208 Lookups)</span>
+              <span class="telemetry-val" id="kpi-email-spf">--</span>
+              <span class="telemetry-sub" id="kpi-email-spf-sub">10-lookup limit check</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">DMARC Enforcement</span>
+              <span class="telemetry-val pos-num" id="kpi-email-dmarc">--</span>
+              <span class="telemetry-sub" id="kpi-email-dmarc-sub">Policy, pct &amp; RUA reporting</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">MTA-STS &amp; BIMI</span>
+              <span class="telemetry-val" id="kpi-email-sts-bimi">--</span>
+              <span class="telemetry-sub" id="kpi-email-sts-bimi-sub">Inbound TLS &amp; verified logo</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">DKIM Selectors Found</span>
+              <span class="telemetry-val" id="kpi-email-dkim">--</span>
+              <span class="telemetry-sub" id="kpi-email-dkim-sub">Probed _domainkey records</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Observed MX mail exchanger records">
+              <thead>
+                <tr>
+                  <th class="th-num">Priority</th>
+                  <th>MX Mail Exchanger Host</th>
+                  <th class="th-num">TTL</th>
+                </tr>
+              </thead>
+              <tbody id="domain-email-body">
+                <tr><td colspan="3"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-body" style="padding:12px 18px;border-top:1px solid var(--border);font-size:0.84rem;color:var(--text-secondary);" id="domain-email-remediation">
+            Loading remediation recommendations...
+          </div>
+
+          <div class="truncation-banner" id="domain-email-truncation">
+            <div>Preview trims MX/SPF mechanism arrays &amp; remediation actions — Click the 1-Click Free 25-Call Trial Key button above or Polar $19/mo (88 APIs) for full uncapped records.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (88 APIs) &rarr;</a>
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api" target="_blank" rel="noopener">RapidAPI #12 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/net/email-deliverability</code></summary>
+            <pre><code id="raw-domain-email-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 2: ICANN RDAP WHOIS & DOMAIN AGE / TRANSFER LOCKS
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-domain-whois">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-domain-whois">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+              </svg>
+              <span>Panel 2 · ICANN RDAP WHOIS &amp; Domain Age / Transfer Locks</span>
+            </h2>
+            <span class="badge badge-platform mono" id="domain-whois-badge">RDAP WHOIS · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-whois-domain" type="text" value="stripe.com" placeholder="Domain for ICANN RDAP lookup (e.g. stripe.com, cloudflare.com, github.com)" aria-label="Target domain for RDAP WHOIS lookup" />
+              <button class="btn btn-primary btn-sm" id="btn-whois-load" type="button">Lookup RDAP WHOIS</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="RDAP WHOIS domain presets">
+              <span class="preset-chips-label">Domain Presets:</span>
+              <button class="chip-btn is-active" type="button" data-whois-preset="stripe.com">stripe.com</button>
+              <button class="chip-btn" type="button" data-whois-preset="cloudflare.com">cloudflare.com</button>
+              <button class="chip-btn" type="button" data-whois-preset="github.com">github.com</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Authoritative Registrar</span>
+              <span class="telemetry-val" id="kpi-whois-registrar">--</span>
+              <span class="telemetry-sub" id="kpi-whois-registrar-sub">ICANN IANA ID &amp; RDAP status</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Domain Age</span>
+              <span class="telemetry-val pos-num" id="kpi-whois-age">--</span>
+              <span class="telemetry-sub" id="kpi-whois-age-sub">Registration date &amp; tenure</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Days Until Expiry</span>
+              <span class="telemetry-val" id="kpi-whois-expiry">--</span>
+              <span class="telemetry-sub" id="kpi-whois-expiry-sub">Newly registered (&lt;30d) flag</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">EPP Transfer Lock</span>
+              <span class="telemetry-val" id="kpi-whois-locks">--</span>
+              <span class="telemetry-sub" id="kpi-whois-locks-sub">Delete lock &amp; DNSSEC DS state</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="ICANN RDAP WHOIS statuses, nameservers and CAA issuers">
+              <thead>
+                <tr>
+                  <th>Registration &amp; DNS Security Attribute</th>
+                  <th>Authoritative Value</th>
+                </tr>
+              </thead>
+              <tbody id="domain-whois-body">
+                <tr><td colspan="2"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="domain-whois-truncation">
+            <div>Preview returns top 3 EPP statuses, nameservers &amp; CAA records — Unlock full ICANN RDAP &amp; DNSSEC/CAA payloads with a Free 25-Call Trial Key or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-primary btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api" target="_blank" rel="noopener">RapidAPI #12 &rarr;</a>
+              <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/domain-email-auth-rdap-bgp-mcp" target="_blank" rel="noopener">MCPize #8 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/net/domain-whois</code></summary>
+            <pre><code id="raw-domain-whois-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 3: RIPE STAT IP BGP & RPKI ROUTE VALIDATION
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-domain-ip">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-domain-ip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+              <span>Panel 3 · RIPE Stat IP BGP Origin ASN &amp; RPKI Route Validation</span>
+            </h2>
+            <span class="badge badge-mor mono" id="domain-ip-badge">IP BGP/RPKI · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-ip-address" type="text" value="1.1.1.1" placeholder="Public IPv4 or IPv6 (e.g. 1.1.1.1, 8.8.8.8, 9.9.9.9)" aria-label="Public IP address for BGP and RPKI validation" />
+              <button class="btn btn-primary btn-sm" id="btn-ip-load" type="button">Validate IP BGP/RPKI</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="IP BGP and RPKI presets">
+              <span class="preset-chips-label">IP Presets:</span>
+              <button class="chip-btn is-active" type="button" data-ip-preset="1.1.1.1">1.1.1.1 (Cloudflare)</button>
+              <button class="chip-btn" type="button" data-ip-preset="8.8.8.8">8.8.8.8 (Google)</button>
+              <button class="chip-btn" type="button" data-ip-preset="9.9.9.9">9.9.9.9 (Quad9)</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">BGP Origin ASN</span>
+              <span class="telemetry-val" id="kpi-ip-asn">--</span>
+              <span class="telemetry-sub" id="kpi-ip-asn-sub">Autonomous System holder</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Announced BGP Prefix</span>
+              <span class="telemetry-val mono" id="kpi-ip-prefix">--</span>
+              <span class="telemetry-sub" id="kpi-ip-prefix-sub">Routing table visibility</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">RPKI ROA Validation</span>
+              <span class="telemetry-val" id="kpi-ip-rpki">--</span>
+              <span class="telemetry-sub" id="kpi-ip-rpki-sub">Route origin attestation</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Hosting Classification</span>
+              <span class="telemetry-val" id="kpi-ip-class">--</span>
+              <span class="telemetry-sub" id="kpi-ip-class-sub">Country, RIR &amp; RDAP block</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="RIPE Stat RPKI validating ROAs and abuse contacts">
+              <thead>
+                <tr>
+                  <th>ROA Origin ASN</th>
+                  <th>Authorized Prefix</th>
+                  <th class="th-num">Max Length</th>
+                  <th>RPKI Validity</th>
+                  <th>Abuse Contacts</th>
+                </tr>
+              </thead>
+              <tbody id="domain-ip-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="domain-ip-truncation">
+            <div>Preview trims RPKI ROAs &amp; abuse contacts — Unlock full IP/BGP/RPKI &amp; RIR RDAP allocation objects with Free Trial or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (88 APIs) &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/domain-email-bgp-auditor" target="_blank" rel="noopener">Python CLI Bot #9 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/net/ip-bgp-intel</code></summary>
+            <pre><code id="raw-domain-ip-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 4: ASN ROUTING PROFILE (AS13335, AS15169, AS16509)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-domain-asn">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-domain-asn">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                <line x1="6" y1="6" x2="6.01" y2="6"/>
+                <line x1="6" y1="18" x2="6.01" y2="18"/>
+              </svg>
+              <span>Panel 4 · RIPE Stat ASN Routing Profile (IPv4/IPv6 Prefixes, RIR &amp; Abuse Contacts)</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="domain-asn-badge">ASN Profile · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-asn-number" type="text" value="AS13335" placeholder="ASN with or without AS prefix (e.g. AS13335, AS15169, AS16509)" aria-label="Autonomous System Number for routing profile" />
+              <button class="btn btn-primary btn-sm" id="btn-asn-load" type="button">Profile ASN</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="ASN routing presets">
+              <span class="preset-chips-label">ASN Presets:</span>
+              <button class="chip-btn is-active" type="button" data-asn-preset="AS13335">AS13335 (Cloudflare)</button>
+              <button class="chip-btn" type="button" data-asn-preset="AS15169">AS15169 (Google)</button>
+              <button class="chip-btn" type="button" data-asn-preset="AS16509">AS16509 (Amazon AWS)</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ASN &amp; Holder</span>
+              <span class="telemetry-val" id="kpi-asn-holder">--</span>
+              <span class="telemetry-sub" id="kpi-asn-holder-sub">RIPE Stat AS overview</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Announced Prefixes</span>
+              <span class="telemetry-val pos-num" id="kpi-asn-total">--</span>
+              <span class="telemetry-sub" id="kpi-asn-total-sub">IPv4 &amp; IPv6 routing table count</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">IPv6 Prefix Share</span>
+              <span class="telemetry-val" id="kpi-asn-v6share">--</span>
+              <span class="telemetry-sub" id="kpi-asn-v6share-sub">Dual-stack BGP adoption</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Network Class &amp; Scale</span>
+              <span class="telemetry-val" id="kpi-asn-scale">--</span>
+              <span class="telemetry-sub" id="kpi-asn-scale-sub">Abuse contact &amp; tier</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Sample announced IPv4 and IPv6 BGP prefixes for ASN">
+              <thead>
+                <tr>
+                  <th class="th-num">#</th>
+                  <th>Sample IPv4 Prefixes</th>
+                  <th>Sample IPv6 Prefixes</th>
+                </tr>
+              </thead>
+              <tbody id="domain-asn-body">
+                <tr><td colspan="3"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="domain-asn-truncation">
+            <div>Preview caps sample IPv4/IPv6 prefixes to 3 each — Unlock extended ASN prefix samples, IANA block details &amp; full abuse contacts.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api" target="_blank" rel="noopener">RapidAPI #12 &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (88 APIs) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/net/asn-profile</code></summary>
+            <pre><code id="raw-domain-asn-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 5: UNIFIED SOC / PHISHING / KYB DOMAIN RISK TRIAGE
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-domain-triage">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-domain-triage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Panel 5 · Unified SOC / Phishing / KYB Domain Risk Triage</span>
+            </h2>
+            <span class="badge badge-platform mono" id="domain-triage-badge">SOC Triage · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-triage-domain" type="text" value="stripe.com" placeholder="Domain for unified SOC/KYB risk verdict (e.g. stripe.com, cloudflare.com, github.com)" aria-label="Target domain for unified SOC risk triage" />
+              <button class="btn btn-primary btn-sm" id="btn-triage-load" type="button">Run SOC Risk Triage</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="SOC domain risk triage presets">
+              <span class="preset-chips-label">Triage Presets:</span>
+              <button class="chip-btn is-active" type="button" data-triage-preset="stripe.com">stripe.com</button>
+              <button class="chip-btn" type="button" data-triage-preset="cloudflare.com">cloudflare.com</button>
+              <button class="chip-btn" type="button" data-triage-preset="github.com">github.com</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-CLEAR" id="domain-triage-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="domain-triage-verdict-badge">ESTABLISHED_TRUSTED</span>
+              <div class="verdict-meta">
+                <h3 id="domain-triage-title">Running unified SOC domain risk triage...</h3>
+                <p id="domain-triage-sub">Fusing ICANN RDAP age/locks + SPF/DMARC/MX + DNSSEC/CAA + Primary A-record IP BGP &amp; RPKI validation...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Risk Score</span>
+                <span class="verdict-stat-val" id="domain-triage-risk-val">--</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Primary RPKI</span>
+                <span class="verdict-stat-val" id="domain-triage-rpki-val">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">RDAP Domain Age</span>
+              <span class="telemetry-val pos-num" id="kpi-triage-age">--</span>
+              <span class="telemetry-sub" id="kpi-triage-age-sub">Transfer lock &amp; fresh-domain check</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Email Auth Grade</span>
+              <span class="telemetry-val" id="kpi-triage-email">--</span>
+              <span class="telemetry-sub" id="kpi-triage-email-sub">SPF, DMARC &amp; mail provider</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">DNS Security Posture</span>
+              <span class="telemetry-val" id="kpi-triage-dns">--</span>
+              <span class="telemetry-sub" id="kpi-triage-dns-sub">CAA, DNSSEC &amp; IPv6 readiness</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Resolved IP Origin ASN</span>
+              <span class="telemetry-val" id="kpi-triage-bgp">--</span>
+              <span class="telemetry-sub" id="kpi-triage-bgp-sub">Primary A-record IP &amp; host class</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Explainable SOC domain risk triage signals">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th class="th-num">Risk Impact</th>
+                  <th>Signal Factor</th>
+                  <th>Explainable Detail</th>
+                </tr>
+              </thead>
+              <tbody id="domain-triage-body">
+                <tr><td colspan="4"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="domain-triage-truncation">
+            <div>Preview returns top 3 risk signals — Mint a Free 25-Call Trial Key above or unlock all signals with Polar $19/mo (88 APIs) or RapidAPI #12.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (88 APIs) &rarr;</a>
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api" target="_blank" rel="noopener">RapidAPI #12 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/net/domain-risk-triage</code></summary>
+            <pre><code id="raw-domain-triage-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 6: COPY-PASTE CODE SNIPPETS (AUTO-SYNCED)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-domain-code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-domain-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Copy-Paste Integration (Auto-Synced to Your Domain, IP, ASN &amp; Trial Key)</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="Domain and BGP API code snippet language">
+                <button class="code-tab domain-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
+                <button class="code-tab domain-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
+                <button class="code-tab domain-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-domain-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" style="border:0;border-radius:0;">
+            <pre><code id="domain-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 7: HIGH-INTENT CONVERSION BAND
+             =============================================================== -->
+        <section class="upgrade-band" aria-labelledby="heading-domain-upgrade">
+          <div>
+            <h2 id="heading-domain-upgrade">Automate Email Deliverability, RDAP WHOIS, BGP/RPKI &amp; Anti-Phishing Triage in Production</h2>
+            <p>
+              Replace brittle WHOIS port-43 scrapers and fragmented DNS tools across SOC playbooks, KYB onboarding gates, and outbound deliverability monitors: fuse Cloudflare DoH, ICANN RDAP, and RIPE Stat BGP/RPKI in one sub-second edge API — with Slack/Discord <code>HIGH_RISK_PHISHING</code>, <code>ELEVATED_RISK</code>, <code>RPKI invalid</code> &amp; email grade <code>D</code>/<code>F</code> alerts, 1-click 25-call free trial keys, and Claude Desktop / Cursor MCP integration.
+            </p>
+            <div class="table-scroll">
+              <table class="radar-table" aria-label="Domain Security and BGP Intelligence API free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr>
+                    <th>Domain, Email &amp; BGP Endpoint</th>
+                    <th>Free Preview ($0)</th>
+                    <th>Free Trial (25 Calls) · RapidAPI #12 · Polar $19/mo · MCPize #8</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/v1/net/email-deliverability</code></td>
+                    <td class="mono">3 MX · 5 SPF mechs</td>
+                    <td class="mono pos-num">Full MX, SPF 10-lookup parse, DMARC, MTA-STS, BIMI/VMC &amp; custom DKIM</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/net/domain-whois</code></td>
+                    <td class="mono">3 statuses · 3 NS</td>
+                    <td class="mono pos-num">Full ICANN RDAP age, expiry, registrar IANA ID, EPP locks, DNSSEC &amp; CAA</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/net/ip-bgp-intel</code></td>
+                    <td class="mono">2 ROAs · 2 abuse</td>
+                    <td class="mono pos-num">Full RIPE Stat origin ASN, BGP prefix, RPKI ROAs, RIR RDAP &amp; host class</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/net/asn-profile</code></td>
+                    <td class="mono">3 v4 / 3 v6 samples</td>
+                    <td class="mono pos-num">Full IPv4/IPv6 prefix counts, samples, IANA block, scale tier &amp; abuse</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/net/dns-security-audit</code></td>
+                    <td class="mono">3 NS · 3 findings</td>
+                    <td class="mono pos-num">Parallel DNSSEC, CAA, IPv6, NS redundancy, CDN/WAF &amp; full findings</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/net/domain-risk-triage</code></td>
+                    <td class="mono">Top 3 risk signals</td>
+                    <td class="mono pos-num">Full unified SOC/phishing/KYB verdict · Polar unlocks ALL 88 APIs (8 gateways)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-primary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/domain-security-email-auth-rdap-bgp-rpki-api" target="_blank" rel="noopener">
+              <span>RapidAPI #12 — Domain Security &amp; BGP/RPKI API</span>
+              <span class="mono">$0 / $29 / $79 / $199 &rarr;</span>
+            </a>
+            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
+              <span>Polar All-Access Direct Key (88 APIs · 8 Gateways)</span>
+              <span class="mono">$19 / mo &rarr;</span>
+            </a>
+            <a class="btn btn-indigo" href="https://mcpize.com/mcp/domain-email-auth-rdap-bgp-mcp" target="_blank" rel="noopener">
+              <span>MCPize #8 (Claude / Cursor Hosted MCP)</span>
+              <span class="mono">Managed MCP &rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/domain-email-bgp-auditor" target="_blank" rel="noopener">
+              <span>Zero-Dep Python Domain/BGP CLI Bot #9</span>
+              <span class="mono">MIT GitHub &rarr;</span>
+            </a>
+            <a class="btn btn-ghost" href="./cve-triage.html">
+              <span>Try Live CVE Triage, CISA KEV &amp; OSV SBOM</span>
+              <span class="mono">Free Live Tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">10 Live Playgrounds</p>
+          <ul class="footer-links">
+            <li><a href="./domain-audit.html">Domain Security, Email Auth, RDAP &amp; BGP/RPKI</a></li>
+            <li><a href="./macro-liquidity.html">US Fed Liquidity, Treasury Debt &amp; ECB FX Terminal</a></li>
+            <li><a href="./cve-triage.html">Real-Time CVE Triage, CISA KEV &amp; OSV SBOM</a></li>
+            <li><a href="./govcon-radar.html">US Federal Contracts &amp; GovCon Recompete Radar</a></li>
+            <li><a href="./kyb-screener.html">Global KYB, GLEIF LEI &amp; OFAC Screener</a></li>
+            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
+            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
+            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
+            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
+            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">APIs &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">Domain &amp; BGP OpenAPI 3.1</a></li>
+            <li><a href="./.well-known/agent-card.json">A2A Agent Card (88 APIs · 9/9 MCP)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Queries official Cloudflare DoH, ICANN/RIR RDAP &amp; RIPE Stat BGP/RPKI feeds for SecOps, email deliverability &amp; KYB onboarding workflows.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/domain-audit-app.js"></script>
+  <script type="module" src="./live/trial-key-widget.js"></script>
+</body>
+</html>
