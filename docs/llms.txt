@@ -1,0 +1,33 @@
+# Webin Studio — AI Agent Security, Prediction Market Arbitrage, Korea KRX & DeFi Intelligence APIs + MCP Tools
+
+> Official catalog of production APIs, Model Context Protocol (MCP) servers, interactive browser playgrounds, and IDE security extensions built and operated by Webin Studio (`support@webinstudio.co.kr`). All APIs support instant credit-card subscriptions (RapidAPI Hub, API.market, Polar.sh, MCPize Stripe) AND autonomous pay-per-call Base Mainnet USDC (`x402 v2`).
+
+## Interactive Browser Playgrounds (Free, Zero Signup)
+- [Live Prediction Market Arbitrage & Perp Funding Radar](https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html): Real-time Polymarket, Kalshi v2 & Manifold cross-platform arbitrage scanner + Hyperliquid/OKX perp funding spreads.
+- [Live Sub-2ms LLM Prompt-Injection, Unicode Tag (U+E0000) & Secret Firewall](https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html): Test 5 live attack payloads (prompt injection, invisible Unicode tag smuggling, 38+ secret/PII patterns, SSRF, SQLi) against our deterministic Cloudflare Workers firewall.
+- [100% Local Browser AI Config & Secret Auditor](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html): Zero-upload browser audit for `.cursorrules`, `CLAUDE.md`, `mcp.json`, and `.env` files.
+- [41-Route Interactive API Playground (`v2.8.0`)](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/): Try all 41 `/v1/preview/*` live datasets with zero authentication.
+
+## RapidAPI Hub — 5 Vertical Specialist APIs (Credit Card Subscriptions, 93 Operations, 20 Plans)
+- [Prediction Market Arbitrage & Perp Funding](https://rapidapi.com/webinstudioplugins/api/prediction-market-arbitrage-perp-funding): Polymarket, Kalshi v2 & Manifold arbitrage + Hyperliquid/OKX funding spreads (`$0` 100/mo · `$19/mo` 10k · `$79/mo` 100k · `$199/mo` 500k).
+- [Korea KRX KOSCOM & Asia Financial Intel](https://rapidapi.com/webinstudioplugins/api/korea-krx-koscom-asia-financial-intel): Bilingual EN/KO South Korea KRX/KOSPI/KOSDAQ financials, DART disclosures, 160+ FX/stablecoin pegs & SEC/OFAC (`$0` 50/mo · `$29/mo` 5k · `$99/mo` 50k · `$249/mo` 250k).
+- [AI Agent Security & Prompt Firewall](https://rapidapi.com/webinstudioplugins/api/ai-agent-security-prompt-firewall): Sub-2ms deterministic LLM guardrail batch middleware — prompt injection, Unicode tags, 38+ secret/PII redaction, SQLi & SSRF guard (`$0` 250/mo · `$15/mo` 25k · `$49/mo` 250k · `$149/mo` 1M).
+- [DeFi Token Risk & Multi-Chain RPC Intel](https://rapidapi.com/webinstudioplugins/api/defi-token-risk-multi-chain-rpc-intel): Base, Ethereum, Arbitrum & Solana token honeypot verdict, DefiLlama yields, multi-RPC gas/wallets, ENS/Basenames & tx decoder (`$0` 150/mo · `$19/mo` 20k · `$59/mo` 150k · `$149/mo` 500k).
+- [Agent Web Extractor, Email & Domain Intel](https://rapidapi.com/webinstudioplugins/api/agent-web-extractor-email-domain-intel): SSRF-safe structured webpage JSON/price/table extractor, URL-to-Markdown, MX/SPF/DMARC email verify, RDAP WHOIS, IP/ASN & OSV CVE (`$0` 100/mo · `$9/mo` 5k · `$29/mo` 50k · `$79/mo` 250k).
+
+## Direct Credit-Card & MCP Marketplace Rails
+- [Polar.sh All-41 Unlimited Pro API Key (`$19/mo`)](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K): Instant `X-Webin-Api-Key` unlocking all 41 paid endpoints on Cloudflare Workers with flat `$19/mo` billing.
+- [MCPize Storefront (`v2.8.0`, 21 Live MCP Tools)](https://mcpize.com/mcp/webin-intelligence-security-suite): 1-click install for Claude Desktop, Cursor & VS Code (`$0` Free 50/mo · `$9/mo` Pro · `$29/mo` Team · `$79/mo` Scale via Stripe, or `x402` Base USDC).
+- [API.market Seller Store (`webinstudio`)](https://api.market/store/webinstudio): REST + native MCP auto-converted endpoints across all 5 verticals.
+- [Autonomous Agent `x402` Gateway (`v2.8.0`)](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/llms.txt): Full 41-endpoint REST & 19-tool Streamable HTTP MCP specification for Base Mainnet USDC (`$0.001–$0.04/call`).
+
+## 1-Click Starter Kits & Official Registry Entries
+- [1-Click Starter Kits (Claude, Cursor, VS Code, LangGraph, CrewAI)](https://github.com/webinstudio-plugins/webin-mcp-starter-kits)
+- [Open-Source Gateway Showcase (`webin-x402-mcp-gateway`)](https://github.com/webinstudio-plugins/webin-x402-mcp-gateway)
+- Official MCP Registry (`2/2` at `v2.8.0`): `io.github.webinstudio-plugins/x402-intelligence-gateway@2.8.0` and `io.github.webinstudio-plugins/webin-mcpize-intel-server@2.8.0`.
+
+## VS Code Security Extensions (Webin Studio)
+- [MCP Guard](https://marketplace.visualstudio.com/items?itemName=webinstudio.mcp-guard)
+- [AgentRules Auditor](https://marketplace.visualstudio.com/items?itemName=webinstudio.agentrules-auditor)
+- [AI Ignore Shield](https://marketplace.visualstudio.com/items?itemName=webinstudio.ai-ignore-shield)
+- [Webin Studio Developer Portal](https://webinstudio-plugins.github.io/webin-studio-products/)
