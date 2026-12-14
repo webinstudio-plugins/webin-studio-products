@@ -1,7 +1,7 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Webin Studio — 100 Paid Edge APIs (10 Gateways): AI Citation Verifier & OpenAlex/PubMed/arXiv, OSS Supply Chain & OpenSSF/deps.dev, Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
-  "description": "100 production paid APIs across ten live Cloudflare Workers gateways operated by Webin Studio (Historic 100th Paid API Milestone): (0) Flagship AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed & arXiv Research Intelligence API (6 endpoints, Official MCP Registry #11), (1) Flagship Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev License/Dependency Tree & Package Health API (6 endpoints, RapidAPI #13 + MCPize #9 + Official MCP Registry #10), (2) Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (6 endpoints, RapidAPI #12 + MCPize #8 + Official MCP Registry #9), (3) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (4) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (5) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (6) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (7) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (8) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (9) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews). Includes 1-Click 25-Call Instant Free Trial Key (POST /v1/trial-key across all 10 gateways / 100 APIs), Base Mainnet USDC (x402 v2), or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 10 gateways / 100 APIs).",
+  "name": "Webin Studio — 106 Paid Edge APIs (11 Gateways): Website Tech Stack & ASM, AI Citation Verifier & OpenAlex/PubMed/arXiv, OSS Supply Chain & OpenSSF/deps.dev, Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
+  "description": "106 production paid APIs across eleven live Cloudflare Workers gateways operated by Webin Studio: (0) Flagship Website Tech Stack (75+ BuiltWith/Wappalyzer Alt), HTTP Security Headers Grader, TLS CT Subdomains & AI Crawler Policy API (6 endpoints, Official MCP Registry #12, Playground #13), (1) Flagship AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed & arXiv Research Intelligence API (6 endpoints, RapidAPI #14 + MCPize #10 + Official MCP Registry #11), (2) Flagship Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev License/Dependency Tree & Package Health API (6 endpoints, RapidAPI #13 + MCPize #9 + Official MCP Registry #10), (3) Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (6 endpoints, RapidAPI #12 + MCPize #8 + Official MCP Registry #9), (4) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (5) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (6) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (7) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (8) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (9) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (10) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews). Includes 1-Click 25-Call Instant Free Trial Key (POST /v1/trial-key across all 11 gateways / 106 APIs), Base Mainnet USDC (x402 v2), or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 11 gateways / 106 APIs).",
   "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev",
   "preferredTransport": "HTTP+JSON",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/app_icon_1200x1200.png",
@@ -17,6 +17,7 @@
     "pushNotifications": false,
     "stateTransitionHistory": false,
     "mcp": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+    "webAsmTechstackMcp": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/mcp",
     "sciCitationMcp": "https://webinstudio-sci-citation-api.thenthenthen.workers.dev/mcp",
     "ossSupplyChainMcp": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/mcp",
     "domainBgpIntelMcp": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/mcp",
@@ -61,18 +62,18 @@
       "method": "POST",
       "calls": 25,
       "ttlHours": 24,
-      "gatewaysUnlocked": 10,
-      "paidEndpointsUnlocked": 100,
+      "gatewaysUnlocked": 11,
+      "paidEndpointsUnlocked": 106,
       "noCreditCard": true
     },
     "polarProApiKey": {
       "header": "X-Webin-Api-Key",
-      "price": "$19/mo unlimited All-Access across ALL 10 gateways (6 AI Citation/OpenAlex/PubMed/arXiv + 6 OSS Supply Chain/OpenSSF/deps.dev + 6 Domain/Email/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 100 paid APIs)",
+      "price": "$19/mo unlimited All-Access across ALL 11 gateways (6 Website Tech Stack/Security Headers/CT/AI Policy + 6 AI Citation/OpenAlex/PubMed/arXiv + 6 OSS Supply Chain/OpenSSF/deps.dev + 6 Domain/Email/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 106 paid APIs)",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
     },
     "rapidapi": {
       "header": "X-RapidAPI-Key",
-      "storefrontCount": 13
+      "storefrontCount": 14
     }
   },
   "securitySchemes": {
@@ -86,16 +87,24 @@
       "type": "apiKey",
       "in": "header",
       "name": "X-Webin-Api-Key",
-      "description": "Instant Free 25-Call Trial Key (WEBIN_TRIAL_...) or Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 9 gateways (OSS Supply Chain/OpenSSF/deps.dev + Domain/Email/RDAP/BGP + US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 94 paid APIs)."
+      "description": "Instant Free 25-Call Trial Key (WEBIN_TRIAL_...) or Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 11 gateways (Website Tech Stack/ASM + AI Citation/OpenAlex/PubMed/arXiv + OSS Supply Chain/OpenSSF/deps.dev + Domain/Email/RDAP/BGP + US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 106 paid APIs)."
     },
     "rapidApiKey": {
       "type": "apiKey",
       "in": "header",
       "name": "X-RapidAPI-Key",
-      "description": "RapidAPI Hub subscription key for any of Webin Studio's 13 live vertical storefronts."
+      "description": "RapidAPI Hub subscription key for any of Webin Studio's 14+ live vertical storefronts."
     }
   },
   "additionalInterfaces": [
+    {
+      "transport": "MCP-Streamable-HTTP-WEB-ASM-TECHSTACK",
+      "url": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/mcp"
+    },
+    {
+      "transport": "REST-OpenAPI-3.1-WEB-ASM-TECHSTACK",
+      "url": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/openapi.json"
+    },
     {
       "transport": "MCP-Streamable-HTTP-SCI-CITATION-INTEL",
       "url": "https://webinstudio-sci-citation-api.thenthenthen.workers.dev/mcp"
@@ -183,6 +192,12 @@
   ],
   "storefronts": {
     "rapidapi": [
+      {
+        "slug": "ai-citation-hallucination-verifier-openalex-pubmed-api",
+        "name": "AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed & arXiv API (Flagship #14)",
+        "url": "https://rapidapi.com/webinstudio-plugins/api/ai-citation-hallucination-verifier-openalex-pubmed-api",
+        "pricing": "$0 · $29/mo · $79/mo · $199/mo"
+      },
       {
         "slug": "open-source-supply-chain-openssf-deps-dev-api",
         "name": "Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev License/Dependency Tree & Package Health API (Flagship #13)",
@@ -325,6 +340,12 @@
         "url": "https://mcpize.com/mcp/oss-supplychain-openssf-deps-mcp",
         "tools": 6,
         "plans": "$0 · Paid Tiers"
+      },
+      {
+        "name": "AI Citation Hallucination Verifier, OpenAlex, PubMed & arXiv MCP (#10)",
+        "url": "https://mcpize.com/mcp/sci-citation-verifier-openalex-mcp",
+        "tools": 6,
+        "plans": "$0 · Paid Tiers"
       }
     ],
     "mcpMarketplaceApproved": [
@@ -334,6 +355,11 @@
     "polarProCheckout": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
   },
   "starterRepos": [
+    {
+      "name": "web-asm-techstack-scanner",
+      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/web-asm-techstack-scanner",
+      "description": "Zero-dependency Python CLI for 75+ Website Tech Stack & SaaS DNS TXT fingerprinting (BuiltWith/Wappalyzer alt), HTTP Security Headers & Set-Cookie grading (A+..F), TLS CT Subdomains & high-value attack surfaces, 12-bot AI Crawler / llms.txt / RFC 9116 security.txt auditing, SSRF-guarded HTTP redirect tracing, unified ASM site dossiers, --trial-key 25-call cross-gateway minting (106 APIs / 11 gateways) & Slack/Discord alerts"
+    },
     {
       "name": "sci-citation-verifier",
       "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/sci-citation-verifier",
@@ -391,6 +417,7 @@
     }
   ],
   "playgrounds": {
+    "webAsmScanner": "https://webinstudio-plugins.github.io/webin-studio-products/web-asm-scanner.html",
     "citationVerifier": "https://webinstudio-plugins.github.io/webin-studio-products/citation-verifier.html",
     "ossSupplyChain": "https://webinstudio-plugins.github.io/webin-studio-products/oss-supplychain.html",
     "domainAudit": "https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html",
@@ -404,6 +431,7 @@
     "guardrail": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
     "scanner": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
     "gateway": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
+    "webAsmTechstackApi": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/",
     "sciCitationApi": "https://webinstudio-sci-citation-api.thenthenthen.workers.dev/",
     "ossSupplyChainApi": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/",
     "domainBgpIntelApi": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/",
@@ -417,6 +445,8 @@
   "links": {
     "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
     "llmsTxt": "https://webinstudio-plugins.github.io/webin-studio-products/llms.txt",
+    "webAsmTechstackOrigin": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/",
+    "webAsmTechstackX402": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/.well-known/x402",
     "sciCitationOrigin": "https://webinstudio-sci-citation-api.thenthenthen.workers.dev/",
     "sciCitationX402": "https://webinstudio-sci-citation-api.thenthenthen.workers.dev/.well-known/x402",
     "ossSupplyChainOrigin": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/",
@@ -452,9 +482,37 @@
     "io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0",
     "io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0",
     "io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0",
-    "io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0"
+    "io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0",
+    "io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0"
   ],
   "skills": [
+    {
+      "id": "web-asm-techstack-security-headers-ct-ai-policy",
+      "name": "Flagship Website Tech Stack (BuiltWith/Wappalyzer Alt), HTTP Security Headers Grader, TLS CT Subdomains & AI Crawler Policy",
+      "description": "SSRF-guarded Attack Surface Management (ASM) & Website Technology Intelligence API fingerprinting 75+ technologies & 36 SaaS DNS TXT signals, grading HTTP security headers & Set-Cookie flags (0-100, A+..F), discovering TLS Certificate Transparency subdomains & critical prefixes, auditing 12 AI crawlers in robots.txt alongside llms.txt & RFC 9116 security.txt, tracing 8-hop HTTP redirect chains & IDN homograph risk, and synthesizing unified ASM site dossiers.",
+      "tags": [
+        "tech-stack",
+        "builtwith-alternative",
+        "wappalyzer-alternative",
+        "security-headers",
+        "certificate-transparency",
+        "subdomains",
+        "ai-crawler-policy",
+        "llms-txt",
+        "security-txt",
+        "asm"
+      ],
+      "endpoint": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/site-dossier",
+      "freePreview": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/site-dossier?domain=stripe.com",
+      "playground": "https://webinstudio-plugins.github.io/webin-studio-products/web-asm-scanner.html",
+      "starterRepo": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/web-asm-techstack-scanner",
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
     {
       "id": "sci-citation-hallucination-verifier-openalex-pubmed-arxiv",
       "name": "Flagship AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed & arXiv Research Intelligence",

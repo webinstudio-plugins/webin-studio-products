@@ -273,6 +273,39 @@ import {
 } from '../docs/live/citation-verifier-app.js';
 
 import {
+  AI_POLICY_PRESETS,
+  aiPostureBannerClass,
+  ASM_API_ORIGIN,
+  ASM_CTAS,
+  buildAsmEndpointUrl,
+  CT_PRESETS,
+  DOSSIER_PRESETS,
+  FALLBACK_AI_POLICY,
+  FALLBACK_CT_SUBDOMAINS,
+  FALLBACK_REDIRECT_CHAIN,
+  FALLBACK_SECURITY_HEADERS,
+  FALLBACK_SITE_DOSSIER,
+  FALLBACK_TECH_STACK,
+  formatBytes as formatAsmBytes,
+  formatInt as formatAsmInt,
+  getAsmCodeSnippets,
+  gradeBannerClass as asmGradeBannerClass,
+  HEADERS_PRESETS,
+  REDIRECT_PRESETS,
+  renderAiCrawlerRows,
+  renderCtSubdomainsRows,
+  renderDossierRows,
+  renderRedirectHopRows,
+  renderSaasSignalsRows,
+  renderSecurityHeadersRows,
+  renderTechStackRows,
+  riskLevelPillClass,
+  riskTierBannerClass,
+  TECH_PRESETS,
+  unwrapAsmPayload,
+} from '../docs/live/web-asm-scanner-app.js';
+
+import {
   buildQuickStartCurl,
   formatRemainingBadge,
   PLAYGROUND_KEY_BINDINGS,
@@ -422,8 +455,9 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Milestone), OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 11 starter bots, 11/11 Official MCP Registry, 12 playgrounds & 100 paid APIs', () => {
+test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 APIs), AI Citation Verifier, OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 12 starter bots, 12/12 Official MCP Registry, 13 playgrounds & 106 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('href="./web-asm-scanner.html"'), 'index.html must link to web-asm-scanner.html');
   assert.ok(indexHtml.includes('href="./citation-verifier.html"'), 'index.html must link to citation-verifier.html');
   assert.ok(indexHtml.includes('href="./oss-supplychain.html"'), 'index.html must link to oss-supplychain.html');
   assert.ok(indexHtml.includes('href="./domain-audit.html"'), 'index.html must link to domain-audit.html');
@@ -437,6 +471,7 @@ test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Mile
   assert.ok(indexHtml.includes('MCPize $0/$9/$29/$79'), 'index.html must highlight MCPize $0/$9/$29/$79');
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must highlight HOL Verified');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must highlight 5 Vertical OpenAPI Specs');
+  assert.ok(indexHtml.includes('ai-citation-hallucination-verifier-openalex-pubmed-api'), 'index.html must highlight Flagship AI Citation RapidAPI #14');
   assert.ok(indexHtml.includes('open-source-supply-chain-openssf-deps-dev-api'), 'index.html must highlight Flagship OSS Supply Chain RapidAPI #13');
   assert.ok(indexHtml.includes('domain-security-email-auth-rdap-bgp-rpki-api'), 'index.html must highlight Flagship Domain/BGP RapidAPI #12');
   assert.ok(indexHtml.includes('us-fed-liquidity-treasury-fx-global-macro-api'), 'index.html must highlight Flagship Fed Liquidity RapidAPI #11');
@@ -453,6 +488,7 @@ test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Mile
   assert.ok(indexHtml.includes('us-fed-liquidity-treasury-macro-mcp'), 'index.html must link MCPize #7 Fed Macro');
   assert.ok(indexHtml.includes('domain-email-auth-rdap-bgp-mcp'), 'index.html must link MCPize #8 Domain/BGP');
   assert.ok(indexHtml.includes('oss-supplychain-openssf-deps-mcp'), 'index.html must link MCPize #9 OSS Supply Chain');
+  assert.ok(indexHtml.includes('sci-citation-verifier-openalex-mcp'), 'index.html must link MCPize #10 AI Citation Verifier');
   assert.ok(indexHtml.includes('sec-13f-insider-tracker'), 'index.html must link starter bot #1');
   assert.ok(indexHtml.includes('krx-foreign-flow-screener'), 'index.html must link starter bot #2');
   assert.ok(indexHtml.includes('polymarket-kalshi-orderbook-arb'), 'index.html must link starter bot #3');
@@ -464,7 +500,8 @@ test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Mile
   assert.ok(indexHtml.includes('domain-email-bgp-auditor'), 'index.html must link starter bot #9');
   assert.ok(indexHtml.includes('oss-supplychain-gatekeeper'), 'index.html must link starter bot #10');
   assert.ok(indexHtml.includes('sci-citation-verifier'), 'index.html must link starter bot #11');
-  assert.ok(indexHtml.includes('100 Paid Edge APIs') || indexHtml.includes('100 Paid APIs'), 'index.html must celebrate 100 paid APIs milestone');
+  assert.ok(indexHtml.includes('web-asm-techstack-scanner'), 'index.html must link starter bot #12');
+  assert.ok(indexHtml.includes('106 Paid Edge APIs') || indexHtml.includes('106 Paid APIs'), 'index.html must reflect 106 paid APIs');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -486,11 +523,12 @@ test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Mile
   assert.equal(agentCard.version, '2.9.0');
   assert.equal(agentCard.provider.organization, 'Webin Studio');
   assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
-  assert.equal(agentCard.storefronts.rapidapi.length, 13);
+  assert.equal(agentCard.storefronts.rapidapi.length, 14);
   assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
-  assert.equal(agentCard.storefronts.mcpizeServers.length, 9);
+  assert.equal(agentCard.storefronts.mcpizeServers.length, 10);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.webAsmScanner.endsWith('/web-asm-scanner.html'));
   assert.ok(agentCard.playgrounds.citationVerifier.endsWith('/citation-verifier.html'));
   assert.ok(agentCard.playgrounds.ossSupplyChain.endsWith('/oss-supplychain.html'));
   assert.ok(agentCard.playgrounds.domainAudit.endsWith('/domain-audit.html'));
@@ -503,14 +541,15 @@ test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Mile
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
   assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
   assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
-  assert.equal(agentCard.skills.length, 14);
-  assert.equal(agentCard.starterRepos.length, 11);
-  assert.equal(agentCard.mcpRegistryIds.length, 11);
+  assert.equal(agentCard.skills.length, 15);
+  assert.equal(agentCard.starterRepos.length, 12);
+  assert.equal(agentCard.mcpRegistryIds.length, 12);
 
   // All live playgrounds linked across index.html, sitemap.xml, and llms.txt
   assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
   assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
   const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/web-asm-scanner.html'), 'sitemap.xml must include web-asm-scanner.html');
   assert.ok(sitemapXml.includes('/citation-verifier.html'), 'sitemap.xml must include citation-verifier.html');
   assert.ok(sitemapXml.includes('/oss-supplychain.html'), 'sitemap.xml must include oss-supplychain.html');
   assert.ok(sitemapXml.includes('/domain-audit.html'), 'sitemap.xml must include domain-audit.html');
@@ -521,6 +560,7 @@ test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Mile
   assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
   assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
   const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/web-asm-scanner.html'), 'llms.txt must include web-asm-scanner.html');
   assert.ok(llmsTxt.includes('/citation-verifier.html'), 'llms.txt must include citation-verifier.html');
   assert.ok(llmsTxt.includes('/oss-supplychain.html'), 'llms.txt must include oss-supplychain.html');
   assert.ok(llmsTxt.includes('/domain-audit.html'), 'llms.txt must include domain-audit.html');
@@ -537,6 +577,7 @@ test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Mile
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0'), 'llms.txt must list Domain/BGP Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0'), 'llms.txt must list OSS Supply Chain Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0'), 'llms.txt must list Sci Citation Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0'), 'llms.txt must list Web ASM Tech Stack Official MCP Registry ID');
 });
 
 // =========================================================================
@@ -1534,6 +1575,124 @@ test('DOM Integrity (citation-verifier.html): every element ID referenced by cit
 });
 
 // =========================================================================
+// 9E. WEBSITE TECH STACK, SECURITY HEADERS, CT SUBDOMAINS & AI POLICY (#13)
+// =========================================================================
+
+test('web-asm-scanner.html: live endpoints, CTAs, presets, URL builder, 7 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
+  assert.equal(ASM_API_ORIGIN, 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev');
+  assert.ok(TECH_PRESETS.includes('stripe.com') && TECH_PRESETS.includes('vercel.com'));
+  assert.ok(HEADERS_PRESETS.includes('stripe.com') && HEADERS_PRESETS.includes('cloudflare.com'));
+  assert.ok(CT_PRESETS.includes('stripe.com') && CT_PRESETS.includes('github.com'));
+  assert.ok(AI_POLICY_PRESETS.includes('stripe.com') && AI_POLICY_PRESETS.includes('nytimes.com'));
+  assert.ok(REDIRECT_PRESETS.includes('http://stripe.com'));
+  assert.ok(DOSSIER_PRESETS.includes('stripe.com'));
+
+  // Preview vs paid/trial URL builder
+  assert.equal(
+    buildAsmEndpointUrl('tech-stack', { domain: 'stripe.com' }, ''),
+    'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/tech-stack?domain=stripe.com'
+  );
+  assert.equal(
+    buildAsmEndpointUrl('site-dossier', { domain: 'stripe.com' }, 'WEBIN_TRIAL_DEMO'),
+    'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/site-dossier?domain=stripe.com'
+  );
+
+  // Unwrap, formatting & badge helpers
+  const unwrapped = unwrapAsmPayload(FALLBACK_SITE_DOSSIER);
+  assert.equal(unwrapped.isTruncated, true);
+  assert.equal(unwrapped.data.postureScore, 85);
+  assert.equal(unwrapped.data.postureGrade, 'A-');
+  assert.equal(formatAsmInt(69815), '69,815');
+  assert.equal(formatAsmInt(null), '—');
+  assert.equal(formatAsmBytes(204800), '200.0 KB');
+  assert.equal(asmGradeBannerClass('A+'), 'verdict-CLEAR');
+  assert.equal(asmGradeBannerClass('F'), 'verdict-BLOCK');
+  assert.equal(riskTierBannerClass('LOW'), 'verdict-CLEAR');
+  assert.equal(riskTierBannerClass('HIGH'), 'verdict-BLOCK');
+  assert.equal(aiPostureBannerClass('OPEN'), 'verdict-CLEAR');
+  assert.equal(aiPostureBannerClass('RESTRICTIVE'), 'verdict-BLOCK');
+  assert.equal(riskLevelPillClass('CRITICAL'), 'signal-sell');
+  assert.equal(riskLevelPillClass('ALLOW'), 'signal-buy');
+
+  // All 7 HTML table renderers: ZERO undefined or NaN cells!
+  const techHtml = renderTechStackRows(FALLBACK_TECH_STACK.data.technologies);
+  const saasHtml = renderSaasSignalsRows(FALLBACK_TECH_STACK.data.saasSignals);
+  const hdrHtml = renderSecurityHeadersRows(FALLBACK_SECURITY_HEADERS.data);
+  const ctHtml = renderCtSubdomainsRows(FALLBACK_CT_SUBDOMAINS.data);
+  const aiHtml = renderAiCrawlerRows(FALLBACK_AI_POLICY.data.crawlers);
+  const redirHtml = renderRedirectHopRows(FALLBACK_REDIRECT_CHAIN.data.hops);
+  const dosHtml = renderDossierRows(FALLBACK_SITE_DOSSIER.data);
+  for (const [label, rendered] of [
+    ['techStack', techHtml],
+    ['saasSignals', saasHtml],
+    ['securityHeaders', hdrHtml],
+    ['ctSubdomains', ctHtml],
+    ['aiCrawler', aiHtml],
+    ['redirectHops', redirHtml],
+    ['siteDossier', dosHtml],
+  ]) {
+    assert.ok(rendered.length > 60, `${label} rendered output must be non-empty`);
+    assert.equal(/\bundefined\b/i.test(rendered), false, `${label} rendered HTML must contain ZERO "undefined"`);
+    assert.equal(/\bNaN\b/.test(rendered), false, `${label} rendered HTML must contain ZERO "NaN"`);
+  }
+  assert.ok(techHtml.includes('Cloudflare') && techHtml.includes('Next.js'));
+  assert.ok(saasHtml.includes('Microsoft 365') && saasHtml.includes('atlassian-domain-verification'));
+  assert.ok(hdrHtml.includes('Permissions-Policy') && hdrHtml.includes('Strict-Transport-Security'));
+  assert.ok(ctHtml.includes('dashboard-admin.stripe.com') && ctHtml.includes('CRITICAL'));
+  assert.ok(aiHtml.includes('GPTBot') && aiHtml.includes('PARTIAL'));
+  assert.ok(redirHtml.includes('HTTP 301') && redirHtml.includes('https://stripe.com/'));
+  assert.ok(dosHtml.includes('Tech Stack &amp; SaaS DNS') && dosHtml.includes('84/100'));
+
+  // Synced copy-paste snippets
+  const snippets = getAsmCodeSnippets({
+    techDomain: 'vercel.com',
+    headersDomain: 'cloudflare.com',
+    ctDomain: 'github.com',
+    aiDomain: 'nytimes.com',
+    redirUrl: 'http://stripe.com',
+    dossierDomain: 'stripe.com',
+    apiKey: 'WEBIN_TRIAL_106',
+  });
+  assert.ok(snippets.curl.includes('domain=vercel.com') && snippets.curl.includes('/v1/trial-key'));
+  assert.ok(snippets.python.includes('vercel.com') && snippets.python.includes('cloudflare.com'));
+  assert.ok(
+    snippets.mcp.includes('webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/mcp') &&
+      snippets.mcp.includes('web-asm-techstack-mcp@1.0.0')
+  );
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'web-asm-scanner.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/web-asm-scanner.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(ASM_CTAS.polarProApiUrl), 'web-asm-scanner.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(ASM_CTAS.starterBotUrl), 'web-asm-scanner.html missing Python Starter Bot #12 CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'web-asm-scanner.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'web-asm-scanner.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'web-asm-scanner.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'web-asm-scanner.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'web-asm-scanner.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (web-asm-scanner.html): every element ID referenced by web-asm-scanner-app.js exists in web-asm-scanner.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'web-asm-scanner.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'web-asm-scanner-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 80, `Expected >= 80 DOM IDs in web-asm-scanner-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by web-asm-scanner-app.js is missing from web-asm-scanner.html`);
+  }
+});
+
+// =========================================================================
 // 10. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
 // =========================================================================
 
@@ -1550,6 +1709,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'domain-audit-app.js'),
     path.join(DOCS_DIR, 'live', 'oss-supplychain-app.js'),
     path.join(DOCS_DIR, 'live', 'citation-verifier-app.js'),
+    path.join(DOCS_DIR, 'live', 'web-asm-scanner-app.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
   ];
   for (const modPath of liveModules) {
@@ -1560,7 +1720,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
@@ -1606,10 +1766,10 @@ test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs a
 });
 
 // =========================================================================
-// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 12 PAGES)
+// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 13 PAGES)
 // =========================================================================
 
-test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 12 playgrounds', async () => {
+test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 13 playgrounds', async () => {
   assert.equal(
     TRIAL_KEY_ENDPOINT,
     'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key'
@@ -1618,14 +1778,14 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     POLAR_ALL_ACCESS_URL,
     'https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K'
   );
-  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 9);
+  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 10);
 
   const curlCmd = buildQuickStartCurl('WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef', 'https://example.workers.dev/v1/test');
   assert.ok(curlCmd.includes('X-Webin-Api-Key: WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef'));
   assert.ok(curlCmd.includes('https://example.workers.dev/v1/test'));
 
-  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 10 Gateways (100 APIs)');
-  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 10 Gateways (100 APIs)');
+  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 11 Gateways (106 APIs)');
+  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 11 Gateways (106 APIs)');
 
   // Mock 200 issuance
   const minted = await requestInstantTrialKey(async (url, opts) => {
@@ -1656,9 +1816,10 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     (err) => err.status === 429 && err.code === 'trial_ip_limit_reached' && err.upgradeUrl === POLAR_ALL_ACCESS_URL
   );
 
-  // Verify index.html + all 12 live playgrounds mount the widget & load ./live/trial-key-widget.js
+  // Verify index.html + all 13 live playgrounds mount the widget & load ./live/trial-key-widget.js
   const wiredPages = [
     'index.html',
+    'web-asm-scanner.html',
     'citation-verifier.html',
     'oss-supplychain.html',
     'domain-audit.html',
