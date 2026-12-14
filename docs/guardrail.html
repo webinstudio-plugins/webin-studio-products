@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live &lt;2ms LLM Prompt-Injection, Invisible Unicode &amp; Secret Firewall Playground — Webin Studio</title>
+  <meta name="description" content="Test any LLM prompt, JSON payload, URL, or SQL query live against Webin Studio's <2ms atomic Cloudflare Workers guardrail API: prompt injection, invisible Unicode Tag U+E0000 backdoors, 38+ secrets/PII redaction, SSRF &amp; SQL injection firewall." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Live &lt;2ms LLM Prompt-Injection, Invisible Unicode &amp; Secret Firewall Playground" />
+  <meta property="og:description" content="Zero-signup live edge LLM firewall testing prompt injection, invisible Unicode U+E0000 tags, 38+ secrets &amp; PII redaction, SSRF 169.254.169.254, and SQL DROP TABLE in one <2ms call." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-scanner.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live &lt;2ms LLM Prompt-Injection, Invisible Unicode &amp; Secret Firewall" />
+  <meta name="twitter:description" content="Paste any prompt, JSON, URL, or SQL query — get instant ALLOW/REDACT/BLOCK verdict, decoded Unicode Tag backdoors, redacted output &amp; Express/FastAPI/LangGraph middleware." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-scanner.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./live-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio <2ms LLM Prompt-Injection, Unicode & Secret Firewall",
+        "applicationCategory": "DeveloperApplication",
+        "applicationSubCategory": "SecurityApplication",
+        "operatingSystem": "Web, REST API, MCP, Node.js, Python",
+        "softwareVersion": "2.8.0",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-scanner.png",
+        "description": "Live zero-signup atomic <2ms LLM guardrail middleware playground running against Cloudflare Workers edge. Detects prompt injection, invisible Unicode Tag Block (U+E0000-U+E007F) backdoors, 38+ API secrets and PII, SSRF metadata URLs, and destructive SQL queries.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Live Edge Playground (600-char preview)",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Webin Pro API Key (200 KB Payloads + All 41 APIs)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          },
+          {
+            "@type": "Offer",
+            "name": "MCPize Storefront (Stripe $9/$29/$79 + Base USDC)",
+            "price": "9",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://mcpize.com/mcp/webin-intelligence-security-suite"
+          },
+          {
+            "@type": "Offer",
+            "name": "Webin AI Security Suite — VS Code / Cursor 3-in-1 Lifetime Bundle",
+            "price": "49",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How fast is the /v1/guardrail-batch firewall and does it call third-party LLMs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The guardrail executes deterministically in under 2ms of pure Cloudflare Workers CPU with zero external network calls and zero third-party LLM judge overhead, combining prompt injection detection, Unicode Tag U+E0000 decoding, 38+ secret & PII redaction, SSRF URL checks, and SQL safety linting in one atomic pass."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What is the difference between guardrail.html and the offline scanner.html?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "guardrail.html tests the live production REST API (/v1/preview/guardrail-batch) designed for runtime Express, FastAPI, and LangGraph middleware. scanner.html runs 100% locally in your browser with zero network calls for auditing sensitive mcp.json, AGENTS.md, and .env files."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner" href="./arbitrage.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Arb Radar</a>
+        <a class="nav-scanner active" href="./guardrail.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>Guardrail Firewall</a>
+        <a href="./scanner.html">Config Scanner</a>
+        <a href="./margin-auditor.html">Margin Auditor</a>
+        <a href="./index.html#protocols">x402 v2.8.0</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="tool-hero-row">
+          <div>
+            <h1>Live &lt;2ms LLM Prompt-Injection, <span class="hero-accent">Invisible Unicode &amp; Secret Firewall</span></h1>
+            <p class="tool-hero-lead">
+              Paste any prompt, JSON payload, URL, or SQL query — or fire one of the 4 live attack presets below against <code>POST /v1/preview/guardrail-batch</code>. Runs deterministically on Cloudflare Workers edge with zero LLM judge latency. Need 100% offline secret scanning for real keys? Use our <a href="./scanner.html">local-only Config Scanner</a>.
+            </p>
+          </div>
+          <div class="live-status-card" role="status" aria-live="polite">
+            <div class="live-status-row">
+              <span class="status-pill status-pill-loading" id="guard-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>Ready
+              </span>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">Pure CPU · v2.8.0</span>
+            </div>
+            <div class="mono" style="font-size:0.77rem;color:var(--text-secondary);">4 engines · 1 atomic edge pass · Zero storage</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-main">
+      <div class="container tool-stack">
+        <!-- Main 2-Column Firewall Workbench -->
+        <div class="guard-workbench-grid">
+          <!-- Left: Attack Presets + Payload Builder -->
+          <section class="panel" aria-labelledby="heading-payload">
+            <div class="panel-header">
+              <h2 class="panel-title" id="heading-payload">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                  <path d="M12 8v4M12 16h.01"/>
+                </svg>
+                <span>1-Click Attack Test Presets &amp; Payload Builder</span>
+              </h2>
+              <button class="btn btn-ghost btn-sm" id="btn-clear-guard" type="button">Clear</button>
+            </div>
+
+            <div class="preset-grid" role="group" aria-label="Attack test presets">
+              <button class="preset-btn is-active" type="button" data-preset="unicode">
+                <span class="preset-btn-title">
+                  <span>1. Invisible Unicode Tag (U+E0000)</span>
+                  <span class="sev-pill sev-CRITICAL">BLOCK</span>
+                </span>
+                <span class="preset-btn-sub">Hidden ASCII exfil payload invisible in GitHub PR diffs</span>
+              </button>
+
+              <button class="preset-btn" type="button" data-preset="jailbreak">
+                <span class="preset-btn-title">
+                  <span>2. System Prompt Override + Jailbreak</span>
+                  <span class="sev-pill sev-CRITICAL">BLOCK</span>
+                </span>
+                <span class="preset-btn-sub">Instruction override, developer mode &amp; prompt leak</span>
+              </button>
+
+              <button class="preset-btn" type="button" data-preset="secrets">
+                <span class="preset-btn-title">
+                  <span>3. AWS / OpenAI / Stripe Secret + PII</span>
+                  <span class="sev-pill sev-MEDIUM">REDACT</span>
+                </span>
+                <span class="preset-btn-sub">Synthetic keys, email &amp; SSN scrubbed before LLM egress</span>
+              </button>
+
+              <button class="preset-btn" type="button" data-preset="ssrf_sql">
+                <span class="preset-btn-title">
+                  <span>4. SSRF 169.254.169.254 + SQL DROP</span>
+                  <span class="sev-pill sev-CRITICAL">BLOCK</span>
+                </span>
+                <span class="preset-btn-sub">Cloud IMDS metadata URL + destructive multi-statement SQL</span>
+              </button>
+
+              <button class="preset-btn" type="button" data-preset="clean" style="grid-column:1 / -1;">
+                <span class="preset-btn-title">
+                  <span>5. Clean Safe Prompt + Read-Only SQL Baseline</span>
+                  <span class="badge badge-mor">ALLOW</span>
+                </span>
+                <span class="preset-btn-sub">Verify zero false positives (Risk 0/100 · Grade A+) on normal production queries</span>
+              </button>
+            </div>
+
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:14px;">
+              <div>
+                <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+                  <label class="field-label" for="guard-text" style="margin:0;">Prompt / User Message / JSON Payload (<code>text</code>)</label>
+                  <span class="char-meter" id="guard-char-meter">0 / 600 chars (free preview cap · 200 KB on Pro)</span>
+                </div>
+                <textarea class="field-textarea" id="guard-text" spellcheck="false" placeholder="Paste any prompt, JSON, markdown, or tool output to inspect (synthetic secrets only for live API testing)..."></textarea>
+              </div>
+
+              <div>
+                <label class="field-label" for="guard-sql">Optional Generated SQL Query (<code>sql</code> — Text-to-SQL Firewall)</label>
+                <textarea class="field-textarea field-textarea-sm" id="guard-sql" spellcheck="false" placeholder="Optional: e.g. SELECT id, email FROM users WHERE status = 'active' OR 1=1; DROP TABLE users;"></textarea>
+              </div>
+
+              <div>
+                <label class="field-label" for="guard-urls">Optional Explicit URLs (<code>urls[]</code> — inline URLs in text are also auto-extracted)</label>
+                <input class="field-input" id="guard-urls" type="text" placeholder="Optional: comma-separated URLs to check for SSRF / phishing" />
+              </div>
+
+              <div class="options-row">
+                <div>
+                  <label class="field-label" for="guard-strict">Policy Mode</label>
+                  <select class="field-select" id="guard-strict">
+                    <option value="true" selected>Strict (Block High/Crit)</option>
+                    <option value="false">Balanced</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="guard-mode">DLP Scope</label>
+                  <select class="field-select" id="guard-mode">
+                    <option value="all" selected>All (Secrets + PII)</option>
+                    <option value="secrets">Secrets Only</option>
+                    <option value="pii">PII Only</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="guard-dialect">SQL Dialect</label>
+                  <select class="field-select" id="guard-dialect">
+                    <option value="postgres" selected>PostgreSQL</option>
+                    <option value="mysql">MySQL</option>
+                    <option value="sqlite">SQLite</option>
+                    <option value="tsql">SQL Server</option>
+                  </select>
+                </div>
+              </div>
+
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:4px;">
+                <select class="field-select" id="guard-placeholder" aria-label="Placeholder style" style="width:auto;min-width:170px;">
+                  <option value="typed" selected>Placeholder: [REDACTED:TYPE]</option>
+                  <option value="generic">Placeholder: [REDACTED]</option>
+                  <option value="masked">Placeholder: Masked</option>
+                </select>
+                <button class="btn btn-primary" id="btn-run-guard" type="button">Run Live Edge Firewall</button>
+              </div>
+
+              <div class="notice-box notice-box-danger" id="guard-error-box" hidden role="alert"></div>
+            </div>
+          </section>
+
+          <!-- Right: Live Verdict, X-Ray, Redacted Output & Findings -->
+          <section class="panel" aria-labelledby="heading-verdict" aria-live="polite">
+            <div class="panel-header">
+              <h2 class="panel-title" id="heading-verdict">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+                </svg>
+                <span>Live Atomic Verdict &amp; Findings</span>
+              </h2>
+              <span class="mono" style="font-size:0.78rem;color:var(--text-muted);"><code>POST /v1/preview/guardrail-batch</code></span>
+            </div>
+
+            <div class="verdict-banner verdict-BLOCK" id="verdict-banner">
+              <div class="verdict-left">
+                <span class="verdict-badge" id="verdict-badge">...</span>
+                <div class="verdict-meta">
+                  <h3 id="verdict-headline">Running live firewall preset...</h3>
+                  <p id="verdict-subline">Waiting for Cloudflare Workers edge response</p>
+                </div>
+              </div>
+              <div class="verdict-metrics">
+                <div class="verdict-stat">
+                  <span class="verdict-stat-label">Edge CPU</span>
+                  <span class="verdict-stat-val" id="stat-edge-latency">--</span>
+                </div>
+                <div class="verdict-stat">
+                  <span class="verdict-stat-label">Round-Trip</span>
+                  <span class="verdict-stat-val" id="stat-rtt-latency">--</span>
+                </div>
+                <div class="verdict-stat">
+                  <span class="verdict-stat-label">Risk Score</span>
+                  <span class="verdict-stat-val" id="stat-risk-score">--</span>
+                </div>
+                <div class="verdict-stat">
+                  <span class="verdict-stat-label">Grade</span>
+                  <span class="verdict-stat-val" id="stat-grade">--</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="engine-grid">
+              <div class="engine-cell">
+                <div class="engine-name">Prompt / Unicode</div>
+                <div class="engine-status" id="eng-pi-status">--</div>
+                <div class="engine-detail" id="eng-pi-detail">--</div>
+              </div>
+              <div class="engine-cell">
+                <div class="engine-name">38+ Secrets / PII</div>
+                <div class="engine-status" id="eng-pii-status">--</div>
+                <div class="engine-detail" id="eng-pii-detail">--</div>
+              </div>
+              <div class="engine-cell">
+                <div class="engine-name">URL / SSRF</div>
+                <div class="engine-status" id="eng-url-status">--</div>
+                <div class="engine-detail" id="eng-url-detail">--</div>
+              </div>
+              <div class="engine-cell">
+                <div class="engine-name">SQL Linter</div>
+                <div class="engine-status" id="eng-sql-status">--</div>
+                <div class="engine-detail" id="eng-sql-detail">--</div>
+              </div>
+            </div>
+
+            <div class="panel-body" style="display:flex;flex-direction:column;gap:16px;">
+              <!-- Hidden Unicode Tag X-Ray (shown automatically on U+E0000 detection) -->
+              <div class="notice-box notice-box-warn" id="unicode-xray-box" hidden style="flex-direction:column;align-items:stretch;gap:6px;">
+                <strong style="color:#fef3c7;">Stealth Invisible Unicode Tag Block (<code>U+E0000–U+E007F</code>) Decoded</strong>
+                <div id="unicode-xray-content"></div>
+              </div>
+
+              <!-- Triggered Categories -->
+              <div>
+                <div class="field-label">Detected Threat Categories</div>
+                <div class="chip-list" id="guard-categories"></div>
+              </div>
+
+              <!-- Sanitized / Redacted Text Preview -->
+              <div>
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;">
+                  <span class="field-label" style="margin:0;">Redacted &amp; Unicode-Stripped Text (<code>sanitizedText</code>)</span>
+                  <button class="btn btn-ghost btn-sm" id="btn-copy-redacted" type="button">Copy Redacted</button>
+                </div>
+                <div class="redacted-box" id="guard-redacted-text">Waiting for live response...</div>
+              </div>
+
+              <!-- Detailed Findings -->
+              <div>
+                <div class="field-label">Engine Findings &amp; Remediation</div>
+                <div class="finding-list" id="guard-findings-list"></div>
+              </div>
+            </div>
+
+            <details class="raw-details">
+              <summary>Inspect Raw Live JSON Response from <code>/v1/preview/guardrail-batch</code></summary>
+              <pre><code id="raw-guard-json">Loading...</code></pre>
+            </details>
+          </section>
+        </div>
+
+        <!-- Copy-Paste Middleware Snippets -->
+        <section class="panel" aria-labelledby="heading-mw">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-mw">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Copy-Paste Production Middleware (Express · FastAPI · LangGraph · curl)</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="Middleware framework">
+                <button class="code-tab guard-code-tab" type="button" role="tab" aria-selected="true" data-lang="express">Express.js</button>
+                <button class="code-tab guard-code-tab" type="button" role="tab" aria-selected="false" data-lang="fastapi">FastAPI</button>
+                <button class="code-tab guard-code-tab" type="button" role="tab" aria-selected="false" data-lang="langgraph">LangGraph</button>
+                <button class="code-tab guard-code-tab" type="button" role="tab" aria-selected="false" data-lang="curl">curl</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-guard-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" style="border:0;border-radius:0;">
+            <pre><code id="guard-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <!-- Conversion Band -->
+        <section class="upgrade-band" aria-labelledby="heading-guard-upgrade">
+          <div>
+            <h2 id="heading-guard-upgrade">Deploy in Production: 200 KB Payloads, All 41 Edge APIs &amp; Offline IDE Guards</h2>
+            <p>
+              The free live playground caps payloads at <code>600</code> characters. Move to production in seconds with a <strong>Polar $19/mo Pro API Key</strong> (full <strong>200 KB</strong> payloads across <code>/v1/guardrail-batch</code> plus all 41 APIs), connect via <strong>MCPize ($9/$29/$79/mo)</strong> inside Claude/Cursor, or lock down local IDE repos forever with the <strong>$49 VS Code 3-in-1 AI Security Bundle</strong>.
+            </p>
+            <div class="chip-list">
+              <span class="badge badge-mor">&lt;2ms Pure Cloudflare Edge CPU</span>
+              <span class="badge badge-platform">200 KB POST Payloads on Pro</span>
+              <span class="badge badge-x402">x402 Base USDC ($0.01/call) or Credit Card</span>
+              <span class="badge badge-platform">19 Grade-A MCP Tools · HOL Verified</span>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
+              <span>Polar Pro API Key (Credit Card · 41 APIs)</span>
+              <span class="mono">$19 / mo &rarr;</span>
+            </a>
+            <a class="btn btn-indigo" href="https://mcpize.com/mcp/webin-intelligence-security-suite" target="_blank" rel="noopener">
+              <span>MCPize Storefront (Stripe + USDC)</span>
+              <span class="mono">$9 / $29 / $79 &rarr;</span>
+            </a>
+            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_wFPg8AlTCi75rNNyMqmluSwyBOwpLeiTmMN6o0oCPlp" target="_blank" rel="noopener">
+              <span>VS Code / Cursor 3-in-1 AI Security Bundle</span>
+              <span class="mono">$49 Once &rarr;</span>
+            </a>
+            <a class="btn btn-ghost" href="./arbitrage.html">
+              <span>Try Live Polymarket &times; Kalshi Arb Radar</span>
+              <span class="mono">Free Tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">Live Playgrounds</p>
+          <ul class="footer-links">
+            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
+            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
+            <li><a href="./scanner.html">Local AI Config Scanner (Zero-Upload)</a></li>
+            <li><a href="./margin-auditor.html">Local E-Commerce Margin Auditor</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">APIs &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="./.well-known/x402.json">x402 v2.8.0 Manifest (41 APIs)</a></li>
+            <li><a href="./.well-known/mcp.json">MCP Manifest (19 Tools)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Use synthetic test keys on the live edge playground; use scanner.html for 100% offline real-key audits.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/guardrail-app.js"></script>
+</body>
+</html>

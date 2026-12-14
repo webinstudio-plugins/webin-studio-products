@@ -1,18 +1,18 @@
 {
   "name": "webinstudio-x402-mcp-gateway",
-  "version": "2.6.0",
+  "version": "2.8.0",
   "homepage": "https://webinstudio-plugins.github.io/webin-studio-products/",
   "protocolVersion": "2025-11-25",
   "endpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
   "transport": "streamable-http",
   "paymentProtocol": "x402-v2",
-  "instructions": "Webin Studio x402 Paid MCP Intelligence Gateway (v2.6.0) exposes 19 Grade-A read-only MCP tools (2 FREE + 17 paid) backing 39 paid Base Mainnet USDC (x402 v2, eip155:8453) REST APIs ($0.001-$0.04/call) and 39 free live previews.\n1) FREE TOOLS (zero wallet or API key): Call `list_gateway_capabilities` for the full 39-API catalog, USDC prices, free preview URLs, and JSON schemas. Call `webin_free_sample` to preview any of the 39 datasets before paying.\n2) DEFI, PREDICTION MARKETS, MULTI-CHAIN & WEB RESEARCH ($0.001-$0.005 REST / $0.005 MCP routers): `webin_defi_prediction_intel` (mode=\"prediction_odds\" | \"defi_yield\" | \"solana_wallet\" | \"ens_basename\" | \"evm_tx_decode\" backing /v1/prediction-market-odds, /v1/defi-yield-tvl, /v1/solana-wallet-intel, /v1/ens-basename-resolve, /v1/evm-tx-receipt-decode) and `webin_research_osv_infra_intel` (mode=\"web_batch_extract\" | \"tech_research\" | \"osv_vuln\" | \"ip_asn_intel\" | \"github_releases\" backing /v1/web-batch-extract, /v1/tech-research-search, /v1/osv-vuln-lookup, /v1/ip-asn-threat-intel, /v1/github-release-pulse).\n3) REAL-TIME ONCHAIN, MARKET & VERIFICATION ($0.001-$0.005 REST / $0.005 MCP routers): `realtime_market_onchain_intel` (mode=\"token_risk\" | \"evm_gas\" | \"funding_pulse\" | \"crypto_news\" | \"fx_stablecoin\" backing /v1/token-risk-verdict, /v1/evm-wallet-gas-intel, /v1/crypto-funding-pulse, /v1/crypto-news-digest, /v1/fx-stablecoin-rates) and `live_web_verify_and_lookup` (mode=\"email_verify\" | \"weather_alerts\" | \"domain_rdap\" | \"sec_ofac\" backing /v1/email-verify, /v1/weather-alerts, /v1/domain-whois-rdap, /v1/sec-ofac-compliance).\n4) EDGE GUARDS ($0.005-$0.01, <1ms zero-network CPU): `prompt_injection_unicode_firewall`, `pii_secret_redactor` (38+ secrets, Luhn cards, SSN/KR-RRN), `sql_and_jwt_security_guard` (mode=\"sql\" | \"jwt\"), `url_phishing_ssrf_safety_check`, `llm_json_repair_and_validate`, and `mcp_and_regex_security_audit` (mode=\"mcp_config\" | \"regex_redos\" | \"dependencies\").\n5) LIVE WEB & B2B INTEL ($0.002-$0.04 Base USDC): `url_to_clean_markdown` ($0.002), `domain_dns_email_security_audit` ($0.005), `github_repo_due_diligence` ($0.01), `package_osv_risk_brief` ($0.01), `ai_model_mcp_security_intel` ($0.02), `saas_pricing_changelog_monitor` ($0.03), `kr_corporate_public_signals` ($0.04).\n6) PAYMENT PROTOCOL: Calling any paid tool without payment returns HTTP 402 with Base64 `PAYMENT-REQUIRED` (Base Mainnet USDC + Coinbase Bazaar Draft 2020-12 schema). Sign EIP-3009 and retry with `PAYMENT-SIGNATURE` header or MCP `params._meta[\"x402/payment\"]`. Settlement strictly follows verify -> execute -> settle so invalid inputs or failed upstreams are never charged.",
+  "instructions": "Webin Studio x402 Paid MCP Intelligence Gateway (v2.8.0) exposes 19 Grade-A read-only MCP tools (2 FREE + 17 paid) backing 41 paid Base Mainnet USDC (x402 v2, eip155:8453) REST APIs ($0.001-$0.04/call) and 41 free live previews.\n1) FREE TOOLS (zero wallet or API key): Call `list_gateway_capabilities` for the full 41-API catalog, USDC prices, free preview URLs, and JSON schemas. Call `webin_free_sample` to preview any of the 41 datasets before paying.\n2) DEFI, PREDICTION MARKETS, MULTI-CHAIN & WEB RESEARCH ($0.001-$0.005 REST / $0.005 MCP routers): `webin_defi_prediction_intel` (mode=\"prediction_odds\" | \"defi_yield\" | \"solana_wallet\" | \"ens_basename\" | \"evm_tx_decode\" backing /v1/prediction-market-odds, /v1/defi-yield-tvl, /v1/solana-wallet-intel, /v1/ens-basename-resolve, /v1/evm-tx-receipt-decode) and `webin_research_osv_infra_intel` (mode=\"structured_web_extract\" | \"web_batch_extract\" | \"tech_research\" | \"osv_vuln\" | \"ip_asn_intel\" | \"github_releases\" backing /v1/structured-web-extract, /v1/web-batch-extract, /v1/tech-research-search, /v1/osv-vuln-lookup, /v1/ip-asn-threat-intel, /v1/github-release-pulse).\n3) REAL-TIME ONCHAIN, MARKET & VERIFICATION ($0.001-$0.005 REST / $0.005 MCP routers): `realtime_market_onchain_intel` (mode=\"token_risk\" | \"evm_gas\" | \"funding_pulse\" | \"crypto_news\" | \"fx_stablecoin\" backing /v1/token-risk-verdict, /v1/evm-wallet-gas-intel, /v1/crypto-funding-pulse, /v1/crypto-news-digest, /v1/fx-stablecoin-rates) and `live_web_verify_and_lookup` (mode=\"email_verify\" | \"weather_alerts\" | \"domain_rdap\" | \"sec_ofac\" backing /v1/email-verify, /v1/weather-alerts, /v1/domain-whois-rdap, /v1/sec-ofac-compliance).\n4) EDGE GUARDS ($0.005-$0.01, <2ms zero-network CPU): `prompt_injection_unicode_firewall`, `pii_secret_redactor` (38+ secrets, Luhn cards, SSN/KR-RRN), `sql_and_jwt_security_guard` (mode=\"sql\" | \"jwt\"), `url_phishing_ssrf_safety_check`, `llm_json_repair_and_validate`, and `mcp_and_regex_security_audit` (mode=\"guardrail_batch\" | \"mcp_config\" | \"regex_redos\" | \"dependencies\" backing /v1/guardrail-batch, /v1/mcp-config-audit, /v1/regex-redos-audit, /v1/dependency-manifest-audit).\n5) LIVE WEB & B2B INTEL ($0.002-$0.04 Base USDC): `url_to_clean_markdown` ($0.002), `domain_dns_email_security_audit` ($0.005), `github_repo_due_diligence` ($0.01), `package_osv_risk_brief` ($0.01), `ai_model_mcp_security_intel` ($0.02), `saas_pricing_changelog_monitor` ($0.03), `kr_corporate_public_signals` ($0.04).\n6) PAYMENT PROTOCOL: Calling any paid tool without payment returns HTTP 402 with Base64 `PAYMENT-REQUIRED` (Base Mainnet USDC + Coinbase Bazaar Draft 2020-12 schema). Sign EIP-3009 and retry with `PAYMENT-SIGNATURE` header, `X-Webin-Api-Key: WEBIN_API_...` ($19/mo Polar Pro), `X-RapidAPI-Proxy-Secret`, or MCP `params._meta[\"x402/payment\"]`. Settlement strictly follows verify -> execute -> settle so invalid inputs or failed upstreams are never charged.",
   "catalogTool": "list_gateway_capabilities",
   "freePreviewTool": "webin_free_sample",
   "tools": [
     {
       "name": "list_gateway_capabilities",
-      "description": "Returns a free structured discovery catalog of all 39 paid x402 APIs, Base Mainnet USDC pricing ($0.001-$0.04/call), free preview URLs, edge latency tiers, and JSON input schemas (zero wallet or payment required). Use first to discover endpoints or filter by category or maxPriceUsd.",
+      "description": "Returns a free structured discovery catalog of all 41 paid x402 APIs, Base Mainnet USDC pricing ($0.001-$0.04/call), free preview URLs, edge latency tiers, and JSON input schemas (zero wallet or payment required). Use first to discover endpoints or filter by category or maxPriceUsd.",
       "annotations": {
         "title": "List Gateway Capabilities, Pricing & Schemas (Free)",
         "readOnlyHint": true,
@@ -61,7 +61,7 @@
     },
     {
       "name": "webin_free_sample",
-      "description": "Returns a capped free preview sample of one dataset across all 39 APIs (zero wallet or payment required) so you can inspect response structure and live data before calling paid x402 tools.",
+      "description": "Returns a capped free preview sample of one dataset across all 41 APIs (zero wallet or payment required) so you can inspect response structure and live data before calling paid x402 tools.",
       "annotations": {
         "title": "Webin Studio Free Live Sample Preview",
         "readOnlyHint": true,
@@ -75,6 +75,8 @@
           "dataset": {
             "type": "string",
             "enum": [
+              "guardrail-batch",
+              "structured-web-extract",
               "web-batch-extract",
               "prediction-market-odds",
               "defi-yield-tvl",
@@ -116,7 +118,7 @@
               "kr-corporate-signals"
             ],
             "default": "token-risk-verdict",
-            "description": "Dataset slug to preview live for free (default: \"token-risk-verdict\"). Supports all 39 Webin Studio dataset slugs."
+            "description": "Dataset slug to preview live for free (default: \"token-risk-verdict\"). Supports all 41 Webin Studio dataset slugs."
           }
         }
       },
@@ -680,9 +682,9 @@
     },
     {
       "name": "mcp_and_regex_security_audit",
-      "description": "Deterministic <1ms edge-CPU static auditor supporting three modes: mode=\"mcp_config\" audits mcp.json/AGENTS.md/.cursorrules for 38+ hardcoded secrets, Unicode Tag/BiDi backdoors, approval bypasses & monthly LLM token cost; mode=\"regex_redos\" analyzes regex ASTs for exponential/polynomial ReDoS backtracking; mode=\"dependencies\" audits package.json or requirements.txt for unpinned ranges, insecure git+http sources, risky lifecycle hooks, copyleft licenses & typosquatting. Paid via x402 Base Mainnet USDC ($0.01/call).",
+      "description": "Deterministic <2ms edge-CPU static auditor supporting four modes: mode=\"guardrail_batch\" runs atomic Prompt Injection + Unicode Tag decoding + 38+ Secret/PII Redaction + inline URL SSRF & optional SQL lint in 1 pass (/v1/guardrail-batch); mode=\"mcp_config\" audits mcp.json/AGENTS.md/.cursorrules for 38+ hardcoded secrets, Unicode Tag/BiDi backdoors, approval bypasses & monthly LLM token cost; mode=\"regex_redos\" analyzes regex ASTs for exponential/polynomial ReDoS backtracking; mode=\"dependencies\" audits package.json or requirements.txt for unpinned ranges, insecure git+http sources, risky lifecycle hooks, copyleft licenses & typosquatting. Paid via x402 Base Mainnet USDC ($0.01/call).",
       "annotations": {
-        "title": "MCP Config, Regex ReDoS & Dependency Audit ($0.01 USDC)",
+        "title": "Guardrail Batch, MCP Config, Regex ReDoS & Dependency Audit ($0.01 USDC)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -694,22 +696,23 @@
           "mode": {
             "type": "string",
             "enum": [
+              "guardrail_batch",
               "mcp_config",
               "regex_redos",
               "dependencies"
             ],
             "default": "mcp_config",
-            "description": "Audit mode: \"mcp_config\" (/v1/mcp-config-audit), \"regex_redos\" (/v1/regex-redos-audit), or \"dependencies\" (/v1/dependency-manifest-audit)."
+            "description": "Audit mode: \"guardrail_batch\" (/v1/guardrail-batch), \"mcp_config\" (/v1/mcp-config-audit), \"regex_redos\" (/v1/regex-redos-audit), or \"dependencies\" (/v1/dependency-manifest-audit)."
           },
           "content": {
             "type": "string",
             "maxLength": 204800,
-            "description": "Raw mcp.json/AGENTS.md/.cursorrules text (mcp_config), regex pattern string (regex_redos), or package.json/requirements.txt content (dependencies)."
+            "description": "Untrusted LLM text/prompt (guardrail_batch), raw mcp.json/AGENTS.md/.cursorrules text (mcp_config), regex pattern string (regex_redos), or package.json/requirements.txt content (dependencies)."
           },
           "filename": {
             "type": "string",
             "default": "mcp.json",
-            "description": "Optional logical filename or hint (e.g. \"mcp.json\", \"AGENTS.md\", \"package.json\", \"requirements.txt\", or regex flags like \"gi\")."
+            "description": "Optional logical filename or hint (e.g. \"mcp.json\", \"AGENTS.md\", \"package.json\", \"requirements.txt\", SQL query hint for guardrail_batch, or regex flags like \"gi\")."
           }
         },
         "required": [
@@ -883,9 +886,9 @@
     },
     {
       "name": "webin_research_osv_infra_intel",
-      "description": "Unified live Web Extraction, Research, OSV Vulnerability & Infra router supporting 5 modes: mode=\"web_batch_extract\" (SSRF-safe parallel extraction of 1-5 URLs to Markdown + JSON-LD), mode=\"tech_research\" (Hacker News Algolia + arXiv + Wikipedia meta-search), mode=\"osv_vuln\" (Google OSV CVE/GHSA severity & upgrade recommendation), mode=\"ip_asn_intel\" (IPv4/IPv6 RIPEstat/ipwho.is ASN, RIR, geo, bogon & cloud hosting intel), and mode=\"github_releases\" (GitHub releases REST + zero-rate-limit Atom cadence & breaking-change pulse). Paid via x402 Base Mainnet USDC ($0.005/call; direct REST routes priced $0.002-$0.005).",
+      "description": "Unified live Web Extraction, Research, OSV Vulnerability & Infra router supporting 6 modes: mode=\"structured_web_extract\" (SSRF-safe structured webpage JSON: title, OpenGraph, JSON-LD, prices, typed HTML tables, headings, contacts & requested fields), mode=\"web_batch_extract\" (SSRF-safe parallel extraction of 1-5 URLs to Markdown + JSON-LD), mode=\"tech_research\" (Hacker News Algolia + arXiv + Wikipedia meta-search), mode=\"osv_vuln\" (Google OSV CVE/GHSA severity & upgrade recommendation), mode=\"ip_asn_intel\" (IPv4/IPv6 RIPEstat/ipwho.is ASN, RIR, geo, bogon & cloud hosting intel), and mode=\"github_releases\" (GitHub releases REST + zero-rate-limit Atom cadence & breaking-change pulse). Paid via x402 Base Mainnet USDC ($0.005/call; direct REST routes priced $0.002-$0.005).",
       "annotations": {
-        "title": "Batch Web Extract, Research Meta-Search, OSV, IP/ASN & Releases ($0.005 USDC)",
+        "title": "Structured/Batch Web Extract, Research Meta-Search, OSV, IP/ASN & Releases ($0.005 USDC)",
         "readOnlyHint": true,
         "destructiveHint": false,
         "idempotentHint": true,
@@ -897,6 +900,7 @@
           "mode": {
             "type": "string",
             "enum": [
+              "structured_web_extract",
               "web_batch_extract",
               "tech_research",
               "osv_vuln",
@@ -904,11 +908,11 @@
               "github_releases"
             ],
             "default": "tech_research",
-            "description": "Live web/security/infra mode: \"web_batch_extract\", \"tech_research\", \"osv_vuln\", \"ip_asn_intel\", or \"github_releases\"."
+            "description": "Live web/security/infra mode: \"structured_web_extract\", \"web_batch_extract\", \"tech_research\", \"osv_vuln\", \"ip_asn_intel\", or \"github_releases\"."
           },
           "query": {
             "type": "string",
-            "description": "Primary target: comma-separated 1-5 URLs (web_batch_extract), topic query (tech_research), package name (osv_vuln), IPv4/IPv6 address (ip_asn_intel), or \"owner/repo\" (github_releases)."
+            "description": "Primary target: single URL (structured_web_extract), comma-separated 1-5 URLs (web_batch_extract), topic query (tech_research), package name (osv_vuln), IPv4/IPv6 address (ip_asn_intel), or \"owner/repo\" (github_releases)."
           },
           "ecosystem": {
             "type": "string",
@@ -918,7 +922,7 @@
           "options": {
             "type": "string",
             "default": "",
-            "description": "Optional modifier: exact version string for osv_vuln (e.g. \"1.6.0\") or numeric result/char limit."
+            "description": "Optional modifier: comma-separated fields/selectors for structured_web_extract (e.g. \"prices,email,github\"), exact version for osv_vuln (e.g. \"1.6.0\"), or numeric result/char limit."
           }
         },
         "required": [

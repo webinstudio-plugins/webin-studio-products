@@ -1,6 +1,6 @@
 {
   "x402Version": 2,
-  "version": "2.6.0",
+  "version": "2.8.0",
   "serviceName": "Webin Studio",
   "provider": "Webin Studio",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/actor3_ai_mcp_intel_256.png",
@@ -11,6 +11,42 @@
   "payTo": "0xbcb931f98f736bda1896644d34be817cdde63887",
   "facilitator": "https://facilitator.payai.network",
   "resources": [
+    {
+      "toolName": "guardrail_batch",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/guardrail-batch",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/guardrail-batch",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "10000",
+      "maxAmountRequired": "10000",
+      "priceUsd": 0.01,
+      "tags": [
+        "security",
+        "guardrails",
+        "prompt-injection",
+        "pii",
+        "dlp"
+      ],
+      "description": "Atomic <2ms zero-network LLM Guardrail Middleware combining Prompt Injection + Unicode Tag Block decoder + PII/38+ Secret Redactor + inline/explicit URL SSRF/Phishing + optional SQL Safety Linter in a single edge pass returning action (ALLOW|REDACT|BLOCK), riskScore, grade & sanitizedText."
+    },
+    {
+      "toolName": "structured_web_extract",
+      "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/structured-web-extract",
+      "previewUrl": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/structured-web-extract",
+      "mcpEndpoint": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+      "scheme": "exact",
+      "amount": "5000",
+      "maxAmountRequired": "5000",
+      "priceUsd": 0.005,
+      "tags": [
+        "search-web",
+        "scraping",
+        "structured-json",
+        "pricing",
+        "rag"
+      ],
+      "description": "SSRF-guarded deterministic webpage-to-structured-JSON extractor returning title, description, canonical, OpenGraph, JSON-LD blocks, detected prices with currency & billing periods, typed HTML tables, headings, contacts (emails + social links), requested custom fields (semantic or css: selectors) & clean Markdown excerpt."
+    },
     {
       "toolName": "web_batch_extract",
       "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/web-batch-extract",
@@ -43,7 +79,7 @@
         "kalshi",
         "market-data"
       ],
-      "description": "Live cross-market prediction odds consensus combining Polymarket Gamma, Kalshi v2 (_dollars/_fp pricing), Manifold binary markets, and Metaculus into weighted consensus probability, spread, volume & liquidity."
+      "description": "Live cross-market prediction odds consensus & cross-platform arbitrage edge scanner combining Polymarket Gamma, Kalshi v2 (_dollars/_fp pricing), Manifold binary markets, and Metaculus into weighted consensus probability, matched arbitrageOpportunities[] (spreadPct, spreadBps, buyYesOn/buyNoOn, grossEdgePct), volume & liquidity."
     },
     {
       "toolName": "defi_yield_tvl",

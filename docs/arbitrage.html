@@ -1,0 +1,543 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Polymarket × Kalshi × Manifold Arbitrage &amp; Perp Funding Radar — Webin Studio</title>
+  <meta name="description" content="Zero-signup live prediction market arbitrage radar across Polymarket Gamma, Kalshi v2 &amp; Manifold plus Hyperliquid × OKX perp funding rate spreads powered by Webin Studio x402 v2.8.0 Cloudflare Workers Edge." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Live Polymarket × Kalshi × Manifold Arbitrage &amp; Perp Funding Radar" />
+  <meta property="og:description" content="Real-time cross-venue prediction odds, arbitrage spread calculator, and Hyperliquid vs OKX perpetual funding spreads — zero signup, live Cloudflare Edge JSON." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live Polymarket × Kalshi × Manifold Arbitrage &amp; Perp Funding Radar" />
+  <meta name="twitter:description" content="Live cross-platform Polymarket, Kalshi v2 &amp; Manifold odds plus Hyperliquid × OKX perp funding rate spreads with copy-paste curl/Node/Python/MCP code." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./live-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio Prediction Market Arbitrage & Perp Funding Radar",
+        "applicationCategory": "FinanceApplication",
+        "applicationSubCategory": "MarketDataApplication",
+        "operatingSystem": "Web, REST API, MCP",
+        "softwareVersion": "2.8.0",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
+        "description": "Live zero-signup cross-venue Polymarket, Kalshi v2, and Manifold prediction market odds & arbitrage radar plus Hyperliquid and OKX perpetual funding rate spreads powered by Webin Studio x402 v2.8.0.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Live Edge Preview",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Webin Pro API Key (All 41 APIs — Polar.sh Credit Card)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          },
+          {
+            "@type": "Offer",
+            "name": "MCPize Dual-Rail Storefront (Stripe $9/$29/$79 + Base USDC)",
+            "price": "9",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://mcpize.com/mcp/webin-intelligence-security-suite"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which prediction markets and perpetual exchanges does this live radar aggregate?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The radar fetches live edge JSON from Webin Studio's Cloudflare Workers gateway aggregating Polymarket Gamma, Kalshi v2, Manifold Markets, and Metaculus for binary event odds alongside Hyperliquid (235+ perpetuals), OKX 8-hour funding, and the Crypto Fear & Greed Index."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does the $19/mo Pro API Key or MCPize plan unlock compared to the free preview?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The free preview returns capped live snapshots (3 Bitcoin prediction markets and top 3 Hyperliquid positive/negative perps). Paid plans unlock arbitrary topic queries, up to 25 contracts per call, complete cross-venue arbitrageOpportunities[] arrays, top-25 Hyperliquid/OKX funding tables, real-time polling, and all 41 Webin Studio REST & MCP APIs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner active" href="./arbitrage.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>Arb Radar</a>
+        <a class="nav-scanner" href="./guardrail.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Guardrail Firewall</a>
+        <a href="./scanner.html">Config Scanner</a>
+        <a href="./margin-auditor.html">Margin Auditor</a>
+        <a href="./index.html#protocols">x402 v2.8.0</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="tool-hero-row">
+          <div>
+            <h1>Live Polymarket &times; Kalshi &times; Manifold <span class="hero-accent">Arbitrage &amp; Perp Funding Radar</span></h1>
+            <p class="tool-hero-lead">
+              Zero-signup live edge terminal fetching real-time cross-venue prediction market odds (<code>/v1/preview/prediction-market-odds</code>) and Hyperliquid &times; OKX perpetual funding spreads (<code>/v1/preview/crypto-funding-pulse</code>) directly from Webin Studio x402 v2.8.0 Cloudflare Workers.
+            </p>
+          </div>
+          <div class="live-status-card" role="status" aria-live="polite">
+            <div class="live-status-row">
+              <span class="status-pill status-pill-loading" id="live-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
+              </span>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">v2.8.0 Edge</span>
+            </div>
+            <div class="mono" id="live-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Initializing live Cloudflare Workers feed...</div>
+          </div>
+        </div>
+
+        <div class="tool-controls-bar">
+          <div class="control-group">
+            <button class="btn btn-primary btn-sm" id="btn-refresh-live" type="button">Refresh Live Feed</button>
+            <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+              <input id="toggle-auto-refresh" type="checkbox" style="accent-color:#22c58b;margin:0;" />
+              <span>Auto-Refresh (60s)</span>
+            </label>
+            <a class="btn btn-ghost btn-sm" href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-market-odds" target="_blank" rel="noopener">Raw Odds JSON</a>
+            <a class="btn btn-ghost btn-sm" href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/crypto-funding-pulse" target="_blank" rel="noopener">Raw Funding JSON</a>
+          </div>
+          <div class="control-group">
+            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Unlock 25+ Markets ($19/mo Pro Key)</a>
+            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/webin-intelligence-security-suite" target="_blank" rel="noopener">MCPize ($9/$29/$79)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-main">
+      <div class="container tool-stack">
+        <!-- Offline Fallback Notice -->
+        <div class="notice-box notice-box-warn" id="offline-banner" hidden role="alert">
+          <span id="offline-banner-msg">Offline fallback active.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-retry-offline" type="button">Retry Live Edge</button>
+        </div>
+
+        <!-- Panel 1: Prediction Market Odds & Cross-Platform Arbitrage -->
+        <section class="panel" aria-labelledby="heading-pred-odds">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-pred-odds">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/>
+                <polyline points="16 7 22 7 22 13"/>
+              </svg>
+              <span>Cross-Platform Prediction Odds &amp; Arbitrage Spreads</span>
+            </h2>
+            <div class="control-group" id="odds-source-pills">
+              <span class="badge badge-platform">Polymarket Gamma</span>
+              <span class="badge badge-mor">Kalshi v2</span>
+              <span class="badge badge-x402">Manifold</span>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Weighted YES Consensus</span>
+              <span class="telemetry-val" id="kpi-weighted-yes">--</span>
+              <span class="telemetry-sub" id="kpi-weighted-sub">Preview query: bitcoin</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Cross-Venue Range</span>
+              <span class="telemetry-val" id="kpi-spread-pct">--</span>
+              <span class="telemetry-sub" id="kpi-spread-sub">Min-Max probability spread</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Matched Arb Pairs</span>
+              <span class="telemetry-val" id="kpi-arb-count">--</span>
+              <span class="telemetry-sub" id="kpi-arb-sub">Free preview capped at 3 contracts</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Venues Matched</span>
+              <span class="telemetry-val" id="kpi-venues-count">--</span>
+              <span class="telemetry-sub" id="kpi-venues-sub">Polymarket · Kalshi · Manifold</span>
+            </div>
+          </div>
+
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:18px;">
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <h3 style="margin:0;font-size:0.95rem;font-weight:700;">Matched Binary Arbitrage Opportunities (<code>arbitrageOpportunities[]</code>)</h3>
+                <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">Buy YES on lower venue + Buy NO on higher venue</span>
+              </div>
+
+              <div class="notice-box" id="arb-empty-notice" hidden>
+                <div>
+                  <strong style="color:var(--text);">0 matched binary pairs in the capped 3-contract free preview (<code>query=bitcoin</code>).</strong>
+                  <div style="margin-top:4px;">Free preview inspects only 3 contracts to protect upstream quotas. Unlocking the paid endpoint (<code>POST /v1/prediction-market-odds</code>) scans up to <strong>25 Polymarket, Kalshi v2 &amp; Manifold contracts per topic</strong> (e.g., <code>fed</code>, <code>election</code>, <code>cpi</code>, <code>eth</code>, <code>nba</code>) with strict entity/year/threshold anti-false-positive matching and full <code>spreadBps</code>, <code>buyYesOn</code>, <code>buyNoOn</code> &amp; <code>grossEdgePct</code> output.</div>
+                </div>
+                <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Unlock 25-Market Arb Feed ($19/mo)</a>
+              </div>
+
+              <div class="table-scroll">
+                <table class="radar-table" aria-label="Cross-platform arbitrage opportunities">
+                  <thead>
+                    <tr>
+                      <th>Execution Grade</th>
+                      <th>Trade Legs (<code>buyYesOn</code> / <code>buyNoOn</code>)</th>
+                      <th class="th-num">Spread (bps)</th>
+                      <th class="th-num">Implied Gross Edge</th>
+                      <th class="th-num">Combined Cost</th>
+                      <th class="th-num">Min Liquidity</th>
+                    </tr>
+                  </thead>
+                  <tbody id="arb-opportunities-body"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <div>
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;">
+                <h3 style="margin:0;font-size:0.95rem;font-weight:700;">Live Venue Contracts Returned (Free Preview Slice)</h3>
+                <span class="mono" style="font-size:0.78rem;color:var(--text-muted);">Live probabilities normalized to 0–100%</span>
+              </div>
+              <div class="table-scroll">
+                <table class="radar-table" aria-label="Live prediction market contracts">
+                  <thead>
+                    <tr>
+                      <th>Venue</th>
+                      <th>Contract Question</th>
+                      <th>YES Probability</th>
+                      <th class="th-num">Implied NO</th>
+                      <th class="th-num">Volume</th>
+                      <th class="th-num">Liquidity</th>
+                    </tr>
+                  </thead>
+                  <tbody id="prediction-markets-body">
+                    <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Interactive Arbitrage Edge Simulator -->
+            <div style="padding-top:14px;border-top:1px solid var(--border);">
+              <h3 style="margin:0 0 10px;font-size:0.93rem;font-weight:700;">Interactive Cross-Venue Binary Arb Edge Calculator</h3>
+              <div class="sim-grid">
+                <div>
+                  <label class="field-label" for="sim-yes-a">Venue A YES Price (¢)</label>
+                  <input class="field-input" id="sim-yes-a" type="number" min="1" max="99" step="0.5" value="42" />
+                </div>
+                <div>
+                  <label class="field-label" for="sim-yes-b">Venue B YES Price (¢)</label>
+                  <input class="field-input" id="sim-yes-b" type="number" min="1" max="99" step="0.5" value="51" />
+                </div>
+                <div>
+                  <label class="field-label" for="sim-fee-bps">Combined Venue Fees (bps)</label>
+                  <input class="field-input" id="sim-fee-bps" type="number" min="0" max="500" step="10" value="50" />
+                </div>
+                <div style="display:flex;flex-direction:column;gap:2px;">
+                  <span class="telemetry-label">Net Arb Edge (After Fees)</span>
+                  <span class="telemetry-val pos-num" id="sim-out-net">+939 bps</span>
+                </div>
+              </div>
+              <div class="telemetry-strip" style="margin-top:12px;border:1px solid var(--border);border-radius:10px;overflow:hidden;grid-template-columns:repeat(3,minmax(0,1fr));">
+                <div class="telemetry-cell">
+                  <span class="telemetry-label">Raw Spread</span>
+                  <span class="telemetry-val" id="sim-out-spread" style="font-size:1rem;">+900 bps (9.00%)</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-label">Combined YES + NO Cost</span>
+                  <span class="telemetry-val" id="sim-out-cost" style="font-size:1rem;">$0.9100 / $1.00 payout</span>
+                </div>
+                <div class="telemetry-cell">
+                  <span class="telemetry-label">Gross Implied ROI</span>
+                  <span class="telemetry-val pos-num" id="sim-out-gross" style="font-size:1rem;">+9.89% (+989 bps)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/prediction-market-odds</code></summary>
+            <pre><code id="raw-odds-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- Panel 2: Hyperliquid × OKX Perp Funding Pulse -->
+        <section class="panel" aria-labelledby="heading-funding">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-funding">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
+              </svg>
+              <span>Hyperliquid &times; OKX Perp Funding Arbitrage &amp; Sentiment Pulse</span>
+            </h2>
+            <span class="badge badge-x402"><code>/v1/preview/crypto-funding-pulse</code></span>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Crypto Fear &amp; Greed</span>
+              <span class="telemetry-val" id="kpi-fear-greed">--</span>
+              <span class="telemetry-sub" id="kpi-fear-greed-sub">Live sentiment index</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Perps Tracked</span>
+              <span class="telemetry-val" id="kpi-perps-tracked">--</span>
+              <span class="telemetry-sub" id="kpi-perps-sub">Hyperliquid + OKX</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">BTC-PERP Mark</span>
+              <span class="telemetry-val" id="kpi-btc-mark">--</span>
+              <span class="telemetry-sub" id="kpi-btc-sub">Open interest</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">BTC Cross-Venue Spread</span>
+              <span class="telemetry-val" id="kpi-btc-spread">--</span>
+              <span class="telemetry-sub" id="kpi-btc-bias">Annualized funding delta</span>
+            </div>
+          </div>
+
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:20px;">
+            <div>
+              <h3 style="margin:0 0 10px;font-size:0.95rem;font-weight:700;">Hyperliquid vs OKX Cross-Venue Funding Spreads</h3>
+              <div class="table-scroll">
+                <table class="radar-table" aria-label="Cross-venue perpetual funding arbitrage">
+                  <thead>
+                    <tr>
+                      <th>Perp</th>
+                      <th class="th-num">Mark Price</th>
+                      <th class="th-num">Open Interest</th>
+                      <th class="th-num">Hyperliquid APR (1h)</th>
+                      <th class="th-num">OKX APR (8h)</th>
+                      <th class="th-num">Annualized Spread</th>
+                      <th>Arb Bias</th>
+                    </tr>
+                  </thead>
+                  <tbody id="funding-arb-body">
+                    <tr><td colspan="7"><div class="skeleton-line"></div></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <div class="tool-grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3 class="panel-title">Top Positive Funding (Short Perp Carry)</h3>
+                  <span class="badge badge-mor">Longs Pay Shorts</span>
+                </div>
+                <div class="table-scroll">
+                  <table class="radar-table" aria-label="Top positive Hyperliquid funding rates">
+                    <thead>
+                      <tr>
+                        <th>Symbol</th>
+                        <th class="th-num">Mark</th>
+                        <th class="th-num">APR</th>
+                        <th class="th-num">1h %</th>
+                        <th class="th-num">OI</th>
+                      </tr>
+                    </thead>
+                    <tbody id="funding-pos-body"></tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h3 class="panel-title">Top Negative Funding (Long Perp Carry)</h3>
+                  <span class="badge badge-x402">Shorts Pay Longs</span>
+                </div>
+                <div class="table-scroll">
+                  <table class="radar-table" aria-label="Top negative Hyperliquid funding rates">
+                    <thead>
+                      <tr>
+                        <th>Symbol</th>
+                        <th class="th-num">Mark</th>
+                        <th class="th-num">APR</th>
+                        <th class="th-num">1h %</th>
+                        <th class="th-num">OI</th>
+                      </tr>
+                    </thead>
+                    <tbody id="funding-neg-body"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/crypto-funding-pulse</code></summary>
+            <pre><code id="raw-funding-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- Panel 3: Copy-Paste Developer Code Snippets -->
+        <section class="panel" aria-labelledby="heading-code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Copy-Paste Integration (REST API &amp; Streamable HTTP MCP)</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="Code snippet language">
+                <button class="code-tab arb-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
+                <button class="code-tab arb-code-tab" type="button" role="tab" aria-selected="false" data-lang="node">Node.js</button>
+                <button class="code-tab arb-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
+                <button class="code-tab arb-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">MCP JSON</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-arb-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" style="border:0;border-radius:0;">
+            <pre><code id="arb-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <!-- Panel 4: Free Preview vs Paid Upgrade Conversion Band -->
+        <section class="upgrade-band" aria-labelledby="heading-upgrade">
+          <div>
+            <h2 id="heading-upgrade">Unlock Full Un-Truncated 25+ Markets, Real-Time Polling &amp; All 41 APIs</h2>
+            <p>
+              This browser radar uses Webin Studio's capped free preview endpoints (3 Bitcoin prediction contracts &amp; top-3 perps). Upgrade in 30 seconds to query arbitrary markets (<code>fed</code>, <code>election</code>, <code>eth</code>, <code>sports</code>), retrieve full cross-venue <code>arbitrageOpportunities[]</code>, stream top-25 Hyperliquid/OKX funding tables, and unlock all <strong>41 live v2.8.0 APIs</strong> (DeFi yields, Solana/EVM wallets, structured web extraction, and &lt;2ms LLM guardrails).
+            </p>
+            <div class="table-scroll">
+              <table class="radar-table" aria-label="Free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr>
+                    <th>Capability</th>
+                    <th>Free Preview ($0)</th>
+                    <th>Pro API Key / MCPize / x402</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>Prediction markets per call</td>
+                    <td class="mono">3 contracts (fixed query)</td>
+                    <td class="mono pos-num">Up to 25 contracts · any topic</td>
+                  </tr>
+                  <tr>
+                    <td>Cross-venue <code>arbitrageOpportunities[]</code></td>
+                    <td class="mono">Capped (max 2)</td>
+                    <td class="mono pos-num">Full ranked pairs + spreadBps + liquidity</td>
+                  </tr>
+                  <tr>
+                    <td>Hyperliquid &times; OKX funding tables</td>
+                    <td class="mono">Top 3 pos / 3 neg</td>
+                    <td class="mono pos-num">Top 25 pos / 25 neg + custom symbol arb</td>
+                  </tr>
+                  <tr>
+                    <td>Full gateway access</td>
+                    <td class="mono">41 capped previews</td>
+                    <td class="mono pos-num">All 41 APIs + 19 Grade-A MCP tools</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
+              <span>Polar Pro API Key (Credit Card)</span>
+              <span class="mono">$19 / mo &rarr;</span>
+            </a>
+            <a class="btn btn-indigo" href="https://mcpize.com/mcp/webin-intelligence-security-suite" target="_blank" rel="noopener">
+              <span>MCPize Storefront (Stripe + USDC)</span>
+              <span class="mono">$9 / $29 / $79 &rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits" target="_blank" rel="noopener">
+              <span>1-Click Claude / Cursor / LangGraph Starter Kits</span>
+              <span class="mono">GitHub &rarr;</span>
+            </a>
+            <a class="btn btn-ghost" href="./guardrail.html">
+              <span>Try Live &lt;2ms LLM Guardrail Firewall</span>
+              <span class="mono">Free Tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">Live Playgrounds</p>
+          <ul class="footer-links">
+            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
+            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
+            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
+            <li><a href="./margin-auditor.html">Local E-Commerce Margin Auditor</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">APIs &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="./.well-known/x402.json">x402 v2.8.0 Manifest (41 APIs)</a></li>
+            <li><a href="./.well-known/mcp.json">MCP Manifest (19 Tools)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Informational market data only — not financial advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/arbitrage-app.js"></script>
+</body>
+</html>
