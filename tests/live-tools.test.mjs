@@ -117,6 +117,35 @@ import {
   urgencyPillClass as govconUrgencyPillClass,
 } from '../docs/live/govcon-radar-app.js';
 
+import {
+  actionVerdictPillClass,
+  buildCveEndpointUrl,
+  CVE_API_ORIGIN,
+  CVE_CTAS,
+  CVE_PRESETS,
+  EPSS_THRESHOLDS,
+  FALLBACK_CVE_TRIAGE,
+  FALLBACK_EPSS_TOP,
+  FALLBACK_KEV_FEED,
+  FALLBACK_PACKAGE_AUDIT,
+  FALLBACK_VENDOR_ADVISORIES,
+  formatEpssPct,
+  formatPct as formatCvePct,
+  formatScore,
+  getCveCodeSnippets,
+  PACKAGE_PRESETS,
+  priorityBannerClass,
+  priorityPillClass,
+  renderAffectedPackagesRows,
+  renderEpssTopRows,
+  renderKevFeedRows,
+  renderPackageVulnRows,
+  renderVendorKevRows,
+  severityPillClass as cveSeverityPillClass,
+  unwrapCvePayload,
+  VENDOR_PRESETS,
+} from '../docs/live/cve-triage-app.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -258,8 +287,9 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 6 starter bots, 6/6 Official MCP Registry, 9 RapidAPI, 5 MCPize, 7 playgrounds & 70 paid APIs', () => {
+test('v2.9.0 Portal Parity: index.html links CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 7 starter bots, 7/7 Official MCP Registry, 10 RapidAPI, 6 MCPize, 8 playgrounds & 76 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('href="./cve-triage.html"'), 'index.html must link to cve-triage.html');
   assert.ok(indexHtml.includes('href="./govcon-radar.html"'), 'index.html must link to govcon-radar.html');
   assert.ok(indexHtml.includes('href="./kyb-screener.html"'), 'index.html must link to kyb-screener.html');
   assert.ok(indexHtml.includes('href="./arbitrage.html"'), 'index.html must link to arbitrage.html');
@@ -268,6 +298,7 @@ test('v2.9.0 Portal Parity: index.html links GovCon Recompete, Global KYB/OFAC, 
   assert.ok(indexHtml.includes('MCPize $0/$9/$29/$79'), 'index.html must highlight MCPize $0/$9/$29/$79');
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must highlight HOL Verified');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must highlight 5 Vertical OpenAPI Specs');
+  assert.ok(indexHtml.includes('cve-cisa-kev-epss-osv-vulnerability-triage-api'), 'index.html must highlight Flagship CVE/KEV RapidAPI #10');
   assert.ok(indexHtml.includes('us-federal-contracts-defense-awards-govcon-api'), 'index.html must highlight Flagship GovCon RapidAPI #9');
   assert.ok(indexHtml.includes('global-corporate-kyb-lei-ofac-sanctions-api'), 'index.html must highlight Flagship Global KYB/OFAC RapidAPI #8');
   assert.ok(indexHtml.includes('sec-edgar-insider-trading-13f-gaap-financials'), 'index.html must highlight Flagship SEC EDGAR RapidAPI #6');
@@ -276,13 +307,15 @@ test('v2.9.0 Portal Parity: index.html links GovCon Recompete, Global KYB/OFAC, 
   assert.ok(indexHtml.includes('us-fda-clinical-trials-biotech-mcp'), 'index.html must link MCPize #3 US FDA');
   assert.ok(indexHtml.includes('global-kyb-lei-ofac-sanctions-mcp'), 'index.html must link MCPize #4 Global KYB/OFAC');
   assert.ok(indexHtml.includes('us-federal-contracts-govcon-mcp'), 'index.html must link MCPize #5 GovCon');
+  assert.ok(indexHtml.includes('cve-cisa-kev-epss-osv-mcp'), 'index.html must link MCPize #6 CVE/KEV');
   assert.ok(indexHtml.includes('sec-13f-insider-tracker'), 'index.html must link starter bot #1');
   assert.ok(indexHtml.includes('krx-foreign-flow-screener'), 'index.html must link starter bot #2');
   assert.ok(indexHtml.includes('polymarket-kalshi-orderbook-arb'), 'index.html must link starter bot #3');
   assert.ok(indexHtml.includes('fda-biotech-catalyst-tracker'), 'index.html must link starter bot #4');
   assert.ok(indexHtml.includes('kyb-sanctions-screener'), 'index.html must link starter bot #5');
   assert.ok(indexHtml.includes('govcon-recompete-radar'), 'index.html must link starter bot #6');
-  assert.ok(indexHtml.includes('70'), 'index.html must reference 70 paid APIs');
+  assert.ok(indexHtml.includes('cve-kev-sbom-scanner'), 'index.html must link starter bot #7');
+  assert.ok(indexHtml.includes('76'), 'index.html must reference 76 paid APIs');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -304,11 +337,12 @@ test('v2.9.0 Portal Parity: index.html links GovCon Recompete, Global KYB/OFAC, 
   assert.equal(agentCard.version, '2.9.0');
   assert.equal(agentCard.provider.organization, 'Webin Studio');
   assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
-  assert.equal(agentCard.storefronts.rapidapi.length, 9);
+  assert.equal(agentCard.storefronts.rapidapi.length, 10);
   assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
-  assert.equal(agentCard.storefronts.mcpizeServers.length, 5);
+  assert.equal(agentCard.storefronts.mcpizeServers.length, 6);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.cveTriage.endsWith('/cve-triage.html'));
   assert.ok(agentCard.playgrounds.govconRadar.endsWith('/govcon-radar.html'));
   assert.ok(agentCard.playgrounds.kybScreener.endsWith('/kyb-screener.html'));
   assert.ok(agentCard.playgrounds.arbitrage.endsWith('/arbitrage.html'));
@@ -316,25 +350,28 @@ test('v2.9.0 Portal Parity: index.html links GovCon Recompete, Global KYB/OFAC, 
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
   assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
   assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
-  assert.equal(agentCard.skills.length, 9);
-  assert.equal(agentCard.starterRepos.length, 6);
-  assert.equal(agentCard.mcpRegistryIds.length, 6);
+  assert.equal(agentCard.skills.length, 10);
+  assert.equal(agentCard.starterRepos.length, 7);
+  assert.equal(agentCard.mcpRegistryIds.length, 7);
 
   // All live playgrounds linked across index.html, sitemap.xml, and llms.txt
   assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
   assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
   const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/cve-triage.html'), 'sitemap.xml must include cve-triage.html');
   assert.ok(sitemapXml.includes('/govcon-radar.html'), 'sitemap.xml must include govcon-radar.html');
   assert.ok(sitemapXml.includes('/kyb-screener.html'), 'sitemap.xml must include kyb-screener.html');
   assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
   assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
   const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/cve-triage.html'), 'llms.txt must include cve-triage.html');
   assert.ok(llmsTxt.includes('/govcon-radar.html'), 'llms.txt must include govcon-radar.html');
   assert.ok(llmsTxt.includes('/kyb-screener.html'), 'llms.txt must include kyb-screener.html');
   assert.ok(llmsTxt.includes('/sec-radar.html'), 'llms.txt must include sec-radar.html');
   assert.ok(llmsTxt.includes('/fda-catalysts.html'), 'llms.txt must include fda-catalysts.html');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/kyb-sanctions-mcp@1.0.0'), 'llms.txt must list KYB Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0'), 'llms.txt must list GovCon Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/cve-kev-intel-mcp@1.0.0'), 'llms.txt must list CVE/KEV Official MCP Registry ID');
 });
 
 // =========================================================================
@@ -735,7 +772,121 @@ test('DOM Integrity (govcon-radar.html): every element ID referenced by govcon-r
 });
 
 // =========================================================================
-// 8. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
+// 8. REAL-TIME CVE TRIAGE, CISA KEV, FIRST EPSS & OSV SBOM (cve-triage.html)
+// =========================================================================
+
+test('cve-triage.html: live endpoints, CTAs, presets, URL builder, 5 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
+  assert.equal(CVE_API_ORIGIN, 'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev');
+  assert.deepEqual(
+    CVE_PRESETS.map((c) => c.id),
+    ['CVE-2021-44228', 'CVE-2024-3400', 'CVE-2024-3094']
+  );
+  assert.deepEqual(
+    PACKAGE_PRESETS.map((p) => `${p.ecosystem}:${p.name}@${p.version}`),
+    ['npm:lodash@4.17.20', 'PyPI:urllib3@1.26.4', 'PyPI:requests@2.32.3']
+  );
+  assert.deepEqual(VENDOR_PRESETS, ['Microsoft', 'Cisco', 'Ivanti', 'Fortinet']);
+  assert.deepEqual(EPSS_THRESHOLDS, ['0.9', '0.7', '0.5']);
+
+  // Preview vs uncapped paid URL builder
+  assert.equal(
+    buildCveEndpointUrl('cve-triage', { cve: 'CVE-2021-44228' }, ''),
+    'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/preview/vuln/cve-triage?cve=CVE-2021-44228'
+  );
+  assert.equal(
+    buildCveEndpointUrl('cisa-kev-feed', { ransomwareOnly: 'true' }, 'WEBIN_API_DEMO'),
+    'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cisa-kev-feed?ransomwareOnly=true&limit=25'
+  );
+
+  // Unwrap, formatting & badge helpers
+  const unwrappedTriage = unwrapCvePayload(FALLBACK_CVE_TRIAGE);
+  assert.equal(unwrappedTriage.isTruncated, true);
+  assert.equal(unwrappedTriage.data.cveId, 'CVE-2021-44228');
+  assert.equal(unwrappedTriage.data.priorityTier, 'P0_ACTIVE_KEV');
+  assert.equal(unwrappedTriage.data.triageScore, 100);
+  assert.equal(formatEpssPct(0.99999), '100.00%');
+  assert.equal(formatEpssPct(0.13637), '13.64%');
+  assert.equal(formatEpssPct(null), '—');
+  assert.equal(formatScore(8.1, 1), '8.1');
+  assert.equal(formatCvePct(21.63), '21.63%');
+  assert.equal(priorityBannerClass('P0_ACTIVE_KEV'), 'verdict-BLOCK');
+  assert.equal(priorityPillClass('P0_ACTIVE_KEV'), 'signal-sell');
+  assert.equal(actionVerdictPillClass('PATCH_SOON'), 'signal-warn');
+  assert.equal(actionVerdictPillClass('UPGRADE_IMMEDIATELY'), 'signal-sell');
+  assert.equal(cveSeverityPillClass('CRITICAL'), 'sev-CRITICAL');
+
+  // All 5 HTML table renderers: ZERO undefined or NaN cells!
+  const affHtml = renderAffectedPackagesRows(FALLBACK_CVE_TRIAGE.data.affectedPackages);
+  const kevHtml = renderKevFeedRows(FALLBACK_KEV_FEED.data.vulnerabilities);
+  const epssHtml = renderEpssTopRows(FALLBACK_EPSS_TOP.data.vulnerabilities);
+  const pkgHtml = renderPackageVulnRows(FALLBACK_PACKAGE_AUDIT.data.vulnerabilities);
+  const venHtml = renderVendorKevRows(FALLBACK_VENDOR_ADVISORIES.data.newestKevs);
+  for (const [label, rendered] of [
+    ['affectedPackages', affHtml],
+    ['kevFeed', kevHtml],
+    ['epssTop', epssHtml],
+    ['packageVulns', pkgHtml],
+    ['vendorKevs', venHtml],
+  ]) {
+    assert.ok(rendered.length > 60, `${label} rendered output must be non-empty`);
+    assert.equal(/\bundefined\b/i.test(rendered), false, `${label} rendered HTML must contain ZERO "undefined"`);
+    assert.equal(/\bNaN\b/.test(rendered), false, `${label} rendered HTML must contain ZERO "NaN"`);
+  }
+  assert.ok(affHtml.includes('Apache Log4j2') && affHtml.includes('2.15.0'));
+  assert.ok(kevHtml.includes('CVE-2026-142748') && kevHtml.includes('KNOWN RANSOMWARE'));
+  assert.ok(epssHtml.includes('CVE-2024-3400') && epssHtml.includes('Palo Alto Networks'));
+  assert.ok(pkgHtml.includes('CVE-2021-23337') && pkgHtml.includes('4.17.21'));
+  assert.ok(venHtml.includes('CVE-2026-105519') && venHtml.includes('Windows'));
+
+  // Synced copy-paste snippets
+  const snippets = getCveCodeSnippets({
+    cveId: 'CVE-2024-3400',
+    pkgEcosystem: 'PyPI',
+    pkgName: 'urllib3',
+    pkgVersion: '1.26.4',
+    vendorName: 'Cisco',
+    kevRansomwareOnly: true,
+  });
+  assert.ok(snippets.curl.includes('cve=CVE-2024-3400') && snippets.curl.includes('vendor=Cisco'));
+  assert.ok(snippets.python.includes('CVE-2024-3400') && snippets.python.includes('PyPI:urllib3@1.26.4') && snippets.python.includes('Cisco'));
+  assert.ok(snippets.mcp.includes('cve-cisa-kev-epss-osv-mcp.mcpize.run/mcp') && snippets.mcp.includes('cve-kev-intel-mcp@1.0.0'));
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'cve-triage.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/cve-triage.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(CVE_CTAS.rapidApiUrl), 'cve-triage.html missing RapidAPI #10 CTA');
+  assert.ok(html.includes(CVE_CTAS.polarProApiUrl), 'cve-triage.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(CVE_CTAS.mcpizeUrl), 'cve-triage.html missing MCPize #6 CTA');
+  assert.ok(html.includes(CVE_CTAS.starterBotUrl), 'cve-triage.html missing Python Starter Bot #7 CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'cve-triage.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'cve-triage.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'cve-triage.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'cve-triage.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'cve-triage.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (cve-triage.html): every element ID referenced by cve-triage-app.js exists in cve-triage.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'cve-triage.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'cve-triage-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 60, `Expected >= 60 DOM IDs in cve-triage-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by cve-triage-app.js is missing from cve-triage.html`);
+  }
+});
+
+// =========================================================================
+// 9. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
 // =========================================================================
 
 test('JS Syntax Check: node --check passes on all live modules and extracted inline <script> blocks', () => {
@@ -746,6 +897,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'fda-catalysts-app.js'),
     path.join(DOCS_DIR, 'live', 'kyb-screener-app.js'),
     path.join(DOCS_DIR, 'live', 'govcon-radar-app.js'),
+    path.join(DOCS_DIR, 'live', 'cve-triage-app.js'),
   ];
   for (const modPath of liveModules) {
     assert.ok(fs.existsSync(modPath), `Expected live module ${modPath}`);
@@ -755,7 +907,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
