@@ -306,6 +306,41 @@ import {
 } from '../docs/live/web-asm-scanner-app.js';
 
 import {
+  AQI_PRESETS,
+  aqiBannerClass,
+  buildGeoEndpointUrl,
+  disruptionBannerClass,
+  FALLBACK_AIR_QUALITY,
+  FALLBACK_EARTHQUAKES,
+  FALLBACK_MARINE_SEA_STATE,
+  FALLBACK_SPACE_WEATHER,
+  FALLBACK_SUPPLY_CHAIN_RISK,
+  FALLBACK_WEATHER_OPS,
+  formatFloat as formatGeoFloat,
+  formatInt as formatGeoInt,
+  formatLocLabel,
+  GEO_API_ORIGIN,
+  GEO_CTAS,
+  getGeoCodeSnippets,
+  MARINE_PRESETS,
+  marineBannerClass,
+  QUAKES_PRESETS,
+  renderAirQualityRows,
+  renderEarthquakesRows,
+  renderMarineOutlookRows,
+  renderSpaceAlertsRows,
+  renderSupplyChainRiskRows,
+  renderWeatherForecastRows,
+  RISK_PRESETS,
+  seismicBannerClass,
+  spaceBannerClass,
+  statusPillClass as geoStatusPillClass,
+  unwrapGeoPayload,
+  WEATHER_PRESETS,
+  weatherBannerClass,
+} from '../docs/live/georisk-radar-app.js';
+
+import {
   buildQuickStartCurl,
   formatRemainingBadge,
   PLAYGROUND_KEY_BINDINGS,
@@ -455,8 +490,9 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 APIs), AI Citation Verifier, OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 12 starter bots, 12/12 Official MCP Registry, 13 playgrounds & 106 paid APIs', () => {
+test('v2.9.0 Portal Parity: index.html links GeoRisk Weather (#16 · 112 APIs), Web ASM & Tech Stack (#15), AI Citation Verifier, OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 13 starter bots, 13/13 Official MCP Registry, 14 playgrounds & 112 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('href="./georisk-radar.html"'), 'index.html must link to georisk-radar.html');
   assert.ok(indexHtml.includes('href="./web-asm-scanner.html"'), 'index.html must link to web-asm-scanner.html');
   assert.ok(indexHtml.includes('href="./citation-verifier.html"'), 'index.html must link to citation-verifier.html');
   assert.ok(indexHtml.includes('href="./oss-supplychain.html"'), 'index.html must link to oss-supplychain.html');
@@ -471,6 +507,7 @@ test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 AP
   assert.ok(indexHtml.includes('MCPize $0/$9/$29/$79'), 'index.html must highlight MCPize $0/$9/$29/$79');
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must highlight HOL Verified');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must highlight 5 Vertical OpenAPI Specs');
+  assert.ok(indexHtml.includes('website-tech-stack-security-headers-ct-subdomains-api'), 'index.html must highlight Flagship Web ASM RapidAPI #15');
   assert.ok(indexHtml.includes('ai-citation-hallucination-verifier-openalex-pubmed-api'), 'index.html must highlight Flagship AI Citation RapidAPI #14');
   assert.ok(indexHtml.includes('open-source-supply-chain-openssf-deps-dev-api'), 'index.html must highlight Flagship OSS Supply Chain RapidAPI #13');
   assert.ok(indexHtml.includes('domain-security-email-auth-rdap-bgp-rpki-api'), 'index.html must highlight Flagship Domain/BGP RapidAPI #12');
@@ -489,6 +526,7 @@ test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 AP
   assert.ok(indexHtml.includes('domain-email-auth-rdap-bgp-mcp'), 'index.html must link MCPize #8 Domain/BGP');
   assert.ok(indexHtml.includes('oss-supplychain-openssf-deps-mcp'), 'index.html must link MCPize #9 OSS Supply Chain');
   assert.ok(indexHtml.includes('sci-citation-verifier-openalex-mcp'), 'index.html must link MCPize #10 AI Citation Verifier');
+  assert.ok(indexHtml.includes('web-asm-techstack-security-mcp'), 'index.html must link MCPize #11 Web ASM & Tech Stack');
   assert.ok(indexHtml.includes('sec-13f-insider-tracker'), 'index.html must link starter bot #1');
   assert.ok(indexHtml.includes('krx-foreign-flow-screener'), 'index.html must link starter bot #2');
   assert.ok(indexHtml.includes('polymarket-kalshi-orderbook-arb'), 'index.html must link starter bot #3');
@@ -501,7 +539,8 @@ test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 AP
   assert.ok(indexHtml.includes('oss-supplychain-gatekeeper'), 'index.html must link starter bot #10');
   assert.ok(indexHtml.includes('sci-citation-verifier'), 'index.html must link starter bot #11');
   assert.ok(indexHtml.includes('web-asm-techstack-scanner'), 'index.html must link starter bot #12');
-  assert.ok(indexHtml.includes('106 Paid Edge APIs') || indexHtml.includes('106 Paid APIs'), 'index.html must reflect 106 paid APIs');
+  assert.ok(indexHtml.includes('georisk-supplychain-radar'), 'index.html must link starter bot #13');
+  assert.ok(indexHtml.includes('112 Paid Edge APIs') || indexHtml.includes('112 Paid APIs'), 'index.html must reflect 112 paid APIs');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -523,11 +562,12 @@ test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 AP
   assert.equal(agentCard.version, '2.9.0');
   assert.equal(agentCard.provider.organization, 'Webin Studio');
   assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
-  assert.equal(agentCard.storefronts.rapidapi.length, 14);
+  assert.equal(agentCard.storefronts.rapidapi.length, 15);
   assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
-  assert.equal(agentCard.storefronts.mcpizeServers.length, 10);
+  assert.equal(agentCard.storefronts.mcpizeServers.length, 11);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.georiskRadar.endsWith('/georisk-radar.html'));
   assert.ok(agentCard.playgrounds.webAsmScanner.endsWith('/web-asm-scanner.html'));
   assert.ok(agentCard.playgrounds.citationVerifier.endsWith('/citation-verifier.html'));
   assert.ok(agentCard.playgrounds.ossSupplyChain.endsWith('/oss-supplychain.html'));
@@ -541,14 +581,15 @@ test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 AP
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
   assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
   assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
-  assert.equal(agentCard.skills.length, 15);
-  assert.equal(agentCard.starterRepos.length, 12);
-  assert.equal(agentCard.mcpRegistryIds.length, 12);
+  assert.equal(agentCard.skills.length, 16);
+  assert.equal(agentCard.starterRepos.length, 13);
+  assert.equal(agentCard.mcpRegistryIds.length, 13);
 
   // All live playgrounds linked across index.html, sitemap.xml, and llms.txt
   assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
   assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
   const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/georisk-radar.html'), 'sitemap.xml must include georisk-radar.html');
   assert.ok(sitemapXml.includes('/web-asm-scanner.html'), 'sitemap.xml must include web-asm-scanner.html');
   assert.ok(sitemapXml.includes('/citation-verifier.html'), 'sitemap.xml must include citation-verifier.html');
   assert.ok(sitemapXml.includes('/oss-supplychain.html'), 'sitemap.xml must include oss-supplychain.html');
@@ -560,6 +601,7 @@ test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 AP
   assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
   assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
   const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/georisk-radar.html'), 'llms.txt must include georisk-radar.html');
   assert.ok(llmsTxt.includes('/web-asm-scanner.html'), 'llms.txt must include web-asm-scanner.html');
   assert.ok(llmsTxt.includes('/citation-verifier.html'), 'llms.txt must include citation-verifier.html');
   assert.ok(llmsTxt.includes('/oss-supplychain.html'), 'llms.txt must include oss-supplychain.html');
@@ -578,6 +620,7 @@ test('v2.9.0 Portal Parity: index.html links Web ASM & Tech Stack (#15 · 106 AP
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0'), 'llms.txt must list OSS Supply Chain Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0'), 'llms.txt must list Sci Citation Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0'), 'llms.txt must list Web ASM Tech Stack Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/georisk-weather-mcp@1.0.0'), 'llms.txt must list GeoRisk Weather Official MCP Registry ID');
 });
 
 // =========================================================================
@@ -1693,6 +1736,128 @@ test('DOM Integrity (web-asm-scanner.html): every element ID referenced by web-a
 });
 
 // =========================================================================
+// 9F. GLOBAL SUPPLY-CHAIN WEATHER, MARINE, SEISMIC & SPACE WEATHER (#14)
+// =========================================================================
+
+test('georisk-radar.html: live endpoints, CTAs, presets, URL builder, 6 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
+  assert.equal(GEO_API_ORIGIN, 'https://webinstudio-georisk-weather-api.thenthenthen.workers.dev');
+  assert.deepEqual(WEATHER_PRESETS, ['Busan', 'Tokyo', 'Rotterdam', 'New York']);
+  assert.ok(AQI_PRESETS.includes('Seoul') && AQI_PRESETS.includes('Busan'));
+  assert.equal(MARINE_PRESETS.length, 4);
+  assert.equal(QUAKES_PRESETS.length, 4);
+  assert.deepEqual(RISK_PRESETS, ['Busan', 'Tokyo', 'Rotterdam', 'New York']);
+
+  // Preview vs paid/trial URL builder
+  assert.equal(
+    buildGeoEndpointUrl('weather-ops', { city: 'Busan' }, ''),
+    'https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/weather-ops?city=Busan'
+  );
+  assert.equal(
+    buildGeoEndpointUrl('supply-chain-risk', { city: 'Busan', radius_km: 500 }, 'WEBIN_TRIAL_DEMO'),
+    'https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/geo/supply-chain-risk?city=Busan&radius_km=500'
+  );
+
+  // Unwrap, formatting & badge helpers
+  const unwrapped = unwrapGeoPayload(FALLBACK_SUPPLY_CHAIN_RISK);
+  assert.equal(unwrapped.isTruncated, true);
+  assert.equal(unwrapped.data.disruptionScore, 24);
+  assert.equal(unwrapped.data.disruptionTier, 'GUARDED');
+  assert.equal(formatGeoInt(12345), '12,345');
+  assert.equal(formatGeoInt(null), '—');
+  assert.equal(formatGeoFloat(1.482, 2, ' m'), '1.48 m');
+  assert.equal(formatLocLabel({ name: 'Busan', countryCode: 'KR', lat: 35.10, lon: 129.03 }), 'Busan, KR (35.10, 129.03)');
+  assert.equal(weatherBannerClass('NORMAL'), 'verdict-CLEAR');
+  assert.equal(weatherBannerClass('SEVERE_WEATHER_DISRUPTION'), 'verdict-BLOCK');
+  assert.equal(aqiBannerClass('GOOD'), 'verdict-CLEAR');
+  assert.equal(aqiBannerClass('HAZARDOUS'), 'verdict-BLOCK');
+  assert.equal(marineBannerClass('CALM_OPERATIONS'), 'verdict-CLEAR');
+  assert.equal(marineBannerClass('HIGH_SEA_DELAY_RISK'), 'verdict-BLOCK');
+  assert.equal(seismicBannerClass('LOW'), 'verdict-CLEAR');
+  assert.equal(seismicBannerClass('HIGH_MAJOR_EVENT'), 'verdict-BLOCK');
+  assert.equal(spaceBannerClass('NOMINAL'), 'verdict-CLEAR');
+  assert.equal(spaceBannerClass('STORM_WARNING'), 'verdict-BLOCK');
+  assert.equal(disruptionBannerClass('LOW'), 'verdict-CLEAR');
+  assert.equal(disruptionBannerClass('SEVERE'), 'verdict-BLOCK');
+  assert.equal(geoStatusPillClass('GO'), 'signal-buy');
+  assert.equal(geoStatusPillClass('TSUNAMI'), 'signal-sell');
+
+  // All 6 HTML table renderers: ZERO undefined or NaN cells!
+  const wxHtml = renderWeatherForecastRows(FALLBACK_WEATHER_OPS.data.daily7d);
+  const aqiHtml = renderAirQualityRows(FALLBACK_AIR_QUALITY.data);
+  const marHtml = renderMarineOutlookRows(FALLBACK_MARINE_SEA_STATE.data);
+  const eqHtml = renderEarthquakesRows(FALLBACK_EARTHQUAKES.data.events);
+  const spHtml = renderSpaceAlertsRows(FALLBACK_SPACE_WEATHER.data.latestAlerts);
+  const riskHtml = renderSupplyChainRiskRows(FALLBACK_SUPPLY_CHAIN_RISK.data);
+  for (const [label, rendered] of [
+    ['weatherForecast', wxHtml],
+    ['airQuality', aqiHtml],
+    ['marineOutlook', marHtml],
+    ['earthquakes', eqHtml],
+    ['spaceAlerts', spHtml],
+    ['supplyChainRisk', riskHtml],
+  ]) {
+    assert.ok(rendered.length > 60, `${label} rendered output must be non-empty`);
+    assert.equal(/\bundefined\b/i.test(rendered), false, `${label} rendered HTML must contain ZERO "undefined"`);
+    assert.equal(/\bNaN\b/.test(rendered), false, `${label} rendered HTML must contain ZERO "NaN"`);
+  }
+  assert.ok(wxHtml.includes('2026-12-14') && wxHtml.includes('Mainly clear'));
+  assert.ok(aqiHtml.includes('US AQI') && aqiHtml.includes('PM2.5'));
+  assert.ok(marHtml.includes('1.52 m') && marHtml.includes('Douglas 4'));
+  assert.ok(eqHtml.includes('M5.90') && eqHtml.includes('western Indian-Antarctic Ridge'));
+  assert.ok(spHtml.includes('ALTK04') && spHtml.includes('Geomagnetic K-index'));
+  assert.ok(riskHtml.includes('NOAA Space Weather') && riskHtml.includes('+14 pts'));
+
+  // Synced copy-paste snippets
+  const snippets = getGeoCodeSnippets({
+    weatherCity: 'Tokyo',
+    aqiCity: 'Seoul',
+    marineCity: 'Busan',
+    quakesCity: 'Tokyo',
+    quakesMinMag: '4.5',
+    riskCity: 'Rotterdam',
+    riskRadius: '750',
+    apiKey: 'WEBIN_TRIAL_112',
+  });
+  assert.ok(snippets.curl.includes('city=Tokyo') && snippets.curl.includes('radius_km=750') && snippets.curl.includes('/v1/trial-key'));
+  assert.ok(snippets.python.includes('Tokyo') && snippets.python.includes('Rotterdam'));
+  assert.ok(
+    snippets.mcp.includes('webinstudio-georisk-weather-api.thenthenthen.workers.dev/mcp') &&
+      snippets.mcp.includes('georisk-weather-mcp@1.0.0')
+  );
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'georisk-radar.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/georisk-radar.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(GEO_CTAS.polarProApiUrl), 'georisk-radar.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(GEO_CTAS.starterBotUrl), 'georisk-radar.html missing Python Starter Bot #13 CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'georisk-radar.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'georisk-radar.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'georisk-radar.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'georisk-radar.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'georisk-radar.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (georisk-radar.html): every element ID referenced by georisk-radar-app.js exists in georisk-radar.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'georisk-radar.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'georisk-radar-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 80, `Expected >= 80 DOM IDs in georisk-radar-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by georisk-radar-app.js is missing from georisk-radar.html`);
+  }
+});
+
+// =========================================================================
 // 10. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
 // =========================================================================
 
@@ -1710,6 +1875,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'oss-supplychain-app.js'),
     path.join(DOCS_DIR, 'live', 'citation-verifier-app.js'),
     path.join(DOCS_DIR, 'live', 'web-asm-scanner-app.js'),
+    path.join(DOCS_DIR, 'live', 'georisk-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
   ];
   for (const modPath of liveModules) {
@@ -1720,7 +1886,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
@@ -1766,10 +1932,10 @@ test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs a
 });
 
 // =========================================================================
-// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 13 PAGES)
+// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 14 PAGES)
 // =========================================================================
 
-test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 13 playgrounds', async () => {
+test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 14 playgrounds', async () => {
   assert.equal(
     TRIAL_KEY_ENDPOINT,
     'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key'
@@ -1778,14 +1944,14 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     POLAR_ALL_ACCESS_URL,
     'https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K'
   );
-  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 10);
+  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 11);
 
   const curlCmd = buildQuickStartCurl('WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef', 'https://example.workers.dev/v1/test');
   assert.ok(curlCmd.includes('X-Webin-Api-Key: WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef'));
   assert.ok(curlCmd.includes('https://example.workers.dev/v1/test'));
 
-  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 11 Gateways (106 APIs)');
-  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 11 Gateways (106 APIs)');
+  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 12 Gateways (112 APIs)');
+  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 12 Gateways (112 APIs)');
 
   // Mock 200 issuance
   const minted = await requestInstantTrialKey(async (url, opts) => {
@@ -1816,9 +1982,10 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     (err) => err.status === 429 && err.code === 'trial_ip_limit_reached' && err.upgradeUrl === POLAR_ALL_ACCESS_URL
   );
 
-  // Verify index.html + all 13 live playgrounds mount the widget & load ./live/trial-key-widget.js
+  // Verify index.html + all 14 live playgrounds mount the widget & load ./live/trial-key-widget.js
   const wiredPages = [
     'index.html',
+    'georisk-radar.html',
     'web-asm-scanner.html',
     'citation-verifier.html',
     'oss-supplychain.html',

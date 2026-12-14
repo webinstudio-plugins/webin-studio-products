@@ -1,7 +1,7 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Webin Studio — 106 Paid Edge APIs (11 Gateways): Website Tech Stack & ASM, AI Citation Verifier & OpenAlex/PubMed/arXiv, OSS Supply Chain & OpenSSF/deps.dev, Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
-  "description": "106 production paid APIs across eleven live Cloudflare Workers gateways operated by Webin Studio: (0) Flagship Website Tech Stack (75+ BuiltWith/Wappalyzer Alt), HTTP Security Headers Grader, TLS CT Subdomains & AI Crawler Policy API (6 endpoints, Official MCP Registry #12, Playground #13), (1) Flagship AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed & arXiv Research Intelligence API (6 endpoints, RapidAPI #14 + MCPize #10 + Official MCP Registry #11), (2) Flagship Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev License/Dependency Tree & Package Health API (6 endpoints, RapidAPI #13 + MCPize #9 + Official MCP Registry #10), (3) Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (6 endpoints, RapidAPI #12 + MCPize #8 + Official MCP Registry #9), (4) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (5) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (6) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (7) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (8) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (9) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (10) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews). Includes 1-Click 25-Call Instant Free Trial Key (POST /v1/trial-key across all 11 gateways / 106 APIs), Base Mainnet USDC (x402 v2), or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 11 gateways / 106 APIs).",
+  "name": "Webin Studio — 112 Paid Edge APIs (12 Gateways): Global Supply-Chain Weather & GeoRisk, Website Tech Stack & ASM, AI Citation Verifier & OpenAlex/PubMed/arXiv, OSS Supply Chain & OpenSSF/deps.dev, Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
+  "description": "112 production paid APIs across twelve live Cloudflare Workers gateways operated by Webin Studio: (0) Flagship Global Supply-Chain Weather, Natural Hazards (USGS Earthquakes & NASA EONET), Marine Sea-State, Air Quality & NOAA Space Weather Risk API (6 endpoints, Official MCP Registry #13, Playground #14), (1) Flagship Website Tech Stack (75+ BuiltWith/Wappalyzer Alt), HTTP Security Headers Grader, TLS CT Subdomains & AI Crawler Policy API (6 endpoints, RapidAPI #15 + MCPize #11 + Official MCP Registry #12, Playground #13), (2) Flagship AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed & arXiv Research Intelligence API (6 endpoints, RapidAPI #14 + MCPize #10 + Official MCP Registry #11), (3) Flagship Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev License/Dependency Tree & Package Health API (6 endpoints, RapidAPI #13 + MCPize #9 + Official MCP Registry #10), (4) Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (6 endpoints, RapidAPI #12 + MCPize #8 + Official MCP Registry #9), (5) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (6) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (7) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (8) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (9) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (10) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (11) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews). Includes 1-Click 25-Call Instant Free Trial Key (POST /v1/trial-key across all 12 gateways / 112 APIs), Base Mainnet USDC (x402 v2), or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 12 gateways / 112 APIs).",
   "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev",
   "preferredTransport": "HTTP+JSON",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/app_icon_1200x1200.png",
@@ -17,6 +17,7 @@
     "pushNotifications": false,
     "stateTransitionHistory": false,
     "mcp": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+    "georiskWeatherMcp": "https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/mcp",
     "webAsmTechstackMcp": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/mcp",
     "sciCitationMcp": "https://webinstudio-sci-citation-api.thenthenthen.workers.dev/mcp",
     "ossSupplyChainMcp": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/mcp",
@@ -62,18 +63,18 @@
       "method": "POST",
       "calls": 25,
       "ttlHours": 24,
-      "gatewaysUnlocked": 11,
-      "paidEndpointsUnlocked": 106,
+      "gatewaysUnlocked": 12,
+      "paidEndpointsUnlocked": 112,
       "noCreditCard": true
     },
     "polarProApiKey": {
       "header": "X-Webin-Api-Key",
-      "price": "$19/mo unlimited All-Access across ALL 11 gateways (6 Website Tech Stack/Security Headers/CT/AI Policy + 6 AI Citation/OpenAlex/PubMed/arXiv + 6 OSS Supply Chain/OpenSSF/deps.dev + 6 Domain/Email/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 106 paid APIs)",
+      "price": "$19/mo unlimited All-Access across ALL 12 gateways (6 Global Supply-Chain Weather/GeoRisk + 6 Website Tech Stack/Security Headers/CT/AI Policy + 6 AI Citation/OpenAlex/PubMed/arXiv + 6 OSS Supply Chain/OpenSSF/deps.dev + 6 Domain/Email/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 112 paid APIs)",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
     },
     "rapidapi": {
       "header": "X-RapidAPI-Key",
-      "storefrontCount": 14
+      "storefrontCount": 16
     }
   },
   "securitySchemes": {
@@ -87,16 +88,24 @@
       "type": "apiKey",
       "in": "header",
       "name": "X-Webin-Api-Key",
-      "description": "Instant Free 25-Call Trial Key (WEBIN_TRIAL_...) or Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 11 gateways (Website Tech Stack/ASM + AI Citation/OpenAlex/PubMed/arXiv + OSS Supply Chain/OpenSSF/deps.dev + Domain/Email/RDAP/BGP + US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 106 paid APIs)."
+      "description": "Instant Free 25-Call Trial Key (WEBIN_TRIAL_...) or Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 12 gateways (Global Supply-Chain Weather/GeoRisk + Website Tech Stack/ASM + AI Citation/OpenAlex/PubMed/arXiv + OSS Supply Chain/OpenSSF/deps.dev + Domain/Email/RDAP/BGP + US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 112 paid APIs)."
     },
     "rapidApiKey": {
       "type": "apiKey",
       "in": "header",
       "name": "X-RapidAPI-Key",
-      "description": "RapidAPI Hub subscription key for any of Webin Studio's 14+ live vertical storefronts."
+      "description": "RapidAPI Hub subscription key for any of Webin Studio's 16 live vertical storefronts."
     }
   },
   "additionalInterfaces": [
+    {
+      "transport": "MCP-Streamable-HTTP-GEORISK-WEATHER",
+      "url": "https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/mcp"
+    },
+    {
+      "transport": "REST-OpenAPI-3.1-GEORISK-WEATHER",
+      "url": "https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/openapi.json"
+    },
     {
       "transport": "MCP-Streamable-HTTP-WEB-ASM-TECHSTACK",
       "url": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/mcp"
@@ -192,6 +201,12 @@
   ],
   "storefronts": {
     "rapidapi": [
+      {
+        "slug": "website-tech-stack-security-headers-ct-subdomains-api",
+        "name": "Website Tech Stack, HTTP Security Headers Grader, TLS CT Subdomains & AI Crawler Policy API (Flagship #15)",
+        "url": "https://rapidapi.com/webinstudio-plugins/api/website-tech-stack-security-headers-ct-subdomains-api",
+        "pricing": "$0 · $29/mo · $79/mo · $199/mo"
+      },
       {
         "slug": "ai-citation-hallucination-verifier-openalex-pubmed-api",
         "name": "AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed & arXiv API (Flagship #14)",
@@ -346,6 +361,12 @@
         "url": "https://mcpize.com/mcp/sci-citation-verifier-openalex-mcp",
         "tools": 6,
         "plans": "$0 · Paid Tiers"
+      },
+      {
+        "name": "Website Tech Stack, Security Headers & CT Subdomains MCP (#11)",
+        "url": "https://mcpize.com/mcp/web-asm-techstack-security-mcp",
+        "tools": 6,
+        "plans": "$0 · Paid Tiers"
       }
     ],
     "mcpMarketplaceApproved": [
@@ -355,6 +376,11 @@
     "polarProCheckout": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
   },
   "starterRepos": [
+    {
+      "name": "georisk-supplychain-radar",
+      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/georisk-supplychain-radar",
+      "description": "Zero-dependency Python CLI for Global Supply-Chain Weather Ops, CAMS US/EU Air Quality & WHO Advisories, ECMWF WAM Marine Sea-State & WMO Douglas Scale (0-9), Real-Time USGS Earthquakes, NOAA SWPC Space Weather Kp & Unified 6-Source Supply-Chain Disruption Risk (including NASA EONET natural hazards), --trial-key 25-call cross-gateway minting (112 APIs / 12 gateways) & Slack/Discord alerts"
+    },
     {
       "name": "web-asm-techstack-scanner",
       "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/web-asm-techstack-scanner",
@@ -417,6 +443,7 @@
     }
   ],
   "playgrounds": {
+    "georiskRadar": "https://webinstudio-plugins.github.io/webin-studio-products/georisk-radar.html",
     "webAsmScanner": "https://webinstudio-plugins.github.io/webin-studio-products/web-asm-scanner.html",
     "citationVerifier": "https://webinstudio-plugins.github.io/webin-studio-products/citation-verifier.html",
     "ossSupplyChain": "https://webinstudio-plugins.github.io/webin-studio-products/oss-supplychain.html",
@@ -431,6 +458,7 @@
     "guardrail": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
     "scanner": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
     "gateway": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
+    "georiskWeatherApi": "https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/",
     "webAsmTechstackApi": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/",
     "sciCitationApi": "https://webinstudio-sci-citation-api.thenthenthen.workers.dev/",
     "ossSupplyChainApi": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/",
@@ -445,6 +473,8 @@
   "links": {
     "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
     "llmsTxt": "https://webinstudio-plugins.github.io/webin-studio-products/llms.txt",
+    "georiskWeatherOrigin": "https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/",
+    "georiskWeatherX402": "https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/.well-known/x402",
     "webAsmTechstackOrigin": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/",
     "webAsmTechstackX402": "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/.well-known/x402",
     "sciCitationOrigin": "https://webinstudio-sci-citation-api.thenthenthen.workers.dev/",
@@ -483,9 +513,35 @@
     "io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0",
     "io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0",
     "io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0",
-    "io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0"
+    "io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0",
+    "io.github.webinstudio-plugins/georisk-weather-mcp@1.0.0"
   ],
   "skills": [
+    {
+      "id": "georisk-weather-marine-seismic-space-supplychain",
+      "name": "Flagship Global Supply-Chain Weather, Natural Hazards (USGS & NASA EONET), Marine Sea-State, Air Quality & NOAA Space Weather Risk",
+      "description": "Operational global weather risk & drone/aviation/road/crane suitability (Open-Meteo Forecast & Geocoding), US/EU Air Quality & WHO workforce advisories (CAMS), maritime wave/swell/ocean currents & WMO Douglas Sea Scale 0-9 port-delay risk (Open-Meteo Marine), real-time USGS earthquakes with tsunami/PAGER flags & Haversine distance, NOAA SWPC planetary Kp geomagnetic storm & GNSS drift risk, and single-call 6-source Supply-Chain Geo-Risk disruption synthesis including NASA EONET active wildfires/storms/volcanoes.",
+      "tags": [
+        "supply-chain-risk",
+        "weather-api",
+        "marine-sea-state",
+        "douglas-sea-scale",
+        "air-quality",
+        "usgs-earthquakes",
+        "nasa-eonet",
+        "noaa-space-weather"
+      ],
+      "endpoint": "https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/geo/supply-chain-risk",
+      "freePreview": "https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/supply-chain-risk?city=Busan&radius_km=500",
+      "playground": "https://webinstudio-plugins.github.io/webin-studio-products/georisk-radar.html",
+      "starterRepo": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/georisk-supplychain-radar",
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
     {
       "id": "web-asm-techstack-security-headers-ct-ai-policy",
       "name": "Flagship Website Tech Stack (BuiltWith/Wappalyzer Alt), HTTP Security Headers Grader, TLS CT Subdomains & AI Crawler Policy",
