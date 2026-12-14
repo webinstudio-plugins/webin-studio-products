@@ -27,6 +27,7 @@ export const PLAYGROUND_KEY_BINDINGS = [
   { inputId: 'input-macro-api-key', applyBtnId: 'btn-apply-macro-key', label: 'Fed Macro /v1/macro/*' },
   { inputId: 'input-domain-api-key', applyBtnId: 'btn-apply-domain-key', label: 'Domain & BGP /v1/net/*' },
   { inputId: 'input-oss-api-key', applyBtnId: 'btn-apply-oss-key', label: 'OSS Supply Chain /v1/oss/*' },
+  { inputId: 'input-sci-api-key', applyBtnId: 'btn-apply-sci-key', label: 'AI Citation & Research /v1/sci/*' },
 ];
 
 export function buildQuickStartCurl(apiKey, endpointUrl = DEFAULT_QUICK_ENDPOINT) {
@@ -38,7 +39,7 @@ export function buildQuickStartCurl(apiKey, endpointUrl = DEFAULT_QUICK_ENDPOINT
 export function formatRemainingBadge(remaining, callsIncluded = 25) {
   const rem = Number.isFinite(Number(remaining)) ? Math.max(0, Number(remaining)) : callsIncluded;
   const total = Number.isFinite(Number(callsIncluded)) && Number(callsIncluded) > 0 ? Number(callsIncluded) : 25;
-  return `${rem} / ${total} calls left · 24h · 9 Gateways (94 APIs)`;
+  return `${rem} / ${total} calls left · 24h · 10 Gateways (100 APIs)`;
 }
 
 export async function requestInstantTrialKey(fetchImpl = fetch) {
@@ -332,15 +333,15 @@ function mountTrialWidget(container) {
   const isOfflineScanner = variant === 'scanner';
 
   const subtitle = isOfflineScanner
-    ? 'Scanner above stays 100% browser-local. Click to mint an optional 25-call / 24h key for Webin Studio\'s 94 live REST & MCP APIs (zero credit card, never uploads scanned files).'
-    : 'Zero credit card · Instant 25 full-power paid calls / 24h across all 9 gateways (94 paid APIs + MCP). Auto-fills this playground in memory to switch from trimmed preview to full live data.';
+    ? 'Scanner above stays 100% browser-local. Click to mint an optional 25-call / 24h key for Webin Studio\'s 100 live REST & MCP APIs across 10 gateways (zero credit card, never uploads scanned files).'
+    : 'Zero credit card · Instant 25 full-power paid calls / 24h across all 10 gateways (100 paid APIs + MCP). Auto-fills this playground in memory to switch from trimmed preview to full live data.';
 
   container.innerHTML = `
     <div class="wt-banner" role="region" aria-label="Instant Free 25-Call API Key">
       <div class="wt-top">
         <div class="wt-copy">
           <span class="wt-eyebrow"><span class="wt-dot" aria-hidden="true"></span>Self-Serve PLG · Zero Credit Card · 25 Free Paid Calls / 24h</span>
-          <p class="wt-title">Try All 94 Paid APIs &amp; 9 Live Gateways Instantly</p>
+          <p class="wt-title">Try All 100 Paid APIs &amp; 10 Live Gateways Instantly</p>
           <p class="wt-sub">${escapeHtml(subtitle)}</p>
         </div>
         <div class="wt-actions">
@@ -348,7 +349,7 @@ function mountTrialWidget(container) {
             &#9889; Get Instant Free 25-Call API Key (No Signup)
           </button>
           <a class="wt-btn-upgrade" href="${POLAR_ALL_ACCESS_URL}" target="_blank" rel="noopener">
-            Polar $19/mo All-Access &mdash; Unlocks 94 APIs
+            Polar $19/mo All-Access &mdash; Unlocks 100 APIs
           </a>
         </div>
       </div>
@@ -361,12 +362,12 @@ function mountTrialWidget(container) {
         </div>
         <div class="wt-meta-row">
           <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
-            <span class="wt-pill" data-wt-remaining>25 / 25 calls left · 24h · 9 Gateways (94 APIs)</span>
+            <span class="wt-pill" data-wt-remaining>25 / 25 calls left · 24h · 10 Gateways (100 APIs)</span>
             <span class="wt-pill wt-pill-applied" data-wt-applied hidden>Auto-Applied to Live Playground</span>
           </div>
           <div class="wt-links">
             <span>Need unlimited calls?</span>
-            <a href="${POLAR_ALL_ACCESS_URL}" target="_blank" rel="noopener">Polar $19/mo All-Access (94 APIs)</a>
+            <a href="${POLAR_ALL_ACCESS_URL}" target="_blank" rel="noopener">Polar $19/mo All-Access (100 APIs)</a>
             <span>&middot;</span>
             <a href="${RAPIDAPI_HUB_URL}" target="_blank" rel="noopener">RapidAPI</a>
             <span>&middot;</span>

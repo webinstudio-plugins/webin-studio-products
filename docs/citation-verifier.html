@@ -1,0 +1,896 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed &amp; arXiv Research Playground — Webin Studio</title>
+  <meta name="description" content="Zero-signup live scholarly verification &amp; R&amp;D workbench: CrossRef + OpenAlex 250M+ AI citation hallucination &amp; retraction verifier, academic paper search, researcher h-index &amp; ORCID disambiguation, live NCBI PubMed clinical literature, arXiv preprint radar, and unified 3-repository topic frontier briefings." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/citation-verifier.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Live AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, PubMed &amp; arXiv Workbench" />
+  <meta property="og:description" content="Catch LLM-hallucinated fake papers and retracted DOIs in real time across CrossRef + OpenAlex 250M+ works, disambiguate researcher h-index &amp; ORCID, search PubMed clinical literature &amp; arXiv preprints — zero signup + 1-click free 25-call trial key (100th Paid API Milestone)." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/citation-verifier.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live AI Citation Hallucination Verifier, OpenAlex, PubMed &amp; arXiv Playground — Webin Studio" />
+  <meta name="twitter:description" content="Zero-signup anti-hallucination citation &amp; retraction verifier, 250M+ OpenAlex search, researcher h-index/ORCID, NCBI PubMed &amp; arXiv radar." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./live-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio Live AI Citation Hallucination Verifier, OpenAlex 250M+ Papers, NCBI PubMed & arXiv Research Playground",
+        "applicationCategory": "ReferenceApplication",
+        "applicationSubCategory": "AcademicResearchCitationVerificationAPI",
+        "operatingSystem": "Web, REST API, MCP, Python",
+        "softwareVersion": "1.0.0",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/citation-verifier.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
+        "description": "Zero-signup live scholarly citation verifier & R&D research workbench fusing CrossRef + OpenAlex (250M+ works) anti-hallucination & retraction verification, researcher h-index & ORCID disambiguation, live NCBI PubMed clinical literature, arXiv preprint radar, and unified 3-repository topic frontier briefings.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Live Edge Preview & 1-Click 25-Call Instant Trial Key",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/citation-verifier.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Polar $19/mo All-Access Direct API Key (100 APIs across 10 Gateways)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does Webin Studio detect LLM-hallucinated fake citations and retracted papers?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The /v1/sci/verify-citation endpoint resolves DOIs and bibliographic titles in parallel against CrossRef and OpenAlex (250M+ scholarly works), computes weighted title similarity and token Jaccard overlap, checks CrossRef Retraction Watch updates and OpenAlex is_retracted flags, and emits a deterministic citationVerdict (VERIFIED_EXACT, VERIFIED_TITLE_MATCH, RETRACTED_PAPER_WARNING, PARTIAL_MISMATCH, or LIKELY_HALLUCINATED_FAKE)."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I unlock full 25-paper OpenAlex, PubMed & arXiv queries without a credit card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click the 1-Click Free 25-Call API Key button above (or POST /v1/trial-key) to mint an instant WEBIN_TRIAL_... key valid for 24 hours across all 10 Webin Studio gateways (100 paid APIs). For production volume, upgrade to the Polar $19/mo All-Access Pro Key, RapidAPI Hub, MCPize, or x402 Base Mainnet USDC."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner active" href="./citation-verifier.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>Citation Verifier</a>
+        <a class="nav-scanner" href="./oss-supplychain.html"><span class="nav-scanner-dot" aria-hidden="true"></span>OSS Supply Chain</a>
+        <a class="nav-scanner" href="./domain-audit.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Domain &amp; BGP</a>
+        <a class="nav-scanner" href="./macro-liquidity.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Fed Macro</a>
+        <a class="nav-scanner" href="./cve-triage.html"><span class="nav-scanner-dot" aria-hidden="true"></span>CVE &amp; KEV</a>
+        <a class="nav-scanner" href="./govcon-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>GovCon Radar</a>
+        <a class="nav-scanner" href="./kyb-screener.html"><span class="nav-scanner-dot" aria-hidden="true"></span>KYB &amp; OFAC</a>
+        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC Radar</a>
+        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
+        <a href="./arbitrage.html">Arb Radar</a>
+        <a href="./guardrail.html">Guardrail</a>
+        <a href="./scanner.html">Scanner</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="tool-hero-row">
+          <div>
+            <h1>AI <span class="hero-accent">Citation Hallucination Verifier</span>, <span class="hero-accent">OpenAlex 250M+</span>, <span class="hero-accent">NCBI PubMed</span> &amp; <span class="hero-accent">arXiv</span> Research Workbench</h1>
+            <p class="tool-hero-lead">
+              Historic <strong>100th Paid Commercial API Milestone across 10 Edge Gateways</strong>: zero-signup live anti-hallucination &amp; retraction verifier fusing <strong>CrossRef + OpenAlex (250M+ scholarly works)</strong>, <strong>researcher h-index &amp; ORCID disambiguation</strong>, <strong>live NCBI PubMed clinical literature</strong>, <strong>arXiv preprint radar</strong>, and <strong>unified 3-repository R&amp;D topic frontier briefings</strong> via <code>webinstudio-sci-citation-api</code>.
+            </p>
+          </div>
+          <div class="live-status-card" role="status" aria-live="polite">
+            <div class="live-status-row">
+              <span class="status-pill status-pill-loading" id="sci-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
+              </span>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">Sci Citation v1.0 · #100 API</span>
+            </div>
+            <div class="mono" id="sci-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Querying CrossRef + OpenAlex citation verifier, paper search, author h-index, PubMed, arXiv &amp; topic frontier...</div>
+          </div>
+        </div>
+
+        <div class="tool-controls-bar">
+          <div class="control-group">
+            <button class="btn btn-primary btn-sm" id="btn-sci-refresh-all" type="button">Refresh All 6 Research Feeds</button>
+            <a class="btn btn-sky btn-sm" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI Hub (14 Storefronts)</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/sci-citation-verifier" target="_blank" rel="noopener">Python CLI Bot #11 (MIT)</a>
+          </div>
+          <div class="control-group">
+            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (100 APIs)</a>
+            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize &amp; Official MCP #11</a>
+          </div>
+        </div>
+
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/sci/verify-citation?doi=10.1038/nature14539"></div>
+
+        <!-- Optional In-Memory-Only X-Webin-Api-Key Drawer (Auto-populated by 1-Click Free Trial Key widget!) -->
+        <details class="api-key-drawer">
+          <summary>
+            <span>&#128273; Unlock Full Uncapped 25-Paper OpenAlex, PubMed &amp; arXiv Queries with <code>X-Webin-Api-Key</code> (auto-filled by 1-Click Free Trial Key or Polar $19/mo Pro Key)</span>
+            <span class="badge badge-x402" id="sci-key-mode-badge">Free Preview Mode (Trimmed Records)</span>
+          </summary>
+          <div class="api-key-drawer-body">
+            <div class="api-key-row">
+              <input class="field-input" id="input-sci-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_TRIAL_... or WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped Scientific Citation, OpenAlex, PubMed and arXiv data" />
+              <button class="btn btn-primary btn-sm" id="btn-apply-sci-key" type="button">Unlock Full Data</button>
+              <button class="btn btn-ghost btn-sm" id="btn-clear-sci-key" type="button">Clear Key</button>
+            </div>
+            <p class="api-key-note">
+              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies or localStorage, never logged, and sent only as the <code>X-Webin-Api-Key</code> header directly to <code>webinstudio-sci-citation-api.thenthenthen.workers.dev</code>. Need unlimited daily calls? <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access Key (all 100 APIs across 10 gateways)</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tool-main">
+      <div class="container tool-stack">
+        <!-- Global Error / Offline Notice -->
+        <div class="notice-box notice-box-warn" id="sci-error-banner" hidden role="alert">
+          <span id="sci-error-msg">Unable to reach Scientific Citation Intelligence edge worker.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-sci-retry" type="button">Retry Live Edge</button>
+        </div>
+
+        <!-- ===============================================================
+             PANEL 1: AI CITATION HALLUCINATION & RETRACTION VERIFIER
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-sci-verify">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-sci-verify">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+              <span>Panel 1 · AI Citation Hallucination &amp; Retraction Verifier (CrossRef + OpenAlex 250M+)</span>
+            </h2>
+            <span class="badge badge-mor mono" id="sci-verify-badge">Citation Verifier · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-verify-doi" type="text" value="10.1038/nature14539" style="flex:1 1 210px;" placeholder="DOI (e.g. 10.1038/nature14539)" aria-label="DOI to verify" />
+              <input class="field-input" id="input-verify-title" type="text" value="" style="flex:1.4 1 240px;" placeholder="Paper title (optional with DOI, or required without DOI)" aria-label="Paper title to cross-check" />
+              <input class="field-input" id="input-verify-author" type="text" value="" style="flex:0.8 1 150px;" placeholder="Author (optional)" aria-label="Optional expected author" />
+              <input class="field-input" id="input-verify-year" type="text" value="" style="flex:0 1 95px;" placeholder="Year" aria-label="Optional expected year" />
+              <button class="btn btn-primary btn-sm" id="btn-verify-load" type="button">Verify Citation</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Citation verification test presets">
+              <span class="preset-chips-label">Live Verification Presets:</span>
+              <button class="chip-btn is-active" type="button" data-verify-preset="exact">Verified Exact (Nature 2015)</button>
+              <button class="chip-btn" type="button" data-verify-preset="retracted">Retracted Warning (Lancet 1998)</button>
+              <button class="chip-btn" type="button" data-verify-preset="fake">Hallucinated Fake Citation</button>
+              <button class="chip-btn" type="button" data-verify-preset="mismatch">Mismatched DOI + Title</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-CLEAR" id="sci-verify-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="sci-verify-verdict-badge">VERIFIED_EXACT</span>
+              <div class="verdict-meta">
+                <h3 id="sci-verify-title">Verifying citation across CrossRef &amp; OpenAlex...</h3>
+                <p id="sci-verify-sub">Cross-checking DOI, normalized title similarity, Retraction Watch updates &amp; OpenAlex retraction status...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Confidence</span>
+                <span class="verdict-stat-val" id="sci-verify-conf-val">--</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Title Sim</span>
+                <span class="verdict-stat-val" id="sci-verify-sim-val">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Retraction Check</span>
+              <span class="telemetry-val" id="kpi-verify-retracted">--</span>
+              <span class="telemetry-sub" id="kpi-verify-retracted-sub">CrossRef + OpenAlex retraction scan</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Citation Count</span>
+              <span class="telemetry-val pos-num" id="kpi-verify-citations">--</span>
+              <span class="telemetry-sub" id="kpi-verify-citations-sub">Canonical scholarly citations</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Venue / Journal</span>
+              <span class="telemetry-val" id="kpi-verify-venue">--</span>
+              <span class="telemetry-sub" id="kpi-verify-venue-sub">Canonical DOI identifier</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Open Access PDF</span>
+              <span class="telemetry-val" id="kpi-verify-oa">--</span>
+              <span class="telemetry-sub" id="kpi-verify-oa-sub">Full-text repository check</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Citation verification audit breakdown">
+              <thead>
+                <tr>
+                  <th>Verification Dimension</th>
+                  <th>Observed Scholarly Record</th>
+                </tr>
+              </thead>
+              <tbody id="sci-verify-body">
+                <tr><td colspan="2"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="sci-verify-truncation">
+            <div>Preview trims verification reasons to top 3 — Click the 1-Click Free 25-Call Trial Key button above or Polar $19/mo (100 APIs) for full uncapped records.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (100 APIs) &rarr;</a>
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI Hub &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/sci/verify-citation</code></summary>
+            <pre><code id="raw-sci-verify-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 2: OPENALEX 250M+ SCHOLARLY PAPER SEARCH
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-sci-search">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-sci-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <span>Panel 2 · OpenAlex 250M+ Scholarly Paper Search</span>
+            </h2>
+            <span class="badge badge-platform mono" id="sci-search-badge">Paper Search · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-search-query" type="text" value="attention is all you need" placeholder="Search 250M+ scholarly works..." aria-label="OpenAlex scholarly search query" />
+              <input class="field-input" id="input-search-from-year" type="text" value="" style="flex:0 1 115px;" placeholder="From Year" aria-label="Minimum publication year" />
+              <select class="field-input" id="select-search-sort" style="flex:0 0 160px;" aria-label="Paper search sort order">
+                <option value="cited_by_count" selected>Most Cited</option>
+                <option value="relevance">Relevance</option>
+                <option value="publication_date">Newest Date</option>
+              </select>
+              <label style="display:inline-flex;align-items:center;gap:6px;font-size:0.8rem;color:var(--text-secondary);white-space:nowrap;">
+                <input id="chk-search-oa" type="checkbox" /> OA Only
+              </label>
+              <button class="btn btn-primary btn-sm" id="btn-search-load" type="button">Search 250M+ Works</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Paper search presets">
+              <span class="preset-chips-label">Topic Presets:</span>
+              <button class="chip-btn is-active" type="button" data-search-preset="attention is all you need">attention is all you need</button>
+              <button class="chip-btn" type="button" data-search-preset="CRISPR gene editing">CRISPR gene editing</button>
+              <button class="chip-btn" type="button" data-search-preset="retrieval augmented generation">retrieval augmented generation</button>
+              <button class="chip-btn" type="button" data-search-preset="GLP-1 receptor agonist">GLP-1 receptor agonist</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Matching Works</span>
+              <span class="telemetry-val pos-num" id="kpi-search-total">--</span>
+              <span class="telemetry-sub" id="kpi-search-total-sub">OpenAlex / CrossRef index</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Works Returned</span>
+              <span class="telemetry-val" id="kpi-search-returned">--</span>
+              <span class="telemetry-sub" id="kpi-search-returned-sub">Up to 25 with API Key</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Sort Mode</span>
+              <span class="telemetry-val" id="kpi-search-sort">--</span>
+              <span class="telemetry-sub" id="kpi-search-sort-sub">Filters applied</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Upstream Engine</span>
+              <span class="telemetry-val" id="kpi-search-source">--</span>
+              <span class="telemetry-sub" id="kpi-search-source-sub">Auto-failover resilient</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="OpenAlex scholarly paper search results">
+              <thead>
+                <tr>
+                  <th>Year</th>
+                  <th class="th-num">Citations</th>
+                  <th>Title</th>
+                  <th>Authors &amp; Venue</th>
+                  <th>DOI / Retraction</th>
+                </tr>
+              </thead>
+              <tbody id="sci-search-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="sci-search-truncation">
+            <div>Preview caps paper search at top 3 works — Unlock full 25-paper results with a Free 25-Call Trial Key or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (100 APIs) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/sci/paper-search</code></summary>
+            <pre><code id="raw-sci-search-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 3: RESEARCHER H-INDEX & ORCID DISAMBIGUATION
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-sci-author">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-sci-author">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                <circle cx="12" cy="7" r="4"/>
+              </svg>
+              <span>Panel 3 · Researcher h-index, i10-index &amp; ORCID Disambiguation (OpenAlex Authors)</span>
+            </h2>
+            <span class="badge badge-mor mono" id="sci-author-badge">Author Profile · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-author-query" type="text" value="Yoshua Bengio" placeholder="Researcher name (e.g. Yoshua Bengio, Geoffrey Hinton, Jennifer Doudna)" aria-label="Researcher name to disambiguate" />
+              <button class="btn btn-primary btn-sm" id="btn-author-load" type="button">Lookup Researcher</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Researcher profile presets">
+              <span class="preset-chips-label">Researcher Presets:</span>
+              <button class="chip-btn is-active" type="button" data-author-preset="Yoshua Bengio">Yoshua Bengio</button>
+              <button class="chip-btn" type="button" data-author-preset="Geoffrey Hinton">Geoffrey Hinton</button>
+              <button class="chip-btn" type="button" data-author-preset="Jennifer Doudna">Jennifer Doudna</button>
+              <button class="chip-btn" type="button" data-author-preset="Yann LeCun">Yann LeCun</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Top Match h-index</span>
+              <span class="telemetry-val pos-num" id="kpi-author-hindex">--</span>
+              <span class="telemetry-sub" id="kpi-author-hindex-sub">i10-index &amp; 2yr mean citedness</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Citations</span>
+              <span class="telemetry-val pos-num" id="kpi-author-citations">--</span>
+              <span class="telemetry-sub" id="kpi-author-citations-sub">Disambiguated researcher</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Published Works</span>
+              <span class="telemetry-val" id="kpi-author-works">--</span>
+              <span class="telemetry-sub" id="kpi-author-works-sub">Last known institution</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">ORCID Identifier</span>
+              <span class="telemetry-val mono" id="kpi-author-orcid" style="font-size:0.95rem;">--</span>
+              <span class="telemetry-sub" id="kpi-author-orcid-sub">OpenAlex entity ID</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Disambiguated researcher bibliometrics">
+              <thead>
+                <tr>
+                  <th>Researcher</th>
+                  <th class="th-num">h-index</th>
+                  <th class="th-num">i10-index</th>
+                  <th class="th-num">Works</th>
+                  <th class="th-num">Citations</th>
+                  <th>Primary Institution</th>
+                </tr>
+              </thead>
+              <tbody id="sci-author-body">
+                <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="sci-author-truncation">
+            <div>Preview shows top 2 author matches — Unlock up to 15 disambiguated profiles + full 5-year citation velocity with Free Trial or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (100 APIs) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/sci/author-profile</code></summary>
+            <pre><code id="raw-sci-author-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 4: LIVE NCBI PUBMED CLINICAL LITERATURE
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-sci-pubmed">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-sci-pubmed">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="12" y1="18" x2="12" y2="12"/>
+                <line x1="9" y1="15" x2="15" y2="15"/>
+              </svg>
+              <span>Panel 4 · Live NCBI PubMed Biomedical &amp; Clinical Literature</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="sci-pubmed-badge">PubMed Clinical · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-pubmed-query" type="text" value="semaglutide" placeholder="Biomedical / clinical search term (e.g. semaglutide, CRISPR sickle cell)" aria-label="PubMed biomedical search query" />
+              <select class="field-input" id="select-pubmed-sort" style="flex:0 0 150px;" aria-label="PubMed sort order">
+                <option value="date" selected>Newest Date</option>
+                <option value="relevance">Relevance</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-pubmed-load" type="button">Search PubMed</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="PubMed clinical presets">
+              <span class="preset-chips-label">Clinical Presets:</span>
+              <button class="chip-btn is-active" type="button" data-pubmed-preset="semaglutide">semaglutide</button>
+              <button class="chip-btn" type="button" data-pubmed-preset="CRISPR sickle cell">CRISPR sickle cell</button>
+              <button class="chip-btn" type="button" data-pubmed-preset="CAR-T cell therapy">CAR-T cell therapy</button>
+              <button class="chip-btn" type="button" data-pubmed-preset="mRNA cancer vaccine">mRNA cancer vaccine</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total PubMed Records</span>
+              <span class="telemetry-val pos-num" id="kpi-pubmed-total">--</span>
+              <span class="telemetry-sub" id="kpi-pubmed-total-sub">Live NCBI E-utilities count</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Articles Shown</span>
+              <span class="telemetry-val" id="kpi-pubmed-returned">--</span>
+              <span class="telemetry-sub" id="kpi-pubmed-returned-sub">Up to 25 with API Key</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Sort Order</span>
+              <span class="telemetry-val" id="kpi-pubmed-sort">--</span>
+              <span class="telemetry-sub" id="kpi-pubmed-sort-sub">esearch + esummary join</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Newest PMID</span>
+              <span class="telemetry-val mono" id="kpi-pubmed-latest">--</span>
+              <span class="telemetry-sub" id="kpi-pubmed-latest-sub">Publication date</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Live NCBI PubMed clinical articles">
+              <thead>
+                <tr>
+                  <th>PMID</th>
+                  <th>Pub Date</th>
+                  <th>Title &amp; Authors</th>
+                  <th>Journal</th>
+                  <th>DOI</th>
+                </tr>
+              </thead>
+              <tbody id="sci-pubmed-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="sci-pubmed-truncation">
+            <div>Preview caps PubMed clinical articles at top 3 — Unlock 25-article clinical feeds with a Free 25-Call Trial Key or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (100 APIs) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/sci/pubmed-clinical</code></summary>
+            <pre><code id="raw-sci-pubmed-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 5: LIVE ARXIV PREPRINT RADAR
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-sci-arxiv">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-sci-arxiv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
+              </svg>
+              <span>Panel 5 · Live arXiv Preprint Radar (Parsed Atom XML &rarr; Clean JSON)</span>
+            </h2>
+            <span class="badge badge-platform mono" id="sci-arxiv-badge">arXiv Radar · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <select class="field-input" id="select-arxiv-cat" style="flex:0 0 150px;" aria-label="arXiv subject category">
+                <option value="cs.AI" selected>cs.AI (AI)</option>
+                <option value="cs.LG">cs.LG (Machine Learning)</option>
+                <option value="cs.CL">cs.CL (NLP / LLMs)</option>
+                <option value="q-bio.BM">q-bio.BM (Biomolecules)</option>
+                <option value="stat.ML">stat.ML (Stats ML)</option>
+                <option value="">All Categories</option>
+              </select>
+              <input class="field-input" id="input-arxiv-query" type="text" value="" placeholder="Optional keyword filter (e.g. agentic AI, hallucination)" aria-label="Optional arXiv keyword filter" />
+              <button class="btn btn-primary btn-sm" id="btn-arxiv-load" type="button">Scan arXiv</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="arXiv category presets">
+              <span class="preset-chips-label">arXiv Category Presets:</span>
+              <button class="chip-btn is-active" type="button" data-arxiv-preset="cs.AI">cs.AI</button>
+              <button class="chip-btn" type="button" data-arxiv-preset="cs.LG">cs.LG</button>
+              <button class="chip-btn" type="button" data-arxiv-preset="cs.CL">cs.CL</button>
+              <button class="chip-btn" type="button" data-arxiv-preset="q-bio.BM">q-bio.BM</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total arXiv Matches</span>
+              <span class="telemetry-val pos-num" id="kpi-arxiv-total">--</span>
+              <span class="telemetry-sub" id="kpi-arxiv-total-sub">Official export.arxiv.org</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Preprints Returned</span>
+              <span class="telemetry-val" id="kpi-arxiv-returned">--</span>
+              <span class="telemetry-sub" id="kpi-arxiv-returned-sub">Up to 25 with API Key</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Active Category</span>
+              <span class="telemetry-val" id="kpi-arxiv-cat">--</span>
+              <span class="telemetry-sub" id="kpi-arxiv-cat-sub">Newest first feed</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Newest arXiv ID</span>
+              <span class="telemetry-val mono" id="kpi-arxiv-latest">--</span>
+              <span class="telemetry-sub" id="kpi-arxiv-latest-sub">Submission date</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Live newest arXiv preprints">
+              <thead>
+                <tr>
+                  <th>arXiv ID</th>
+                  <th>Published</th>
+                  <th>Primary</th>
+                  <th>Title</th>
+                  <th>Authors</th>
+                </tr>
+              </thead>
+              <tbody id="sci-arxiv-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="sci-arxiv-truncation">
+            <div>Preview caps arXiv radar at top 3 preprints — Unlock full 25-preprint feeds with abstracts &amp; PDF links via Free Trial or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (100 APIs) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/sci/arxiv-radar</code></summary>
+            <pre><code id="raw-sci-arxiv-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 6: UNIFIED R&D TOPIC FRONTIER BRIEFING
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-sci-frontier">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-sci-frontier">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polygon points="12 2 2 7 12 12 22 7 12 2"/>
+                <polyline points="2 17 12 22 22 17"/>
+                <polyline points="2 12 12 17 22 12"/>
+              </svg>
+              <span>Panel 6 · Unified R&amp;D Topic Frontier Briefing (OpenAlex + arXiv + PubMed in Parallel)</span>
+            </h2>
+            <span class="badge badge-mor mono" id="sci-frontier-badge">Topic Frontier · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-frontier-topic" type="text" value="GLP-1 receptor agonist" placeholder="R&amp;D topic (e.g. GLP-1 receptor agonist, agentic AI, solid-state battery)" aria-label="R&amp;D frontier topic" />
+              <button class="btn btn-primary btn-sm" id="btn-frontier-load" type="button">Build R&amp;D Briefing</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Topic frontier presets">
+              <span class="preset-chips-label">Frontier Presets:</span>
+              <button class="chip-btn is-active" type="button" data-frontier-preset="GLP-1 receptor agonist">GLP-1 receptor agonist</button>
+              <button class="chip-btn" type="button" data-frontier-preset="agentic AI">agentic AI</button>
+              <button class="chip-btn" type="button" data-frontier-preset="solid-state battery">solid-state battery</button>
+              <button class="chip-btn" type="button" data-frontier-preset="quantum error correction">quantum error correction</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-CLEAR" id="sci-frontier-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="sci-frontier-maturity-badge">ESTABLISHED_FRONTIER</span>
+              <div class="verdict-meta">
+                <h3 id="sci-frontier-title">Synthesizing 3-repository R&amp;D frontier briefing...</h3>
+                <p id="sci-frontier-sub">Running OpenAlex top-cited foundational papers + newest arXiv preprints + live NCBI PubMed clinical literature in parallel...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Signals</span>
+                <span class="verdict-stat-val" id="sci-frontier-signals-val">--</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Domain</span>
+                <span class="verdict-stat-val" id="sci-frontier-domain-val" style="font-size:0.78rem;">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Academic Signals</span>
+              <span class="telemetry-val pos-num" id="kpi-frontier-total">--</span>
+              <span class="telemetry-sub" id="kpi-frontier-total-sub">All 3 repositories combined</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">OpenAlex Works</span>
+              <span class="telemetry-val" id="kpi-frontier-openalex">--</span>
+              <span class="telemetry-sub" id="kpi-frontier-openalex-sub">Foundational literature</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">PubMed Clinical</span>
+              <span class="telemetry-val" id="kpi-frontier-pubmed">--</span>
+              <span class="telemetry-sub" id="kpi-frontier-pubmed-sub">Biomedical &amp; trial records</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">arXiv Preprints</span>
+              <span class="telemetry-val" id="kpi-frontier-arxiv">--</span>
+              <span class="telemetry-sub" id="kpi-frontier-arxiv-sub">Bleeding-edge preprints</span>
+            </div>
+          </div>
+
+          <div class="panel-body" style="padding:12px 18px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-secondary);" id="sci-frontier-highlights">
+            Loading parallel frontier highlights...
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Unified R&amp;D topic frontier items across OpenAlex, arXiv and PubMed">
+              <thead>
+                <tr>
+                  <th>Repository</th>
+                  <th>Year / Date</th>
+                  <th>Work Title</th>
+                  <th>Citations / Identifier</th>
+                </tr>
+              </thead>
+              <tbody id="sci-frontier-body">
+                <tr><td colspan="4"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="sci-frontier-truncation">
+            <div>Preview returns 2 works per repository — Unlock up to 10 works per repository (30 total) with Free Trial or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (100 APIs) &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/sci-citation-verifier" target="_blank" rel="noopener">Python CLI Bot #11 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/sci/topic-frontier</code></summary>
+            <pre><code id="raw-sci-frontier-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 7: COPY-PASTE CODE SNIPPETS (AUTO-SYNCED)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-sci-code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-sci-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Panel 7 · Auto-Synced Copy-Paste Integration Snippets (curl / Python / Claude Desktop MCP)</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="Scientific Citation API code snippet language">
+                <button class="code-tab sci-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
+                <button class="code-tab sci-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
+                <button class="code-tab sci-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-sci-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" style="border:0;border-radius:0;">
+            <pre><code id="sci-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 8: HIGH-INTENT CONVERSION BAND (100 PAID APIS MILESTONE!)
+             =============================================================== -->
+        <section class="upgrade-band" aria-labelledby="heading-sci-upgrade">
+          <div>
+            <h2 id="heading-sci-upgrade">Eliminate LLM Citation Hallucinations &amp; Retracted Sources — Unlock All 100 Paid APIs Under One Key</h2>
+            <p>
+              Stop AI agents and RAG pipelines from citing fabricated DOIs or retracted clinical studies. Verify every citation against CrossRef + OpenAlex (250M+ works), disambiguate author h-index/ORCID, stream NCBI PubMed &amp; arXiv preprints, and unlock all <strong>100 commercial Webin Studio APIs across 10 Cloudflare edge gateways</strong> with one flat <strong>Polar $19/mo All-Access Pro Key</strong> or 1-click free 25-call trial key.
+            </p>
+            <div class="table-scroll">
+              <table class="radar-table" aria-label="Scientific Citation API free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr>
+                    <th>Scientific Research Endpoint</th>
+                    <th>Free Preview ($0)</th>
+                    <th>Free Trial (25 Calls) · Polar $19/mo (100 APIs) · x402 USDC</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/v1/sci/verify-citation</code></td>
+                    <td class="mono">Top 3 reasons</td>
+                    <td class="mono pos-num">Full CrossRef + OpenAlex hallucination &amp; retraction verification ($0.01/call)</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/sci/paper-search</code></td>
+                    <td class="mono">Top 3 works</td>
+                    <td class="mono pos-num">Up to 25 works/call across 250M+ OpenAlex papers w/ OA &amp; year filters ($0.01/call)</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/sci/author-profile</code></td>
+                    <td class="mono">Top 2 authors</td>
+                    <td class="mono pos-num">Up to 15 disambiguated researchers w/ ORCID, h-index, i10 &amp; 5y velocity ($0.012/call)</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/sci/pubmed-clinical</code></td>
+                    <td class="mono">Top 3 articles</td>
+                    <td class="mono pos-num">Up to 25 live NCBI PubMed clinical articles w/ PMID, DOI &amp; PMC ID ($0.012/call)</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/sci/arxiv-radar</code></td>
+                    <td class="mono">Top 3 preprints</td>
+                    <td class="mono pos-num">Up to 25 newest arXiv preprints parsed from Atom XML w/ PDF &amp; abstracts ($0.008/call)</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/sci/topic-frontier</code></td>
+                    <td class="mono">2 items / source</td>
+                    <td class="mono pos-num">Up to 30 fused works (OpenAlex + arXiv + PubMed) · Polar unlocks ALL 100 APIs (10 gateways)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
+              <span>Polar All-Access Direct Key (100 APIs · 10 Gateways)</span>
+              <span class="mono">$19 / mo &rarr;</span>
+            </a>
+            <a class="btn btn-primary" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">
+              <span>RapidAPI Hub (14 Live Storefronts)</span>
+              <span class="mono">Credit Card &rarr;</span>
+            </a>
+            <a class="btn btn-indigo" href="https://mcpize.com/marketplace" target="_blank" rel="noopener">
+              <span>MCPize &amp; Official MCP Registry #11</span>
+              <span class="mono">11/11 MCP &rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/sci-citation-verifier" target="_blank" rel="noopener">
+              <span>Zero-Dep Python Citation Verifier Bot #11</span>
+              <span class="mono">MIT GitHub &rarr;</span>
+            </a>
+            <a class="btn btn-ghost" href="./fda-catalysts.html">
+              <span>Pair with Live US FDA Biotech Catalysts</span>
+              <span class="mono">Free Live Tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">12 Live Playgrounds</p>
+          <ul class="footer-links">
+            <li><a href="./citation-verifier.html">AI Citation Hallucination Verifier, OpenAlex, PubMed &amp; arXiv</a></li>
+            <li><a href="./oss-supplychain.html">Open-Source Supply Chain, OpenSSF Scorecard &amp; deps.dev</a></li>
+            <li><a href="./domain-audit.html">Domain Security, Email Auth, RDAP &amp; BGP/RPKI</a></li>
+            <li><a href="./macro-liquidity.html">US Fed Liquidity, Treasury Debt &amp; ECB FX Terminal</a></li>
+            <li><a href="./cve-triage.html">Real-Time CVE Triage, CISA KEV &amp; OSV SBOM</a></li>
+            <li><a href="./govcon-radar.html">US Federal Contracts &amp; GovCon Recompete Radar</a></li>
+            <li><a href="./kyb-screener.html">Global KYB, GLEIF LEI &amp; OFAC Screener</a></li>
+            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
+            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
+            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
+            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
+            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">APIs &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">Sci Citation OpenAPI 3.1</a></li>
+            <li><a href="./.well-known/agent-card.json">A2A Agent Card (100 APIs · 11/11 MCP)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Queries official CrossRef, OpenAlex (250M+ works), NCBI PubMed E-utilities &amp; arXiv Atom feeds for RAG anti-hallucination &amp; R&amp;D intelligence.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/citation-verifier-app.js"></script>
+  <script type="module" src="./live/trial-key-widget.js"></script>
+</body>
+</html>

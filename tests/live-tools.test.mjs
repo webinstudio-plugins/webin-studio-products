@@ -240,6 +240,39 @@ import {
 } from '../docs/live/oss-supplychain-app.js';
 
 import {
+  ARXIV_PRESETS,
+  AUTHOR_PRESETS,
+  buildSciEndpointUrl,
+  citationBannerClass,
+  citationPillClass,
+  FALLBACK_ARXIV_RADAR,
+  FALLBACK_AUTHOR_PROFILE,
+  FALLBACK_PAPER_SEARCH,
+  FALLBACK_PUBMED_CLINICAL,
+  FALLBACK_TOPIC_FRONTIER,
+  FALLBACK_VERIFY_CITATION,
+  formatFloat as formatSciFloat,
+  formatInt as formatSciInt,
+  formatIsoDate as formatSciIsoDate,
+  formatPct as formatSciPct,
+  FRONTIER_PRESETS,
+  frontierBannerClass,
+  getSciCodeSnippets,
+  PUBMED_PRESETS,
+  renderArxivRows,
+  renderAuthorProfileRows,
+  renderPaperSearchRows,
+  renderPubMedRows,
+  renderTopicFrontierRows,
+  renderVerifyAuditRows,
+  SCI_API_ORIGIN,
+  SCI_CTAS,
+  SEARCH_PRESETS,
+  unwrapSciPayload,
+  VERIFY_PRESETS,
+} from '../docs/live/citation-verifier-app.js';
+
+import {
   buildQuickStartCurl,
   formatRemainingBadge,
   PLAYGROUND_KEY_BINDINGS,
@@ -389,8 +422,9 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 10 starter bots, 10/10 Official MCP Registry, 13 RapidAPI, 9 MCPize, 11 playgrounds & 94 paid APIs', () => {
+test('v2.9.0 Portal Parity: index.html links AI Citation Verifier (#100 API Milestone), OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 11 starter bots, 11/11 Official MCP Registry, 12 playgrounds & 100 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('href="./citation-verifier.html"'), 'index.html must link to citation-verifier.html');
   assert.ok(indexHtml.includes('href="./oss-supplychain.html"'), 'index.html must link to oss-supplychain.html');
   assert.ok(indexHtml.includes('href="./domain-audit.html"'), 'index.html must link to domain-audit.html');
   assert.ok(indexHtml.includes('href="./macro-liquidity.html"'), 'index.html must link to macro-liquidity.html');
@@ -429,7 +463,8 @@ test('v2.9.0 Portal Parity: index.html links OSS Supply Chain, Domain/BGP, Fed L
   assert.ok(indexHtml.includes('fed-liquidity-macro-tracker'), 'index.html must link starter bot #8');
   assert.ok(indexHtml.includes('domain-email-bgp-auditor'), 'index.html must link starter bot #9');
   assert.ok(indexHtml.includes('oss-supplychain-gatekeeper'), 'index.html must link starter bot #10');
-  assert.ok(indexHtml.includes('94'), 'index.html must reference 94 paid APIs');
+  assert.ok(indexHtml.includes('sci-citation-verifier'), 'index.html must link starter bot #11');
+  assert.ok(indexHtml.includes('100 Paid Edge APIs') || indexHtml.includes('100 Paid APIs'), 'index.html must celebrate 100 paid APIs milestone');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -456,6 +491,7 @@ test('v2.9.0 Portal Parity: index.html links OSS Supply Chain, Domain/BGP, Fed L
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
   assert.equal(agentCard.storefronts.mcpizeServers.length, 9);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.citationVerifier.endsWith('/citation-verifier.html'));
   assert.ok(agentCard.playgrounds.ossSupplyChain.endsWith('/oss-supplychain.html'));
   assert.ok(agentCard.playgrounds.domainAudit.endsWith('/domain-audit.html'));
   assert.ok(agentCard.playgrounds.macroLiquidity.endsWith('/macro-liquidity.html'));
@@ -467,14 +503,15 @@ test('v2.9.0 Portal Parity: index.html links OSS Supply Chain, Domain/BGP, Fed L
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
   assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
   assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
-  assert.equal(agentCard.skills.length, 13);
-  assert.equal(agentCard.starterRepos.length, 10);
-  assert.equal(agentCard.mcpRegistryIds.length, 10);
+  assert.equal(agentCard.skills.length, 14);
+  assert.equal(agentCard.starterRepos.length, 11);
+  assert.equal(agentCard.mcpRegistryIds.length, 11);
 
   // All live playgrounds linked across index.html, sitemap.xml, and llms.txt
   assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
   assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
   const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/citation-verifier.html'), 'sitemap.xml must include citation-verifier.html');
   assert.ok(sitemapXml.includes('/oss-supplychain.html'), 'sitemap.xml must include oss-supplychain.html');
   assert.ok(sitemapXml.includes('/domain-audit.html'), 'sitemap.xml must include domain-audit.html');
   assert.ok(sitemapXml.includes('/macro-liquidity.html'), 'sitemap.xml must include macro-liquidity.html');
@@ -484,6 +521,7 @@ test('v2.9.0 Portal Parity: index.html links OSS Supply Chain, Domain/BGP, Fed L
   assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
   assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
   const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/citation-verifier.html'), 'llms.txt must include citation-verifier.html');
   assert.ok(llmsTxt.includes('/oss-supplychain.html'), 'llms.txt must include oss-supplychain.html');
   assert.ok(llmsTxt.includes('/domain-audit.html'), 'llms.txt must include domain-audit.html');
   assert.ok(llmsTxt.includes('/macro-liquidity.html'), 'llms.txt must include macro-liquidity.html');
@@ -498,6 +536,7 @@ test('v2.9.0 Portal Parity: index.html links OSS Supply Chain, Domain/BGP, Fed L
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0'), 'llms.txt must list Macro Liquidity Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0'), 'llms.txt must list Domain/BGP Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0'), 'llms.txt must list OSS Supply Chain Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0'), 'llms.txt must list Sci Citation Official MCP Registry ID');
 });
 
 // =========================================================================
@@ -1380,6 +1419,121 @@ test('DOM Integrity (oss-supplychain.html): every element ID referenced by oss-s
 });
 
 // =========================================================================
+// 9D. AI CITATION HALLUCINATION VERIFIER, OPENALEX, PUBMED & ARXIV (#12)
+// =========================================================================
+
+test('citation-verifier.html: live endpoints, CTAs, presets, URL builder, 6 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
+  assert.equal(SCI_API_ORIGIN, 'https://webinstudio-sci-citation-api.thenthenthen.workers.dev');
+  assert.equal(VERIFY_PRESETS.length, 4);
+  assert.ok(VERIFY_PRESETS.some((p) => p.doi === '10.1038/nature14539'));
+  assert.ok(VERIFY_PRESETS.some((p) => p.doi === '10.1016/S0140-6736(97)11096-0'));
+  assert.ok(SEARCH_PRESETS.includes('attention is all you need'));
+  assert.ok(AUTHOR_PRESETS.includes('Yoshua Bengio'));
+  assert.ok(PUBMED_PRESETS.includes('semaglutide'));
+  assert.deepEqual(ARXIV_PRESETS, ['cs.AI', 'cs.LG', 'cs.CL', 'q-bio.BM']);
+  assert.ok(FRONTIER_PRESETS.includes('GLP-1 receptor agonist'));
+
+  // Preview vs paid/trial URL builder
+  assert.equal(
+    buildSciEndpointUrl('verify-citation', { doi: '10.1038/nature14539' }, ''),
+    'https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/preview/sci/verify-citation?doi=10.1038%2Fnature14539'
+  );
+  assert.equal(
+    buildSciEndpointUrl('topic-frontier', { topic: 'GLP-1 receptor agonist' }, 'WEBIN_TRIAL_DEMO'),
+    'https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/sci/topic-frontier?topic=GLP-1+receptor+agonist'
+  );
+
+  // Unwrap, formatting & badge helpers
+  const unwrapped = unwrapSciPayload(FALLBACK_VERIFY_CITATION);
+  assert.equal(unwrapped.isTruncated, true);
+  assert.equal(unwrapped.data.citationVerdict, 'VERIFIED_EXACT');
+  assert.equal(unwrapped.data.matchConfidence, 100);
+  assert.equal(formatSciInt(113971), '113,971');
+  assert.equal(formatSciInt(null), '—');
+  assert.equal(formatSciPct(0.9532), '95.3%');
+  assert.equal(formatSciFloat(33.78, 2), '33.78');
+  assert.equal(formatSciIsoDate('2026-12-11T18:59:57Z'), '2026-12-11');
+  assert.equal(citationBannerClass('VERIFIED_EXACT'), 'verdict-CLEAR');
+  assert.equal(citationBannerClass('RETRACTED_PAPER_WARNING'), 'verdict-BLOCK');
+  assert.equal(citationBannerClass('LIKELY_HALLUCINATED_FAKE'), 'verdict-BLOCK');
+  assert.equal(citationBannerClass('PARTIAL_MISMATCH'), 'verdict-REVIEW');
+  assert.equal(citationPillClass('VERIFIED_EXACT'), 'signal-buy');
+  assert.equal(citationPillClass('LIKELY_HALLUCINATED_FAKE'), 'signal-sell');
+  assert.equal(frontierBannerClass('ESTABLISHED_FRONTIER'), 'verdict-CLEAR');
+
+  // All 6 HTML table renderers: ZERO undefined or NaN cells!
+  const verHtml = renderVerifyAuditRows(FALLBACK_VERIFY_CITATION.data);
+  const srchHtml = renderPaperSearchRows(FALLBACK_PAPER_SEARCH.data.papers);
+  const authHtml = renderAuthorProfileRows(FALLBACK_AUTHOR_PROFILE.data.authors);
+  const pmHtml = renderPubMedRows(FALLBACK_PUBMED_CLINICAL.data.articles);
+  const arxHtml = renderArxivRows(FALLBACK_ARXIV_RADAR.data.preprints);
+  const frHtml = renderTopicFrontierRows(FALLBACK_TOPIC_FRONTIER.data);
+  for (const [label, rendered] of [
+    ['verifyAudit', verHtml],
+    ['paperSearch', srchHtml],
+    ['authorProfile', authHtml],
+    ['pubmedClinical', pmHtml],
+    ['arxivRadar', arxHtml],
+    ['topicFrontier', frHtml],
+  ]) {
+    assert.ok(rendered.length > 60, `${label} rendered output must be non-empty`);
+    assert.equal(/\bundefined\b/i.test(rendered), false, `${label} rendered HTML must contain ZERO "undefined"`);
+    assert.equal(/\bNaN\b/.test(rendered), false, `${label} rendered HTML must contain ZERO "NaN"`);
+  }
+  assert.ok(verHtml.includes('10.1038/nature14539') && verHtml.includes('Deep learning'));
+  assert.ok(srchHtml.includes('113,971') && srchHtml.includes('Nature'));
+  assert.ok(authHtml.includes('Yoshua Bengio') && authHtml.includes('241'));
+  assert.ok(pmHtml.includes('43181990') && pmHtml.includes('Diabetes Technol Ther'));
+  assert.ok(arxHtml.includes('2612.19037v1') && arxHtml.includes('cs.CV'));
+  assert.ok(frHtml.includes('OpenAlex') && frHtml.includes('arXiv') && frHtml.includes('PubMed'));
+
+  // Synced copy-paste snippets
+  const snippets = getSciCodeSnippets({
+    verifyDoi: '10.1038/nature14539',
+    searchQuery: 'CRISPR gene editing',
+    authorQuery: 'Jennifer Doudna',
+    pubmedQuery: 'semaglutide',
+    arxivCat: 'cs.LG',
+    frontierTopic: 'agentic AI',
+    apiKey: 'WEBIN_TRIAL_100',
+  });
+  assert.ok(snippets.curl.includes('10.1038%2Fnature14539') && snippets.curl.includes('/v1/trial-key'));
+  assert.ok(snippets.python.includes('Jennifer Doudna') && snippets.python.includes('agentic AI'));
+  assert.ok(snippets.mcp.includes('webinstudio-sci-citation-api.thenthenthen.workers.dev/mcp') && snippets.mcp.includes('sci-citation-intel-mcp@1.0.0'));
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'citation-verifier.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/citation-verifier.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(SCI_CTAS.polarProApiUrl), 'citation-verifier.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(SCI_CTAS.starterBotUrl), 'citation-verifier.html missing Python Starter Bot #11 CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'citation-verifier.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'citation-verifier.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'citation-verifier.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'citation-verifier.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'citation-verifier.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (citation-verifier.html): every element ID referenced by citation-verifier-app.js exists in citation-verifier.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'citation-verifier.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'citation-verifier-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 80, `Expected >= 80 DOM IDs in citation-verifier-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by citation-verifier-app.js is missing from citation-verifier.html`);
+  }
+});
+
+// =========================================================================
 // 10. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
 // =========================================================================
 
@@ -1395,6 +1549,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'macro-liquidity-app.js'),
     path.join(DOCS_DIR, 'live', 'domain-audit-app.js'),
     path.join(DOCS_DIR, 'live', 'oss-supplychain-app.js'),
+    path.join(DOCS_DIR, 'live', 'citation-verifier-app.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
   ];
   for (const modPath of liveModules) {
@@ -1405,7 +1560,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
@@ -1451,10 +1606,10 @@ test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs a
 });
 
 // =========================================================================
-// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 11 PAGES)
+// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 12 PAGES)
 // =========================================================================
 
-test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 11 playgrounds', async () => {
+test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 12 playgrounds', async () => {
   assert.equal(
     TRIAL_KEY_ENDPOINT,
     'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key'
@@ -1463,14 +1618,14 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     POLAR_ALL_ACCESS_URL,
     'https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K'
   );
-  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 8);
+  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 9);
 
   const curlCmd = buildQuickStartCurl('WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef', 'https://example.workers.dev/v1/test');
   assert.ok(curlCmd.includes('X-Webin-Api-Key: WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef'));
   assert.ok(curlCmd.includes('https://example.workers.dev/v1/test'));
 
-  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 9 Gateways (94 APIs)');
-  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 9 Gateways (94 APIs)');
+  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 10 Gateways (100 APIs)');
+  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 10 Gateways (100 APIs)');
 
   // Mock 200 issuance
   const minted = await requestInstantTrialKey(async (url, opts) => {
@@ -1501,9 +1656,10 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     (err) => err.status === 429 && err.code === 'trial_ip_limit_reached' && err.upgradeUrl === POLAR_ALL_ACCESS_URL
   );
 
-  // Verify index.html + all 11 live playgrounds mount the widget & load ./live/trial-key-widget.js
+  // Verify index.html + all 12 live playgrounds mount the widget & load ./live/trial-key-widget.js
   const wiredPages = [
     'index.html',
+    'citation-verifier.html',
     'oss-supplychain.html',
     'domain-audit.html',
     'sec-radar.html',
