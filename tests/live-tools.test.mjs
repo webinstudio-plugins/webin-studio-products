@@ -206,6 +206,40 @@ import {
 } from '../docs/live/domain-audit-app.js';
 
 import {
+  blastRadiusPillClass,
+  buildOssEndpointUrl,
+  checkScorePillClass,
+  decisionBannerClass,
+  FALLBACK_DEPENDENCY_TREE,
+  FALLBACK_LICENSE_COMPLIANCE,
+  FALLBACK_OPENSSF_SCORECARD,
+  FALLBACK_PACKAGE_HEALTH,
+  FALLBACK_SUPPLY_CHAIN_TRIAGE,
+  formatCompactCount as formatOssCompactCount,
+  formatInt as formatOssInt,
+  formatIsoDate as formatOssIsoDate,
+  formatScore as formatOssScore,
+  getOssCodeSnippets,
+  HEALTH_PRESETS,
+  healthBannerClass,
+  legalBannerClass,
+  LICENSE_PRESETS,
+  licenseClassPill,
+  OSS_API_ORIGIN,
+  OSS_CTAS,
+  renderDependencyTreeRows,
+  renderHealthSignalsRows,
+  renderLicenseComplianceRows,
+  renderScorecardChecksRows,
+  renderTriageBreakdownRows,
+  SCORECARD_PRESETS,
+  scorecardBannerClass,
+  TREE_PRESETS as OSS_TREE_PRESETS,
+  TRIAGE_PRESETS,
+  unwrapOssPayload,
+} from '../docs/live/oss-supplychain-app.js';
+
+import {
   buildQuickStartCurl,
   formatRemainingBadge,
   PLAYGROUND_KEY_BINDINGS,
@@ -355,8 +389,9 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 9 starter bots, 9/9 Official MCP Registry, 12 RapidAPI, 8 MCPize, 10 playgrounds & 88 paid APIs', () => {
+test('v2.9.0 Portal Parity: index.html links OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 10 starter bots, 10/10 Official MCP Registry, 13 RapidAPI, 9 MCPize, 11 playgrounds & 94 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('href="./oss-supplychain.html"'), 'index.html must link to oss-supplychain.html');
   assert.ok(indexHtml.includes('href="./domain-audit.html"'), 'index.html must link to domain-audit.html');
   assert.ok(indexHtml.includes('href="./macro-liquidity.html"'), 'index.html must link to macro-liquidity.html');
   assert.ok(indexHtml.includes('href="./cve-triage.html"'), 'index.html must link to cve-triage.html');
@@ -368,6 +403,7 @@ test('v2.9.0 Portal Parity: index.html links Domain/BGP, Fed Liquidity & Macro, 
   assert.ok(indexHtml.includes('MCPize $0/$9/$29/$79'), 'index.html must highlight MCPize $0/$9/$29/$79');
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must highlight HOL Verified');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must highlight 5 Vertical OpenAPI Specs');
+  assert.ok(indexHtml.includes('open-source-supply-chain-openssf-deps-dev-api'), 'index.html must highlight Flagship OSS Supply Chain RapidAPI #13');
   assert.ok(indexHtml.includes('domain-security-email-auth-rdap-bgp-rpki-api'), 'index.html must highlight Flagship Domain/BGP RapidAPI #12');
   assert.ok(indexHtml.includes('us-fed-liquidity-treasury-fx-global-macro-api'), 'index.html must highlight Flagship Fed Liquidity RapidAPI #11');
   assert.ok(indexHtml.includes('cve-cisa-kev-epss-osv-vulnerability-triage-api'), 'index.html must highlight Flagship CVE/KEV RapidAPI #10');
@@ -382,6 +418,7 @@ test('v2.9.0 Portal Parity: index.html links Domain/BGP, Fed Liquidity & Macro, 
   assert.ok(indexHtml.includes('cve-cisa-kev-epss-osv-mcp'), 'index.html must link MCPize #6 CVE/KEV');
   assert.ok(indexHtml.includes('us-fed-liquidity-treasury-macro-mcp'), 'index.html must link MCPize #7 Fed Macro');
   assert.ok(indexHtml.includes('domain-email-auth-rdap-bgp-mcp'), 'index.html must link MCPize #8 Domain/BGP');
+  assert.ok(indexHtml.includes('oss-supplychain-openssf-deps-mcp'), 'index.html must link MCPize #9 OSS Supply Chain');
   assert.ok(indexHtml.includes('sec-13f-insider-tracker'), 'index.html must link starter bot #1');
   assert.ok(indexHtml.includes('krx-foreign-flow-screener'), 'index.html must link starter bot #2');
   assert.ok(indexHtml.includes('polymarket-kalshi-orderbook-arb'), 'index.html must link starter bot #3');
@@ -391,7 +428,8 @@ test('v2.9.0 Portal Parity: index.html links Domain/BGP, Fed Liquidity & Macro, 
   assert.ok(indexHtml.includes('cve-kev-sbom-scanner'), 'index.html must link starter bot #7');
   assert.ok(indexHtml.includes('fed-liquidity-macro-tracker'), 'index.html must link starter bot #8');
   assert.ok(indexHtml.includes('domain-email-bgp-auditor'), 'index.html must link starter bot #9');
-  assert.ok(indexHtml.includes('88'), 'index.html must reference 88 paid APIs');
+  assert.ok(indexHtml.includes('oss-supplychain-gatekeeper'), 'index.html must link starter bot #10');
+  assert.ok(indexHtml.includes('94'), 'index.html must reference 94 paid APIs');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -413,11 +451,12 @@ test('v2.9.0 Portal Parity: index.html links Domain/BGP, Fed Liquidity & Macro, 
   assert.equal(agentCard.version, '2.9.0');
   assert.equal(agentCard.provider.organization, 'Webin Studio');
   assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
-  assert.equal(agentCard.storefronts.rapidapi.length, 12);
+  assert.equal(agentCard.storefronts.rapidapi.length, 13);
   assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
-  assert.equal(agentCard.storefronts.mcpizeServers.length, 8);
+  assert.equal(agentCard.storefronts.mcpizeServers.length, 9);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.ossSupplyChain.endsWith('/oss-supplychain.html'));
   assert.ok(agentCard.playgrounds.domainAudit.endsWith('/domain-audit.html'));
   assert.ok(agentCard.playgrounds.macroLiquidity.endsWith('/macro-liquidity.html'));
   assert.ok(agentCard.playgrounds.cveTriage.endsWith('/cve-triage.html'));
@@ -428,14 +467,15 @@ test('v2.9.0 Portal Parity: index.html links Domain/BGP, Fed Liquidity & Macro, 
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
   assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
   assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
-  assert.equal(agentCard.skills.length, 12);
-  assert.equal(agentCard.starterRepos.length, 9);
-  assert.equal(agentCard.mcpRegistryIds.length, 9);
+  assert.equal(agentCard.skills.length, 13);
+  assert.equal(agentCard.starterRepos.length, 10);
+  assert.equal(agentCard.mcpRegistryIds.length, 10);
 
   // All live playgrounds linked across index.html, sitemap.xml, and llms.txt
   assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
   assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
   const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/oss-supplychain.html'), 'sitemap.xml must include oss-supplychain.html');
   assert.ok(sitemapXml.includes('/domain-audit.html'), 'sitemap.xml must include domain-audit.html');
   assert.ok(sitemapXml.includes('/macro-liquidity.html'), 'sitemap.xml must include macro-liquidity.html');
   assert.ok(sitemapXml.includes('/cve-triage.html'), 'sitemap.xml must include cve-triage.html');
@@ -444,6 +484,7 @@ test('v2.9.0 Portal Parity: index.html links Domain/BGP, Fed Liquidity & Macro, 
   assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
   assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
   const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/oss-supplychain.html'), 'llms.txt must include oss-supplychain.html');
   assert.ok(llmsTxt.includes('/domain-audit.html'), 'llms.txt must include domain-audit.html');
   assert.ok(llmsTxt.includes('/macro-liquidity.html'), 'llms.txt must include macro-liquidity.html');
   assert.ok(llmsTxt.includes('/cve-triage.html'), 'llms.txt must include cve-triage.html');
@@ -456,6 +497,7 @@ test('v2.9.0 Portal Parity: index.html links Domain/BGP, Fed Liquidity & Macro, 
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/cve-kev-intel-mcp@1.0.0'), 'llms.txt must list CVE/KEV Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0'), 'llms.txt must list Macro Liquidity Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0'), 'llms.txt must list Domain/BGP Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0'), 'llms.txt must list OSS Supply Chain Official MCP Registry ID');
 });
 
 // =========================================================================
@@ -1206,6 +1248,138 @@ test('DOM Integrity (domain-audit.html): every element ID referenced by domain-a
 });
 
 // =========================================================================
+// 9C. OPEN-SOURCE SUPPLY CHAIN, OPENSSF SCORECARD & DEPS.DEV PLAYGROUND (#11)
+// =========================================================================
+
+test('oss-supplychain.html: live endpoints, CTAs, presets, URL builder, 5 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
+  assert.equal(OSS_API_ORIGIN, 'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev');
+  assert.deepEqual(
+    HEALTH_PRESETS.map((p) => p.label),
+    ['npm:lodash', 'pypi:requests', 'cargo:serde', 'npm:express']
+  );
+  assert.deepEqual(
+    OSS_TREE_PRESETS.map((p) => p.label),
+    ['express', 'lodash', 'axios']
+  );
+  assert.deepEqual(SCORECARD_PRESETS, [
+    'github.com/lodash/lodash',
+    'github.com/expressjs/express',
+    'github.com/psf/requests',
+  ]);
+  assert.ok(LICENSE_PRESETS.some((p) => p.packages === 'npm:lodash@4.17.21,pypi:requests,cargo:serde'));
+  assert.equal(TRIAGE_PRESETS.length, 4);
+
+  // Preview vs paid/trial URL builder
+  assert.equal(
+    buildOssEndpointUrl('package-health', { ecosystem: 'npm', name: 'lodash' }, ''),
+    'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/package-health?ecosystem=npm&name=lodash'
+  );
+  assert.equal(
+    buildOssEndpointUrl('supply-chain-triage', { ecosystem: 'npm', name: 'express' }, 'WEBIN_TRIAL_DEMO'),
+    'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/oss/supply-chain-triage?ecosystem=npm&name=express'
+  );
+
+  // Unwrap, formatting & badge helpers
+  const unwrappedHealth = unwrapOssPayload(FALLBACK_PACKAGE_HEALTH);
+  assert.equal(unwrappedHealth.isTruncated, true);
+  assert.equal(unwrappedHealth.data.healthScore, 100);
+  assert.equal(unwrappedHealth.data.verdict, 'INSTALL_SAFE');
+  assert.equal(formatOssInt(876377817), '876,377,817');
+  assert.equal(formatOssInt(null), '—');
+  assert.equal(formatOssCompactCount(1458597111), '1.46B');
+  assert.equal(formatOssCompactCount(876377817), '876.4M');
+  assert.equal(formatOssScore(8.9, 1), '8.9');
+  assert.equal(formatOssIsoDate('2026-04-01T21:01:20Z'), '2026-04-01');
+  assert.equal(healthBannerClass('INSTALL_SAFE'), 'verdict-CLEAR');
+  assert.equal(healthBannerClass('OUTDATED_OR_RISKY'), 'verdict-BLOCK');
+  assert.equal(decisionBannerClass('ALLOW'), 'verdict-CLEAR');
+  assert.equal(decisionBannerClass('BLOCK_REVIEW'), 'verdict-BLOCK');
+  assert.equal(scorecardBannerClass('A'), 'verdict-CLEAR');
+  assert.equal(scorecardBannerClass('C'), 'verdict-REVIEW');
+  assert.equal(legalBannerClass('AUTO_APPROVED'), 'verdict-CLEAR');
+  assert.equal(legalBannerClass('COPYLEFT_BLOCKED'), 'verdict-BLOCK');
+  assert.equal(licenseClassPill('PERMISSIVE'), 'signal-buy');
+  assert.equal(licenseClassPill('STRONG_COPYLEFT'), 'signal-sell');
+  assert.equal(blastRadiusPillClass('MINIMAL'), 'signal-buy');
+  assert.equal(blastRadiusPillClass('HEAVY_TREE'), 'signal-sell');
+  assert.equal(checkScorePillClass(10, false), 'signal-buy');
+  assert.equal(checkScorePillClass(0, false), 'signal-sell');
+  assert.equal(checkScorePillClass(-1, true), 'signal-neutral');
+
+  // All 5 HTML table renderers: ZERO undefined or NaN cells!
+  const healthHtml = renderHealthSignalsRows(FALLBACK_PACKAGE_HEALTH.data);
+  const treeHtml = renderDependencyTreeRows(FALLBACK_DEPENDENCY_TREE.data);
+  const scHtml = renderScorecardChecksRows(FALLBACK_OPENSSF_SCORECARD.data.checks);
+  const licHtml = renderLicenseComplianceRows(FALLBACK_LICENSE_COMPLIANCE.data.packages);
+  const triHtml = renderTriageBreakdownRows(FALLBACK_SUPPLY_CHAIN_TRIAGE.data);
+  for (const [label, rendered] of [
+    ['healthSignals', healthHtml],
+    ['dependencyTree', treeHtml],
+    ['scorecardChecks', scHtml],
+    ['licenseCompliance', licHtml],
+    ['triageBreakdown', triHtml],
+  ]) {
+    assert.ok(rendered.length > 60, `${label} rendered output must be non-empty`);
+    assert.equal(/\bundefined\b/i.test(rendered), false, `${label} rendered HTML must contain ZERO "undefined"`);
+    assert.equal(/\bNaN\b/.test(rendered), false, `${label} rendered HTML must contain ZERO "NaN"`);
+  }
+  assert.ok(healthHtml.includes('npm:lodash@4.18.1'));
+  assert.ok(treeHtml.includes('accepts') && treeHtml.includes('body-parser'));
+  assert.ok(scHtml.includes('Token-Permissions') && scHtml.includes('0/10'));
+  assert.ok(licHtml.includes('pypi:requests') && licHtml.includes('Apache-2.0 OR MIT'));
+  assert.ok(triHtml.includes('8.9/10') && triHtml.includes('68 nodes'));
+
+  // Synced copy-paste snippets
+  const snippets = getOssCodeSnippets({
+    healthEco: 'pypi',
+    healthName: 'requests',
+    treeEco: 'npm',
+    treeName: 'express',
+    scorecardRepo: 'github.com/expressjs/express',
+    licensePackages: 'npm:lodash@4.17.21,pypi:requests,cargo:serde',
+    triageEco: 'cargo',
+    triageName: 'serde',
+    apiKey: 'WEBIN_TRIAL_9999',
+  });
+  assert.ok(snippets.curl.includes('ecosystem=pypi&name=requests') && snippets.curl.includes('/v1/trial-key'));
+  assert.ok(snippets.python.includes('"ecosystem": "cargo"') && snippets.python.includes('serde'));
+  assert.ok(snippets.mcp.includes('oss-supplychain-openssf-deps-mcp.mcpize.run/mcp') && snippets.mcp.includes('oss-supplychain-mcp@1.0.0'));
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'oss-supplychain.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/oss-supplychain.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(OSS_CTAS.rapidApiUrl), 'oss-supplychain.html missing RapidAPI #13 CTA');
+  assert.ok(html.includes(OSS_CTAS.polarProApiUrl), 'oss-supplychain.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(OSS_CTAS.mcpizeUrl), 'oss-supplychain.html missing MCPize #9 CTA');
+  assert.ok(html.includes(OSS_CTAS.starterBotUrl), 'oss-supplychain.html missing Python Starter Bot #10 CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'oss-supplychain.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'oss-supplychain.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'oss-supplychain.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'oss-supplychain.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'oss-supplychain.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (oss-supplychain.html): every element ID referenced by oss-supplychain-app.js exists in oss-supplychain.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'oss-supplychain.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'oss-supplychain-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 65, `Expected >= 65 DOM IDs in oss-supplychain-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by oss-supplychain-app.js is missing from oss-supplychain.html`);
+  }
+});
+
+// =========================================================================
 // 10. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
 // =========================================================================
 
@@ -1220,6 +1394,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'cve-triage-app.js'),
     path.join(DOCS_DIR, 'live', 'macro-liquidity-app.js'),
     path.join(DOCS_DIR, 'live', 'domain-audit-app.js'),
+    path.join(DOCS_DIR, 'live', 'oss-supplychain-app.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
   ];
   for (const modPath of liveModules) {
@@ -1230,7 +1405,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
@@ -1276,10 +1451,10 @@ test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs a
 });
 
 // =========================================================================
-// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 10 PAGES)
+// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 11 PAGES)
 // =========================================================================
 
-test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 10 playgrounds', async () => {
+test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 11 playgrounds', async () => {
   assert.equal(
     TRIAL_KEY_ENDPOINT,
     'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key'
@@ -1288,14 +1463,14 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     POLAR_ALL_ACCESS_URL,
     'https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K'
   );
-  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 7);
+  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 8);
 
   const curlCmd = buildQuickStartCurl('WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef', 'https://example.workers.dev/v1/test');
   assert.ok(curlCmd.includes('X-Webin-Api-Key: WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef'));
   assert.ok(curlCmd.includes('https://example.workers.dev/v1/test'));
 
-  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 8 Gateways (88 APIs)');
-  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 8 Gateways (88 APIs)');
+  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 9 Gateways (94 APIs)');
+  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 9 Gateways (94 APIs)');
 
   // Mock 200 issuance
   const minted = await requestInstantTrialKey(async (url, opts) => {
@@ -1326,9 +1501,10 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     (err) => err.status === 429 && err.code === 'trial_ip_limit_reached' && err.upgradeUrl === POLAR_ALL_ACCESS_URL
   );
 
-  // Verify index.html + all 10 live playgrounds mount the widget & load ./live/trial-key-widget.js
+  // Verify index.html + all 11 live playgrounds mount the widget & load ./live/trial-key-widget.js
   const wiredPages = [
     'index.html',
+    'oss-supplychain.html',
     'domain-audit.html',
     'sec-radar.html',
     'fda-catalysts.html',

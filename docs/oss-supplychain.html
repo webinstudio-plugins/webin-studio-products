@@ -1,0 +1,869 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev Dependency Tree &amp; SPDX License Playground — Webin Studio</title>
+  <meta name="description" content="Zero-signup live open-source supply chain workbench: Google deps.dev v3 multi-ecosystem package health (npm/PyPI/Cargo/Go/Maven/NuGet), resolved transitive dependency trees &amp; blast radius, OpenSSF Scorecard 18-check security grades, batch SPDX copyleft license checker, and unified AI-agent pre-install gatekeeper (ALLOW / BLOCK_REVIEW)." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/oss-supplychain.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Live Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev &amp; SPDX License Workbench" />
+  <meta property="og:description" content="Audit live npm/PyPI/Cargo package health, Google deps.dev transitive dependency trees, OpenSSF Scorecard 18-check posture grades, batch SPDX copyleft compliance &amp; AI-agent pre-install ALLOW/BLOCK_REVIEW verdicts — zero signup + 1-click free 25-call trial key." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/oss-supplychain.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live Open-Source Supply Chain, OpenSSF Scorecard &amp; deps.dev Playground — Webin Studio" />
+  <meta name="twitter:description" content="Zero-signup package health, Google deps.dev transitive dependency trees, OpenSSF Scorecard grades, batch SPDX copyleft checker &amp; AI-agent pre-install gatekeeper." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./live-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio Live Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev License/Dependency Tree & Package Health Playground",
+        "applicationCategory": "SecurityApplication",
+        "applicationSubCategory": "SupplyChainSecuritySBOMAPI",
+        "operatingSystem": "Web, REST API, MCP, Python",
+        "softwareVersion": "1.0.0",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/oss-supplychain.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
+        "description": "Zero-signup live open-source supply chain workbench fusing Google deps.dev v3 package health & transitive dependency graphs, OpenSSF Security Scorecards, batch SPDX copyleft compliance, live npm/PyPI/crates.io download velocity & typosquatting detection, and unified AI coding agent pre-install gatekeeper triage.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Live Edge Preview & 1-Click 25-Call Instant Trial Key",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/oss-supplychain.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Polar $19/mo All-Access Direct API Key (94 APIs across 9 Gateways)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          },
+          {
+            "@type": "Offer",
+            "name": "RapidAPI #13 Open-Source Supply Chain, OpenSSF & deps.dev API Plans",
+            "price": "29",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/open-source-supply-chain-openssf-deps-dev-api"
+          },
+          {
+            "@type": "Offer",
+            "name": "MCPize #9 OSS Supply Chain, OpenSSF & deps.dev MCP",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://mcpize.com/mcp/oss-supplychain-openssf-deps-mcp"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What upstream sources power Webin Studio's Open-Source Supply Chain, OpenSSF Scorecard & deps.dev API?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every call queries official keyless feeds from Google deps.dev v3 (npm, PyPI, Cargo, Go, Maven, NuGet package metadata, advisories, SPDX licenses & transitive dependency graphs), OpenSSF Security Scorecards (api.securityscorecards.dev), npm Registry & Downloads API, PyPI & PyPIStats, and crates.io in parallel at the Cloudflare edge."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I unlock full 15-package SPDX scans, 20-dep trees and all 18 OpenSSF checks without a credit card?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Click the 1-Click Free 25-Call API Key button above (or POST /v1/trial-key) to mint an instant WEBIN_TRIAL_... key valid for 24 hours across all 9 Webin Studio gateways (94 paid APIs). For production volume, upgrade to the Polar $19/mo All-Access Pro Key, RapidAPI #13, MCPize #9, or x402 Base Mainnet USDC."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner active" href="./oss-supplychain.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>OSS Supply Chain</a>
+        <a class="nav-scanner" href="./domain-audit.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Domain &amp; BGP</a>
+        <a class="nav-scanner" href="./macro-liquidity.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Fed Macro</a>
+        <a class="nav-scanner" href="./cve-triage.html"><span class="nav-scanner-dot" aria-hidden="true"></span>CVE &amp; KEV</a>
+        <a class="nav-scanner" href="./govcon-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>GovCon Radar</a>
+        <a class="nav-scanner" href="./kyb-screener.html"><span class="nav-scanner-dot" aria-hidden="true"></span>KYB &amp; OFAC</a>
+        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC Radar</a>
+        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
+        <a href="./arbitrage.html">Arb Radar</a>
+        <a href="./guardrail.html">Guardrail</a>
+        <a href="./scanner.html">Scanner</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="tool-hero-row">
+          <div>
+            <h1>Open-Source <span class="hero-accent">Supply Chain, OpenSSF Scorecard, Google deps.dev &amp; SPDX License</span> Gatekeeper</h1>
+            <p class="tool-hero-lead">
+              Zero-signup live AppSec &amp; AI-coding-agent supply-chain terminal fusing <strong>Google deps.dev v3 multi-ecosystem package health &amp; transitive dependency trees</strong>, <strong>OpenSSF Security Scorecard 18-check posture grades</strong>, <strong>batch SPDX copyleft license compliance</strong>, <strong>live npm/PyPI/crates.io download velocity &amp; typosquatting guard</strong>, and <strong>unified <code>ALLOW / BLOCK_REVIEW</code> pre-install triage</strong> via <code>webinstudio-oss-supplychain-api</code>.
+            </p>
+          </div>
+          <div class="live-status-card" role="status" aria-live="polite">
+            <div class="live-status-row">
+              <span class="status-pill status-pill-loading" id="oss-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
+              </span>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">OSS Supply Chain v1.0</span>
+            </div>
+            <div class="mono" id="oss-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Querying Google deps.dev v3 package health, dependency tree, OpenSSF Scorecard, SPDX licenses &amp; AI gatekeeper...</div>
+          </div>
+        </div>
+
+        <div class="tool-controls-bar">
+          <div class="control-group">
+            <button class="btn btn-primary btn-sm" id="btn-oss-refresh-all" type="button">Refresh All 5 Audits</button>
+            <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/open-source-supply-chain-openssf-deps-dev-api" target="_blank" rel="noopener">RapidAPI #13 ($0–$199)</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/oss-supplychain-gatekeeper" target="_blank" rel="noopener">Python CLI Bot #10 (MIT)</a>
+          </div>
+          <div class="control-group">
+            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (94 APIs)</a>
+            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/oss-supplychain-openssf-deps-mcp" target="_blank" rel="noopener">MCPize #9 (Claude / Cursor MCP)</a>
+          </div>
+        </div>
+
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/oss/supply-chain-triage?ecosystem=npm&amp;name=express"></div>
+
+        <!-- Optional In-Memory-Only X-Webin-Api-Key Drawer (Auto-populated by 1-Click Free Trial Key widget!) -->
+        <details class="api-key-drawer">
+          <summary>
+            <span>&#128273; Unlock Full Uncapped 15-Pkg SPDX Scans, 20-Dep Graphs &amp; 18-Check OpenSSF Scorecards with <code>X-Webin-Api-Key</code> (auto-filled by 1-Click Free Trial Key or Polar $19/mo Pro Key)</span>
+            <span class="badge badge-x402" id="oss-key-mode-badge">Free Preview Mode (Trimmed Records)</span>
+          </summary>
+          <div class="api-key-drawer-body">
+            <div class="api-key-row">
+              <input class="field-input" id="input-oss-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_TRIAL_... or WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped Open-Source Supply Chain, OpenSSF Scorecard and deps.dev data" />
+              <button class="btn btn-primary btn-sm" id="btn-apply-oss-key" type="button">Unlock Full Data</button>
+              <button class="btn btn-ghost btn-sm" id="btn-clear-oss-key" type="button">Clear Key</button>
+            </div>
+            <p class="api-key-note">
+              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies or localStorage, never logged, and sent only as the <code>X-Webin-Api-Key</code> header directly to <code>webinstudio-oss-supplychain-api.thenthenthen.workers.dev</code>. Need unlimited daily calls? <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access Key (all 94 APIs across 9 gateways)</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tool-main">
+      <div class="container tool-stack">
+        <!-- Global Error / Offline Notice -->
+        <div class="notice-box notice-box-warn" id="oss-error-banner" hidden role="alert">
+          <span id="oss-error-msg">Unable to reach Open-Source Supply Chain Intelligence edge worker.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-oss-retry" type="button">Retry Live Edge</button>
+        </div>
+
+        <!-- ===============================================================
+             PANEL 1: PACKAGE HEALTH & ADOPTION INSPECTOR
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-oss-health">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-oss-health">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
+                <polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
+                <line x1="12" y1="22.08" x2="12" y2="12"/>
+              </svg>
+              <span>Panel 1 · Package Health &amp; Adoption Inspector (Google deps.dev + Native Registries)</span>
+            </h2>
+            <span class="badge badge-mor mono" id="oss-health-badge">Package Health · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <select class="field-input" id="select-health-eco" style="flex:0 0 130px;" aria-label="Package ecosystem for health inspection">
+                <option value="npm" selected>npm</option>
+                <option value="pypi">pypi</option>
+                <option value="cargo">cargo</option>
+                <option value="go">go</option>
+                <option value="maven">maven</option>
+                <option value="nuget">nuget</option>
+              </select>
+              <input class="field-input" id="input-health-name" type="text" value="lodash" placeholder="Package name (e.g. lodash, requests, serde, express)" aria-label="Package name for health audit" />
+              <input class="field-input" id="input-health-version" type="text" value="" style="flex:0 1 160px;" placeholder="Version (optional)" aria-label="Optional exact package version" />
+              <button class="btn btn-primary btn-sm" id="btn-health-load" type="button">Inspect Health</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Package health presets">
+              <span class="preset-chips-label">Package Presets:</span>
+              <button class="chip-btn is-active" type="button" data-health-preset="npm:lodash">npm:lodash</button>
+              <button class="chip-btn" type="button" data-health-preset="pypi:requests">pypi:requests</button>
+              <button class="chip-btn" type="button" data-health-preset="cargo:serde">cargo:serde</button>
+              <button class="chip-btn" type="button" data-health-preset="npm:express">npm:express</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-CLEAR" id="oss-health-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="oss-health-verdict-badge">INSTALL_SAFE</span>
+              <div class="verdict-meta">
+                <h3 id="oss-health-title">Inspecting package health &amp; adoption...</h3>
+                <p id="oss-health-sub">Joining Google deps.dev v3 version metadata, advisories, SPDX licenses &amp; live monthly downloads...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Health</span>
+                <span class="verdict-stat-val" id="oss-health-score-val">--</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Latest</span>
+                <span class="verdict-stat-val" id="oss-health-latest-val">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Monthly Downloads</span>
+              <span class="telemetry-val pos-num" id="kpi-health-downloads">--</span>
+              <span class="telemetry-sub" id="kpi-health-downloads-sub">Published date &amp; release age</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">SPDX License</span>
+              <span class="telemetry-val" id="kpi-health-license">--</span>
+              <span class="telemetry-sub" id="kpi-health-license-sub">Commercial classification &amp; deprecation</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Known Advisories</span>
+              <span class="telemetry-val" id="kpi-health-advisories">--</span>
+              <span class="telemetry-sub" id="kpi-health-advisories-sub">Google deps.dev security alerts</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">SLSA Provenance</span>
+              <span class="telemetry-val" id="kpi-health-provenance">--</span>
+              <span class="telemetry-sub" id="kpi-health-provenance-sub">Linked source repository</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Package health metadata and signals">
+              <thead>
+                <tr>
+                  <th>Package Health Attribute</th>
+                  <th>Observed Telemetry</th>
+                </tr>
+              </thead>
+              <tbody id="oss-health-body">
+                <tr><td colspan="2"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="oss-health-truncation">
+            <div>Preview trims health signals to top 3 — Click the 1-Click Free 25-Call Trial Key button above or Polar $19/mo (94 APIs) for full uncapped records.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (94 APIs) &rarr;</a>
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/open-source-supply-chain-openssf-deps-dev-api" target="_blank" rel="noopener">RapidAPI #13 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/oss/package-health</code></summary>
+            <pre><code id="raw-oss-health-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 2: GOOGLE DEPS.DEV TRANSITIVE DEPENDENCY TREE
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-oss-tree">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-oss-tree">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="18" cy="5" r="3"/>
+                <circle cx="6" cy="12" r="3"/>
+                <circle cx="18" cy="19" r="3"/>
+                <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/>
+                <line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+              </svg>
+              <span>Panel 2 · Google deps.dev Transitive Dependency Tree &amp; Blast Radius</span>
+            </h2>
+            <span class="badge badge-platform mono" id="oss-tree-badge">Dep Tree · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <select class="field-input" id="select-tree-eco" style="flex:0 0 130px;" aria-label="Package ecosystem for dependency tree">
+                <option value="npm" selected>npm</option>
+                <option value="pypi">pypi</option>
+                <option value="cargo">cargo</option>
+                <option value="go">go</option>
+                <option value="maven">maven</option>
+                <option value="nuget">nuget</option>
+              </select>
+              <input class="field-input" id="input-tree-name" type="text" value="express" placeholder="Package name (e.g. express, lodash, axios)" aria-label="Target package for dependency tree" />
+              <input class="field-input" id="input-tree-version" type="text" value="" style="flex:0 1 160px;" placeholder="Version (optional)" aria-label="Optional exact package version for dependency tree" />
+              <button class="btn btn-primary btn-sm" id="btn-tree-load" type="button">Resolve Dep Tree</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Dependency tree presets">
+              <span class="preset-chips-label">npm Tree Presets:</span>
+              <button class="chip-btn is-active" type="button" data-tree-preset="npm:express">express</button>
+              <button class="chip-btn" type="button" data-tree-preset="npm:lodash">lodash</button>
+              <button class="chip-btn" type="button" data-tree-preset="npm:axios">axios</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Resolved Nodes</span>
+              <span class="telemetry-val pos-num" id="kpi-tree-nodes">--</span>
+              <span class="telemetry-sub" id="kpi-tree-nodes-sub">Dependencies &amp; graph edges</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Direct / Transitive</span>
+              <span class="telemetry-val" id="kpi-tree-split">--</span>
+              <span class="telemetry-sub" id="kpi-tree-split-sub">Direct vs transitive packages</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">BFS Max Depth</span>
+              <span class="telemetry-val" id="kpi-tree-depth">--</span>
+              <span class="telemetry-sub" id="kpi-tree-depth-sub">Cycle detection status</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Blast Radius Tier</span>
+              <span class="telemetry-val" id="kpi-tree-blast">--</span>
+              <span class="telemetry-sub" id="kpi-tree-blast-sub">Resolved version</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Resolved direct and transitive dependencies from Google deps.dev">
+              <thead>
+                <tr>
+                  <th>Relation</th>
+                  <th>Dependency Package</th>
+                  <th>Resolved Version</th>
+                  <th>Requirement / Depth</th>
+                </tr>
+              </thead>
+              <tbody id="oss-tree-body">
+                <tr><td colspan="4"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="oss-tree-truncation">
+            <div>Preview trims direct dependencies to top 5 &amp; transitive samples to 3 — Unlock full 20-dep graphs with a Free 25-Call Trial Key or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-primary btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/open-source-supply-chain-openssf-deps-dev-api" target="_blank" rel="noopener">RapidAPI #13 &rarr;</a>
+              <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/oss-supplychain-openssf-deps-mcp" target="_blank" rel="noopener">MCPize #9 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/oss/dependency-tree</code></summary>
+            <pre><code id="raw-oss-tree-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 3: OPENSSF SCORECARD 18-CHECK SECURITY GRADE
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-oss-scorecard">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-oss-scorecard">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+              <span>Panel 3 · OpenSSF Scorecard 18-Check Security Grade (A–F Posture Audit)</span>
+            </h2>
+            <span class="badge badge-mor mono" id="oss-scorecard-badge">OpenSSF Scorecard · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-scorecard-repo" type="text" value="github.com/lodash/lodash" placeholder="Repository (e.g. github.com/lodash/lodash, expressjs/express, github.com/psf/requests)" aria-label="GitHub or GitLab repository for OpenSSF Scorecard audit" />
+              <button class="btn btn-primary btn-sm" id="btn-scorecard-load" type="button">Run Scorecard</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="OpenSSF Scorecard repository presets">
+              <span class="preset-chips-label">Repository Presets:</span>
+              <button class="chip-btn is-active" type="button" data-scorecard-preset="github.com/lodash/lodash">github.com/lodash/lodash</button>
+              <button class="chip-btn" type="button" data-scorecard-preset="github.com/expressjs/express">github.com/expressjs/express</button>
+              <button class="chip-btn" type="button" data-scorecard-preset="github.com/psf/requests">github.com/psf/requests</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-REVIEW" id="oss-scorecard-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="oss-scorecard-grade-badge">GRADE C</span>
+              <div class="verdict-meta">
+                <h3 id="oss-scorecard-title">Querying OpenSSF Security Scorecards...</h3>
+                <p id="oss-scorecard-sub">Fetching 18 supply-chain security checks (Token-Permissions, Branch-Protection, Fuzzing, Pinned-Dependencies, CI-Tests)...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Score</span>
+                <span class="verdict-stat-val" id="oss-scorecard-score-val">--</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Weak (&lt;5)</span>
+                <span class="verdict-stat-val" id="oss-scorecard-weak-val">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Overall Score</span>
+              <span class="telemetry-val" id="kpi-sc-score">--</span>
+              <span class="telemetry-sub" id="kpi-sc-score-sub">A–F security posture grade</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Checks Evaluated</span>
+              <span class="telemetry-val" id="kpi-sc-checks">--</span>
+              <span class="telemetry-sub" id="kpi-sc-checks-sub">Scored vs total OpenSSF checks</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Critical Weaknesses</span>
+              <span class="telemetry-val neg-num" id="kpi-sc-weak">--</span>
+              <span class="telemetry-sub" id="kpi-sc-weak-sub">Checks scoring &lt; 5/10</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Security Strengths</span>
+              <span class="telemetry-val pos-num" id="kpi-sc-strong">--</span>
+              <span class="telemetry-sub" id="kpi-sc-strong-sub">Checks scoring &gt;= 8/10</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="OpenSSF Security Scorecard checks sorted lowest first">
+              <thead>
+                <tr>
+                  <th>OpenSSF Check (Lowest First)</th>
+                  <th>Score</th>
+                  <th>Audit Reason</th>
+                </tr>
+              </thead>
+              <tbody id="oss-scorecard-body">
+                <tr><td colspan="3"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="oss-scorecard-truncation">
+            <div>Preview shows the lowest 5 of 18 OpenSSF Scorecard checks — Unlock all 18 checks, full weaknesses &amp; strengths with Free Trial or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (94 APIs) &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/oss-supplychain-gatekeeper" target="_blank" rel="noopener">Python CLI Bot #10 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/oss/openssf-scorecard</code></summary>
+            <pre><code id="raw-oss-scorecard-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 4: BATCH SPDX LICENSE & COPYLEFT CONTAGION CHECKER
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-oss-license">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-oss-license">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>Panel 4 · Batch SPDX License &amp; Copyleft Contagion Checker (Up to 15 Pkgs)</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="oss-license-badge">SPDX License · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-license-packages" type="text" value="npm:lodash@4.17.21,pypi:requests,cargo:serde" placeholder="Comma-separated packages (e.g. npm:lodash@4.17.21,pypi:requests,cargo:serde)" aria-label="Comma-separated packages for batch SPDX license scan" />
+              <button class="btn btn-primary btn-sm" id="btn-license-load" type="button">Scan SPDX Licenses</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="SPDX license compliance presets">
+              <span class="preset-chips-label">SBOM Batch Presets:</span>
+              <button class="chip-btn is-active" type="button" data-license-preset="npm:lodash@4.17.21,pypi:requests,cargo:serde">npm:lodash@4.17.21,pypi:requests,cargo:serde</button>
+              <button class="chip-btn" type="button" data-license-preset="npm:express,npm:axios,npm:zod">npm:express,npm:axios,npm:zod</button>
+              <button class="chip-btn" type="button" data-license-preset="pypi:fastapi,pypi:pydantic,cargo:tokio">pypi:fastapi,pypi:pydantic,cargo:tokio</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-CLEAR" id="oss-license-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="oss-license-status-badge">AUTO_APPROVED</span>
+              <div class="verdict-meta">
+                <h3 id="oss-license-title">Scanning batch SPDX licenses...</h3>
+                <p id="oss-license-sub">Resolving compound OR/AND SPDX expressions across npm, PyPI &amp; Cargo via Google deps.dev v3...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Permissive</span>
+                <span class="verdict-stat-val" id="oss-license-perm-val">--</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Copyleft</span>
+                <span class="verdict-stat-val" id="oss-license-copyleft-val">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Legal Approval Gate</span>
+              <span class="telemetry-val" id="kpi-lic-status">--</span>
+              <span class="telemetry-sub" id="kpi-lic-status-sub">Deterministic policy gate</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Permissive Packages</span>
+              <span class="telemetry-val pos-num" id="kpi-lic-permissive">--</span>
+              <span class="telemetry-sub" id="kpi-lic-permissive-sub">MIT, Apache-2.0, BSD, ISC</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Copyleft Contagion</span>
+              <span class="telemetry-val" id="kpi-lic-copyleft">--</span>
+              <span class="telemetry-sub" id="kpi-lic-copyleft-sub">GPL/AGPL vs LGPL/MPL/EPL</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Unknown / Unresolved</span>
+              <span class="telemetry-val" id="kpi-lic-unknown">--</span>
+              <span class="telemetry-sub" id="kpi-lic-unknown-sub">Missing or non-standard SPDX</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Per-package SPDX license compliance audit">
+              <thead>
+                <tr>
+                  <th>Package</th>
+                  <th>Version</th>
+                  <th>SPDX Licenses</th>
+                  <th>Classification</th>
+                  <th class="th-num">Advisories</th>
+                </tr>
+              </thead>
+              <tbody id="oss-license-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="oss-license-truncation">
+            <div>Preview caps batch SPDX scans at 3 packages — Unlock full 15-package CI/CD compliance scans with a Free 25-Call Trial Key or Polar $19/mo.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/open-source-supply-chain-openssf-deps-dev-api" target="_blank" rel="noopener">RapidAPI #13 &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (94 APIs) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/oss/license-compliance</code></summary>
+            <pre><code id="raw-oss-license-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 5: UNIFIED AI-AGENT PRE-INSTALL GATEKEEPER
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-oss-triage">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-oss-triage">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+              </svg>
+              <span>Panel 5 · Unified AI-Agent Pre-Install Gatekeeper (ALLOW / ALLOW_WITH_WARNING / BLOCK_REVIEW)</span>
+            </h2>
+            <span class="badge badge-platform mono" id="oss-triage-badge">AI Gatekeeper · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <select class="field-input" id="select-triage-eco" style="flex:0 0 130px;" aria-label="Package ecosystem for pre-install gatekeeper">
+                <option value="npm" selected>npm</option>
+                <option value="pypi">pypi</option>
+                <option value="cargo">cargo</option>
+                <option value="go">go</option>
+                <option value="maven">maven</option>
+                <option value="nuget">nuget</option>
+              </select>
+              <input class="field-input" id="input-triage-name" type="text" value="express" placeholder="Package to gate before install (e.g. express, lodash, requests, serde)" aria-label="Target package for AI-agent pre-install gatekeeper" />
+              <input class="field-input" id="input-triage-version" type="text" value="" style="flex:0 1 160px;" placeholder="Version (optional)" aria-label="Optional exact package version for gatekeeper" />
+              <button class="btn btn-primary btn-sm" id="btn-triage-load" type="button">Run Gatekeeper</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Pre-install gatekeeper presets">
+              <span class="preset-chips-label">Gatekeeper Presets:</span>
+              <button class="chip-btn is-active" type="button" data-triage-preset="npm:express">npm:express</button>
+              <button class="chip-btn" type="button" data-triage-preset="npm:lodash">npm:lodash</button>
+              <button class="chip-btn" type="button" data-triage-preset="pypi:requests">pypi:requests</button>
+              <button class="chip-btn" type="button" data-triage-preset="cargo:serde">cargo:serde</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-CLEAR" id="oss-triage-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="oss-triage-decision-badge">ALLOW</span>
+              <div class="verdict-meta">
+                <h3 id="oss-triage-title">Running unified AI-agent pre-install gatekeeper...</h3>
+                <p id="oss-triage-sub">Fusing Google deps.dev health + transitive blast radius + SPDX compliance + download/typosquat guard + auto-resolved OpenSSF Scorecard...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Trust Score</span>
+                <span class="verdict-stat-val" id="oss-triage-trust-val">--</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">OpenSSF</span>
+                <span class="verdict-stat-val" id="oss-triage-scorecard-val">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Package Health</span>
+              <span class="telemetry-val pos-num" id="kpi-triage-health">--</span>
+              <span class="telemetry-sub" id="kpi-triage-health-sub">Verdict &amp; advisories</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Dependency Tree</span>
+              <span class="telemetry-val" id="kpi-triage-tree">--</span>
+              <span class="telemetry-sub" id="kpi-triage-tree-sub">Direct count &amp; blast radius</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">SPDX License Gate</span>
+              <span class="telemetry-val" id="kpi-triage-license">--</span>
+              <span class="telemetry-sub" id="kpi-triage-license-sub">Commercial legal approval</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Download &amp; Typosquat</span>
+              <span class="telemetry-val" id="kpi-triage-adoption">--</span>
+              <span class="telemetry-sub" id="kpi-triage-adoption-sub">Adoption tier &amp; lookalike guard</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Explainable 5-dimension AI-agent supply-chain trust breakdown">
+              <thead>
+                <tr>
+                  <th>Gatekeeper Dimension</th>
+                  <th>Score</th>
+                  <th>Live Evidence</th>
+                </tr>
+              </thead>
+              <tbody id="oss-triage-body">
+                <tr><td colspan="3"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="panel-body" style="padding:12px 18px;border-top:1px solid var(--border);font-size:0.84rem;color:var(--text-secondary);" id="oss-triage-reasons">
+            Loading gatekeeper decision reasons...
+          </div>
+
+          <div class="truncation-banner" id="oss-triage-truncation">
+            <div>Preview trims decision reasons &amp; OpenSSF weaknesses — Mint a Free 25-Call Trial Key above or unlock all fields with Polar $19/mo (94 APIs) or RapidAPI #13.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (94 APIs) &rarr;</a>
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/open-source-supply-chain-openssf-deps-dev-api" target="_blank" rel="noopener">RapidAPI #13 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/oss/supply-chain-triage</code></summary>
+            <pre><code id="raw-oss-triage-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 6: COPY-PASTE CODE SNIPPETS (AUTO-SYNCED)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-oss-code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-oss-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Copy-Paste Integration (Auto-Synced to Your Package, Repo, SPDX Batch &amp; Trial Key)</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="OSS Supply Chain API code snippet language">
+                <button class="code-tab oss-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
+                <button class="code-tab oss-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
+                <button class="code-tab oss-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-oss-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" style="border:0;border-radius:0;">
+            <pre><code id="oss-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 7: HIGH-INTENT CONVERSION BAND
+             =============================================================== -->
+        <section class="upgrade-band" aria-labelledby="heading-oss-upgrade">
+          <div>
+            <h2 id="heading-oss-upgrade">Guard Every AI Coding Agent &amp; CI/CD Build Before <code>npm install</code> / <code>pip install</code></h2>
+            <p>
+              Stop slopsquatting, typosquatting, GPL/AGPL copyleft contagion, and unmaintained transitive dependencies in one sub-second edge call — fusing Google deps.dev v3, OpenSSF Security Scorecards, npm, PyPIStats &amp; crates.io with Slack/Discord <code>BLOCK_REVIEW</code>, <code>COPYLEFT_BLOCKED</code>, <code>OUTDATED_OR_RISKY</code> &amp; <code>typosquatRiskFlag</code> webhooks, 1-click 25-call free trial keys, and Claude Desktop / Cursor MCP integration.
+            </p>
+            <div class="table-scroll">
+              <table class="radar-table" aria-label="Open-Source Supply Chain API free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr>
+                    <th>OSS Supply Chain Endpoint</th>
+                    <th>Free Preview ($0)</th>
+                    <th>Free Trial (25 Calls) · RapidAPI #13 · Polar $19/mo · MCPize #9</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/v1/oss/package-health</code></td>
+                    <td class="mono">Top 3 signals</td>
+                    <td class="mono pos-num">Full deps.dev v3 health (npm/PyPI/Cargo/Go/Maven/NuGet), downloads, SLSA &amp; advisories</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/oss/dependency-tree</code></td>
+                    <td class="mono">5 direct · 3 transitive</td>
+                    <td class="mono pos-num">Full 20-dep resolved graph, BFS maxDepth, cycle detection &amp; blastRadiusTier</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/oss/openssf-scorecard</code></td>
+                    <td class="mono">Lowest 5 of 18 checks</td>
+                    <td class="mono pos-num">All 18 OpenSSF Scorecard checks, full criticalWeaknesses[], strengths[] &amp; A–F grade</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/oss/license-compliance</code></td>
+                    <td class="mono">3-package batch cap</td>
+                    <td class="mono pos-num">Up to 15 packages/call, OR/AND SPDX parser &amp; AUTO_APPROVED / COPYLEFT_BLOCKED gate</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/oss/download-velocity</code></td>
+                    <td class="mono">Cached sample</td>
+                    <td class="mono pos-num">Live npm, PyPIStats &amp; crates.io velocity + Levenshtein typosquat lookalike guard</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/oss/supply-chain-triage</code></td>
+                    <td class="mono">Trimmed reasons/checks</td>
+                    <td class="mono pos-num">Full 5-layer AI-agent ALLOW/BLOCK_REVIEW gatekeeper · Polar unlocks ALL 94 APIs (9 gateways)</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-primary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/open-source-supply-chain-openssf-deps-dev-api" target="_blank" rel="noopener">
+              <span>RapidAPI #13 — OSS Supply Chain &amp; OpenSSF API</span>
+              <span class="mono">$0 / $29 / $79 / $199 &rarr;</span>
+            </a>
+            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
+              <span>Polar All-Access Direct Key (94 APIs · 9 Gateways)</span>
+              <span class="mono">$19 / mo &rarr;</span>
+            </a>
+            <a class="btn btn-indigo" href="https://mcpize.com/mcp/oss-supplychain-openssf-deps-mcp" target="_blank" rel="noopener">
+              <span>MCPize #9 (Claude / Cursor Hosted MCP)</span>
+              <span class="mono">Managed MCP &rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/oss-supplychain-gatekeeper" target="_blank" rel="noopener">
+              <span>Zero-Dep Python OSS Gatekeeper Bot #10</span>
+              <span class="mono">MIT GitHub &rarr;</span>
+            </a>
+            <a class="btn btn-ghost" href="./cve-triage.html">
+              <span>Try Live CVE Triage, CISA KEV &amp; OSV SBOM</span>
+              <span class="mono">Free Live Tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">11 Live Playgrounds</p>
+          <ul class="footer-links">
+            <li><a href="./oss-supplychain.html">Open-Source Supply Chain, OpenSSF Scorecard &amp; deps.dev</a></li>
+            <li><a href="./domain-audit.html">Domain Security, Email Auth, RDAP &amp; BGP/RPKI</a></li>
+            <li><a href="./macro-liquidity.html">US Fed Liquidity, Treasury Debt &amp; ECB FX Terminal</a></li>
+            <li><a href="./cve-triage.html">Real-Time CVE Triage, CISA KEV &amp; OSV SBOM</a></li>
+            <li><a href="./govcon-radar.html">US Federal Contracts &amp; GovCon Recompete Radar</a></li>
+            <li><a href="./kyb-screener.html">Global KYB, GLEIF LEI &amp; OFAC Screener</a></li>
+            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
+            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
+            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
+            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
+            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">APIs &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">OSS Supply Chain OpenAPI 3.1</a></li>
+            <li><a href="./.well-known/agent-card.json">A2A Agent Card (94 APIs · 10/10 MCP)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Queries official Google deps.dev v3, OpenSSF Scorecards, npm, PyPIStats &amp; crates.io feeds for AI-agent pre-install gating &amp; SBOM compliance workflows.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/oss-supplychain-app.js"></script>
+  <script type="module" src="./live/trial-key-widget.js"></script>
+</body>
+</html>

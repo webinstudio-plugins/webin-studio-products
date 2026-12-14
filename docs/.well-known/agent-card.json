@@ -1,7 +1,7 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Webin Studio — 88 Edge APIs: Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
-  "description": "88 production APIs across eight live Cloudflare Workers gateways operated by Webin Studio: (0) Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (6 endpoints, RapidAPI #12 + MCPize #8 + Official MCP Registry #9), (1) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (2) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (3) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register Intelligence API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (4) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (5) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (6) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (7) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Includes 1-Click 25-Call Instant Free Trial Key (POST /v1/trial-key across all 8 gateways), Base Mainnet USDC (x402 v2), or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 8 gateways, 12 RapidAPI Hub storefronts, 8 MCPize servers, 15 Zyla API Hub listings, API.market).",
+  "name": "Webin Studio — 94 Edge APIs: OSS Supply Chain & OpenSSF/deps.dev, Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
+  "description": "94 production APIs across nine live Cloudflare Workers gateways operated by Webin Studio: (0) Flagship Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev License/Dependency Tree & Package Health API (6 endpoints, RapidAPI #13 + MCPize #9 + Official MCP Registry #10), (1) Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (6 endpoints, RapidAPI #12 + MCPize #8 + Official MCP Registry #9), (2) Flagship US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Intelligence API (6 endpoints, RapidAPI #11 + MCPize #7 + Official MCP Registry #8), (3) Flagship Real-Time CVE Triage, CISA KEV Active Exploits, FIRST EPSS & Google OSV SBOM API (6 endpoints, RapidAPI #10 + MCPize #6 + Official MCP Registry #7), (4) Flagship US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register Intelligence API (6 endpoints, RapidAPI #9 + MCPize #5 + Official MCP Registry #6), (5) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (6) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (7) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (8) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Includes 1-Click 25-Call Instant Free Trial Key (POST /v1/trial-key across all 9 gateways), Base Mainnet USDC (x402 v2), or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 9 gateways, 13 RapidAPI Hub storefronts, 9 MCPize servers, 15 Zyla API Hub listings, API.market).",
   "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev",
   "preferredTransport": "HTTP+JSON",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/app_icon_1200x1200.png",
@@ -17,6 +17,7 @@
     "pushNotifications": false,
     "stateTransitionHistory": false,
     "mcp": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+    "ossSupplyChainMcp": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/mcp",
     "domainBgpIntelMcp": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/mcp",
     "macroLiquidityMcp": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/mcp",
     "cveKevIntelMcp": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/mcp",
@@ -59,18 +60,18 @@
       "method": "POST",
       "calls": 25,
       "ttlHours": 24,
-      "gatewaysUnlocked": 8,
-      "paidEndpointsUnlocked": 88,
+      "gatewaysUnlocked": 9,
+      "paidEndpointsUnlocked": 94,
       "noCreditCard": true
     },
     "polarProApiKey": {
       "header": "X-Webin-Api-Key",
-      "price": "$19/mo unlimited All-Access across ALL 8 gateways (6 Domain/Email/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 88 paid APIs)",
+      "price": "$19/mo unlimited All-Access across ALL 9 gateways (6 OSS Supply Chain/OpenSSF/deps.dev + 6 Domain/Email/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 94 paid APIs)",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
     },
     "rapidapi": {
       "header": "X-RapidAPI-Key",
-      "storefrontCount": 12
+      "storefrontCount": 13
     }
   },
   "securitySchemes": {
@@ -84,16 +85,24 @@
       "type": "apiKey",
       "in": "header",
       "name": "X-Webin-Api-Key",
-      "description": "Instant Free 25-Call Trial Key (WEBIN_TRIAL_...) or Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 8 gateways (Domain/Email/RDAP/BGP + US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 88 paid APIs)."
+      "description": "Instant Free 25-Call Trial Key (WEBIN_TRIAL_...) or Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 9 gateways (OSS Supply Chain/OpenSSF/deps.dev + Domain/Email/RDAP/BGP + US Fed Liquidity/Macro + CVE/KEV/EPSS/OSV + US Federal Contracts/GovCon + Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 94 paid APIs)."
     },
     "rapidApiKey": {
       "type": "apiKey",
       "in": "header",
       "name": "X-RapidAPI-Key",
-      "description": "RapidAPI Hub subscription key for any of Webin Studio's 12 live vertical storefronts."
+      "description": "RapidAPI Hub subscription key for any of Webin Studio's 13 live vertical storefronts."
     }
   },
   "additionalInterfaces": [
+    {
+      "transport": "MCP-Streamable-HTTP-OSS-SUPPLYCHAIN",
+      "url": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/mcp"
+    },
+    {
+      "transport": "REST-OpenAPI-3.1-OSS-SUPPLYCHAIN",
+      "url": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/openapi.json"
+    },
     {
       "transport": "MCP-Streamable-HTTP-DOMAIN-BGP-INTEL",
       "url": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/mcp"
@@ -165,6 +174,12 @@
   ],
   "storefronts": {
     "rapidapi": [
+      {
+        "slug": "open-source-supply-chain-openssf-deps-dev-api",
+        "name": "Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev License/Dependency Tree & Package Health API (Flagship #13)",
+        "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/open-source-supply-chain-openssf-deps-dev-api",
+        "pricing": "$0 · $29/mo · $79/mo · $199/mo"
+      },
       {
         "slug": "domain-security-email-auth-rdap-bgp-rpki-api",
         "name": "Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN API (Flagship #12)",
@@ -239,7 +254,7 @@
       }
     ],
     "zylaPublicListings": 15,
-    "zeroXyzEndpoints": 88,
+    "zeroXyzEndpoints": 94,
     "apimarket": "https://api.market/store/webinstudio",
     "mcpize": {
       "url": "https://mcpize.com/mcp/webin-intelligence-security-suite",
@@ -295,6 +310,12 @@
         "url": "https://mcpize.com/mcp/domain-email-auth-rdap-bgp-mcp",
         "tools": 6,
         "plans": "$0 · Paid Tiers"
+      },
+      {
+        "name": "Open-Source Supply Chain, OpenSSF Scorecard & Google deps.dev MCP (#9)",
+        "url": "https://mcpize.com/mcp/oss-supplychain-openssf-deps-mcp",
+        "tools": 6,
+        "plans": "$0 · Paid Tiers"
       }
     ],
     "mcpMarketplaceApproved": [
@@ -304,6 +325,11 @@
     "polarProCheckout": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
   },
   "starterRepos": [
+    {
+      "name": "oss-supplychain-gatekeeper",
+      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/oss-supplychain-gatekeeper",
+      "description": "Zero-dependency Python CLI for Google deps.dev package health & transitive dependency trees, OpenSSF Scorecard 18-check audits, batch SPDX copyleft scans, npm/PyPI/crates.io downloads, unified AI-agent pre-install gating (ALLOW/BLOCK_REVIEW), --trial-key 25-call cross-gateway minting & Slack/Discord alerts"
+    },
     {
       "name": "domain-email-bgp-auditor",
       "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/domain-email-bgp-auditor",
@@ -351,6 +377,7 @@
     }
   ],
   "playgrounds": {
+    "ossSupplyChain": "https://webinstudio-plugins.github.io/webin-studio-products/oss-supplychain.html",
     "domainAudit": "https://webinstudio-plugins.github.io/webin-studio-products/domain-audit.html",
     "macroLiquidity": "https://webinstudio-plugins.github.io/webin-studio-products/macro-liquidity.html",
     "cveTriage": "https://webinstudio-plugins.github.io/webin-studio-products/cve-triage.html",
@@ -362,6 +389,7 @@
     "guardrail": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
     "scanner": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
     "gateway": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
+    "ossSupplyChainApi": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/",
     "domainBgpIntelApi": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/",
     "macroLiquidityApi": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/",
     "cveKevIntelApi": "https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/",
@@ -373,6 +401,8 @@
   "links": {
     "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
     "llmsTxt": "https://webinstudio-plugins.github.io/webin-studio-products/llms.txt",
+    "ossSupplyChainOrigin": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/",
+    "ossSupplyChainX402": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/.well-known/x402",
     "domainBgpIntelOrigin": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/",
     "domainBgpIntelX402": "https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/.well-known/x402",
     "macroLiquidityOrigin": "https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/",
@@ -402,9 +432,35 @@
     "io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0",
     "io.github.webinstudio-plugins/cve-kev-intel-mcp@1.0.0",
     "io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0",
-    "io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0"
+    "io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0",
+    "io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0"
   ],
   "skills": [
+    {
+      "id": "oss-supply-chain-openssf-deps-dev-spdx",
+      "name": "Flagship Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev Dependency Tree & SPDX License Compliance",
+      "description": "Google deps.dev v3 multi-ecosystem package health (npm/PyPI/Cargo/Go/Maven/NuGet), resolved transitive dependency trees & BFS blast radius, 18-check OpenSSF Security Scorecard posture grades (A-F), batch SPDX copyleft license compliance (up to 15 packages/call), live npm/PyPI/crates.io download velocity & typosquatting detection, and unified AI coding agent pre-install ALLOW/BLOCK_REVIEW gatekeeper triage.",
+      "tags": [
+        "oss-supply-chain",
+        "openssf-scorecard",
+        "deps-dev",
+        "dependency-tree",
+        "spdx-license",
+        "typosquatting",
+        "sbom",
+        "ai-agent-gatekeeper"
+      ],
+      "endpoint": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/oss/supply-chain-triage",
+      "freePreview": "https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/supply-chain-triage?ecosystem=npm&name=express",
+      "playground": "https://webinstudio-plugins.github.io/webin-studio-products/oss-supplychain.html",
+      "starterRepo": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/oss-supplychain-gatekeeper",
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
     {
       "id": "domain-security-email-auth-rdap-bgp-rpki",
       "name": "Flagship Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI), ICANN RDAP WHOIS & RIPE BGP/RPKI ASN",
