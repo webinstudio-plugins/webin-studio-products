@@ -46,7 +46,7 @@
         "offers": [
           {
             "@type": "Offer",
-            "name": "Free Live Playgrounds (Arb Radar, <2ms Guardrail Firewall, Config Scanner & Margin Auditor)",
+            "name": "Free Live Playgrounds (SEC EDGAR Radar, US FDA Biotech Catalysts, Arb Radar, <2ms Guardrail Firewall, Config Scanner & Margin Auditor)",
             "price": "0",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
@@ -141,7 +141,8 @@
       <nav class="nav-links" aria-label="Primary">
         <a class="active" href="./index.html#rapidapi">RapidAPI (7)</a>
         <a href="./index.html#starter-bots">Starter Bots (4)</a>
-        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC Radar</a>
+        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
         <a class="nav-scanner" href="./arbitrage.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Arb Radar</a>
         <a class="nav-scanner" href="./guardrail.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Guardrail Firewall</a>
         <a class="nav-scanner" href="./scanner.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Free Live Scanner</a>
@@ -160,11 +161,12 @@
             Query our standalone <strong>SEC EDGAR Form 4 / 13F / GAAP API</strong> (RapidAPI #6 · MCPize #2 · Official MCP Registry), <strong>US FDA Drug Approvals &amp; ClinicalTrials.gov v2 Biotech Catalyst API</strong> (RapidAPI #7 · MCPize #3 · Official MCP Registry), and <strong>46-route x402 v2.9.0 Gateway</strong> — <strong>58 paid edge APIs total</strong> unlocked by one <strong>Polar $19/mo Pro API Key</strong>. Run <strong>4 zero-dependency Python starter bots</strong> in 2 seconds with zero signup (7 RapidAPI Storefronts · 3 MCPize Storefronts · 4/4 Official MCP Registry · MCPize $0/$9/$29/$79 · HOL Verified).
           </p>
           <div class="hero-actions">
-            <a class="btn btn-primary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials" target="_blank" rel="noopener">SEC EDGAR API (RapidAPI #6)</a>
-            <a class="btn btn-primary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api" target="_blank" rel="noopener" style="background:linear-gradient(135deg,#0284c7,#0ea5e9);">US FDA &amp; Biotech API (RapidAPI #7)</a>
+            <a class="btn btn-primary" href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a>
+            <a class="btn btn-primary" href="./fda-catalysts.html" style="background:linear-gradient(135deg,#0284c7,#0ea5e9);color:#ffffff;">Live US FDA Biotech Catalyst Radar</a>
             <a class="btn btn-primary" href="./scanner.html">Free Live AI Config Scanner</a>
-            <a class="btn btn-secondary" href="#starter-bots" style="border-color:rgba(34,197,139,0.65);color:#86efac;">4 Runnable Python Bots (Free)</a>
-            <a class="btn btn-secondary" href="#rapidapi" style="border-color:rgba(56,189,248,0.6);color:#bae6fd;">7 Live RapidAPI Storefronts (Card)</a>
+            <a class="btn btn-secondary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials" target="_blank" rel="noopener" style="border-color:rgba(34,197,139,0.65);color:#86efac;">SEC EDGAR API (RapidAPI #6)</a>
+            <a class="btn btn-secondary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api" target="_blank" rel="noopener" style="border-color:rgba(56,189,248,0.6);color:#bae6fd;">US FDA &amp; Biotech API (RapidAPI #7)</a>
+            <a class="btn btn-secondary" href="#starter-bots" style="border-color:rgba(34,197,139,0.5);color:#d1fae5;">4 Runnable Python Bots (Free)</a>
             <a class="btn btn-secondary" href="./arbitrage.html" style="border-color:rgba(245,158,11,0.55);color:#fde68a;">Live Polymarket &times; Kalshi Arb Radar</a>
             <a class="btn btn-secondary" href="./guardrail.html" style="border-color:rgba(99,102,241,0.55);color:#c7d2fe;">Live &lt;2ms Guardrail Firewall</a>
             <a class="btn btn-secondary" href="#protocols">58 Paid APIs &amp; 4/4 Official MCP</a>
@@ -255,7 +257,7 @@
             <p class="api-desc">Standalone US SEC EDGAR engine (<code>webinstudio-sec-edgar-api</code> · <a href="https://mcpize.com/mcp/sec-edgar-insider-13f-gaap" target="_blank" rel="noopener">MCPize #2</a> · <a href="https://mcp-marketplace.io/server/webin-sec-edgar-form-4-insider-trading-13f-gaap-mcp" target="_blank" rel="noopener">MCP Marketplace 8.0</a> · Official Registry): real-time <strong>Form 4 XML insider buys/sales</strong>, <strong>30-manager 13F-HR QoQ diffs</strong>, multi-year <strong>XBRL GAAP financials</strong> &amp; 4,400+ company screener.</p>
             <div class="api-card-foot">
               <a href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials" target="_blank" rel="noopener" style="color:#86efac;font-weight:700;">Subscribe on RapidAPI &rarr;</a>
-              <a class="mono" href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/insider-trades?ticker=TSLA" target="_blank" rel="noopener">Free TSLA Form 4 &rarr;</a>
+              <a class="mono" href="./sec-radar.html" style="color:#86efac;font-weight:700;">Open Live SEC Radar &rarr;</a>
             </div>
           </article>
 
@@ -267,7 +269,7 @@
             <p class="api-desc">Standalone US Healthcare &amp; Biotech engine (<code>webinstudio-fda-clinical-api</code> · <a href="https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp" target="_blank" rel="noopener">MCPize #3</a> · <a href="https://mcp-marketplace.io/server/webin-us-fda-drug-approvals-safety-clinicaltrials-mcp" target="_blank" rel="noopener">MCP Marketplace 8.0</a> · Official Registry): <strong>ClinicalTrials.gov v2 Phase 2/3 catalyst calendar</strong>, Drugs@FDA NDA/BLA approvals, FAERS serious ratios, Class I recalls &amp; SPL black-box warnings.</p>
             <div class="api-card-foot">
               <a href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api" target="_blank" rel="noopener" style="color:#7dd3fc;font-weight:700;">Subscribe on RapidAPI &rarr;</a>
-              <a class="mono" href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/catalyst-calendar?monthsAhead=6&amp;phase=PHASE3" target="_blank" rel="noopener">Free Catalyst Calendar &rarr;</a>
+              <a class="mono" href="./fda-catalysts.html" style="color:#7dd3fc;font-weight:700;">Open Live FDA Radar &rarr;</a>
             </div>
           </article>
 
@@ -1061,9 +1063,14 @@
               </thead>
               <tbody>
                 <tr>
-                  <td><strong>Flagship Standalone SEC EDGAR API (`v1.0.0`, 6 endpoints · Zero.xyz + RapidAPI #6)</strong>: <code>/v1/sec/insider-trades</code>, <code>/v1/sec/13f-holdings</code>, <code>/v1/sec/financials</code>, <code>/v1/sec/screener</code>, <code>/v1/sec/company-resolve</code>, <code>/v1/sec/recent-filings</code> + <code>POST /mcp</code></td>
+                  <td><strong>Flagship Standalone SEC EDGAR API (`v1.0.0`, 6 endpoints · Zero.xyz + RapidAPI #6 · <a href="./sec-radar.html">Live SEC Radar</a>)</strong>: <code>/v1/sec/insider-trades</code>, <code>/v1/sec/13f-holdings</code>, <code>/v1/sec/financials</code>, <code>/v1/sec/screener</code>, <code>/v1/sec/company-resolve</code>, <code>/v1/sec/recent-filings</code> + <code>POST /mcp</code></td>
                   <td>RapidAPI #6 · Polar $19/mo · x402</td>
                   <td class="mono">$0.005–$0.02</td>
+                </tr>
+                <tr>
+                  <td><strong>Flagship Standalone US FDA &amp; ClinicalTrials API (`v1.0.0`, 6 endpoints · Zero.xyz + RapidAPI #7 · <a href="./fda-catalysts.html">Live FDA Radar</a>)</strong>: <code>/v1/fda/catalyst-calendar</code>, <code>/v1/fda/clinical-trials</code>, <code>/v1/fda/drug-approvals</code>, <code>/v1/fda/adverse-events</code>, <code>/v1/fda/drug-recalls</code>, <code>/v1/fda/drug-label</code> + <code>POST /mcp</code></td>
+                  <td>RapidAPI #7 · Polar $19/mo · x402</td>
+                  <td class="mono">$0.01–$0.02</td>
                 </tr>
                 <tr>
                   <td><strong>5 New v2.9.0 Quant &amp; KRX Routes</strong>: <code>/v1/prediction-arb-live</code> (Polymarket &times; Kalshi orderbook VWAP net-edge), <code>/v1/kr/investor-flow</code> (20D/60D Foreign &amp; Inst 수급), <code>/v1/kr/quote</code>, <code>/v1/kr/financials</code>, <code>/v1/kr/ohlcv</code> + 4-venue <code>/v1/crypto-funding-pulse</code></td>
@@ -1071,7 +1078,7 @@
                   <td class="mono">$0.003–$0.005</td>
                 </tr>
                 <tr>
-                  <td><code>list_gateway_capabilities</code> &amp; <code>webin_free_sample</code> (<a class="mono" href="./arbitrage.html">Arb Radar</a> · <a class="mono" href="./guardrail.html">Guardrail Firewall</a>)</td>
+                  <td><code>list_gateway_capabilities</code> &amp; <code>webin_free_sample</code> (<a class="mono" href="./sec-radar.html">SEC Radar</a> · <a class="mono" href="./fda-catalysts.html">FDA Catalysts</a> · <a class="mono" href="./arbitrage.html">Arb Radar</a> · <a class="mono" href="./guardrail.html">Guardrail Firewall</a>)</td>
                   <td>2 Free MCP Tools · 46 Previews</td>
                   <td class="mono">Free ($0)</td>
                 </tr>
@@ -1179,6 +1186,8 @@ curl -sS https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/.well-kno
         <div>
           <p class="footer-title">Live Tools &amp; Discovery</p>
           <ul class="footer-links">
+            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
+            <li><a href="./fda-catalysts.html">Live US FDA Phase 3 Biotech Catalyst Radar</a></li>
             <li><a href="./arbitrage.html">Live Polymarket &times; Kalshi Arb Radar</a></li>
             <li><a href="./guardrail.html">Live &lt;2ms LLM Guardrail Firewall</a></li>
             <li><a href="./scanner.html">Free Live AI Config Scanner</a></li>

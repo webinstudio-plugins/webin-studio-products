@@ -1,5 +1,5 @@
 /* Webin Studio — Shared Operate-Mode Stylesheet for Live Edge API Playgrounds
-   (arbitrage.html & guardrail.html). Extends docs/styles.css seamlessly. */
+   (arbitrage.html, guardrail.html, sec-radar.html & fda-catalysts.html). Extends docs/styles.css seamlessly. */
 
 :root {
   --red: #ef4444;
@@ -942,5 +942,295 @@
   .verdict-metrics {
     width: 100%;
     justify-content: space-between;
+  }
+}
+
+/* =========================================================================
+   SEC EDGAR Radar & US FDA Catalyst Radar Extensions
+   ========================================================================= */
+
+.search-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.search-bar-row .field-input,
+.search-bar-row .field-select {
+  width: auto;
+  min-width: 150px;
+  flex: 1 1 170px;
+}
+
+.preset-chips {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.preset-chips-label {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-right: 4px;
+}
+
+.chip-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
+}
+
+.chip-btn:hover {
+  border-color: var(--emerald);
+  color: var(--text);
+  background: var(--bg-surface-hover);
+}
+
+.chip-btn.is-active {
+  background: var(--emerald-dim);
+  border-color: var(--emerald);
+  color: var(--emerald-bright);
+}
+
+/* Optional X-Webin-Api-Key Uncapped Drawer */
+.api-key-drawer {
+  margin-top: 16px;
+  border-radius: 12px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+  overflow: hidden;
+}
+
+.api-key-drawer summary {
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 16px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text);
+  background: rgba(18, 28, 48, 0.75);
+}
+
+.api-key-drawer summary::-webkit-details-marker {
+  display: none;
+}
+
+.api-key-drawer-body {
+  padding: 14px 16px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.api-key-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.api-key-row .field-input {
+  flex: 1 1 280px;
+}
+
+.api-key-note {
+  margin: 0;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Preview Truncation High-Intent Conversion Bar */
+.truncation-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 13px 16px;
+  background: linear-gradient(90deg, rgba(245, 158, 11, 0.12), rgba(34, 197, 139, 0.1));
+  border-top: 1px solid var(--amber-border);
+  font-size: 0.85rem;
+  color: var(--text);
+}
+
+.truncation-banner strong {
+  color: var(--amber-bright);
+}
+
+.truncation-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+/* Signal, Diff & Urgency Pills */
+.signal-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+
+.signal-buy,
+.diff-NEW_BUY,
+.diff-ADDED {
+  background: var(--emerald-dim);
+  border: 1px solid var(--emerald-border);
+  color: var(--emerald-bright);
+}
+
+.signal-sell,
+.diff-SOLD_OUT,
+.urgency-IMMINENT_30D,
+.recall-class-i {
+  background: var(--red-dim);
+  border: 1px solid var(--red-border);
+  color: var(--red-bright);
+}
+
+.signal-warn,
+.diff-TRIMMED,
+.urgency-NEAR_TERM_90D,
+.recall-class-ii {
+  background: var(--amber-dim);
+  border: 1px solid var(--amber-border);
+  color: var(--amber-bright);
+}
+
+.signal-neutral,
+.diff-UNCHANGED,
+.urgency-MID_TERM,
+.recall-class-iii {
+  background: var(--sky-dim);
+  border: 1px solid var(--sky-border);
+  color: #bae6fd;
+}
+
+/* FAERS & Ratio Horizontal Bars */
+.meter-bar-track {
+  width: 100%;
+  height: 9px;
+  border-radius: 999px;
+  background: #080d18;
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.meter-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 260ms ease;
+}
+
+.meter-fill-emerald { background: var(--emerald); }
+.meter-fill-amber { background: var(--amber); }
+.meter-fill-red { background: var(--red); }
+.meter-fill-sky { background: var(--sky); }
+
+/* SPL Boxed Warning Callout */
+.boxed-warning-alert {
+  padding: 14px 16px;
+  border-radius: 10px;
+  background: rgba(239, 68, 68, 0.14);
+  border: 2px solid var(--red);
+  color: #fee2e2;
+}
+
+.boxed-warning-alert h4 {
+  margin: 0 0 6px;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #fecaca;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.boxed-warning-alert p {
+  margin: 0;
+  font-size: 0.86rem;
+  line-height: 1.55;
+}
+
+.boxed-warning-clear {
+  padding: 12px 16px;
+  border-radius: 10px;
+  background: rgba(34, 197, 139, 0.1);
+  border: 1px solid var(--emerald-border);
+  color: #d1fae5;
+  font-size: 0.86rem;
+}
+
+/* Info Card Grid for Drug Label & Approvals */
+.kv-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.kv-card {
+  padding: 12px 14px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+}
+
+.kv-card-title {
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 5px;
+}
+
+.kv-card-body {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.btn-sky {
+  background: linear-gradient(135deg, #0284c7, #0ea5e9);
+  color: #ffffff;
+  border-color: transparent;
+}
+
+.btn-sky:hover {
+  background: linear-gradient(135deg, #0ea5e9, #38bdf8);
+  color: #04131f;
+}
+
+@media (max-width: 760px) {
+  .kv-grid {
+    grid-template-columns: 1fr;
   }
 }

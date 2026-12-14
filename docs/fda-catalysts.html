@@ -1,0 +1,804 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live US FDA Phase 3 Biotech Catalyst &amp; FAERS Safety Radar — Webin Studio</title>
+  <meta name="description" content="Zero-signup live US FDA Phase 2/3 ClinicalTrials.gov v2 biotech catalyst calendar, Drugs@FDA NDA/BLA approvals, FAERS serious adverse event ratios, Class I recalls &amp; SPL black-box warning checker powered by Webin Studio." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Live US FDA Phase 3 Biotech Catalyst &amp; FAERS Safety Radar" />
+  <meta property="og:description" content="Real-time ClinicalTrials.gov v2 Phase 3 readout countdowns (IMMINENT_30D / NEAR_TERM_90D), Ozempic/Keytruda Drugs@FDA approvals, FAERS serious ratios, Class I recalls &amp; SPL Boxed Warnings — zero signup." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live US FDA Phase 3 Biotech Catalyst &amp; FAERS Safety Radar — Webin Studio" />
+  <meta name="twitter:description" content="Live ClinicalTrials.gov v2 Phase 3 catalysts, Drugs@FDA approvals, FAERS serious adverse events, Class I recalls &amp; SPL boxed warnings with curl, Python &amp; MCP snippets." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./live-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio Live US FDA Phase 3 Biotech Catalyst & FAERS Safety Radar",
+        "applicationCategory": "HealthApplication",
+        "applicationSubCategory": "BiotechIntelligenceAPI",
+        "operatingSystem": "Web, REST API, MCP, Python",
+        "softwareVersion": "1.0.0",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
+        "description": "Zero-signup live US FDA & ClinicalTrials.gov v2 radar combining chronological Phase 2/3 biotech catalyst calendars, Drugs@FDA NDA/BLA approvals, FAERS pharmacovigilance serious ratios, Class I drug recalls, and SPL black-box warning inspection.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Live Edge Preview",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Polar $19/mo All-Access Direct API Key (58 APIs)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          },
+          {
+            "@type": "Offer",
+            "name": "RapidAPI #7 US FDA & ClinicalTrials Plans ($0 / $29 / $79 / $199)",
+            "price": "29",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api"
+          },
+          {
+            "@type": "Offer",
+            "name": "MCPize #3 US FDA Biotech MCP",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which official US healthcare and biotech datasets power this live FDA radar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The radar queries Webin Studio's Cloudflare Workers FDA & ClinicalTrials API (webinstudio-fda-clinical-api.thenthenthen.workers.dev), aggregating live ClinicalTrials.gov API v2 studies, openFDA Drugs@FDA NDA/BLA approvals, FAERS pharmacovigilance adverse events, FDA Drug Enforcement recall alerts, and Structured Product Labeling (SPL) boxed warnings."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How can I unlock uncapped Phase 2/3 catalyst calendars and full FAERS reaction lists?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subscribe via RapidAPI #7 ($0/$29/$79/$199/mo), get a Polar $19/mo All-Access key covering all 58 Webin Studio APIs, or connect MCPize #3 inside Claude Desktop or Cursor. You can also paste your X-Webin-Api-Key into the browser unlock drawer to fetch uncapped /v1/fda/* payloads immediately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC EDGAR Radar</a>
+        <a class="nav-scanner active" href="./fda-catalysts.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
+        <a href="./arbitrage.html">Arb Radar</a>
+        <a href="./guardrail.html">Guardrail</a>
+        <a href="./scanner.html">Config Scanner</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="tool-hero-row">
+          <div>
+            <h1>Live US FDA <span class="hero-accent">Phase 3 Biotech Catalyst &amp; FAERS Safety Radar</span></h1>
+            <p class="tool-hero-lead">
+              Zero-signup live edge terminal tracking ClinicalTrials.gov v2 Phase 2/3 readout countdowns (<code>IMMINENT_30D</code> / <code>NEAR_TERM_90D</code>), Drugs@FDA NDA/BLA approvals, FAERS serious pharmacovigilance ratios, Class I ongoing drug recalls, and SPL black-box warnings via <code>webinstudio-fda-clinical-api</code>.
+            </p>
+          </div>
+          <div class="live-status-card" role="status" aria-live="polite">
+            <div class="live-status-row">
+              <span class="status-pill status-pill-loading" id="fda-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
+              </span>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">US FDA v1.0</span>
+            </div>
+            <div class="mono" id="fda-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Loading live Phase 3 catalysts, Ozempic, Semaglutide &amp; Keytruda...</div>
+          </div>
+        </div>
+
+        <div class="tool-controls-bar">
+          <div class="control-group">
+            <button class="btn btn-primary btn-sm" id="btn-fda-refresh-all" type="button">Refresh All Feeds</button>
+            <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api" target="_blank" rel="noopener">RapidAPI #7 ($0–$199)</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker" target="_blank" rel="noopener">Python CLI Bot (MIT)</a>
+          </div>
+          <div class="control-group">
+            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (58 APIs)</a>
+            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp" target="_blank" rel="noopener">MCPize #3 (1-Click Claude/Cursor)</a>
+          </div>
+        </div>
+
+        <!-- Optional X-Webin-Api-Key Uncapped Drawer -->
+        <details class="api-key-drawer">
+          <summary>
+            <span>&#128273; Unlock Full Uncapped Data with <code>X-Webin-Api-Key</code> (switches from <code>/v1/preview/fda/*</code> to <code>/v1/fda/*</code>)</span>
+            <span class="badge badge-x402" id="fda-key-mode-badge">Free Preview Mode (Top 3 Rows)</span>
+          </summary>
+          <div class="api-key-drawer-body">
+            <div class="api-key-row">
+              <input class="field-input" id="input-fda-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped US FDA data" />
+              <button class="btn btn-primary btn-sm" id="btn-apply-fda-key" type="button">Unlock Full Data</button>
+              <button class="btn btn-ghost btn-sm" id="btn-clear-fda-key" type="button">Clear Key</button>
+            </div>
+            <p class="api-key-note">
+              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies/localStorage, never logged, and sent only as <code>X-Webin-Api-Key</code> directly to <code>webinstudio-fda-clinical-api.thenthenthen.workers.dev</code>. <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access Key (58 APIs)</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tool-main">
+      <div class="container tool-stack">
+        <!-- Global Error / Offline Notice -->
+        <div class="notice-box notice-box-warn" id="fda-error-banner" hidden role="alert">
+          <span id="fda-error-msg">Unable to reach US FDA edge worker.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-fda-retry" type="button">Retry Live Edge</button>
+        </div>
+
+        <!-- ===============================================================
+             PANEL 1: PHASE 2/3 BIOTECH CATALYST CALENDAR
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-fda-catalysts">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-fda-catalysts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="4" width="18" height="18" rx="2"/>
+                <line x1="16" y1="2" x2="16" y2="6"/>
+                <line x1="8" y1="2" x2="8" y2="6"/>
+                <line x1="3" y1="10" x2="21" y2="10"/>
+              </svg>
+              <span>ClinicalTrials.gov v2 Biotech Catalyst Calendar</span>
+            </h2>
+            <span class="badge badge-mor mono" id="fda-catalyst-badge">PHASE3 · 6 Months</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);">
+            <div class="search-bar-row">
+              <select class="field-select" id="select-cat-phase" aria-label="Trial phase filter">
+                <option value="PHASE3" selected>Phase 3 Readouts</option>
+                <option value="PHASE2">Phase 2 Readouts</option>
+                <option value="PHASE2,PHASE3">Phase 2 + Phase 3</option>
+              </select>
+              <select class="field-select" id="select-cat-months" aria-label="Lookahead months">
+                <option value="3">Next 3 Months</option>
+                <option value="6" selected>Next 6 Months</option>
+                <option value="12">Next 12 Months</option>
+              </select>
+              <input class="field-input" id="input-cat-sponsor" type="text" placeholder="Optional sponsor (e.g. Amgen, Eli Lilly)" aria-label="Optional catalyst sponsor" />
+              <input class="field-input" id="input-cat-condition" type="text" placeholder="Optional condition (e.g. cancer, obesity)" aria-label="Optional catalyst condition" />
+              <button class="btn btn-primary btn-sm" id="btn-cat-filter" type="button">Update Calendar</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Matching Catalysts</span>
+              <span class="telemetry-val" id="kpi-cat-total">--</span>
+              <span class="telemetry-sub" id="kpi-cat-total-sub">Industry interventional trials</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Imminent (&le;30d)</span>
+              <span class="telemetry-val neg-num" id="kpi-cat-imminent">--</span>
+              <span class="telemetry-sub" id="kpi-cat-imminent-sub">IMMINENT_30D</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Near-Term (31–90d)</span>
+              <span class="telemetry-val" id="kpi-cat-nearterm" style="color:var(--amber-bright);">--</span>
+              <span class="telemetry-sub" id="kpi-cat-nearterm-sub">NEAR_TERM_90D</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Mid-Term (90d+)</span>
+              <span class="telemetry-val" id="kpi-cat-midterm">--</span>
+              <span class="telemetry-sub" id="kpi-cat-midterm-sub">Preview cap: top 3 rows</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Upcoming US FDA Phase 2 and Phase 3 clinical trial catalysts">
+              <thead>
+                <tr>
+                  <th>Urgency / Readout</th>
+                  <th>NCT ID &amp; Phase</th>
+                  <th>Sponsor &amp; Study Title</th>
+                  <th>Drug Interventions</th>
+                  <th>Condition</th>
+                  <th class="th-num">Enrollment</th>
+                </tr>
+              </thead>
+              <tbody id="fda-catalyst-body">
+                <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="fda-catalyst-truncation">
+            <div id="fda-catalyst-truncation-text">Showing top 3 preview rows — Unlock all 480+ upcoming Phase 3 biotech catalysts, sponsor filters &amp; automated alerts.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api" target="_blank" rel="noopener">RapidAPI #7 ($29–$199) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo &rarr;</a>
+              <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp" target="_blank" rel="noopener">MCPize #3 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/fda/catalyst-calendar</code></summary>
+            <pre><code id="raw-fda-catalyst-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 2: UNIFIED DRUG INTELLIGENCE BAR (APPROVALS + FAERS + SPL LABEL)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-fda-drug-search">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-fda-drug-search">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <span>Unified Drug Lookup — Drugs@FDA Approvals + FAERS Safety + SPL Boxed Warning</span>
+            </h2>
+            <span class="badge badge-platform">3 Live openFDA Endpoints in Parallel</span>
+          </div>
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-fda-drug" type="text" value="ozempic" placeholder="Enter brand or generic drug (e.g. ozempic, semaglutide, keytruda, mounjaro, humira)" aria-label="Drug brand or generic name" />
+              <button class="btn btn-primary btn-sm" id="btn-fda-drug-search" type="button">Inspect Drug</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick drug lookup presets">
+              <span class="preset-chips-label">Quick Drugs:</span>
+              <button class="chip-btn is-active" type="button" data-drug-preset="ozempic">ozempic</button>
+              <button class="chip-btn" type="button" data-drug-preset="semaglutide">semaglutide</button>
+              <button class="chip-btn" type="button" data-drug-preset="keytruda">keytruda</button>
+              <button class="chip-btn" type="button" data-drug-preset="mounjaro">mounjaro</button>
+              <button class="chip-btn" type="button" data-drug-preset="humira">humira</button>
+              <button class="chip-btn" type="button" data-drug-preset="wegovy">wegovy</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- PANEL 2A: DRUGS@FDA APPROVALS -->
+        <section class="panel" aria-labelledby="heading-fda-approvals">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-fda-approvals">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                <polyline points="22 4 12 14.01 9 11.01"/>
+              </svg>
+              <span>Drugs@FDA NDA / BLA Approvals &amp; Submission History</span>
+            </h2>
+            <span class="badge badge-mor mono" id="fda-approvals-badge">OZEMPIC · Loading...</span>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="US FDA Drugs@FDA approvals">
+              <thead>
+                <tr>
+                  <th>Application</th>
+                  <th>Brand / Generic &amp; Route</th>
+                  <th>Sponsor &amp; Pharm Class</th>
+                  <th>Original Approval</th>
+                  <th>Latest Submission</th>
+                  <th>FDA Letters / Labels</th>
+                </tr>
+              </thead>
+              <tbody id="fda-approvals-body">
+                <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="fda-approvals-truncation">
+            <div>Preview returns top 3 NDA/BLA matches &amp; recent supplements — Unlock full FDA submission history across any drug or sponsor.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-primary btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Unlock Full Data ($19/mo) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/fda/drug-approvals</code></summary>
+            <pre><code id="raw-fda-approvals-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- PANEL 2B: FAERS SERIOUS ADVERSE EVENTS -->
+        <section class="panel" aria-labelledby="heading-fda-faers">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-fda-faers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                <line x1="12" y1="9" x2="12" y2="13"/>
+                <line x1="12" y1="17" x2="12.01" y2="17"/>
+              </svg>
+              <span>FAERS Pharmacovigilance &amp; Serious Adverse Event Signal</span>
+            </h2>
+            <div class="control-group">
+              <label class="btn btn-ghost btn-sm" style="cursor:pointer;">
+                <input id="toggle-faers-serious" type="checkbox" checked style="accent-color:#22c58b;margin:0;" />
+                <span>seriousOnly=true</span>
+              </label>
+              <span class="mono" style="font-size:0.8rem;" id="fda-faers-badge">SEMAGLUTIDE · Loading...</span>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total FAERS Reports</span>
+              <span class="telemetry-val" id="kpi-faers-total">--</span>
+              <span class="telemetry-sub" id="kpi-faers-total-sub">Since 2004</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Serious Reports</span>
+              <span class="telemetry-val" id="kpi-faers-serious">--</span>
+              <span class="telemetry-sub" id="kpi-faers-serious-sub">Hospitalization / life-threatening</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Serious Rate %</span>
+              <span class="telemetry-val" id="kpi-faers-rate">--</span>
+              <span class="telemetry-sub" id="kpi-faers-rate-sub">Serious / total ratio</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Fatal Mentions</span>
+              <span class="telemetry-val neg-num" id="kpi-faers-fatal">--</span>
+              <span class="telemetry-sub" id="kpi-faers-fatal-sub">Outcome code 5</span>
+            </div>
+          </div>
+
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:16px;">
+            <div>
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;gap:10px;flex-wrap:wrap;">
+                <span class="field-label" style="margin:0;">FAERS Serious Report Rate Meter</span>
+                <span class="mono" style="font-size:0.78rem;color:var(--text-secondary);" id="faers-summary-text">Loading pharmacovigilance summary...</span>
+              </div>
+              <div class="meter-bar-track" aria-hidden="true">
+                <div class="meter-bar-fill meter-fill-amber" id="faers-serious-bar" style="width:0%"></div>
+              </div>
+            </div>
+
+            <div class="tool-grid-2">
+              <div class="panel">
+                <div class="panel-header">
+                  <h3 class="panel-title">Top MedDRA Reactions</h3>
+                  <span class="badge badge-x402">Ranked by Share %</span>
+                </div>
+                <div class="table-scroll">
+                  <table class="radar-table" aria-label="Top MedDRA adverse reactions">
+                    <thead>
+                      <tr>
+                        <th>MedDRA Reaction</th>
+                        <th>Share %</th>
+                        <th class="th-num">Reports</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fda-faers-reactions-body">
+                      <tr><td colspan="3"><div class="skeleton-line"></div></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+
+              <div class="panel">
+                <div class="panel-header">
+                  <h3 class="panel-title">Patient Outcomes Breakdown</h3>
+                  <span class="badge badge-platform">FAERS Outcome Codes</span>
+                </div>
+                <div class="table-scroll">
+                  <table class="radar-table" aria-label="FAERS patient outcomes">
+                    <thead>
+                      <tr>
+                        <th>Outcome</th>
+                        <th class="th-num">Share %</th>
+                        <th class="th-num">Mentions</th>
+                      </tr>
+                    </thead>
+                    <tbody id="fda-faers-outcomes-body">
+                      <tr><td colspan="3"><div class="skeleton-line"></div></td></tr>
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="truncation-banner" id="fda-faers-truncation">
+            <div>Preview caps top MedDRA reactions at 3 rows — Unlock top-50 reactions, quarterly safety trend diffs &amp; high-volume batch queries.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api" target="_blank" rel="noopener">RapidAPI #7 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/fda/adverse-events</code></summary>
+            <pre><code id="raw-fda-faers-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- PANEL 2C: SPL DRUG LABEL & BOXED WARNING CHECK -->
+        <section class="panel" aria-labelledby="heading-fda-label">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-fda-label">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>FDA SPL Prescribing Label &amp; Black-Box Warning Check</span>
+            </h2>
+            <span class="badge badge-platform mono" id="fda-label-badge">KEYTRUDA · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="display:flex;flex-direction:column;gap:14px;">
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+              <div>
+                <div style="font-size:1.05rem;font-weight:800;color:var(--text);" id="label-meta-brand">Loading...</div>
+                <div class="mono" style="font-size:0.78rem;color:var(--text-muted);" id="label-meta-mfr">Manufacturer &amp; effective date</div>
+              </div>
+              <a class="btn btn-ghost btn-sm" id="label-dailymed-link" href="https://dailymed.nlm.nih.gov/" target="_blank" rel="noopener" hidden>Open Official DailyMed SPL &rarr;</a>
+            </div>
+
+            <div id="label-boxed-warning-container"></div>
+
+            <div class="kv-grid">
+              <div class="kv-card">
+                <div class="kv-card-title">Indications &amp; Usage</div>
+                <div class="kv-card-body" id="label-indications">Loading...</div>
+              </div>
+              <div class="kv-card">
+                <div class="kv-card-title">Dosage &amp; Administration</div>
+                <div class="kv-card-body" id="label-dosage">Loading...</div>
+              </div>
+              <div class="kv-card">
+                <div class="kv-card-title">Warnings &amp; Precautions Highlight</div>
+                <div class="kv-card-body" id="label-warnings">Loading...</div>
+              </div>
+              <div class="kv-card">
+                <div class="kv-card-title">Mechanism of Action / Contraindications</div>
+                <div class="kv-card-body" id="label-moa">Loading...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="truncation-banner" id="fda-label-truncation">
+            <div>Preview returns trimmed clinical summaries — Unlock full untruncated SPL sections (boxed warnings, dosage, drug interactions &amp; adverse reactions).</div>
+            <div class="truncation-actions">
+              <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp" target="_blank" rel="noopener">Connect in Claude / Cursor (MCPize #3) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/fda/drug-label</code></summary>
+            <pre><code id="raw-fda-label-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 3: CLASS I ONGOING DRUG RECALLS
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-fda-recalls">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-fda-recalls">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span>FDA Drug Enforcement Recalls (Class I / II / III)</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="fda-recalls-badge">Class I · Ongoing</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);">
+            <div class="search-bar-row">
+              <select class="field-select" id="select-recall-class" aria-label="Recall classification">
+                <option value="Class I" selected>Class I (Life-Threatening / Serious)</option>
+                <option value="Class II">Class II (Temporary / Medically Reversible)</option>
+                <option value="Class III">Class III (Low Health Risk)</option>
+              </select>
+              <select class="field-select" id="select-recall-status" aria-label="Recall status">
+                <option value="Ongoing" selected>Ongoing</option>
+                <option value="Completed">Completed</option>
+                <option value="Terminated">Terminated</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-recall-filter" type="button">Filter Recalls</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Class I Recalls</span>
+              <span class="telemetry-val neg-num" id="kpi-recalls-c1">--</span>
+              <span class="telemetry-sub">Most severe risk</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Class II Recalls</span>
+              <span class="telemetry-val" id="kpi-recalls-c2" style="color:var(--amber-bright);">--</span>
+              <span class="telemetry-sub">Moderate health risk</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Class III Recalls</span>
+              <span class="telemetry-val" id="kpi-recalls-c3">--</span>
+              <span class="telemetry-sub">Labeling / minor</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Enforcement Events</span>
+              <span class="telemetry-val" id="kpi-recalls-total">--</span>
+              <span class="telemetry-sub">Active FDA enforcement feed</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="US FDA drug enforcement recalls">
+              <thead>
+                <tr>
+                  <th>Class &amp; Recall #</th>
+                  <th>Recalling Firm</th>
+                  <th>Product &amp; Quantity</th>
+                  <th>Reason for Recall</th>
+                  <th>Report Date</th>
+                </tr>
+              </thead>
+              <tbody id="fda-recalls-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="fda-recalls-truncation">
+            <div id="fda-recalls-truncation-text">Showing top 3 preview recalls — Unlock full ongoing Class I/II/III enforcement feeds &amp; webhook alerting.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-primary btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker" target="_blank" rel="noopener">Run Python CLI Bot &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/fda/drug-recalls</code></summary>
+            <pre><code id="raw-fda-recalls-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 4: CLINICAL TRIALS PIPELINE SEARCH (ELI LILLY OBESITY DEFAULT)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-fda-trials">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-fda-trials">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 3h6"/>
+                <path d="M10 3v6.5L5.5 18A2 2 0 0 0 7.2 21h9.6a2 2 0 0 0 1.7-3L14 9.5V3"/>
+              </svg>
+              <span>ClinicalTrials.gov v2 Active Recruiting Pipeline Search</span>
+            </h2>
+            <span class="badge badge-platform mono" id="fda-trials-badge">Eli Lilly · Obesity · PHASE3</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-trial-condition" type="text" value="obesity" placeholder="Condition (e.g. obesity, lung cancer, alzheimer)" aria-label="Clinical trial condition" />
+              <input class="field-input" id="input-trial-sponsor" type="text" value="Eli Lilly" placeholder="Sponsor (e.g. Eli Lilly, Novo Nordisk, Merck)" aria-label="Clinical trial sponsor" />
+              <select class="field-select" id="select-trial-phase" aria-label="Clinical trial phase">
+                <option value="PHASE3" selected>PHASE3</option>
+                <option value="PHASE2">PHASE2</option>
+                <option value="PHASE1">PHASE1</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-trial-search" type="button">Search Trials</button>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="ClinicalTrials.gov v2 trial search results">
+              <thead>
+                <tr>
+                  <th>NCT ID</th>
+                  <th>Sponsor, Title &amp; Primary Endpoint</th>
+                  <th>Interventions</th>
+                  <th>Primary Completion</th>
+                  <th class="th-num">Enrollment / Sites</th>
+                </tr>
+              </thead>
+              <tbody id="fda-trials-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="fda-trials-truncation">
+            <div id="fda-trials-truncation-text">Showing top 3 preview trials — Unlock up to 50 recruiting trials per call with full primary endpoints &amp; sites.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api" target="_blank" rel="noopener">RapidAPI #7 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/fda/clinical-trials</code></summary>
+            <pre><code id="raw-fda-trials-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 5: COPY-PASTE DEVELOPER CODE SNIPPETS
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-fda-code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-fda-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Copy-Paste Integration (Auto-Synced to Your Selected Phase &amp; Drug)</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="FDA code snippet language">
+                <button class="code-tab fda-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
+                <button class="code-tab fda-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
+                <button class="code-tab fda-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-fda-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" style="border:0;border-radius:0;">
+            <pre><code id="fda-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 6: HIGH-INTENT CONVERSION BAND
+             =============================================================== -->
+        <section class="upgrade-band" aria-labelledby="heading-fda-upgrade">
+          <div>
+            <h2 id="heading-fda-upgrade">Unlock All 480+ Phase 2/3 Biotech Catalysts, Full FAERS Signals &amp; All 58 Webin APIs</h2>
+            <p>
+              This zero-signup radar caps each preview table at 3 rows. Subscribe in 30 seconds for uncapped ClinicalTrials.gov v2 catalyst feeds, full openFDA Drugs@FDA approval histories, top-50 FAERS reaction &amp; outcome breakdowns, full Class I–III recall monitors, and complete SPL prescribing labels — via RapidAPI #7, Polar $19/mo All-Access Key, or 1-click Claude/Cursor MCPize #3.
+            </p>
+            <div class="table-scroll">
+              <table class="radar-table" aria-label="US FDA free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr>
+                    <th>US FDA / Biotech Endpoint</th>
+                    <th>Free Preview ($0)</th>
+                    <th>RapidAPI #7 / Polar $19/mo / MCPize #3</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/v1/fda/catalyst-calendar</code></td>
+                    <td class="mono">Top 3 catalysts</td>
+                    <td class="mono pos-num">Up to 50 chronological readouts + sponsor/condition filters</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/fda/drug-approvals</code></td>
+                    <td class="mono">Top 3 matches</td>
+                    <td class="mono pos-num">Full NDA/BLA/ANDA submission history + FDA PDF links</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/fda/adverse-events</code></td>
+                    <td class="mono">Top 3 MedDRA terms</td>
+                    <td class="mono pos-num">Top 50 reactions, fatal ratios &amp; country splits</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/fda/drug-recalls</code> &amp; <code>/drug-label</code></td>
+                    <td class="mono">3 recalls / trimmed SPL</td>
+                    <td class="mono pos-num">Full enforcement stream + untruncated SPL boxed warnings</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-sky" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api" target="_blank" rel="noopener">
+              <span>RapidAPI #7 — US FDA &amp; Biotech API</span>
+              <span class="mono">$0 / $29 / $79 / $199 &rarr;</span>
+            </a>
+            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
+              <span>Polar All-Access Direct Key (58 APIs)</span>
+              <span class="mono">$19 / mo &rarr;</span>
+            </a>
+            <a class="btn btn-indigo" href="https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp" target="_blank" rel="noopener">
+              <span>MCPize #3 (1-Click Claude / Cursor)</span>
+              <span class="mono">6 Live MCP Tools &rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker" target="_blank" rel="noopener">
+              <span>Zero-Dep Python CLI Catalyst Bot</span>
+              <span class="mono">MIT GitHub &rarr;</span>
+            </a>
+            <a class="btn btn-ghost" href="./sec-radar.html">
+              <span>Try Live SEC EDGAR Form 4 &amp; 13F Radar</span>
+              <span class="mono">Free Live Tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">Live Playgrounds</p>
+          <ul class="footer-links">
+            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
+            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
+            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
+            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
+            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">APIs &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">US FDA OpenAPI 3.1</a></li>
+            <li><a href="./.well-known/agent-card.json">A2A Agent Card (58 APIs)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Official openFDA &amp; ClinicalTrials.gov v2 public datasets formatted for research — not medical or investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/fda-catalysts-app.js"></script>
+</body>
+</html>

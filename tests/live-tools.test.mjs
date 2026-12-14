@@ -1,7 +1,9 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -27,6 +29,41 @@ import {
   GUARDRAIL_PAID_URL,
   GUARDRAIL_PREVIEW_URL,
 } from '../docs/live/guardrail-app.js';
+
+import {
+  buildSecEndpointUrl,
+  FALLBACK_SEC_13F,
+  FALLBACK_SEC_FINANCIALS,
+  FALLBACK_SEC_INSIDER,
+  FALLBACK_SEC_SCREENER,
+  formatSignedUsdCompact as formatSecSignedUsd,
+  formatUsdCompact as formatSecUsd,
+  getSecCodeSnippets,
+  HEDGE_FUND_MANAGERS,
+  INSIDER_PRESET_TICKERS,
+  SCREENER_METRICS,
+  SEC_API_ORIGIN,
+  SEC_CTAS,
+  unwrapSecPayload,
+} from '../docs/live/sec-radar-app.js';
+
+import {
+  buildFdaEndpointUrl,
+  DRUG_PRESET_CHIPS,
+  FALLBACK_FDA_ADVERSE,
+  FALLBACK_FDA_APPROVALS,
+  FALLBACK_FDA_CATALYSTS,
+  FALLBACK_FDA_LABEL,
+  FALLBACK_FDA_RECALLS,
+  FALLBACK_FDA_TRIALS,
+  FDA_API_ORIGIN,
+  FDA_CTAS,
+  getFdaCodeSnippets,
+  recallBadgeClass,
+  riskTierClass,
+  unwrapFdaPayload,
+  urgencyPillClass,
+} from '../docs/live/fda-catalysts-app.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -214,9 +251,226 @@ test('v2.9.0 Portal Parity: index.html links SEC EDGAR & US FDA flagships, 4 sta
   assert.ok(agentCard.playgrounds.arbitrage.endsWith('/arbitrage.html'));
   assert.ok(agentCard.playgrounds.guardrail.endsWith('/guardrail.html'));
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
+  assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
+  assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
   assert.equal(agentCard.skills.length, 7);
   assert.equal(agentCard.starterRepos.length, 4);
   assert.equal(agentCard.mcpRegistryIds.length, 4);
+
+  // New live playgrounds linked across index.html, sitemap.xml, and llms.txt
+  assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
+  assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
+  const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
+  assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
+  const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/sec-radar.html'), 'llms.txt must include sec-radar.html');
+  assert.ok(llmsTxt.includes('/fda-catalysts.html'), 'llms.txt must include fda-catalysts.html');
+});
+
+// =========================================================================
+// 4. SEC EDGAR LIVE RADAR (sec-radar.html & sec-radar-app.js)
+// =========================================================================
+
+test('sec-radar.html: live endpoints, CTAs, presets, URL builder, unwrap, snippets & SEO/JSON-LD', () => {
+  assert.equal(SEC_API_ORIGIN, 'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev');
+  assert.deepEqual(INSIDER_PRESET_TICKERS, ['TSLA', 'NVDA', 'AAPL', 'MSFT', 'META', 'PLTR']);
+  assert.deepEqual(
+    HEDGE_FUND_MANAGERS.map((m) => m.slug),
+    ['berkshire', 'bridgewater', 'citadel', 'renaissance', 'pershing', 'scion', 'ark', 'point72']
+  );
+  assert.deepEqual(
+    SCREENER_METRICS.map((m) => m.id),
+    ['Revenues', 'NetIncomeLoss', 'Cash']
+  );
+
+  // Preview vs uncapped paid URL builder
+  assert.equal(
+    buildSecEndpointUrl('insider-trades', { ticker: 'TSLA' }, ''),
+    'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/insider-trades?ticker=TSLA'
+  );
+  assert.equal(
+    buildSecEndpointUrl('13f-holdings', { manager: 'berkshire' }, 'WEBIN_API_DEMO'),
+    'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-holdings?manager=berkshire&limit=50'
+  );
+
+  // Payload unwrapping works for both preview wrapper and direct paid response
+  const wrapped = unwrapSecPayload(FALLBACK_SEC_INSIDER);
+  assert.equal(wrapped.isTruncated, true);
+  assert.equal(wrapped.data.ticker, 'TSLA');
+  const direct = unwrapSecPayload({ ok: true, ticker: 'NVDA', previewTruncated: false });
+  assert.equal(direct.isTruncated, false);
+  assert.equal(direct.data.ticker, 'NVDA');
+
+  // Formatting & fallbacks
+  assert.equal(formatSecUsd(304_196_581_325), '$304.20B');
+  assert.equal(formatSecSignedUsd(-1_995_201), '-$2.00M');
+  assert.equal(formatSecSignedUsd(10_500_000), '+$10.50M');
+  assert.ok(FALLBACK_SEC_13F.data.holdings.length >= 1);
+  assert.ok(FALLBACK_SEC_FINANCIALS.data.statements.length >= 1);
+  assert.ok(FALLBACK_SEC_SCREENER.data.results.length >= 1);
+
+  // Synced copy-paste snippets
+  const snippets = getSecCodeSnippets({
+    insiderTicker: 'PLTR',
+    manager: 'scion',
+    financialsTicker: 'META',
+    metric: 'Cash',
+    screenerPeriod: 'CY2025',
+  });
+  assert.ok(snippets.curl.includes('ticker=PLTR') && snippets.curl.includes('manager=scion'));
+  assert.ok(snippets.python.includes('ticker=PLTR') && snippets.python.includes('ticker=META'));
+  assert.ok(snippets.mcp.includes('sec-edgar-insider-13f-gaap.mcpize.run/mcp') && snippets.mcp.includes('PLTR'));
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'sec-radar.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/sec-radar.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(SEC_CTAS.rapidApiUrl), 'sec-radar.html missing RapidAPI #6 CTA');
+  assert.ok(html.includes(SEC_CTAS.polarProApiUrl), 'sec-radar.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(SEC_CTAS.mcpizeUrl), 'sec-radar.html missing MCPize #2 CTA');
+  assert.ok(html.includes(SEC_CTAS.starterBotUrl), 'sec-radar.html missing Python starter bot CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'sec-radar.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'sec-radar.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'sec-radar.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'sec-radar.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'sec-radar.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (sec-radar.html): every element ID referenced by sec-radar-app.js exists in sec-radar.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'sec-radar.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'sec-radar-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 40, `Expected >= 40 DOM IDs in sec-radar-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by sec-radar-app.js is missing from sec-radar.html`);
+  }
+});
+
+// =========================================================================
+// 5. US FDA BIOTECH CATALYSTS & FAERS RADAR (fda-catalysts.html & app.js)
+// =========================================================================
+
+test('fda-catalysts.html: live endpoints, CTAs, presets, URL builder, pills, snippets & SEO/JSON-LD', () => {
+  assert.equal(FDA_API_ORIGIN, 'https://webinstudio-fda-clinical-api.thenthenthen.workers.dev');
+  assert.deepEqual(DRUG_PRESET_CHIPS, ['ozempic', 'semaglutide', 'keytruda', 'mounjaro', 'humira', 'wegovy']);
+
+  assert.equal(
+    buildFdaEndpointUrl('catalyst-calendar', { monthsAhead: '6', phase: 'PHASE3' }, ''),
+    'https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/catalyst-calendar?monthsAhead=6&phase=PHASE3'
+  );
+  assert.equal(
+    buildFdaEndpointUrl('adverse-events', { drug: 'semaglutide', seriousOnly: 'true' }, 'WEBIN_API_DEMO'),
+    'https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/fda/adverse-events?drug=semaglutide&seriousOnly=true&limit=25'
+  );
+
+  // Unwrap & UI pill helpers
+  assert.equal(unwrapFdaPayload(FALLBACK_FDA_CATALYSTS).data.catalysts[0].catalystUrgency, 'IMMINENT_30D');
+  assert.equal(urgencyPillClass('IMMINENT_30D'), 'urgency-IMMINENT_30D');
+  assert.equal(urgencyPillClass('NEAR_TERM_90D'), 'urgency-NEAR_TERM_90D');
+  assert.equal(recallBadgeClass('Class I'), 'recall-class-i');
+  assert.equal(riskTierClass('MODERATE_SERIOUS_RATIO'), 'signal-warn');
+  assert.ok(FALLBACK_FDA_TRIALS.data.trials.length >= 1);
+  assert.ok(FALLBACK_FDA_APPROVALS.data.approvals.length >= 1);
+  assert.ok(FALLBACK_FDA_ADVERSE.data.topReactions.length >= 1);
+  assert.ok(FALLBACK_FDA_RECALLS.data.recalls.length >= 1);
+  assert.equal(FALLBACK_FDA_LABEL.data.brandName, 'KEYTRUDA');
+
+  // Synced copy-paste snippets
+  const snippets = getFdaCodeSnippets({
+    catalystPhase: 'PHASE2',
+    monthsAhead: '3',
+    drugQuery: 'mounjaro',
+    faersDrug: 'mounjaro',
+    labelDrug: 'mounjaro',
+  });
+  assert.ok(snippets.curl.includes('phase=PHASE2') && snippets.curl.includes('drug=mounjaro'));
+  assert.ok(snippets.python.includes('PHASE2') && snippets.python.includes('mounjaro'));
+  assert.ok(snippets.mcp.includes('us-fda-clinical-trials-biotech-mcp.mcpize.run/mcp') && snippets.mcp.includes('mounjaro'));
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'fda-catalysts.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/fda-catalysts.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(FDA_CTAS.rapidApiUrl), 'fda-catalysts.html missing RapidAPI #7 CTA');
+  assert.ok(html.includes(FDA_CTAS.polarProApiUrl), 'fda-catalysts.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(FDA_CTAS.mcpizeUrl), 'fda-catalysts.html missing MCPize #3 CTA');
+  assert.ok(html.includes(FDA_CTAS.starterBotUrl), 'fda-catalysts.html missing Python starter bot CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'fda-catalysts.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'fda-catalysts.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'fda-catalysts.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'fda-catalysts.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'fda-catalysts.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (fda-catalysts.html): every element ID referenced by fda-catalysts-app.js exists in fda-catalysts.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'fda-catalysts.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'fda-catalysts-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 45, `Expected >= 45 DOM IDs in fda-catalysts-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by fda-catalysts-app.js is missing from fda-catalysts.html`);
+  }
+});
+
+// =========================================================================
+// 6. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
+// =========================================================================
+
+test('JS Syntax Check: node --check passes on all live modules and extracted inline <script> blocks', () => {
+  const liveModules = [
+    path.join(DOCS_DIR, 'live', 'arbitrage-app.js'),
+    path.join(DOCS_DIR, 'live', 'guardrail-app.js'),
+    path.join(DOCS_DIR, 'live', 'sec-radar-app.js'),
+    path.join(DOCS_DIR, 'live', 'fda-catalysts-app.js'),
+  ];
+  for (const modPath of liveModules) {
+    assert.ok(fs.existsSync(modPath), `Expected live module ${modPath}`);
+    execFileSync(process.execPath, ['--check', modPath], { stdio: 'pipe' });
+  }
+
+  // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
+  const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
+  try {
+    const htmlPages = ['index.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    let idx = 0;
+    for (const page of htmlPages) {
+      const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
+      for (const m of html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)) {
+        const attrs = m[1] || '';
+        const body = (m[2] || '').trim();
+        if (!body) continue;
+        if (/type=["']application\/ld\+json["']/i.test(attrs)) {
+          JSON.parse(body); // validate JSON-LD syntax
+          continue;
+        }
+        const ext = /type=["']module["']/i.test(attrs) ? '.mjs' : '.js';
+        const tmpFile = path.join(tmpDir, `${page.replace(/\W+/g, '_')}_${idx++}${ext}`);
+        fs.writeFileSync(tmpFile, body, 'utf8');
+        execFileSync(process.execPath, ['--check', tmpFile], { stdio: 'pipe' });
+      }
+    }
+  } finally {
+    fs.rmSync(tmpDir, { recursive: true, force: true });
+  }
 });
 
 test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs anywhere in docs/', () => {

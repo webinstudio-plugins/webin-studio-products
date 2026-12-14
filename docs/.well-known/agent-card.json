@@ -212,6 +212,8 @@
     }
   ],
   "playgrounds": {
+    "secRadar": "https://webinstudio-plugins.github.io/webin-studio-products/sec-radar.html",
+    "fdaCatalysts": "https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html",
     "arbitrage": "https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html",
     "guardrail": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
     "scanner": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
@@ -252,6 +254,7 @@
       ],
       "endpoint": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades",
       "freePreview": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/insider-trades?ticker=TSLA",
+      "playground": "https://webinstudio-plugins.github.io/webin-studio-products/sec-radar.html",
       "starterRepo": "https://github.com/webinstudio-plugins/sec-13f-insider-tracker",
       "inputModes": [
         "application/json"
@@ -274,6 +277,7 @@
       ],
       "endpoint": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/fda/catalyst-calendar",
       "freePreview": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/catalyst-calendar?monthsAhead=6&phase=PHASE3",
+      "playground": "https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html",
       "starterRepo": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker",
       "inputModes": [
         "application/json"

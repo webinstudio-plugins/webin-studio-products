@@ -13,6 +13,18 @@
     <priority>0.9</priority>
   </url>
   <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/sec-radar.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html</loc>
+    <lastmod>2026-12-14</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
     <loc>https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html</loc>
     <lastmod>2026-12-14</lastmod>
     <changefreq>daily</changefreq>
