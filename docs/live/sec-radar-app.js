@@ -316,7 +316,7 @@ curl -sS "${SEC_API_ORIGIN}/v1/preview/sec/13f-holdings?manager=${manager}"
 curl -sS "${SEC_API_ORIGIN}/v1/preview/sec/financials?ticker=${finTicker}"
 curl -sS "${SEC_API_ORIGIN}/v1/preview/sec/screener?metric=${metric}&period=${period}"
 
-# 2. Uncapped Pro Data (Polar $19/mo All-Access Key unlocks all 58 APIs, or RapidAPI #6)
+# 2. Uncapped Pro Data (Polar $19/mo All-Access Key unlocks all 112 APIs, or RapidAPI #6)
 curl -sS "${SEC_API_ORIGIN}/v1/sec/insider-trades?ticker=${ticker}&limit=25" \\
   -H "X-Webin-Api-Key: WEBIN_API_YOUR_PRO_KEY"
 

@@ -510,7 +510,7 @@ curl -sS "${KYB_API_ORIGIN}/v1/preview/kyb/ownership-tree?${treeParams.toString(
 curl -sS "${KYB_API_ORIGIN}/v1/preview/kyb/sanctions-screen?${sanctionsParams.toString()}"
 curl -sS "${KYB_API_ORIGIN}/v1/preview/kyb/wallet-sanctions?${walletParams.toString()}"
 
-# 2. Uncapped Production KYB & Batch Screening (Polar $19/mo All-Access Key unlocks all 64 APIs, or RapidAPI #8)
+# 2. Uncapped Production KYB & Batch Screening (Polar $19/mo All-Access Key unlocks all 112 APIs, or RapidAPI #8)
 curl -sS "${KYB_API_ORIGIN}/v1/kyb/screen-entity?${screenParams.toString()}" \\
   -H "X-Webin-Api-Key: WEBIN_API_YOUR_PRO_KEY"
 
@@ -521,7 +521,7 @@ curl -sS "${KYB_API_ORIGIN}/v1/kyb/batch-screen?names=Apple+Inc,Lazarus+Group,Sb
 import json, os, urllib.parse, urllib.request
 
 BASE = "${KYB_API_ORIGIN}"
-API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Optional: Polar $19/mo All-Access Key (64 APIs)
+API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Optional: Polar $19/mo All-Access Key (112 APIs)
 
 def kyb_get(resource: str, params: dict):
     prefix = "/v1/kyb/" if API_KEY else "/v1/preview/kyb/"

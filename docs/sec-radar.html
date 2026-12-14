@@ -20,9 +20,10 @@
   <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./live-tools.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="./live/playground-astra.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +55,7 @@
           },
           {
             "@type": "Offer",
-            "name": "Polar $19/mo All-Access Direct API Key (58 APIs)",
+            "name": "Polar $19/mo Pro Key (112 Paid Edge APIs · 12 Edge Gateways)",
             "price": "19",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
@@ -94,7 +95,7 @@
             "name": "How do I unlock uncapped holdings, unlimited tickers, and Discord/Slack insider alerts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The zero-signup live preview returns the top 3 rows per dataset. Subscribe via Polar ($19/mo All-Access key across all 58 APIs), RapidAPI #6 ($29/$79/$199/mo), or MCPize #2 ($19/$49/$149/mo for Claude & Cursor), or paste your X-Webin-Api-Key directly into the browser drawer to query uncapped /v1/sec/* endpoints."
+              "text": "The zero-signup live preview returns the top 3 rows per dataset. Subscribe via Polar ($19/mo All-Access key across all 112 APIs), RapidAPI #6 ($29/$79/$199/mo), or MCPize #2 ($19/$49/$149/mo for Claude & Cursor), or paste your X-Webin-Api-Key directly into the browser drawer to query uncapped /v1/sec/* endpoints."
             }
           }
         ]
@@ -104,84 +105,122 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
-          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
-        </svg>
-        <span>Webin Studio</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html#catalog">Catalog</a>
-        <a class="nav-scanner active" href="./sec-radar.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC EDGAR Radar</a>
-        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
-        <a href="./arbitrage.html">Arb Radar</a>
-        <a href="./guardrail.html">Guardrail</a>
-        <a href="./scanner.html">Config Scanner</a>
-        <a class="nav-cta" href="./support.html">Support</a>
+  <a class="skip" href="#sec-insider">Skip to workbench</a>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="./index.html">Hub</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#playgrounds">All 14 Playgrounds</a>
+        <a href="./sec-radar.html" aria-current="page">SEC Radar</a>
+        <a href="./kyb-screener.html">KYB &amp; OFAC</a>
+        <a href="./web-asm-scanner.html">Web ASM</a>
+        <a href="./cve-triage.html">CVE Triage</a>
       </nav>
+      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">$19/mo Pro Key <span aria-hidden="true">↗</span></a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+      </button>
     </div>
   </header>
 
   <main>
-    <section class="tool-hero">
+    <section class="hero" aria-labelledby="page-title">
       <div class="container">
-        <div class="tool-hero-row">
-          <div>
-            <h1>Live SEC EDGAR <span class="hero-accent">Form 4 Insider &amp; 13F Hedge Fund Radar</span></h1>
-            <p class="tool-hero-lead">
-              Zero-signup live edge terminal parsing official SEC.gov Form 4 XML executive buys/sells, 30-manager Form 13F-HR quarter-over-quarter portfolio diffs, multi-year XBRL GAAP financials, and 4,400+ company XBRL screens directly from <code>webinstudio-sec-edgar-api</code>.
-            </p>
+        <div class="overview">
+          <div class="intro">
+            <div class="eyebrow"><i class="pulse-dot"></i><span>12 Edge Gateways · 112 Paid APIs · Cloudflare Workers</span></div>
+            <h1 id="page-title">SEC EDGAR <em>Insider &amp; 13F Radar</em></h1>
+            <p>Track Form 4 insider trades, compare quarterly holdings across 30 fund managers and screen 4,400+ US companies using XBRL financials.</p>
           </div>
-          <div class="live-status-card" role="status" aria-live="polite">
-            <div class="live-status-row">
-              <span class="status-pill status-pill-loading" id="sec-status-pill">
-                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
-              </span>
-              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">SEC EDGAR v1.0</span>
+          <div class="live-status-card">
+            <svg class="orbit" viewBox="0 0 220 180" aria-hidden="true" fill="none">
+              <defs>
+                <radialGradient id="halo" cx=".65" cy=".32" r=".72">
+                  <stop stop-color="#43e5b2" stop-opacity=".25"/><stop offset="1" stop-color="#0b1120" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="meridian" x2=".85" y2=".8">
+                  <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#43e5b2"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(116 90) rotate(-21)" stroke="url(#meridian)" stroke-width=".85">
+                <circle r="76" fill="url(#halo)"/>
+                <g stroke-dasharray="1 3" stroke-linecap="round">
+                  <ellipse rx="70" ry="76"/><ellipse rx="55" ry="76"/><ellipse rx="32" ry="76"/><ellipse rx="9" ry="76"/>
+                  <ellipse rx="76" ry="14"/><ellipse rx="70" ry="13" cy="-28"/><ellipse rx="70" ry="13" cy="28"/>
+                  <ellipse rx="56" ry="10" cy="-51"/><ellipse rx="56" ry="10" cy="51"/>
+                  <ellipse rx="34" ry="6" cy="-68"/><ellipse rx="34" ry="6" cy="68"/>
+                </g>
+                <ellipse rx="108" ry="27" transform="rotate(-11)" stroke-opacity=".55"/>
+                <path d="M-68 25Q-51-52 12-31T70 18Q25-4-24 39T-68 25Z"/>
+                <g stroke="#43e5b2" stroke-opacity=".3" stroke-width="7" fill="#cafff1">
+                  <circle cx="-68" cy="25" r="3"/><circle cx="12" cy="-31" r="3"/>
+                  <circle cx="70" cy="18" r="3"/><circle cx="-24" cy="39" r="2"/>
+                </g>
+              </g>
+            </svg>
+            <div role="status" aria-live="polite">
+              <span class="status-pill status-pill-loading" id="sec-status-pill"><span class="pulse-dot" aria-hidden="true"></span>Connecting…</span>
+              <p id="sec-status-detail">Loading SEC Radar feeds…</p>
             </div>
-            <div class="mono" id="sec-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Loading live TSLA Form 4, Berkshire 13F &amp; NVDA GAAP...</div>
+            <button class="btn btn-sm" id="btn-sec-refresh-all" type="button">Refresh All Feeds</button>
           </div>
         </div>
 
-        <div class="tool-controls-bar">
-          <div class="control-group">
-            <button class="btn btn-primary btn-sm" id="btn-sec-refresh-all" type="button">Refresh All Feeds</button>
-            <a class="btn btn-ghost btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials" target="_blank" rel="noopener">RapidAPI #6 ($0–$199)</a>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/sec-13f-insider-tracker" target="_blank" rel="noopener">Python CLI Bot (MIT)</a>
-          </div>
-          <div class="control-group">
-            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (58 APIs)</a>
-            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/sec-edgar-insider-13f-gaap" target="_blank" rel="noopener">MCPize #2 (1-Click Claude/Cursor)</a>
-          </div>
+        <div class="access">
+          <section class="trial">
+            <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
+            <h2>25 free API calls for 24 hours</h2>
+            <p>No sign-up or credit card required. Your trial key applies to this tab automatically.</p>
+            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades?ticker=TSLA"></div>
+          </section>
+          <section class="pro">
+            <div class="plan-label">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              Polar Pro <a href="./index.html#pricing" title="See the Hub’s example budget comparison">Save 94%</a>
+            </div>
+            <h2>Unlock All 112 APIs + 12 Gateways</h2>
+            <p>One key covers 10,000 calls per month across REST and MCP. <a href="./index.html#pricing">Compare plans</a></p>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener" aria-label="Unlock All 112 APIs + 12 Gateways — $19/mo Pro Key (Save 94%)">$19/mo Pro Key <span aria-hidden="true">→</span></a>
+              <a href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials" target="_blank" rel="noopener">RapidAPI <span aria-hidden="true">↗</span></a>
+              <a href="https://mcpize.com/mcp/sec-edgar-insider-13f-gaap" target="_blank" rel="noopener">MCPize <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/webinstudio-plugins/sec-13f-insider-tracker" target="_blank" rel="noopener">MIT Python CLI Starter Bot <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
         </div>
 
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades?ticker=TSLA"></div>
-
-        <!-- Optional X-Webin-Api-Key Uncapped Drawer -->
         <details class="api-key-drawer">
           <summary>
-            <span>&#128273; Use your <code>X-Webin-Api-Key</code> for uncapped full data (switches from <code>/v1/preview/sec/*</code> to <code>/v1/sec/*</code>)</span>
+            <span>Use your own <code>X-Webin-Api-Key</code></span>
             <span class="badge badge-x402" id="sec-key-mode-badge">Free Preview Mode (Top 3 Rows)</span>
           </summary>
           <div class="api-key-drawer-body">
             <div class="api-key-row">
-              <input class="field-input" id="input-sec-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped SEC EDGAR data" />
+              <input class="field-input" id="input-sec-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your trial or Pro key" aria-label="X-Webin-Api-Key for uncapped SEC EDGAR data" />
               <button class="btn btn-primary btn-sm" id="btn-apply-sec-key" type="button">Unlock Full Data</button>
               <button class="btn btn-ghost btn-sm" id="btn-clear-sec-key" type="button">Clear Key</button>
             </div>
             <p class="api-key-note">
-              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies/localStorage, never logged, and sent only as the <code>X-Webin-Api-Key</code> header directly to <code>webinstudio-sec-edgar-api.thenthenthen.workers.dev</code>. Need a key? <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access (58 APIs)</a>.
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-sec-edgar-api.thenthenthen.workers.dev</code>.
             </p>
           </div>
         </details>
       </div>
     </section>
 
-    <section class="tool-main">
+    <nav class="jump-bar" aria-label="Workbench panels">
+      <div class="container">
+        <a href="#sec-insider"><span aria-hidden="true">01</span>Insider trades</a>
+        <a href="#sec-13f"><span aria-hidden="true">02</span>13F holdings</a>
+        <a href="#sec-fin"><span aria-hidden="true">03</span>Financials</a>
+        <a href="#sec-screener"><span aria-hidden="true">04</span>Screener</a>
+        <a href="#sec-code"><span aria-hidden="true">05</span>Code &amp; MCP</a>
+      </div>
+    </nav>
+
+    <section class="tool-main" aria-label="SEC Radar workbench">
       <div class="container tool-stack">
         <!-- Global Error / Offline Notice -->
         <div class="notice-box notice-box-warn" id="sec-error-banner" hidden role="alert">
@@ -189,10 +228,7 @@
           <button class="btn btn-secondary btn-sm" id="btn-sec-retry" type="button">Retry Live Edge</button>
         </div>
 
-        <!-- ===============================================================
-             PANEL 1: SEC FORM 4 INSIDER TRADES
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-sec-insider">
+        <section class="panel" id="sec-insider" aria-labelledby="heading-sec-insider">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-sec-insider">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -200,18 +236,18 @@
                 <circle cx="9" cy="7" r="4"/>
                 <polyline points="16 11 18 13 22 9"/>
               </svg>
-              <span>Form 4 Executive &amp; Director Insider Trades</span>
+              <span>Form 4 insider trades</span>
             </h2>
             <span class="badge badge-mor mono" id="sec-insider-company-badge">TSLA · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <input class="field-input" id="input-insider-ticker" type="text" value="TSLA" maxlength="10" placeholder="Enter US Ticker (e.g. TSLA, NVDA, AAPL)" aria-label="Form 4 insider trades ticker" />
               <button class="btn btn-primary btn-sm" id="btn-insider-search" type="button">Scan Form 4</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Quick ticker presets">
-              <span class="preset-chips-label">Quick Tickers:</span>
+              <span class="preset-chips-label">Quick Tickers</span>
               <button class="chip-btn is-active" type="button" data-insider-ticker="TSLA">TSLA</button>
               <button class="chip-btn" type="button" data-insider-ticker="NVDA">NVDA</button>
               <button class="chip-btn" type="button" data-insider-ticker="AAPL">AAPL</button>
@@ -244,7 +280,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="SEC Form 4 insider transactions">
             <table class="radar-table" aria-label="SEC Form 4 insider transactions">
               <thead>
                 <tr>
@@ -271,27 +307,24 @@
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/sec/insider-trades</code></summary>
-            <pre><code id="raw-sec-insider-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/sec/insider-trades</code></span></summary>
+            <pre tabindex="0"><code id="raw-sec-insider-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 2: 13F HEDGE FUND HOLDINGS & QoQ DIFFS
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-sec-13f">
+        <section class="panel" id="sec-13f" aria-labelledby="heading-sec-13f">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-sec-13f">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <rect x="2" y="7" width="20" height="14" rx="2"/>
                 <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>
               </svg>
-              <span>Form 13F-HR Institutional Hedge Fund Holdings &amp; QoQ Diffs</span>
+              <span>13F holdings &amp; quarterly changes</span>
             </h2>
             <span class="badge badge-platform mono" id="sec-13f-manager-badge">BERKSHIRE HATHAWAY · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <select class="field-select" id="select-13f-manager" aria-label="Select 13F hedge fund manager">
                 <option value="berkshire" selected>Berkshire Hathaway (Warren Buffett / Greg Abel)</option>
@@ -307,7 +340,7 @@
               <button class="btn btn-primary btn-sm" id="btn-13f-load" type="button">Load 13F Diffs</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Quick hedge fund manager chips">
-              <span class="preset-chips-label">Top Funds:</span>
+              <span class="preset-chips-label">Top Funds</span>
               <button class="chip-btn is-active" type="button" data-manager-slug="berkshire">berkshire</button>
               <button class="chip-btn" type="button" data-manager-slug="bridgewater">bridgewater</button>
               <button class="chip-btn" type="button" data-manager-slug="citadel">citadel</button>
@@ -342,7 +375,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="13F-HR hedge fund holdings with QoQ diff">
             <table class="radar-table" aria-label="13F-HR hedge fund holdings with QoQ diff">
               <thead>
                 <tr>
@@ -371,15 +404,12 @@
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/sec/13f-holdings</code></summary>
-            <pre><code id="raw-sec-13f-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/sec/13f-holdings</code></span></summary>
+            <pre tabindex="0"><code id="raw-sec-13f-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 3: XBRL GAAP FINANCIALS + CROSS-MARKET SCREENER
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-sec-fin">
+        <section class="panel" id="sec-fin" aria-labelledby="heading-sec-fin">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-sec-fin">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -387,18 +417,18 @@
                 <line x1="12" y1="20" x2="12" y2="4"/>
                 <line x1="6" y1="20" x2="6" y2="14"/>
               </svg>
-              <span>Multi-Year XBRL GAAP Financials</span>
+              <span>XBRL financial statements</span>
             </h2>
             <span class="badge badge-mor mono" id="sec-fin-company-badge">NVDA · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <input class="field-input" id="input-fin-ticker" type="text" value="NVDA" maxlength="10" placeholder="Enter Ticker (e.g. NVDA, AAPL, MSFT)" aria-label="GAAP financials ticker" />
               <button class="btn btn-primary btn-sm" id="btn-fin-search" type="button">Load GAAP</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Quick financials ticker presets">
-              <span class="preset-chips-label">Compare GAAP:</span>
+              <span class="preset-chips-label">Compare GAAP</span>
               <button class="chip-btn is-active" type="button" data-fin-ticker="NVDA">NVDA</button>
               <button class="chip-btn" type="button" data-fin-ticker="TSLA">TSLA</button>
               <button class="chip-btn" type="button" data-fin-ticker="AAPL">AAPL</button>
@@ -431,7 +461,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Multi-year XBRL GAAP financial statements">
             <table class="radar-table" aria-label="Multi-year XBRL GAAP financial statements">
               <thead>
                 <tr>
@@ -459,26 +489,23 @@
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/sec/financials</code></summary>
-            <pre><code id="raw-sec-fin-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/sec/financials</code></span></summary>
+            <pre tabindex="0"><code id="raw-sec-fin-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 4: CROSS-MARKET XBRL SCREENER
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-sec-screener">
+        <section class="panel" id="sec-screener" aria-labelledby="heading-sec-screener">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-sec-screener">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/>
               </svg>
-              <span>Cross-Market US GAAP XBRL Screener (4,400+ Public Filers)</span>
+              <span>US GAAP company screener</span>
             </h2>
             <span class="badge badge-x402 mono" id="sec-screener-badge">Revenues · CY2025</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <select class="field-select" id="select-screener-metric" aria-label="XBRL GAAP screener metric">
                 <option value="Revenues" selected>Revenues (Top Line)</option>
@@ -492,14 +519,14 @@
               <button class="btn btn-primary btn-sm" id="btn-screener-run" type="button">Run Screen</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Quick XBRL screener metrics">
-              <span class="preset-chips-label">Metrics:</span>
+              <span class="preset-chips-label">Metrics</span>
               <button class="chip-btn is-active" type="button" data-screener-metric="Revenues">Revenues</button>
               <button class="chip-btn" type="button" data-screener-metric="NetIncomeLoss">NetIncomeLoss</button>
               <button class="chip-btn" type="button" data-screener-metric="Cash">Cash</button>
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Cross-market SEC XBRL screener rankings">
             <table class="radar-table" aria-label="Cross-market SEC XBRL screener rankings">
               <thead>
                 <tr>
@@ -526,48 +553,41 @@
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/sec/screener</code></summary>
-            <pre><code id="raw-sec-screener-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/sec/screener</code></span></summary>
+            <pre tabindex="0"><code id="raw-sec-screener-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 5: DYNAMIC COPY-PASTE CODE SNIPPETS (SYNCED TO SELECTION)
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-sec-code">
+        <section class="panel" id="sec-code" aria-labelledby="heading-sec-code">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-sec-code">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6"/>
                 <polyline points="8 6 2 12 8 18"/>
               </svg>
-              <span>Copy-Paste Integration (Auto-Synced to Your Selected Ticker &amp; Fund)</span>
+              <span>Integration snippets</span>
             </h2>
             <div class="control-group">
               <div class="code-tabs" role="tablist" aria-label="SEC code snippet language">
-                <button class="code-tab sec-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
-                <button class="code-tab sec-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
-                <button class="code-tab sec-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+                <button class="code-tab sec-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl" id="tab-curl" aria-controls="snippet">curl</button>
+                <button class="code-tab sec-code-tab" type="button" role="tab" aria-selected="false" data-lang="python" id="tab-python" aria-controls="snippet">Python</button>
+                <button class="code-tab sec-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp" id="tab-mcp" aria-controls="snippet">Claude Desktop MCP</button>
               </div>
               <button class="btn btn-ghost btn-sm" id="btn-copy-sec-code" type="button">Copy Snippet</button>
             </div>
           </div>
-          <div class="code-panel" style="border:0;border-radius:0;">
-            <pre><code id="sec-code-pre"></code></pre>
+          <div class="code-panel" id="snippet" role="tabpanel" aria-labelledby="tab-curl">
+            <pre tabindex="0"><code id="sec-code-pre"></code></pre>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PANEL 6: HIGH-INTENT CONVERSION BAND
-             =============================================================== -->
         <section class="upgrade-band" aria-labelledby="heading-sec-upgrade">
           <div>
-            <h2 id="heading-sec-upgrade">Showing Top 3 Preview Rows — Unlock All 41+ Holdings, Unlimited Tickers &amp; Discord/Slack Alerts</h2>
-            <p>
-              Go from zero-signup preview to full institutional coverage in 30 seconds: uncapped Form 4 insider histories with 10b5-1 cluster detection, complete 13F-HR position tables &amp; sold-out exits across 30+ legendary hedge funds (plus any CIK), multi-year annual/quarterly XBRL statements, and top-100 US GAAP screens.
-            </p>
-            <div class="table-scroll">
-              <table class="radar-table" aria-label="SEC EDGAR free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+            <span class="plan-label">Preview vs. full access</span>
+            <h2 id="heading-sec-upgrade">Get the full filing history</h2>
+            <p>Compare every position and exit, run multi-year screens and send insider alerts to Slack or Discord.</p>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="SEC EDGAR free preview vs paid tier comparison">
+              <table class="radar-table" aria-label="SEC EDGAR free preview vs paid tier comparison">
                 <thead>
                   <tr>
                     <th>SEC EDGAR Endpoint</th>
@@ -594,33 +614,18 @@
                   <tr>
                     <td><code>/v1/sec/screener</code></td>
                     <td class="mono">Top 3 companies</td>
-                    <td class="mono pos-num">Top 100 across 4,400+ filers + Polar unlocks all 58 APIs</td>
+                    <td class="mono pos-num">Top 100 across 4,400+ filers + Polar unlocks all 112 APIs</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
           <div class="upgrade-actions">
-            <a class="btn btn-primary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials" target="_blank" rel="noopener">
-              <span>RapidAPI #6 — SEC EDGAR API</span>
-              <span class="mono">$0 / $29 / $79 / $199 &rarr;</span>
-            </a>
-            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
-              <span>Polar All-Access Direct Key (58 APIs)</span>
-              <span class="mono">$19 / mo &rarr;</span>
-            </a>
-            <a class="btn btn-indigo" href="https://mcpize.com/mcp/sec-edgar-insider-13f-gaap" target="_blank" rel="noopener">
-              <span>MCPize #2 (1-Click Claude / Cursor)</span>
-              <span class="mono">$0 / $19 / $49 / $149 &rarr;</span>
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/sec-13f-insider-tracker" target="_blank" rel="noopener">
-              <span>Zero-Dep Python CLI &amp; Discord/Slack Bot</span>
-              <span class="mono">MIT GitHub &rarr;</span>
-            </a>
-            <a class="btn btn-ghost" href="./fda-catalysts.html">
-              <span>Try Live US FDA Phase 3 Biotech Catalyst Radar</span>
-              <span class="mono">Free Live Tool &rarr;</span>
-            </a>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · 112 APIs <span>$19/mo →</span></a>
+            <a class="btn" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials" target="_blank" rel="noopener">RapidAPI <span>SEC Radar ↗</span></a>
+            <a class="btn" href="https://mcpize.com/mcp/sec-edgar-insider-13f-gaap" target="_blank" rel="noopener">MCPize <span>Claude / Cursor ↗</span></a>
+            <a class="btn" href="https://github.com/webinstudio-plugins/sec-13f-insider-tracker" target="_blank" rel="noopener">Python CLI Starter Bot <span>MIT ↗</span></a>
+            <a class="related" href="./fda-catalysts.html">Try Live US FDA Phase 3 Biotech Catalyst Radar →</a>
           </div>
         </section>
       </div>
@@ -631,29 +636,23 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
-          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
-          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+          <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
+          <p>112 Paid Edge APIs · 12 Edge Gateways · 13 Official MCP Servers · <a href="./index.html#playgrounds">14 Live Playgrounds</a></p>
+          <address>Webin Studio (145-65-00656)<br>602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</address>
         </div>
-        <div>
-          <p class="footer-title">Live Playgrounds</p>
-          <ul class="footer-links">
-            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
-            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
-            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
-            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
-            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
-          </ul>
+        <div class="footer-links">
+          <strong>Developer resources</strong>
+          <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">SEC EDGAR OpenAPI 3.1</a>
+          <a href="./.well-known/agent-card.json">A2A Agent Card</a>
+          <a href="https://rapidapi.com/organization/webinstudio-plugins">RapidAPI Hub</a>
+          <a href="https://mcpize.com/marketplace">MCPize Marketplace</a>
         </div>
-        <div>
-          <p class="footer-title">APIs &amp; Legal</p>
-          <ul class="footer-links">
-            <li><a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">SEC EDGAR OpenAPI 3.1</a></li>
-            <li><a href="./.well-known/agent-card.json">A2A Agent Card (58 APIs)</a></li>
-            <li><a href="./privacy.html">Privacy Policy</a></li>
-            <li><a href="./terms.html">Terms of Service</a></li>
-            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
-          </ul>
+        <div class="footer-links">
+          <strong>Support &amp; legal</strong>
+          <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
+          <a href="./support.html">Support</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
         </div>
       </div>
       <div class="footer-bottom">
@@ -665,5 +664,6 @@
 
   <script type="module" src="./live/sec-radar-app.js"></script>
   <script type="module" src="./live/trial-key-widget.js"></script>
+  <script type="module" src="./live/playground-motion.js"></script>
 </body>
 </html>

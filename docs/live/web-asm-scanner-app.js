@@ -1,5 +1,5 @@
 // Webin Studio — Live Website Tech Stack (BuiltWith/Wappalyzer Alt), HTTP Security Headers Grader,
-// TLS Certificate Transparency Subdomains & AI Crawler Policy Playground (#13 — 11th Gateway · 106 Paid APIs!)
+// TLS Certificate Transparency Subdomains & AI Crawler Policy Playground (#13 — 12 Gateways · 112 Paid APIs)
 // Connects directly to webinstudio-web-asm-techstack-api.thenthenthen.workers.dev
 // (zero-signup /v1/preview/asm/* or full /v1/asm/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
@@ -641,10 +641,10 @@ curl -sS "${ASM_API_ORIGIN}/v1/preview/asm/ai-crawler-policy?domain=${encodeURIC
 curl -sS "${ASM_API_ORIGIN}/v1/preview/asm/redirect-chain?url=${encodeURIComponent(redirUrl)}"
 curl -sS "${ASM_API_ORIGIN}/v1/preview/asm/site-dossier?domain=${encodeURIComponent(dossierDomain)}"
 
-# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 11 gateways / 106 APIs!)
+# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 12 gateways / 112 APIs)
 curl -sS -X POST "${ASM_API_ORIGIN}/v1/trial-key"
 
-# 3. Full Uncapped Paid Call (Free Trial Key or Polar $19/mo All-Access Key unlocking 106 APIs)
+# 3. Full Uncapped Paid Call (Free Trial Key or Polar $19/mo All-Access Key unlocking 112 APIs)
 curl -sS "${ASM_API_ORIGIN}/v1/asm/site-dossier?domain=${encodeURIComponent(dossierDomain)}" \\
   -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
 
@@ -652,7 +652,7 @@ curl -sS "${ASM_API_ORIGIN}/v1/asm/site-dossier?domain=${encodeURIComponent(doss
 import json, os, urllib.parse, urllib.request
 
 BASE = "${ASM_API_ORIGIN}"
-API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (106 APIs)
+API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (112 APIs)
 
 def asm_get(resource: str, params: dict):
     prefix = "/v1/asm/" if API_KEY else "/v1/preview/asm/"
@@ -675,7 +675,7 @@ dossier = asm_get("site-dossier", {"domain": "${dossierDomain.replace(/"/g, '\\"
 print("ASM Dossier:", dossier["postureScore"], dossier["postureGrade"], dossier["attackSurfaceRiskTier"])`,
 
     mcp: `// Claude Desktop / Cursor / Windsurf (~/.cursor/mcp.json or claude_desktop_config.json)
-// Official MCP Registry #12 (${ASM_CTAS.registryId}) — 11th Edge Gateway · 106 Paid APIs!
+// Official MCP Registry #12 (${ASM_CTAS.registryId}) — 12 Edge Gateways · 112 Paid APIs
 {
   "mcpServers": {
     "webin-web-asm-techstack": {
