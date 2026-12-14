@@ -190,6 +190,20 @@ test('v2.8.0 Portal Parity: index.html links both live playgrounds & manifests d
   const mcp = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'mcp.json'), 'utf8'));
   assert.equal(mcp.version, '2.8.0');
   assert.equal(mcp.tools.length, 19);
+
+  const agentCard = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'agent-card.json'), 'utf8'));
+  assert.equal(agentCard.protocolVersion, '0.3.0');
+  assert.equal(agentCard.version, '2.8.1');
+  assert.equal(agentCard.provider.organization, 'Webin Studio');
+  assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
+  assert.equal(agentCard.storefronts.rapidapi.length, 5);
+  assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
+  assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
+  assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.arbitrage.endsWith('/arbitrage.html'));
+  assert.ok(agentCard.playgrounds.guardrail.endsWith('/guardrail.html'));
+  assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
+  assert.equal(agentCard.skills.length, 5);
 });
 
 test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs anywhere in docs/', () => {
