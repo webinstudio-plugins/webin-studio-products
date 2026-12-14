@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Global Corporate KYB, GLEIF LEI &amp; OFAC Sanctions Screener — Webin Studio</title>
+  <meta name="description" content="Zero-signup live Global Corporate KYB, ISO 17442 GLEIF LEI Level 1 &amp; Level 2 ownership tree, 20,028-entry US Treasury OFAC SDN &amp; Consolidated sanctions screening, 1,063 sanctioned crypto wallet lookup, corporate DNS/MX verification &amp; SHA-256 audit receipts powered by Webin Studio." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Live Global Corporate KYB, GLEIF LEI &amp; OFAC Sanctions Screener" />
+  <meta property="og:description" content="Instant zero-signup KYB compliance screening: GLEIF LEI ownership trees, 20,028 US Treasury OFAC SDN/Consolidated entities, 1,063 sanctioned crypto wallets, DNS A/MX/SPF/DMARC liveness &amp; SHA-256 audit receipt hashes." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live Global Corporate KYB, GLEIF LEI &amp; OFAC Sanctions Screener — Webin Studio" />
+  <meta name="twitter:description" content="Verify Apple Inc / Stripe GLEIF LEI, screen Lazarus Group / Sberbank / Garantex against 20,028 OFAC entries &amp; 1,063 crypto wallets with SHA-256 audit receipts — zero signup." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./live-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio Live Global Corporate KYB, GLEIF LEI & OFAC Sanctions Screener",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "ComplianceAndSanctionsAPI",
+        "operatingSystem": "Web, REST API, MCP, Python",
+        "softwareVersion": "1.0.0",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
+        "description": "Zero-signup live Global Corporate KYB and AML/OFAC compliance screener combining official ISO 17442 GLEIF LEI Level 1 & Level 2 parent/subsidiary ownership trees, daily-synced 20,028-entry US Treasury OFAC SDN & Consolidated Non-SDN fuzzy screening, 1,063 sanctioned digital currency wallet checks, live corporate DNS/MX/SPF/DMARC verification, and tamper-evident SHA-256 audit receipt hashes.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Live Edge Preview",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Polar $19/mo All-Access Direct API Key (64 APIs)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          },
+          {
+            "@type": "Offer",
+            "name": "RapidAPI #8 Global Corporate KYB, LEI & OFAC Sanctions Plans ($0 / $29 / $79 / $199)",
+            "price": "29",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api"
+          },
+          {
+            "@type": "Offer",
+            "name": "MCPize #4 Global KYB, LEI & OFAC Sanctions MCP",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://mcpize.com/mcp/global-kyb-lei-ofac-sanctions-mcp"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which official compliance datasets power Webin Studio's Global KYB & OFAC Sanctions Screener?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All results are fetched live from Webin Studio's Cloudflare Workers KYB & Sanctions API (webinstudio-kyb-sanctions-api.thenthenthen.workers.dev), combining official GLEIF Global LEI System API v1 (ISO 17442 Level 1 & Level 2 ownership relationships), daily auto-refreshed US Treasury OFAC SDN & Consolidated Non-SDN shards (20,028 entries, 21,342 aliases, 1,063 digital currency wallets), and live Cloudflare DNS-over-HTTPS A/MX/SPF/DMARC verification with SHA-256 audit receipt hashes."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I unlock uncapped OFAC matches, 20-subsidiary ownership trees, and 25-item batch screening?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subscribe via RapidAPI #8 ($0/$29/$79/$199/mo), get a Polar $19/mo All-Access Direct Key covering all 64 Webin Studio APIs across all 4 gateways, or install MCPize #4 in Claude Desktop or Cursor. You can also paste your X-Webin-Api-Key into the in-memory browser drawer to call full /v1/kyb/* endpoints immediately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner active" href="./kyb-screener.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>KYB &amp; OFAC</a>
+        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC Radar</a>
+        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
+        <a href="./arbitrage.html">Arb Radar</a>
+        <a href="./guardrail.html">Guardrail</a>
+        <a href="./scanner.html">Config Scanner</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="tool-hero-row">
+          <div>
+            <h1>Live Global Corporate <span class="hero-accent">KYB, GLEIF LEI &amp; OFAC Sanctions Screener</span></h1>
+            <p class="tool-hero-lead">
+              Zero-signup live compliance terminal verifying ISO 17442 <strong>GLEIF LEI</strong> legal entities &amp; Level 2 parent/subsidiary ownership trees, screening <strong>20,028 daily-synced US Treasury OFAC SDN &amp; Consolidated entries</strong> plus <strong>1,063 sanctioned crypto wallets</strong>, checking live corporate DNS/MX/SPF/DMARC, and minting tamper-evident <strong>SHA-256 audit receipt hashes</strong> via <code>webinstudio-kyb-sanctions-api</code>.
+            </p>
+          </div>
+          <div class="live-status-card" role="status" aria-live="polite">
+            <div class="live-status-row">
+              <span class="status-pill status-pill-loading" id="kyb-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
+              </span>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">KYB &amp; OFAC v1.0</span>
+            </div>
+            <div class="mono" id="kyb-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Loading live Apple Inc KYB, GLEIF tree, Lazarus OFAC &amp; wallet check...</div>
+          </div>
+        </div>
+
+        <div class="tool-controls-bar">
+          <div class="control-group">
+            <button class="btn btn-primary btn-sm" id="btn-kyb-refresh-all" type="button">Refresh All Feeds</button>
+            <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api" target="_blank" rel="noopener">RapidAPI #8 ($0–$199)</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/kyb-sanctions-screener" target="_blank" rel="noopener">Python CLI Bot #5 (MIT)</a>
+          </div>
+          <div class="control-group">
+            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (64 APIs)</a>
+            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/global-kyb-lei-ofac-sanctions-mcp" target="_blank" rel="noopener">MCPize #4 (1-Click Claude/Cursor)</a>
+          </div>
+        </div>
+
+        <!-- Optional In-Memory-Only X-Webin-Api-Key Drawer -->
+        <details class="api-key-drawer">
+          <summary>
+            <span>&#128273; Unlock Full Uncapped KYB &amp; OFAC Screening with <code>X-Webin-Api-Key</code> (switches from <code>/v1/preview/kyb/*</code> to <code>/v1/kyb/*</code>)</span>
+            <span class="badge badge-x402" id="kyb-key-mode-badge">Free Preview Mode (Top 3 Rows)</span>
+          </summary>
+          <div class="api-key-drawer-body">
+            <div class="api-key-row">
+              <input class="field-input" id="input-kyb-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped KYB and OFAC data" />
+              <button class="btn btn-primary btn-sm" id="btn-apply-kyb-key" type="button">Unlock Full Data</button>
+              <button class="btn btn-ghost btn-sm" id="btn-clear-kyb-key" type="button">Clear Key</button>
+            </div>
+            <p class="api-key-note">
+              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies or localStorage, never logged, and sent only as the <code>X-Webin-Api-Key</code> header directly to <code>webinstudio-kyb-sanctions-api.thenthenthen.workers.dev</code>. Need a key? <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access Key (all 64 APIs)</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tool-main">
+      <div class="container tool-stack">
+        <!-- Global Error / Offline Notice -->
+        <div class="notice-box notice-box-warn" id="kyb-error-banner" hidden role="alert">
+          <span id="kyb-error-msg">Unable to reach Global KYB &amp; OFAC edge worker.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-kyb-retry" type="button">Retry Live Edge</button>
+        </div>
+
+        <!-- ===============================================================
+             PANEL 1: ALL-IN-ONE KYB ONBOARDING SCREEN + SHA-256 RECEIPT
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-kyb-screen">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-kyb-screen">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <polyline points="9 12 11 14 15 10"/>
+              </svg>
+              <span>All-in-One Corporate KYB, GLEIF LEI, OFAC &amp; DNS Verdict</span>
+            </h2>
+            <span class="badge badge-mor mono" id="kyb-screen-badge">Apple Inc · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-kyb-name" type="text" value="Apple Inc" placeholder="Company or Entity Name (e.g. Apple Inc, Stripe, Lazarus Group)" aria-label="Corporate entity name to screen" />
+              <input class="field-input" id="input-kyb-country" type="text" value="US" maxlength="4" style="flex:0 1 110px;min-width:90px;" placeholder="ISO (US)" aria-label="Optional 2-letter ISO country code" />
+              <input class="field-input" id="input-kyb-domain" type="text" value="apple.com" placeholder="Optional domain (e.g. apple.com)" aria-label="Optional corporate domain for DNS verification" />
+              <button class="btn btn-primary btn-sm" id="btn-kyb-screen" type="button">Run KYB Screen</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick corporate KYB presets">
+              <span class="preset-chips-label">Quick Entities:</span>
+              <button class="chip-btn is-active" type="button" data-kyb-preset="apple">Apple Inc (CLEAR)</button>
+              <button class="chip-btn" type="button" data-kyb-preset="lazarus">Lazarus Group (BLOCK)</button>
+              <button class="chip-btn" type="button" data-kyb-preset="sberbank">Sberbank (BLOCK)</button>
+              <button class="chip-btn" type="button" data-kyb-preset="garantex">Garantex (BLOCK)</button>
+              <button class="chip-btn" type="button" data-kyb-preset="stripe">Stripe (CLEAR)</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-CLEAR" id="kyb-verdict-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="kyb-verdict-badge">...</span>
+              <div class="verdict-meta">
+                <h3 id="kyb-verdict-title">Screening Apple Inc...</h3>
+                <p id="kyb-verdict-sub">Checking GLEIF LEI, US Treasury OFAC SDN shards &amp; live Cloudflare DoH...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Composite Risk</span>
+                <span class="verdict-stat-val" id="kyb-verdict-risk">-- / 100</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">OFAC Top Score</span>
+                <span class="verdict-stat-val" id="kyb-verdict-ofac-score">-- / 100</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="audit-hash-bar">
+            <div>
+              <span style="color:var(--text-muted);">AUDIT RECEIPT HASH: </span>
+              <span class="audit-hash-code" id="kyb-audit-hash">Loading SHA-256 receipt...</span>
+            </div>
+            <div class="control-group">
+              <span id="kyb-audit-meta" style="color:var(--text-muted);">SHA-256</span>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-audit-hash" type="button">Copy SHA-256</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">GLEIF LEI (ISO 17442)</span>
+              <span class="telemetry-val" id="kpi-kyb-lei" style="font-size:0.96rem;">--</span>
+              <span class="telemetry-sub" id="kpi-kyb-lei-sub">Entity &amp; registration status</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">OFAC SDN &amp; Consol.</span>
+              <span class="telemetry-val" id="kpi-kyb-sanctions">--</span>
+              <span class="telemetry-sub" id="kpi-kyb-sanctions-sub">20,028 entries indexed</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Corporate Domain DNS</span>
+              <span class="telemetry-val" id="kpi-kyb-dns" style="font-size:0.98rem;">--</span>
+              <span class="telemetry-sub" id="kpi-kyb-dns-sub">Live A / MX / SPF / DMARC</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Treasury Snapshot</span>
+              <span class="telemetry-val" id="kpi-kyb-treasury">--</span>
+              <span class="telemetry-sub" id="kpi-kyb-treasury-sub">Daily auto-refreshed index</span>
+            </div>
+          </div>
+
+          <div class="panel-body" style="border-bottom:1px solid var(--border);">
+            <div class="kv-grid">
+              <div class="kv-card">
+                <div class="kv-card-title">Verified Corporate Registry (GLEIF Level 1)</div>
+                <div class="kv-card-body" id="kyb-corp-detail">Loading GLEIF legal entity details...</div>
+              </div>
+              <div class="kv-card">
+                <div class="kv-card-title">Corporate Domain &amp; Email Deliverability (Cloudflare DoH)</div>
+                <div class="kv-card-body" id="kyb-dns-detail">Loading live DNS A/MX/SPF/DMARC verification...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="KYB compliance screening findings">
+              <thead>
+                <tr>
+                  <th>Severity</th>
+                  <th>Finding Code</th>
+                  <th>Compliance Details</th>
+                </tr>
+              </thead>
+              <tbody id="kyb-findings-body">
+                <tr><td colspan="3"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="kyb-screen-truncation">
+            <div id="kyb-screen-truncation-text">Free preview caps nested findings — Unlock uncapped KYB verdicts, 50% Rule parent screening &amp; 25-item batch throughput.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (64 APIs) &rarr;</a>
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api" target="_blank" rel="noopener">RapidAPI #8 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/kyb/screen-entity</code></summary>
+            <pre><code id="raw-kyb-screen-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 2: GLEIF LEI OWNERSHIP TREE (LEVEL 1 & LEVEL 2 UBO)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-kyb-tree">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-kyb-tree">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="2" width="6" height="5" rx="1"/>
+                <rect x="2" y="17" width="6" height="5" rx="1"/>
+                <rect x="16" y="17" width="6" height="5" rx="1"/>
+                <path d="M12 7v5M5 17v-3a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v3"/>
+              </svg>
+              <span>GLEIF LEI Level 2 Corporate Ownership Tree (Parents &amp; Subsidiaries)</span>
+            </h2>
+            <span class="badge badge-platform mono" id="kyb-tree-badge">HWUPKR0MPOU8FGXBT394 · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-tree-query" type="text" value="HWUPKR0MPOU8FGXBT394" placeholder="Enter 20-char LEI (e.g. HWUPKR0MPOU8FGXBT394) or Company Name (e.g. Stripe, Siemens)" aria-label="GLEIF LEI or company name for ownership tree lookup" />
+              <button class="btn btn-primary btn-sm" id="btn-tree-load" type="button">Resolve Ownership Tree</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick GLEIF LEI ownership presets">
+              <span class="preset-chips-label">Quick LEIs:</span>
+              <button class="chip-btn is-active" type="button" data-tree-lei="HWUPKR0MPOU8FGXBT394">Apple Inc. (HWUPKR...T394)</button>
+              <button class="chip-btn" type="button" data-tree-lei="2549008YU9EOMHFUA249">Apple Operations India (Subsidiary)</button>
+              <button class="chip-btn" type="button" data-tree-lei="549300CLHGIPTCYHQ143">Stripe, LLC (549300...Q143)</button>
+              <button class="chip-btn" type="button" data-tree-lei="549300YX4S1LLSMK2627">Apple Energy LLC (Subsidiary)</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Corporate Role</span>
+              <span class="telemetry-val" id="kpi-tree-role" style="font-size:0.95rem;">--</span>
+              <span class="telemetry-sub" id="kpi-tree-role-sub">GLEIF Level 2 classification</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Subject LEI</span>
+              <span class="telemetry-val" id="kpi-tree-lei" style="font-size:0.92rem;">--</span>
+              <span class="telemetry-sub" id="kpi-tree-lei-sub">Status &amp; jurisdiction</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Parent Entity</span>
+              <span class="telemetry-val" id="kpi-tree-parent" style="font-size:0.95rem;">--</span>
+              <span class="telemetry-sub" id="kpi-tree-parent-sub">Direct / Ultimate parent</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Direct Subsidiaries</span>
+              <span class="telemetry-val pos-num" id="kpi-tree-subs">--</span>
+              <span class="telemetry-sub" id="kpi-tree-subs-sub">Shown vs total in GLEIF</span>
+            </div>
+          </div>
+
+          <div class="panel-body" style="border-bottom:1px solid var(--border);">
+            <div class="tree-grid-3">
+              <div class="tree-node-card is-subject">
+                <div class="kv-card-title">Subject Legal Entity</div>
+                <div id="tree-node-subject">Loading subject entity...</div>
+              </div>
+              <div class="tree-node-card">
+                <div class="kv-card-title">Direct Accounting Parent</div>
+                <div id="tree-node-direct-parent">Loading direct parent...</div>
+              </div>
+              <div class="tree-node-card">
+                <div class="kv-card-title">Ultimate Accounting Parent</div>
+                <div id="tree-node-ultimate-parent">Loading ultimate parent...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="GLEIF Level 2 direct corporate subsidiaries">
+              <thead>
+                <tr>
+                  <th>Subsidiary LEI (Click to Drill Down)</th>
+                  <th>Legal Name</th>
+                  <th>Jurisdiction</th>
+                  <th>Status</th>
+                  <th>Headquarters Address</th>
+                  <th>Next Renewal</th>
+                </tr>
+              </thead>
+              <tbody id="kyb-tree-body">
+                <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="kyb-tree-truncation">
+            <div id="kyb-tree-truncation-text">Showing top 3 preview subsidiaries — Unlock up to 20 Level 2 subsidiaries per call &amp; 50% Rule parent sanctions checks.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-primary btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api" target="_blank" rel="noopener">RapidAPI #8 ($29–$199) &rarr;</a>
+              <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/global-kyb-lei-ofac-sanctions-mcp" target="_blank" rel="noopener">MCPize #4 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/kyb/ownership-tree</code></summary>
+            <pre><code id="raw-kyb-tree-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 3: US TREASURY OFAC SDN & CONSOLIDATED SANCTIONS SCREENING
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-kyb-sanctions">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-kyb-sanctions">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span>US Treasury OFAC SDN &amp; Consolidated Non-SDN Sanctions Screening (20,028 Entries)</span>
+            </h2>
+            <span class="badge badge-mor mono" id="kyb-sanctions-badge">Lazarus Group · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-sanctions-name" type="text" value="Lazarus Group" placeholder="Screen entity, individual, vessel, or alias (e.g. Lazarus Group, Sberbank, Garantex)" aria-label="Name to screen against US Treasury OFAC SDN list" />
+              <select class="field-select" id="select-sanctions-minscore" style="flex:0 1 180px;" aria-label="Minimum OFAC fuzzy match score">
+                <option value="70" selected>minScore 70 (Balanced Fuzzy)</option>
+                <option value="85">minScore 85 (Strict)</option>
+                <option value="95">minScore 95 (Near-Exact)</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-sanctions-search" type="button">Screen OFAC SDN</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick OFAC sanctions presets">
+              <span class="preset-chips-label">Test Counterparties:</span>
+              <button class="chip-btn is-active" type="button" data-sanctions-name="Lazarus Group">Lazarus Group</button>
+              <button class="chip-btn" type="button" data-sanctions-name="Sberbank">Sberbank</button>
+              <button class="chip-btn" type="button" data-sanctions-name="Garantex">Garantex</button>
+              <button class="chip-btn" type="button" data-sanctions-name="Tornado Cash">Tornado Cash</button>
+              <button class="chip-btn" type="button" data-sanctions-name="Apple Inc">Apple Inc (Clean)</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">OFAC Verdict</span>
+              <span class="telemetry-val" id="kpi-ofac-verdict">--</span>
+              <span class="telemetry-sub" id="kpi-ofac-verdict-sub">Shard candidates screened</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Top Match Score</span>
+              <span class="telemetry-val neg-num" id="kpi-ofac-score">--</span>
+              <span class="telemetry-sub" id="kpi-ofac-score-sub">Exact / Token / Fuzzy</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Matches</span>
+              <span class="telemetry-val" id="kpi-ofac-matches">--</span>
+              <span class="telemetry-sub" id="kpi-ofac-matches-sub">Preview cap: top 3 rows</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Indexed OFAC Entries</span>
+              <span class="telemetry-val" id="kpi-ofac-indexed">20,028</span>
+              <span class="telemetry-sub" id="kpi-ofac-indexed-sub">Treasury 2026-12-09</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="US Treasury OFAC SDN and Consolidated sanctions matches">
+              <thead>
+                <tr>
+                  <th>OFAC ID &amp; List</th>
+                  <th>Matched Entity &amp; Aliases</th>
+                  <th>Score &amp; Type</th>
+                  <th>Sanction Programs</th>
+                  <th>Addresses / Remarks</th>
+                  <th class="th-num">SDN Wallets</th>
+                </tr>
+              </thead>
+              <tbody id="kyb-sanctions-body">
+                <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="kyb-sanctions-truncation">
+            <div id="kyb-sanctions-truncation-text">Showing top 3 preview matches — Unlock up to 50 matches per query &amp; 25-entity batch OFAC screening.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/kyb-sanctions-screener" target="_blank" rel="noopener">Python CLI Bot #5 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/kyb/sanctions-screen</code></summary>
+            <pre><code id="raw-kyb-sanctions-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 4: OFAC SANCTIONED CRYPTO WALLET CHECKER (1,063 WALLETS)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-kyb-wallet">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-kyb-wallet">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="2" y="5" width="20" height="14" rx="2"/>
+                <path d="M16 12h.01"/>
+                <line x1="2" y1="10" x2="22" y2="10"/>
+              </svg>
+              <span>OFAC Sanctioned Digital Currency Wallet Checker (1,063 Wallets Indexed)</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="kyb-wallet-badge">BLOCK · ETH</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-wallet-address" type="text" value="0x098B716B8Aaf21512996dC57EB0615e2383E2f96" placeholder="Paste ETH, BTC, TRON, SOL, LTC, XMR or USDT address" aria-label="Crypto wallet address to screen against US Treasury OFAC SDN list" />
+              <button class="btn btn-primary btn-sm" id="btn-wallet-check" type="button">Screen Wallet</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick OFAC wallet presets">
+              <span class="preset-chips-label">Quick Wallets:</span>
+              <button class="chip-btn is-active" type="button" data-wallet-address="0x098B716B8Aaf21512996dC57EB0615e2383E2f96">Lazarus ETH (0x098B...)</button>
+              <button class="chip-btn" type="button" data-wallet-address="0x57EC89A0C056163A0314e413320f9B3ABe761259">Garantex ETH (0x57EC...)</button>
+              <button class="chip-btn" type="button" data-wallet-address="15PggTG7YhJKiE6B16vkKzA1YDTZipXEX4">Blender BTC (15Pgg...)</button>
+              <button class="chip-btn" type="button" data-wallet-address="0x000000000000000000000000000000000000dEaD">Clean (0x0000...dEaD)</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner verdict-BLOCK" id="kyb-wallet-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="kyb-wallet-verdict-badge">...</span>
+              <div class="verdict-meta">
+                <h3 id="kyb-wallet-title">Screening wallet address...</h3>
+                <p id="kyb-wallet-sub">Checking 1,063 daily-synced US Treasury OFAC SDN digital currency addresses...</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Wallet Risk</span>
+                <span class="verdict-stat-val" id="kyb-wallet-risk">-- / 100</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Asset / Chain</span>
+                <span class="verdict-stat-val" id="kyb-wallet-chain">--</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Wallet Status</span>
+              <span class="telemetry-val" id="kpi-wallet-status">--</span>
+              <span class="telemetry-sub" id="kpi-wallet-status-sub">Case-insensitive lookup</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Owning SDN Entity</span>
+              <span class="telemetry-val" id="kpi-wallet-entity" style="font-size:0.96rem;">--</span>
+              <span class="telemetry-sub" id="kpi-wallet-entity-sub">OFAC ID &amp; programs</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Indexed OFAC Wallets</span>
+              <span class="telemetry-val" id="kpi-wallet-indexed">1,063</span>
+              <span class="telemetry-sub" id="kpi-wallet-indexed-sub">Multi-chain SDN index</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Treasury Date</span>
+              <span class="telemetry-val" id="kpi-wallet-date">2026-12-09</span>
+              <span class="telemetry-sub" id="kpi-wallet-date-sub">Daily OFAC XML sync</span>
+            </div>
+          </div>
+
+          <div class="panel-body">
+            <div class="kv-card-title">Live OFAC Sanctioned Digital Currency Breakdown</div>
+            <div class="chip-list" id="kyb-wallet-currencies">
+              <span class="chip">Loading currency index...</span>
+            </div>
+          </div>
+
+          <div class="truncation-banner" id="kyb-wallet-truncation">
+            <div>Screen up to <strong>25 wallets &amp; entities in one API call</strong> with <code>/v1/kyb/batch-screen</code> plus instant Slack/Discord webhooks via Python Bot #5.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api" target="_blank" rel="noopener">RapidAPI #8 &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (64 APIs) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/kyb/wallet-sanctions</code></summary>
+            <pre><code id="raw-kyb-wallet-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 5: COPY-PASTE CODE SNIPPETS (AUTO-SYNCED TO SELECTION)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-kyb-code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-kyb-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Copy-Paste Integration (Auto-Synced to Your Entity, LEI, OFAC Query &amp; Wallet)</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="KYB code snippet language">
+                <button class="code-tab kyb-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
+                <button class="code-tab kyb-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
+                <button class="code-tab kyb-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-kyb-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" style="border:0;border-radius:0;">
+            <pre><code id="kyb-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 6: HIGH-INTENT CONVERSION BAND
+             =============================================================== -->
+        <section class="upgrade-band" aria-labelledby="heading-kyb-upgrade">
+          <div>
+            <h2 id="heading-kyb-upgrade">Unlock Production KYB Onboarding, 50% Rule UBO Trees &amp; 25-Item Batch OFAC Screening</h2>
+            <p>
+              Automate B2B onboarding, vendor due diligence, and crypto AML compliance in 30 seconds: full ISO 17442 GLEIF LEI lookups, up to 20 Level 2 subsidiaries, daily-synced 20,028-entry US Treasury OFAC SDN/Consolidated screening, 1,063 sanctioned digital currency wallets, tamper-evident SHA-256 audit receipts, and Slack/Discord webhook alerts.
+            </p>
+            <div class="table-scroll">
+              <table class="radar-table" aria-label="Global KYB and OFAC free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr>
+                    <th>Global KYB &amp; OFAC Endpoint</th>
+                    <th>Free Preview ($0)</th>
+                    <th>RapidAPI #8 / Polar $19/mo / MCPize #4</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/v1/kyb/screen-entity</code></td>
+                    <td class="mono">Top 4 findings · 2 matches</td>
+                    <td class="mono pos-num">Full verdict + 50% Rule parent OFAC + wallet + SHA-256 receipt</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/kyb/ownership-tree</code></td>
+                    <td class="mono">Top 3 subsidiaries</td>
+                    <td class="mono pos-num">Up to 20 Level 2 subsidiaries + direct/ultimate parent UBO</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/kyb/sanctions-screen</code></td>
+                    <td class="mono">Top 3 OFAC matches</td>
+                    <td class="mono pos-num">Up to 50 fuzzy matches across 20,028 entries &amp; 21,342 aliases</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/kyb/wallet-sanctions</code></td>
+                    <td class="mono">Single preview check</td>
+                    <td class="mono pos-num">High-throughput multi-chain check across 1,063 OFAC wallets</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/kyb/batch-screen</code></td>
+                    <td class="mono">3 names + 1 wallet</td>
+                    <td class="mono pos-num">25 names &amp; wallets per call + Polar unlocks all 64 APIs</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-primary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api" target="_blank" rel="noopener">
+              <span>RapidAPI #8 — Global KYB &amp; OFAC API</span>
+              <span class="mono">$0 / $29 / $79 / $199 &rarr;</span>
+            </a>
+            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
+              <span>Polar All-Access Direct Key (64 APIs)</span>
+              <span class="mono">$19 / mo &rarr;</span>
+            </a>
+            <a class="btn btn-indigo" href="https://mcpize.com/mcp/global-kyb-lei-ofac-sanctions-mcp" target="_blank" rel="noopener">
+              <span>MCPize #4 (1-Click Claude / Cursor)</span>
+              <span class="mono">Hosted MCP &rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/kyb-sanctions-screener" target="_blank" rel="noopener">
+              <span>Zero-Dep Python CLI &amp; Webhook Bot #5</span>
+              <span class="mono">MIT GitHub &rarr;</span>
+            </a>
+            <a class="btn btn-ghost" href="./sec-radar.html">
+              <span>Try Live SEC EDGAR Form 4 &amp; 13F Radar</span>
+              <span class="mono">Free Live Tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">6 Live Playgrounds</p>
+          <ul class="footer-links">
+            <li><a href="./kyb-screener.html">Global KYB, GLEIF LEI &amp; OFAC Screener</a></li>
+            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
+            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
+            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
+            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
+            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">APIs &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">KYB &amp; OFAC OpenAPI 3.1</a></li>
+            <li><a href="./.well-known/agent-card.json">A2A Agent Card (64 APIs)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Official GLEIF ISO 17442 &amp; US Treasury OFAC SDN/Consolidated public datasets formatted for automated compliance screening — not legal advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/kyb-screener-app.js"></script>
+</body>
+</html>

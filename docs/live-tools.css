@@ -1,5 +1,5 @@
 /* Webin Studio — Shared Operate-Mode Stylesheet for Live Edge API Playgrounds
-   (arbitrage.html, guardrail.html, sec-radar.html & fda-catalysts.html). Extends docs/styles.css seamlessly. */
+   (arbitrage.html, guardrail.html, sec-radar.html, fda-catalysts.html & kyb-screener.html). Extends docs/styles.css seamlessly. */
 
 :root {
   --red: #ef4444;
@@ -1231,6 +1231,102 @@
 
 @media (max-width: 760px) {
   .kv-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* =========================================================================
+   KYB, GLEIF LEI Ownership & OFAC Sanctions Screener Extensions
+   ========================================================================= */
+
+.verdict-banner.verdict-CLEAR {
+  background: rgba(34, 197, 139, 0.12);
+}
+
+.verdict-banner.verdict-REVIEW {
+  background: rgba(245, 158, 11, 0.12);
+}
+
+.verdict-CLEAR .verdict-badge {
+  background: var(--emerald);
+  color: #04130d;
+}
+
+.verdict-REVIEW .verdict-badge {
+  background: var(--amber);
+  color: #161002;
+}
+
+.audit-hash-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 11px 18px;
+  background: #080d18;
+  border-bottom: 1px solid var(--border);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.audit-hash-code {
+  color: var(--emerald-bright);
+  word-break: break-all;
+  font-weight: 600;
+}
+
+.dns-pill-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.tree-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tree-node-card {
+  padding: 13px 15px;
+  border-radius: 10px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.tree-node-card.is-subject {
+  border-color: var(--emerald-border);
+  background: rgba(34, 197, 139, 0.06);
+}
+
+.tree-lei-btn {
+  appearance: none;
+  background: transparent;
+  border: 0;
+  padding: 0;
+  color: var(--sky);
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: left;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.tree-lei-btn:hover {
+  color: var(--emerald-bright);
+}
+
+@media (max-width: 900px) {
+  .tree-grid-3 {
     grid-template-columns: 1fr;
   }
 }

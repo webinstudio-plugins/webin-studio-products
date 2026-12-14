@@ -1,7 +1,7 @@
 {
   "protocolVersion": "0.3.0",
-  "name": "Webin Studio — 58 Edge APIs: SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
-  "description": "58 production APIs across three live Cloudflare Workers gateways operated by Webin Studio: (1) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry), (2) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry), and (3) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Pay via Base Mainnet USDC (x402 v2, 62 Zero.xyz endpoints) or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 3 gateways, 7 RapidAPI Hub storefronts, 3 MCPize servers, 15 Zyla API Hub listings, API.market).",
+  "name": "Webin Studio — 64 Edge APIs: Global KYB & OFAC Sanctions, SEC EDGAR, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security",
+  "description": "64 production APIs across four live Cloudflare Workers gateways operated by Webin Studio: (1) Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions API (6 endpoints, RapidAPI #8 + MCPize #4 + Official MCP Registry #5), (2) Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Fund QoQ Diffs & XBRL GAAP Financials API (6 endpoints, RapidAPI #6 + MCPize #2 + MCP Marketplace 8.0 + Official MCP Registry #3), (3) Flagship US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalyst API (6 endpoints, RapidAPI #7 + MCPize #3 + MCP Marketplace 8.0 + Official MCP Registry #4), and (4) x402 MCP Gateway v2.9.0 (46 paid endpoints + 46 previews: Polymarket x Kalshi orderbook VWAP arbitrage, 4-venue 235-perp funding carry, Korea KRX v2 foreign/institutional investor flow + quotes + GAAP + OHLCV, sub-2ms LLM prompt-injection & Unicode Tag firewall, Honeypot.is + GoPlus + RugCheck DeFi token risk, and structured web extraction). Pay via Base Mainnet USDC (x402 v2) or credit card (Polar $19/mo All-Access Pro Key unlocking ALL 4 gateways, 8 RapidAPI Hub storefronts, 4 MCPize servers, 15 Zyla API Hub listings, API.market).",
   "url": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev",
   "preferredTransport": "HTTP+JSON",
   "iconUrl": "https://webinstudio-plugins.github.io/webin-studio-products/assets/app_icon_1200x1200.png",
@@ -17,6 +17,7 @@
     "pushNotifications": false,
     "stateTransitionHistory": false,
     "mcp": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp",
+    "kybSanctionsMcp": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/mcp",
     "secEdgarMcp": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/mcp",
     "fdaClinicalMcp": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/mcp",
     "x402": true
@@ -51,12 +52,12 @@
     },
     "polarProApiKey": {
       "header": "X-Webin-Api-Key",
-      "price": "$19/mo unlimited All-Access across ALL 3 gateways (6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 58 paid APIs)",
+      "price": "$19/mo unlimited All-Access across ALL 4 gateways (6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA Clinical + 46 x402 Gateway = 64 paid APIs)",
       "checkoutUrl": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
     },
     "rapidapi": {
       "header": "X-RapidAPI-Key",
-      "storefrontCount": 7
+      "storefrontCount": 8
     }
   },
   "securitySchemes": {
@@ -70,16 +71,24 @@
       "type": "apiKey",
       "in": "header",
       "name": "X-Webin-Api-Key",
-      "description": "Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 3 gateways (SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 58 paid APIs)."
+      "description": "Polar.sh $19/mo All-Access Pro API Key (WEBIN_API_...) unlocking ALL 4 gateways (Global KYB/OFAC + SEC EDGAR + US FDA/ClinicalTrials + x402 Gateway v2.9.0 = 64 paid APIs)."
     },
     "rapidApiKey": {
       "type": "apiKey",
       "in": "header",
       "name": "X-RapidAPI-Key",
-      "description": "RapidAPI Hub subscription key for any of Webin Studio's 7 live vertical storefronts."
+      "description": "RapidAPI Hub subscription key for any of Webin Studio's 8 live vertical storefronts."
     }
   },
   "additionalInterfaces": [
+    {
+      "transport": "MCP-Streamable-HTTP-KYB-SANCTIONS",
+      "url": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/mcp"
+    },
+    {
+      "transport": "REST-OpenAPI-3.1-KYB-SANCTIONS",
+      "url": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/openapi.json"
+    },
     {
       "transport": "MCP-Streamable-HTTP-SEC-EDGAR",
       "url": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/mcp"
@@ -111,6 +120,12 @@
   ],
   "storefronts": {
     "rapidapi": [
+      {
+        "slug": "global-corporate-kyb-lei-ofac-sanctions-api",
+        "name": "Global Corporate KYB, GLEIF LEI & OFAC Sanctions API (Flagship #8)",
+        "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api",
+        "pricing": "$0 · $29/mo · $79/mo · $199/mo"
+      },
       {
         "slug": "sec-edgar-insider-trading-13f-gaap-financials",
         "name": "SEC EDGAR Insider Trading, 13F & GAAP Financials (Flagship #6)",
@@ -181,6 +196,12 @@
         "url": "https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp",
         "tools": 6,
         "plans": "$0 · Paid Tiers"
+      },
+      {
+        "name": "Global KYB, GLEIF LEI & OFAC Sanctions MCP (#4)",
+        "url": "https://mcpize.com/mcp/global-kyb-lei-ofac-sanctions-mcp",
+        "tools": 6,
+        "plans": "$0 · Paid Tiers"
       }
     ],
     "mcpMarketplaceApproved": [
@@ -191,9 +212,19 @@
   },
   "starterRepos": [
     {
+      "name": "kyb-sanctions-screener",
+      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/kyb-sanctions-screener",
+      "description": "Zero-dependency Python CLI for Global Corporate KYB, GLEIF LEI Level 2 ownership trees, 20,028 US Treasury OFAC SDN/Consolidated entries, 1,063 sanctioned crypto wallets, SHA-256 audit receipts & Slack/Discord BLOCK/REVIEW alerts"
+    },
+    {
       "name": "sec-13f-insider-tracker",
       "url": "https://github.com/webinstudio-plugins/sec-13f-insider-tracker",
       "description": "Zero-dependency Python CLI for live SEC EDGAR Form 4 insider trades, 13F hedge fund QoQ diffs, GAAP financials & Discord/Slack alerts"
+    },
+    {
+      "name": "fda-biotech-catalyst-tracker",
+      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker",
+      "description": "Zero-dependency Python CLI for ClinicalTrials.gov v2 Phase 2/3 biotech catalysts, Drugs@FDA approvals, FAERS serious ratios, Class I recalls & SPL boxed warnings"
     },
     {
       "name": "krx-foreign-flow-screener",
@@ -204,26 +235,25 @@
       "name": "polymarket-kalshi-orderbook-arb",
       "url": "https://github.com/webinstudio-plugins/polymarket-kalshi-orderbook-arb",
       "description": "Zero-dependency Python CLI for live Polymarket x Kalshi orderbook VWAP net-edge bps & 4-venue perp funding carry"
-    },
-    {
-      "name": "fda-biotech-catalyst-tracker",
-      "url": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker",
-      "description": "Zero-dependency Python CLI for ClinicalTrials.gov v2 Phase 2/3 biotech catalysts, Drugs@FDA approvals, FAERS serious ratios, Class I recalls & SPL boxed warnings"
     }
   ],
   "playgrounds": {
+    "kybScreener": "https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html",
     "secRadar": "https://webinstudio-plugins.github.io/webin-studio-products/sec-radar.html",
     "fdaCatalysts": "https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html",
     "arbitrage": "https://webinstudio-plugins.github.io/webin-studio-products/arbitrage.html",
     "guardrail": "https://webinstudio-plugins.github.io/webin-studio-products/guardrail.html",
     "scanner": "https://webinstudio-plugins.github.io/webin-studio-products/scanner.html",
     "gateway": "https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/",
+    "kybSanctionsApi": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/",
     "secEdgarApi": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/",
     "fdaClinicalApi": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/"
   },
   "links": {
     "portal": "https://webinstudio-plugins.github.io/webin-studio-products/",
     "llmsTxt": "https://webinstudio-plugins.github.io/webin-studio-products/llms.txt",
+    "kybSanctionsOrigin": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/",
+    "kybSanctionsX402": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/.well-known/x402.json",
     "secEdgarOrigin": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/",
     "secEdgarX402": "https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/.well-known/x402.json",
     "fdaClinicalOrigin": "https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/",
@@ -238,9 +268,34 @@
     "io.github.webinstudio-plugins/x402-intelligence-gateway@2.9.0",
     "io.github.webinstudio-plugins/webin-mcpize-intel-server@2.8.0",
     "io.github.webinstudio-plugins/sec-edgar-mcp@1.0.0",
-    "io.github.webinstudio-plugins/fda-clinical-mcp@1.0.0"
+    "io.github.webinstudio-plugins/fda-clinical-mcp@1.0.0",
+    "io.github.webinstudio-plugins/kyb-sanctions-mcp@1.0.0"
   ],
   "skills": [
+    {
+      "id": "global-corporate-kyb-lei-ofac-sanctions",
+      "name": "Flagship Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions",
+      "description": "Official ISO 17442 GLEIF LEI verification, Level 2 parent/subsidiary ownership trees, daily-synced 20,028-entry US Treasury OFAC SDN & Consolidated fuzzy screening, 1,063 sanctioned digital currency wallet checks, live corporate DNS A/MX/SPF/DMARC liveness & SHA-256 audit receipts.",
+      "tags": [
+        "kyb",
+        "gleif-lei",
+        "ofac",
+        "sanctions",
+        "aml",
+        "crypto-wallets",
+        "audit-receipt"
+      ],
+      "endpoint": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/screen-entity",
+      "freePreview": "https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/screen-entity?name=Apple+Inc&country=US&domain=apple.com",
+      "playground": "https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html",
+      "starterRepo": "https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/kyb-sanctions-screener",
+      "inputModes": [
+        "application/json"
+      ],
+      "outputModes": [
+        "application/json"
+      ]
+    },
     {
       "id": "sec-edgar-insider-13f-gaap",
       "name": "Flagship SEC EDGAR Form 4 Insider Trading, 13F Hedge Funds & XBRL GAAP Financials",

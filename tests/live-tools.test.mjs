@@ -65,6 +65,31 @@ import {
   urgencyPillClass,
 } from '../docs/live/fda-catalysts-app.js';
 
+import {
+  buildKybEndpointUrl,
+  ENTITY_PRESETS,
+  FALLBACK_KYB_SANCTIONS,
+  FALLBACK_KYB_SCREEN,
+  FALLBACK_KYB_TREE,
+  FALLBACK_KYB_WALLET,
+  formatInt as formatKybInt,
+  formatIsoDate,
+  getKybCodeSnippets,
+  isLeiCode,
+  KYB_API_ORIGIN,
+  KYB_CTAS,
+  renderSanctionsRows,
+  renderScreenFindingsRows,
+  renderSubsidiariesRows,
+  SANCTIONS_PRESETS,
+  severityPillClass,
+  TREE_PRESETS,
+  unwrapKybPayload,
+  verdictBannerClass,
+  verdictPillClass,
+  WALLET_PRESETS,
+} from '../docs/live/kyb-screener-app.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -206,22 +231,27 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links SEC EDGAR & US FDA flagships, 4 starter bots, 4/4 Official MCP Registry & 58 paid APIs', () => {
+test('v2.9.0 Portal Parity: index.html links Global KYB/OFAC, SEC EDGAR & US FDA flagships, 5 starter bots, 5/5 Official MCP Registry, 8 RapidAPI, 4 MCPize, 6 playgrounds & 64 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('href="./kyb-screener.html"'), 'index.html must link to kyb-screener.html');
   assert.ok(indexHtml.includes('href="./arbitrage.html"'), 'index.html must link to arbitrage.html');
   assert.ok(indexHtml.includes('href="./guardrail.html"'), 'index.html must link to guardrail.html');
   assert.ok(indexHtml.includes('Polar $19/mo Pro API Key'), 'index.html must highlight Polar $19/mo Pro API Key');
   assert.ok(indexHtml.includes('MCPize $0/$9/$29/$79'), 'index.html must highlight MCPize $0/$9/$29/$79');
   assert.ok(indexHtml.includes('HOL Verified'), 'index.html must highlight HOL Verified');
   assert.ok(indexHtml.includes('5 Vertical OpenAPI'), 'index.html must highlight 5 Vertical OpenAPI Specs');
+  assert.ok(indexHtml.includes('global-corporate-kyb-lei-ofac-sanctions-api'), 'index.html must highlight Flagship Global KYB/OFAC RapidAPI #8');
   assert.ok(indexHtml.includes('sec-edgar-insider-trading-13f-gaap-financials'), 'index.html must highlight Flagship SEC EDGAR RapidAPI #6');
   assert.ok(indexHtml.includes('us-fda-drug-approvals-safety-clinicaltrials-api'), 'index.html must highlight Flagship US FDA RapidAPI #7');
   assert.ok(indexHtml.includes('sec-edgar-insider-13f-gaap'), 'index.html must link MCPize #2 SEC EDGAR');
   assert.ok(indexHtml.includes('us-fda-clinical-trials-biotech-mcp'), 'index.html must link MCPize #3 US FDA');
+  assert.ok(indexHtml.includes('global-kyb-lei-ofac-sanctions-mcp'), 'index.html must link MCPize #4 Global KYB/OFAC');
   assert.ok(indexHtml.includes('sec-13f-insider-tracker'), 'index.html must link starter bot #1');
   assert.ok(indexHtml.includes('krx-foreign-flow-screener'), 'index.html must link starter bot #2');
   assert.ok(indexHtml.includes('polymarket-kalshi-orderbook-arb'), 'index.html must link starter bot #3');
   assert.ok(indexHtml.includes('fda-biotech-catalyst-tracker'), 'index.html must link starter bot #4');
+  assert.ok(indexHtml.includes('kyb-sanctions-screener'), 'index.html must link starter bot #5');
+  assert.ok(indexHtml.includes('64'), 'index.html must reference 64 paid APIs');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -243,29 +273,33 @@ test('v2.9.0 Portal Parity: index.html links SEC EDGAR & US FDA flagships, 4 sta
   assert.equal(agentCard.version, '2.9.0');
   assert.equal(agentCard.provider.organization, 'Webin Studio');
   assert.equal(agentCard.provider.contactEmail, 'support@webinstudio.co.kr');
-  assert.equal(agentCard.storefronts.rapidapi.length, 7);
+  assert.equal(agentCard.storefronts.rapidapi.length, 8);
   assert.equal(agentCard.storefronts.apimarket, 'https://api.market/store/webinstudio');
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
-  assert.equal(agentCard.storefronts.mcpizeServers.length, 3);
+  assert.equal(agentCard.storefronts.mcpizeServers.length, 4);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.kybScreener.endsWith('/kyb-screener.html'));
   assert.ok(agentCard.playgrounds.arbitrage.endsWith('/arbitrage.html'));
   assert.ok(agentCard.playgrounds.guardrail.endsWith('/guardrail.html'));
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
   assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
   assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
-  assert.equal(agentCard.skills.length, 7);
-  assert.equal(agentCard.starterRepos.length, 4);
-  assert.equal(agentCard.mcpRegistryIds.length, 4);
+  assert.equal(agentCard.skills.length, 8);
+  assert.equal(agentCard.starterRepos.length, 5);
+  assert.equal(agentCard.mcpRegistryIds.length, 5);
 
-  // New live playgrounds linked across index.html, sitemap.xml, and llms.txt
+  // All live playgrounds linked across index.html, sitemap.xml, and llms.txt
   assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
   assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
   const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/kyb-screener.html'), 'sitemap.xml must include kyb-screener.html');
   assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
   assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
   const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/kyb-screener.html'), 'llms.txt must include kyb-screener.html');
   assert.ok(llmsTxt.includes('/sec-radar.html'), 'llms.txt must include sec-radar.html');
   assert.ok(llmsTxt.includes('/fda-catalysts.html'), 'llms.txt must include fda-catalysts.html');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/kyb-sanctions-mcp@1.0.0'), 'llms.txt must list KYB Official MCP Registry ID');
 });
 
 // =========================================================================
@@ -432,7 +466,131 @@ test('DOM Integrity (fda-catalysts.html): every element ID referenced by fda-cat
 });
 
 // =========================================================================
-// 6. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
+// 6. GLOBAL KYB, GLEIF LEI & OFAC SANCTIONS SCREENER (kyb-screener.html)
+// =========================================================================
+
+test('kyb-screener.html: live endpoints, CTAs, presets, URL builder, payload renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
+  assert.equal(KYB_API_ORIGIN, 'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev');
+  assert.deepEqual(
+    ENTITY_PRESETS.map((p) => p.name),
+    ['Apple Inc', 'Lazarus Group', 'Sberbank', 'Garantex', 'Stripe']
+  );
+  assert.equal(WALLET_PRESETS.length, 4);
+  assert.equal(WALLET_PRESETS[0].address, '0x098B716B8Aaf21512996dC57EB0615e2383E2f96');
+  assert.equal(WALLET_PRESETS[1].address, '0x57EC89A0C056163A0314e413320f9B3ABe761259');
+  assert.equal(WALLET_PRESETS[2].address, '15PggTG7YhJKiE6B16vkKzA1YDTZipXEX4');
+  assert.equal(WALLET_PRESETS[3].address, '0x000000000000000000000000000000000000dEaD');
+  assert.ok(TREE_PRESETS.some((p) => p.lei === 'HWUPKR0MPOU8FGXBT394'));
+  assert.ok(SANCTIONS_PRESETS.includes('Lazarus Group') && SANCTIONS_PRESETS.includes('Sberbank'));
+
+  // LEI detection & URL builder (preview vs paid)
+  assert.equal(isLeiCode('HWUPKR0MPOU8FGXBT394'), true);
+  assert.equal(isLeiCode('Apple Inc'), false);
+  assert.equal(
+    buildKybEndpointUrl('screen-entity', { name: 'Apple Inc', country: 'US', domain: 'apple.com' }, ''),
+    'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/screen-entity?name=Apple+Inc&country=US&domain=apple.com'
+  );
+  assert.equal(
+    buildKybEndpointUrl('sanctions-screen', { name: 'Lazarus Group', minScore: '70' }, 'WEBIN_API_DEMO'),
+    'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/sanctions-screen?name=Lazarus+Group&minScore=70&limit=20'
+  );
+
+  // Unwrap, formatting & badge classes
+  const unwrappedScreen = unwrapKybPayload(FALLBACK_KYB_SCREEN);
+  assert.equal(unwrappedScreen.isTruncated, true);
+  assert.equal(unwrappedScreen.data.verdict, 'CLEAR');
+  assert.equal(unwrappedScreen.data.subject.lei, 'HWUPKR0MPOU8FGXBT394');
+  assert.equal(unwrappedScreen.data.auditReceipt.auditReceiptHash.length, 64);
+
+  const unwrappedSanctions = unwrapKybPayload(FALLBACK_KYB_SANCTIONS);
+  assert.equal(unwrappedSanctions.data.verdict, 'BLOCK');
+  assert.equal(unwrappedSanctions.data.topMatchScore, 100);
+  assert.equal(unwrappedSanctions.data.ofacIndexMeta.totalUniqueEntries, 20028);
+
+  const unwrappedWallet = unwrapKybPayload(FALLBACK_KYB_WALLET);
+  assert.equal(unwrappedWallet.data.verdict, 'BLOCK');
+  assert.equal(unwrappedWallet.data.entity.name, 'LAZARUS GROUP');
+  assert.equal(unwrappedWallet.data.ofacWalletIndex.totalSanctionedWalletsIndexed, 1063);
+
+  assert.equal(formatKybInt(20028), '20,028');
+  assert.equal(formatKybInt(null), '—');
+  assert.equal(formatKybInt(NaN), '—');
+  assert.equal(formatIsoDate('2027-03-08T17:27:20Z'), '2027-03-08');
+  assert.equal(verdictBannerClass('BLOCK'), 'verdict-BLOCK');
+  assert.equal(verdictBannerClass('CLEAR'), 'verdict-CLEAR');
+  assert.equal(verdictBannerClass('REVIEW'), 'verdict-REVIEW');
+  assert.equal(verdictPillClass('BLOCK'), 'signal-sell');
+  assert.equal(verdictPillClass('CLEAR'), 'signal-buy');
+  assert.equal(severityPillClass('CRITICAL'), 'sev-CRITICAL');
+
+  // Live payload HTML table simulation: ZERO undefined or NaN cells across all 3 renderers!
+  const findingsHtml = renderScreenFindingsRows(FALLBACK_KYB_SCREEN.data.findings);
+  const subsHtml = renderSubsidiariesRows(FALLBACK_KYB_TREE.data.directSubsidiaries);
+  const sanctionsHtml = renderSanctionsRows(FALLBACK_KYB_SANCTIONS.data.matches);
+  const emptySanctionsHtml = renderSanctionsRows([]);
+  for (const [label, rendered] of [
+    ['findings', findingsHtml],
+    ['subsidiaries', subsHtml],
+    ['sanctions', sanctionsHtml],
+    ['emptySanctions', emptySanctionsHtml],
+  ]) {
+    assert.ok(rendered.length > 40, `${label} rendered output must be non-empty`);
+    assert.equal(/\bundefined\b/i.test(rendered), false, `${label} rendered HTML must contain ZERO "undefined"`);
+    assert.equal(/\bNaN\b/.test(rendered), false, `${label} rendered HTML must contain ZERO "NaN"`);
+  }
+  assert.ok(findingsHtml.includes('GLEIF_LEI_VERIFIED_ACTIVE'));
+  assert.ok(subsHtml.includes('2549008YU9EOMHFUA249') && subsHtml.includes('APPLE OPERATIONS INDIA PRIVATE LIMITED'));
+  assert.ok(sanctionsHtml.includes('LAZARUS GROUP') && sanctionsHtml.includes('DPRK3') && sanctionsHtml.includes('100/100'));
+
+  // Synced copy-paste snippets
+  const snippets = getKybCodeSnippets({
+    entityName: 'Stripe',
+    entityCountry: 'US',
+    entityDomain: 'stripe.com',
+    treeLei: '549300CLHGIPTCYHQ143',
+    sanctionsName: 'Sberbank',
+    walletAddress: '0x57EC89A0C056163A0314e413320f9B3ABe761259',
+  });
+  assert.ok(snippets.curl.includes('name=Stripe') && snippets.curl.includes('lei=549300CLHGIPTCYHQ143'));
+  assert.ok(snippets.python.includes('Stripe') && snippets.python.includes('Sberbank') && snippets.python.includes('0x57EC89A0C056163A0314e413320f9B3ABe761259'));
+  assert.ok(snippets.mcp.includes('global-kyb-lei-ofac-sanctions-mcp.mcpize.run/mcp') && snippets.mcp.includes('kyb-sanctions-mcp@1.0.0'));
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'kyb-screener.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/kyb-screener.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(KYB_CTAS.rapidApiUrl), 'kyb-screener.html missing RapidAPI #8 CTA');
+  assert.ok(html.includes(KYB_CTAS.polarProApiUrl), 'kyb-screener.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(KYB_CTAS.mcpizeUrl), 'kyb-screener.html missing MCPize #4 CTA');
+  assert.ok(html.includes(KYB_CTAS.starterBotUrl), 'kyb-screener.html missing Python Starter Bot #5 CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'kyb-screener.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'kyb-screener.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'kyb-screener.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'kyb-screener.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'kyb-screener.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (kyb-screener.html): every element ID referenced by kyb-screener-app.js exists in kyb-screener.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'kyb-screener.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'kyb-screener-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 45, `Expected >= 45 DOM IDs in kyb-screener-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by kyb-screener-app.js is missing from kyb-screener.html`);
+  }
+});
+
+// =========================================================================
+// 7. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
 // =========================================================================
 
 test('JS Syntax Check: node --check passes on all live modules and extracted inline <script> blocks', () => {
@@ -441,6 +599,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'guardrail-app.js'),
     path.join(DOCS_DIR, 'live', 'sec-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'fda-catalysts-app.js'),
+    path.join(DOCS_DIR, 'live', 'kyb-screener-app.js'),
   ];
   for (const modPath of liveModules) {
     assert.ok(fs.existsSync(modPath), `Expected live module ${modPath}`);
@@ -450,7 +609,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
