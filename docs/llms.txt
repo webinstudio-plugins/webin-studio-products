@@ -1,8 +1,22 @@
-# Webin Studio — 64 Edge APIs Across 4 Gateways: Global KYB & OFAC Sanctions, SEC EDGAR Form 4/13F/GAAP, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security + 5/5 Official MCP Registry
+# Webin Studio — 70 Edge APIs Across 5 Gateways: US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR Form 4/13F/GAAP, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security + 6/6 Official MCP Registry
 
-> Official catalog of production APIs, Model Context Protocol (MCP) servers, 5 zero-dependency open-source Python starter bots, 6 interactive browser playgrounds, and IDE security extensions built and operated by Webin Studio (`support@webinstudio.co.kr`). All **64 paid edge APIs** across our **4 live Cloudflare Workers gateways** support instant credit-card subscriptions (**RapidAPI Hub 8 storefronts**, **Polar.sh `$19/mo` All-Access Pro Key unlocking ALL 4 gateways**, **MCPize 4 storefronts**, **Zyla API Hub 15 listings**, **API.market**, **MCP Marketplace Approved 8.0**) AND autonomous pay-per-call **Base Mainnet USDC (`x402 v2`, Zero.xyz & x402scan)**.
+> Official catalog of production APIs, Model Context Protocol (MCP) servers, 6 zero-dependency open-source Python starter bots, 7 interactive browser playgrounds, and IDE security extensions built and operated by Webin Studio (`support@webinstudio.co.kr`). All **70 paid edge APIs** across our **5 live Cloudflare Workers gateways** support instant credit-card subscriptions (**RapidAPI Hub 9 storefronts**, **Polar.sh `$19/mo` All-Access Pro Key unlocking ALL 5 gateways**, **MCPize 5 storefronts**, **Zyla API Hub 15 listings**, **API.market**, **MCP Marketplace Approved 8.0**) AND autonomous pay-per-call **Base Mainnet USDC (`x402 v2`, Zero.xyz & x402scan)**.
 
-## #1 Flagship Standalone API: Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions (`v1.0.0`)
+## #1 Flagship Standalone API: US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register (`v1.0.0`)
+- **Live Edge Origin:** `https://webinstudio-govcon-intel-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/govcon/*` routes + `POST /mcp`)
+- **Live Zero-Signup Playground:** [US Federal Contracts, Defense Awards & GovCon Recompete Radar](https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html)
+- **Subscribe via RapidAPI Hub (#9):** [US Federal Contracts, Defense Awards & GovCon API](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api) (`$0` Basic · `$29/mo` Pro · `$79/mo` Ultra · `$199/mo` Mega)
+- **Subscribe via MCPize (#5):** [US Federal Contracts & GovCon MCP](https://mcpize.com/mcp/us-federal-contracts-govcon-mcp) (`6` live MCP tools)
+- **Official MCP Registry (#6):** `io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0`
+- **Endpoints:**
+  - `GET /v1/govcon/expiring-contracts` (`/v1/preview/govcon/expiring-contracts?naics=541511`) — GovCon Recompete Radar identifying soonest-expiring active US federal prime contracts by NAICS, agency, or incumbent with `daysUntilExpiration` & `IMMINENT_30D` / `NEAR_TERM_90D` / `PIPELINE_180D` urgency tiers
+  - `GET /v1/govcon/contractor-profile` (`/v1/preview/govcon/contractor-profile?name=Palantir`) — 360-degree US federal prime contractor profile (Palantir `$1.97B`, SpaceX, Lockheed Martin, Booz Allen) with trailing obligations, top awarding agencies, primary NAICS & largest active contracts
+  - `GET /v1/govcon/awards-search` (`/v1/preview/govcon/awards-search?recipient=Palantir&agency=Department+of+Defense`) — Official USASpending.gov API v2 federal prime contracts (types A/B/C/D) with `sizeTier` (`MEGA_100M`, `LARGE_10M`, `MID_1M`, `SMALL`), NAICS/PSC & computed `daysRemaining`
+  - `GET /v1/govcon/top-contractors` (`/v1/preview/govcon/top-contractors?agency=Department+of+Defense&naics=541511`) — Ranked US federal prime contractor leaderboard with `marketSharePct`, UEI/DUNS & top-N concentration
+  - `GET /v1/govcon/agency-spending` (`/v1/preview/govcon/agency-spending?query=Defense`) — Official FY cabinet agency budget authority (`$14.14T` total federal authority across 111 agencies), obligations, outlays, `obligationRatePct` & `budgetSharePct`
+  - `GET /v1/govcon/federal-regulations` (`/v1/preview/govcon/federal-regulations?query=artificial+intelligence`) — Live US Federal Register API v1 final rules, proposed rules, executive orders & open public comment deadlines (`commentDaysRemaining`)
+
+## #2 Flagship Standalone API: Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC SDN Sanctions (`v1.0.0`)
 - **Live Edge Origin:** `https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/kyb/*` routes + `POST /mcp`)
 - **Live Zero-Signup Playground:** [Global Corporate KYB, GLEIF LEI & OFAC Sanctions Screener](https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html)
 - **Subscribe via RapidAPI Hub (#8):** [Global Corporate KYB, LEI & OFAC Sanctions API](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api) (`$0` Basic · `$29/mo` Pro · `$79/mo` Ultra · `$199/mo` Mega)
@@ -16,7 +30,7 @@
   - `GET /v1/kyb/lei-lookup` (`/v1/preview/kyb/lei-lookup?query=Apple+Inc&country=US`) — Official GLEIF Global LEI search by 20-char LEI, legal name, country, or SWIFT/BIC
   - `GET /v1/kyb/batch-screen` (`/v1/preview/kyb/batch-screen?names=Apple+Inc,Lazarus+Group,Sberbank`) — Batch OFAC entity and crypto wallet screening for up to 25 items per request
 
-## #2 Flagship Standalone API: SEC EDGAR Insider Trading, 13F & GAAP Financials (`v1.0.0`)
+## #3 Flagship Standalone API: SEC EDGAR Insider Trading, 13F & GAAP Financials (`v1.0.0`)
 - **Live Edge Origin:** `https://webinstudio-sec-edgar-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/sec/*` routes + `POST /mcp`, registered on Zero.xyz `8` URLs)
 - **Subscribe via RapidAPI Hub (#6):** [SEC EDGAR Insider Trading, 13F & GAAP Financials](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials) (`$0` Basic · `$29/mo` Pro · `$79/mo` Ultra · `$199/mo` Mega)
 - **Subscribe via MCPize (#2):** [SEC EDGAR Insider Trading, 13F & GAAP MCP](https://mcpize.com/mcp/sec-edgar-insider-13f-gaap) (`$0 / $19 / $49 / $149` · 6 tools)
@@ -30,7 +44,7 @@
   - `GET /v1/sec/screener` (`/v1/preview/sec/screener?metric=Revenues&period=CY2025`) — Cross-market US GAAP screener across 4,400+ public companies
   - `GET /v1/sec/recent-filings` (`/v1/preview/sec/recent-filings?ticker=TSLA`) — Structured 10-K, 10-Q, 8-K & Form 4 filings with direct SEC Archive links
 
-## #3 Flagship Standalone API: US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalysts (`v1.0.0`)
+## #4 Flagship Standalone API: US FDA Drug Approvals, Safety (FAERS) & ClinicalTrials.gov v2 Biotech Catalysts (`v1.0.0`)
 - **Live Edge Origin:** `https://webinstudio-fda-clinical-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/fda/*` routes + `POST /mcp`, registered on Zero.xyz `8` URLs)
 - **Subscribe via RapidAPI Hub (#7):** [US FDA Drug Approvals, Safety & ClinicalTrials API](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api)
 - **Subscribe via MCPize (#3):** [US FDA Drug Approvals & ClinicalTrials MCP](https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp) (6 tools)
@@ -44,14 +58,16 @@
   - `GET /v1/fda/drug-recalls` (`/v1/preview/fda/drug-recalls?classification=Class+I&status=Ongoing`) — Newest-first FDA Class I/II/III enforcement recalls
   - `GET /v1/fda/drug-label` (`/v1/preview/fda/drug-label?drug=Ozempic`) — Structured FDA SPL prescribing labels, indications, contraindications & `hasBoxedWarning` black-box check
 
-## 5 Open-Source Zero-Dependency Python Starter Bots (Python 3.9+ stdlib-only · Zero Signup Preview Mode)
+## 6 Open-Source Zero-Dependency Python Starter Bots (Python 3.9+ stdlib-only · Zero Signup Preview Mode)
+- [govcon-recompete-radar](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/govcon-recompete-radar): Runnable CLI (`govcon_radar.py`) for USASpending.gov v2 defense awards, GovCon expiring contract recompete radar, Palantir/SpaceX/Lockheed Martin contractor profiles, agency budgets, Federal Register AI rules & Slack/Discord `IMMINENT_30D`/`MEGA_100M` webhooks.
 - [kyb-sanctions-screener](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/kyb-sanctions-screener): Runnable CLI (`kyb_screener.py`) for all-in-one corporate KYB + SHA-256 audit receipts, GLEIF LEI Level 2 ownership trees, 20,028-entry OFAC SDN screening, 1,063 crypto wallet checks & Slack/Discord BLOCK/REVIEW webhooks.
 - [sec-13f-insider-tracker](https://github.com/webinstudio-plugins/sec-13f-insider-tracker): Runnable CLI (`sec_tracker.py`) for Form 4 insiders, 13F hedge fund QoQ diffs, NVDA/US GAAP financials, XBRL screener & multi-ticker Discord/Slack watcher.
 - [fda-biotech-catalyst-tracker](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fda-biotech-catalyst-tracker): Runnable CLI (`fda_tracker.py`) inside `webin-mcp-starter-kits` for ClinicalTrials.gov v2 Phase 2/3 catalysts, Drugs@FDA approvals, FAERS serious adverse events, Class I recalls & SPL boxed warnings.
 - [krx-foreign-flow-screener](https://github.com/webinstudio-plugins/krx-foreign-flow-screener): Bilingual EN/KO CLI (`krx_screener.py`) for South Korea KRX/KOSPI/KOSDAQ daily foreign/institutional/retail net flow (`수급`), quotes, GAAP financials & OHLCV.
 - [polymarket-kalshi-orderbook-arb](https://github.com/webinstudio-plugins/polymarket-kalshi-orderbook-arb): Runnable CLI (`arb_scanner.py`) for live Polymarket × Kalshi orderbook VWAP net-edge bps after Kalshi curved taker fees (`$100`/`$1,000` clips) + 4-venue perp funding carry (Hyperliquid/OKX/dYdX/Bybit).
 
-## 6 Interactive Browser Playgrounds (Free, Zero Signup)
+## 7 Interactive Browser Playgrounds (Free, Zero Signup)
+- [Live US Federal Contracts, Defense Awards & GovCon Recompete Radar](https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html): Zero-signup GovCon capture & defense equity workbench for expiring NAICS 541511/541715/336411 recompetes (`IMMINENT_30D`), prime contractor 360 profiles (Palantir `$1.97B`, SpaceX, Lockheed Martin, Booz Allen), DoD prime leaderboards, `$14.14T` agency spending & live Federal Register AI/regulatory rules.
 - [Live Global Corporate KYB, GLEIF LEI & OFAC Sanctions Screener](https://webinstudio-plugins.github.io/webin-studio-products/kyb-screener.html): Zero-signup compliance workbench for all-in-one KYB verdicts (Apple Inc, Stripe, Lazarus Group, Sberbank, Garantex), GLEIF LEI Level 2 ownership trees, 20,028-entry US Treasury OFAC SDN screening, 1,063 sanctioned crypto wallets, live DNS/MX checks & 64-char SHA-256 audit receipts.
 - [Live SEC EDGAR Form 4 Insider & 13F Hedge Fund Radar](https://webinstudio-plugins.github.io/webin-studio-products/sec-radar.html): Zero-signup interactive dashboard for live TSLA/NVDA/AAPL Form 4 insider buys/sells, 30-manager 13F-HR hedge fund QoQ diffs (Berkshire, Bridgewater, Citadel, Scion, ARK, Point72), XBRL GAAP financials, 4,400+ company XBRL screener & optional in-memory `X-Webin-Api-Key` uncapped mode.
 - [Live US FDA Phase 3 Biotech Catalyst & FAERS Safety Radar](https://webinstudio-plugins.github.io/webin-studio-products/fda-catalysts.html): Zero-signup interactive dashboard for ClinicalTrials.gov v2 Phase 2/3 catalyst calendars (`IMMINENT_30D`/`NEAR_TERM_90D`), active recruiting trials, Drugs@FDA NDA/BLA approvals, FAERS serious adverse event ratios, Class I ongoing drug recalls & SPL black-box warning inspection.
@@ -60,7 +76,8 @@
 - [100% Local Browser AI Config & Secret Auditor](https://webinstudio-plugins.github.io/webin-studio-products/scanner.html): Zero-upload browser audit for `.cursorrules`, `CLAUDE.md`, `mcp.json`, and `.env` files.
 - [46-Route Interactive API Playground (`v2.9.0`)](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/): Try all 46 `/v1/preview/*` live datasets with zero authentication.
 
-## RapidAPI Hub — 8 Live Credit-Card API Storefronts
+## RapidAPI Hub — 9 Live Credit-Card API Storefronts
+- [US Federal Contracts, Defense Awards & GovCon API (#9 Flagship)](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api): Official USASpending.gov v2 prime defense & federal awards, expiring contract recompete radar, prime contractor 360 profiles, cabinet agency budgets & Federal Register rules (`$0` · `$29/mo` · `$79/mo` · `$199/mo`).
 - [Global Corporate KYB, GLEIF LEI & OFAC Sanctions API (#8 Flagship)](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/global-corporate-kyb-lei-ofac-sanctions-api): ISO 17442 GLEIF LEI verification & Level 2 ownership trees, 20,028 daily-synced US Treasury OFAC SDN/Consolidated entries, 1,063 sanctioned crypto wallets, DNS A/MX/SPF/DMARC & SHA-256 audit receipts (`$0` · `$29/mo` · `$79/mo` · `$199/mo`).
 - [SEC EDGAR Insider Trading, 13F & GAAP Financials (#6 Flagship)](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials): Form 4 XML insider trades, 30-manager 13F QoQ diffs, XBRL GAAP financials & screener (`$0` · `$29/mo` · `$79/mo` · `$199/mo`).
 - [US FDA Drug Approvals, Safety & ClinicalTrials API (#7 Flagship)](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fda-drug-approvals-safety-clinicaltrials-api): ClinicalTrials.gov v2 Phase 2/3 biotech catalyst calendar, Drugs@FDA NDA/BLA approvals, FAERS adverse events, Class I recalls & SPL boxed warnings.
@@ -71,24 +88,26 @@
 - [Agent Web Extractor, Email & Domain Intel (#5)](https://rapidapi.com/webinstudioplugins/api/agent-web-extractor-email-domain-intel): SSRF-safe structured webpage JSON/price/table extractor, URL-to-Markdown, MX/SPF/DMARC email verify, RDAP WHOIS, IP/ASN & OSV CVE (`$0` · `$9/mo` · `$29/mo` · `$79/mo`).
 
 ## Direct Credit-Card, Multi-Marketplace & x402 Rails
-- [Polar.sh All-Access Pro API Key (`$19/mo` — Unlocks ALL 4 Gateways · 64 Paid APIs)](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K): One `X-Webin-Api-Key` unlocks all **6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA/ClinicalTrials + 46 x402 MCP Gateway v2.9.0 endpoints (`64` paid APIs total)** with flat `$19/mo` billing.
+- [Polar.sh All-Access Pro API Key (`$19/mo` — Unlocks ALL 5 Gateways · 70 Paid APIs)](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K): One `X-Webin-Api-Key` unlocks all **6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA/ClinicalTrials + 46 x402 MCP Gateway v2.9.0 endpoints (`70` paid APIs total)** with flat `$19/mo` billing.
 - [MCPize #1 Storefront (`v2.8.0`, 21 Live MCP Tools)](https://mcpize.com/mcp/webin-intelligence-security-suite): 1-click install for Claude Desktop, Cursor & VS Code (`$0` Free 50/mo · `$9/mo` Pro · `$29/mo` Team · `$79/mo` Scale via Stripe, or `x402` Base USDC).
 - [MCPize #2 SEC EDGAR Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/sec-edgar-insider-13f-gaap): Form 4 insider trading, 30-manager 13F diffs & XBRL GAAP (`$0 / $19 / $49 / $149`).
 - [MCPize #3 US FDA Biotech Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp): ClinicalTrials.gov v2 catalysts, Drugs@FDA approvals, FAERS & recalls.
 - [MCPize #4 Global KYB & OFAC Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/global-kyb-lei-ofac-sanctions-mcp): GLEIF LEI ownership trees, 20,028 OFAC SDN/Consolidated entities, 1,063 crypto wallets & SHA-256 audit receipts.
+- [MCPize #5 US Federal Contracts & GovCon Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/us-federal-contracts-govcon-mcp): USASpending.gov v2 defense awards, GovCon recompete radar, contractor 360 profiles, cabinet budgets & Federal Register rules.
 - [API.market Seller Store (`webinstudio`)](https://api.market/store/webinstudio): REST + native MCP auto-converted endpoints across all verticals.
-- **Zyla API Hub (`15` Public Listings)** · **Zero.xyz (`62+` Live Endpoints)** · **MCP Marketplace (`Approved 8.0` on SEC EDGAR & US FDA)**.
+- **Zyla API Hub (`15` Public Listings)** · **Zero.xyz (`70+` Live Endpoints)** · **MCP Marketplace (`Approved 8.0` on SEC EDGAR & US FDA)**.
 - [Autonomous Agent `x402` Gateway (`v2.9.0`)](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/llms.txt): Full 46-endpoint REST & 19-tool Streamable HTTP MCP specification for Base Mainnet USDC (`$0.001–$0.04/call`).
 
-## 1-Click Starter Kits & Official MCP Registry (`5/5` Live)
-- [1-Click Starter Kits + KYB Screener & FDA Biotech Tracker (`webin-mcp-starter-kits`)](https://github.com/webinstudio-plugins/webin-mcp-starter-kits)
+## 1-Click Starter Kits & Official MCP Registry (`6/6` Live)
+- [1-Click Starter Kits + GovCon Recompete Radar, KYB Screener & FDA Biotech Tracker (`webin-mcp-starter-kits`)](https://github.com/webinstudio-plugins/webin-mcp-starter-kits)
 - [Open-Source Gateway Showcase (`webin-x402-mcp-gateway` v2.9.0)](https://github.com/webinstudio-plugins/webin-x402-mcp-gateway)
-- **Official MCP Registry (`5/5` live at `https://registry.modelcontextprotocol.io/v0/servers?search=webinstudio`):**
+- **Official MCP Registry (`6/6` live at `https://registry.modelcontextprotocol.io/v0/servers?search=webinstudio`):**
   - `io.github.webinstudio-plugins/x402-intelligence-gateway@2.9.0`
   - `io.github.webinstudio-plugins/webin-mcpize-intel-server@2.8.0`
   - `io.github.webinstudio-plugins/sec-edgar-mcp@1.0.0`
   - `io.github.webinstudio-plugins/fda-clinical-mcp@1.0.0`
   - `io.github.webinstudio-plugins/kyb-sanctions-mcp@1.0.0`
+  - `io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0`
 
 ## VS Code Security Extensions (Webin Studio)
 - [MCP Guard](https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-mcp-guard)

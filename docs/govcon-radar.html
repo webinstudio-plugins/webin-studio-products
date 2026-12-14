@@ -1,0 +1,803 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live US Federal Contracts, Defense Awards &amp; GovCon Recompete Radar — Webin Studio</title>
+  <meta name="description" content="Zero-signup live US Federal Contracts, Defense Prime Awards, GovCon Recompete Radar (NAICS 541511/541715/336411), Prime Contractor 360 Profiles (Palantir, SpaceX, Lockheed Martin, Booz Allen), Federal Agency Budgets ($14.14T) &amp; Federal Register AI/Regulatory Intelligence powered by Webin Studio." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Live US Federal Contracts, Defense Awards &amp; GovCon Recompete Radar" />
+  <meta property="og:description" content="Track expiring DoD/federal contracts (IMMINENT_30D), inspect Palantir ($1.97B), SpaceX, Lockheed Martin &amp; Booz Allen prime obligations, benchmark DoD prime share, and monitor live Federal Register rules — zero signup." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Live US Federal Contracts, Defense Awards &amp; GovCon Recompete Radar — Webin Studio" />
+  <meta name="twitter:description" content="Live USASpending.gov v2 Recompete Radar, Prime Contractor 360 (Palantir $1.97B, SpaceX, Lockheed Martin, Booz Allen), Agency Spending &amp; Federal Register AI rules — zero signup." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./live-tools.css" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio Live US Federal Contracts, Defense Awards & GovCon Recompete Radar",
+        "applicationCategory": "BusinessApplication",
+        "applicationSubCategory": "GovConAndProcurementIntelligenceAPI",
+        "operatingSystem": "Web, REST API, MCP, Python",
+        "softwareVersion": "1.0.0",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
+        "description": "Zero-signup live GovCon and defense procurement workbench combining official USASpending.gov API v2 prime awards, expiring contract recompete radar with IMMINENT_30D/NEAR_TERM_90D urgency tiers, prime contractor 360 profiles, NAICS market-share leaderboards, federal agency budget authority & outlays, and US Federal Register API v1 rulemaking intelligence.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free Live Edge Preview",
+            "price": "0",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/govcon-radar.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Polar $19/mo All-Access Direct API Key (70 APIs across 5 Gateways)",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          },
+          {
+            "@type": "Offer",
+            "name": "RapidAPI #9 US Federal Contracts, Defense Awards & GovCon API Plans",
+            "price": "29",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api"
+          },
+          {
+            "@type": "Offer",
+            "name": "MCPize #5 US Federal Contracts & GovCon MCP",
+            "price": "19",
+            "priceCurrency": "USD",
+            "availability": "https://schema.org/InStock",
+            "url": "https://mcpize.com/mcp/us-federal-contracts-govcon-mcp"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Which official US government data sources power Webin Studio's GovCon Recompete Radar?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Every table is fetched live from Webin Studio's Cloudflare Workers GovCon Intelligence API (webinstudio-govcon-intel-api.thenthenthen.workers.dev), aggregating official USASpending.gov API v2 federal prime contracts (award types A/B/C/D), toptier cabinet agency budget authority & outlays, and the US Federal Register API v1."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I unlock full 50-record recompete pipelines, 25-contract contractor profiles, and all 111 federal agencies?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Subscribe via RapidAPI #9, get a Polar $19/mo All-Access Direct Key covering all 70 Webin Studio APIs across all 5 gateways, or connect Official MCP Registry #6 (io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0). You can also paste your X-Webin-Api-Key into the in-memory browser drawer above to query uncapped /v1/govcon/* endpoints immediately."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
+        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
+          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
+        </svg>
+        <span>Webin Studio</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./index.html#catalog">Catalog</a>
+        <a class="nav-scanner active" href="./govcon-radar.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>GovCon Radar</a>
+        <a class="nav-scanner" href="./kyb-screener.html"><span class="nav-scanner-dot" aria-hidden="true"></span>KYB &amp; OFAC</a>
+        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC Radar</a>
+        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
+        <a href="./arbitrage.html">Arb Radar</a>
+        <a href="./guardrail.html">Guardrail</a>
+        <a href="./scanner.html">Config Scanner</a>
+        <a class="nav-cta" href="./support.html">Support</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="tool-hero">
+      <div class="container">
+        <div class="tool-hero-row">
+          <div>
+            <h1>Live US Federal Contracts, <span class="hero-accent">Defense Awards &amp; GovCon Recompete Radar</span></h1>
+            <p class="tool-hero-lead">
+              Zero-signup live GovCon capture &amp; defense equity terminal powered by official <strong>USASpending.gov API v2</strong> and <strong>US Federal Register API v1</strong> — track soonest-expiring NAICS recompete pipelines (<code>IMMINENT_30D</code>), inspect 360&deg; contractor obligations (<strong>Palantir $1.97B</strong>, SpaceX, Lockheed Martin, Booz Allen), benchmark DoD prime market share, audit <strong>$14.14T</strong> federal agency budgets, and monitor open Federal Register comment deadlines via <code>webinstudio-govcon-intel-api</code>.
+            </p>
+          </div>
+          <div class="live-status-card" role="status" aria-live="polite">
+            <div class="live-status-row">
+              <span class="status-pill status-pill-loading" id="govcon-status-pill">
+                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
+              </span>
+              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">GovCon Intel v1.0</span>
+            </div>
+            <div class="mono" id="govcon-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Loading live DoD NAICS 541511 recompetes, Palantir $1.97B profile, top primes &amp; AI rules...</div>
+          </div>
+        </div>
+
+        <div class="tool-controls-bar">
+          <div class="control-group">
+            <button class="btn btn-primary btn-sm" id="btn-govcon-refresh-all" type="button">Refresh All 5 Feeds</button>
+            <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api" target="_blank" rel="noopener">RapidAPI #9 ($0–$199)</a>
+            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/govcon-recompete-radar" target="_blank" rel="noopener">Python CLI Bot #6 (MIT)</a>
+          </div>
+          <div class="control-group">
+            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (70 APIs)</a>
+            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/us-federal-contracts-govcon-mcp" target="_blank" rel="noopener">MCPize #5 (Claude / Cursor MCP)</a>
+          </div>
+        </div>
+
+        <!-- Optional In-Memory-Only X-Webin-Api-Key Drawer -->
+        <details class="api-key-drawer">
+          <summary>
+            <span>&#128273; Unlock Full Uncapped GovCon &amp; Federal Register Feeds with <code>X-Webin-Api-Key</code> (switches from <code>/v1/preview/govcon/*</code> to <code>/v1/govcon/*</code>)</span>
+            <span class="badge badge-x402" id="govcon-key-mode-badge">Free Preview Mode (Top 3 Rows)</span>
+          </summary>
+          <div class="api-key-drawer-body">
+            <div class="api-key-row">
+              <input class="field-input" id="input-govcon-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped GovCon and Federal Register data" />
+              <button class="btn btn-primary btn-sm" id="btn-apply-govcon-key" type="button">Unlock Full Data</button>
+              <button class="btn btn-ghost btn-sm" id="btn-clear-govcon-key" type="button">Clear Key</button>
+            </div>
+            <p class="api-key-note">
+              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies or localStorage, never logged, and sent only as the <code>X-Webin-Api-Key</code> header directly to <code>webinstudio-govcon-intel-api.thenthenthen.workers.dev</code>. Need a key? <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access Key (all 70 APIs across 5 gateways)</a>.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <section class="tool-main">
+      <div class="container tool-stack">
+        <!-- Global Error / Offline Notice -->
+        <div class="notice-box notice-box-warn" id="govcon-error-banner" hidden role="alert">
+          <span id="govcon-error-msg">Unable to reach GovCon Intelligence edge worker.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-govcon-retry" type="button">Retry Live Edge</button>
+        </div>
+
+        <!-- ===============================================================
+             PANEL 1: GOVCON RECOMPETE RADAR (EXPIRING CONTRACTS)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-govcon-expiring">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-govcon-expiring">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"/>
+                <polyline points="12 6 12 12 16 14"/>
+              </svg>
+              <span>GovCon Recompete Radar — Soonest-Expiring Federal Prime Contracts</span>
+            </h2>
+            <span class="badge badge-mor mono" id="govcon-expiring-badge">NAICS 541511 · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-expiring-naics" type="text" value="541511" placeholder="NAICS Code (e.g. 541511, 541715, 336411)" aria-label="NAICS code for expiring contracts" />
+              <select class="field-select" id="select-expiring-agency" aria-label="Awarding federal agency for expiring contracts">
+                <option value="Department of Defense" selected>Department of Defense (DoD)</option>
+                <option value="Department of Homeland Security">Department of Homeland Security (DHS)</option>
+                <option value="Department of Veterans Affairs">Department of Veterans Affairs (VA)</option>
+                <option value="Department of Health and Human Services">Health &amp; Human Services (HHS)</option>
+                <option value="National Aeronautics and Space Administration">NASA</option>
+                <option value="">All Federal Agencies</option>
+              </select>
+              <select class="field-select" id="select-expiring-months" style="flex:0 1 150px;" aria-label="Expiration window in months">
+                <option value="3">Next 3 Months</option>
+                <option value="6" selected>Next 6 Months</option>
+                <option value="12">Next 12 Months</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-expiring-load" type="button">Scan Recompetes</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick NAICS recompete presets">
+              <span class="preset-chips-label">NAICS Presets:</span>
+              <button class="chip-btn is-active" type="button" data-naics-preset="541511">541511 · Custom Software &amp; AI</button>
+              <button class="chip-btn" type="button" data-naics-preset="541715">541715 · Defense &amp; Biotech R&amp;D</button>
+              <button class="chip-btn" type="button" data-naics-preset="336411">336411 · Aircraft Manufacturing</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Matching Expiring</span>
+              <span class="telemetry-val pos-num" id="kpi-exp-found">--</span>
+              <span class="telemetry-sub" id="kpi-exp-found-sub">Active contracts in window</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Expiring Value Shown</span>
+              <span class="telemetry-val" id="kpi-exp-value">--</span>
+              <span class="telemetry-sub" id="kpi-exp-value-sub">Top 3 preview obligation sum</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">IMMINENT_30D Alerts</span>
+              <span class="telemetry-val neg-num" id="kpi-exp-imminent">--</span>
+              <span class="telemetry-sub" id="kpi-exp-imminent-sub">Expiring within 30 days</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Active Pool Scanned</span>
+              <span class="telemetry-val" id="kpi-exp-scanned">--</span>
+              <span class="telemetry-sub" id="kpi-exp-scanned-sub">USASpending.gov v2 prime awards</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Soonest-expiring US federal prime contracts">
+              <thead>
+                <tr>
+                  <th>Award ID &amp; NAICS</th>
+                  <th>Incumbent Contractor</th>
+                  <th>Awarding Sub-Agency</th>
+                  <th class="th-num">Obligated USD</th>
+                  <th>Expires / Countdown</th>
+                  <th>Urgency</th>
+                  <th>Contract Scope</th>
+                </tr>
+              </thead>
+              <tbody id="govcon-expiring-body">
+                <tr><td colspan="7"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="govcon-expiring-truncation">
+            <div id="govcon-expiring-truncation-text">Showing top 3 preview recompetes — Unlock all 30+ matching expiring contracts per NAICS with Polar $19/mo or RapidAPI #9.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (70 APIs) &rarr;</a>
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api" target="_blank" rel="noopener">RapidAPI #9 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/govcon/expiring-contracts</code></summary>
+            <pre><code id="raw-govcon-expiring-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 2: PRIME CONTRACTOR 360 PROFILE
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-govcon-contractor">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-govcon-contractor">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                <path d="M2 17l10 5 10-5"/>
+                <path d="M2 12l10 5 10-5"/>
+              </svg>
+              <span>Prime Contractor 360 Intelligence Profile (Obligations, Agencies, NAICS &amp; Top Awards)</span>
+            </h2>
+            <span class="badge badge-platform mono" id="govcon-contractor-badge">Palantir · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-contractor-name" type="text" value="Palantir" placeholder="Enter US Federal Prime Contractor (e.g. Palantir, SpaceX, Lockheed Martin, Booz Allen)" aria-label="Contractor name for 360 profile" />
+              <button class="btn btn-primary btn-sm" id="btn-contractor-load" type="button">Load Contractor 360</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick defense prime contractor presets">
+              <span class="preset-chips-label">Defense &amp; Tech Primes:</span>
+              <button class="chip-btn is-active" type="button" data-contractor-preset="Palantir">Palantir ($1.97B)</button>
+              <button class="chip-btn" type="button" data-contractor-preset="SpaceX">SpaceX</button>
+              <button class="chip-btn" type="button" data-contractor-preset="Lockheed Martin">Lockheed Martin</button>
+              <button class="chip-btn" type="button" data-contractor-preset="Booz Allen">Booz Allen</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Trailing 12M Obligations</span>
+              <span class="telemetry-val pos-num" id="kpi-con-obligated">--</span>
+              <span class="telemetry-sub" id="kpi-con-obligated-sub">USASpending prime obligations</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Prime Contract Awards</span>
+              <span class="telemetry-val" id="kpi-con-awards">--</span>
+              <span class="telemetry-sub" id="kpi-con-awards-sub">Matched legal entities</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Top Awarding Agency</span>
+              <span class="telemetry-val" id="kpi-con-top-agency" style="font-size:0.96rem;">--</span>
+              <span class="telemetry-sub" id="kpi-con-top-agency-sub">Revenue share by department</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Primary NAICS Sector</span>
+              <span class="telemetry-val" id="kpi-con-top-naics" style="font-size:0.96rem;">--</span>
+              <span class="telemetry-sub" id="kpi-con-top-naics-sub">Core procurement concentration</span>
+            </div>
+          </div>
+
+          <div class="panel-body" style="border-bottom:1px solid var(--border);">
+            <div class="kv-grid">
+              <div class="kv-card">
+                <div class="kv-card-title">Top Awarding Federal Agencies</div>
+                <div class="kv-card-body" id="govcon-con-agencies-detail">Loading agency concentration breakdown...</div>
+              </div>
+              <div class="kv-card">
+                <div class="kv-card-title">Primary NAICS Industry Breakdown</div>
+                <div class="kv-card-body" id="govcon-con-naics-detail">Loading NAICS code breakdown...</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Largest active federal prime contracts for selected contractor">
+              <thead>
+                <tr>
+                  <th>Award ID &amp; UEI</th>
+                  <th>Legal Entity &amp; Sub-Agency</th>
+                  <th class="th-num">Obligated USD</th>
+                  <th>Size Tier</th>
+                  <th>Period &amp; Status</th>
+                  <th>NAICS</th>
+                  <th>Description</th>
+                </tr>
+              </thead>
+              <tbody id="govcon-contractor-body">
+                <tr><td colspan="7"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="govcon-contractor-truncation">
+            <div id="govcon-contractor-truncation-text">Preview shows top 3 awards &amp; agencies — Unlock up to 25 largest contracts and full 5-year lookback.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-primary btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api" target="_blank" rel="noopener">RapidAPI #9 &rarr;</a>
+              <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/us-federal-contracts-govcon-mcp" target="_blank" rel="noopener">MCPize #5 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/govcon/contractor-profile</code></summary>
+            <pre><code id="raw-govcon-contractor-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 3: TOP FEDERAL PRIME CONTRACTORS LEADERBOARD
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-govcon-top">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-govcon-top">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="18" y1="20" x2="18" y2="10"/>
+                <line x1="12" y1="20" x2="12" y2="4"/>
+                <line x1="6" y1="20" x2="6" y2="14"/>
+              </svg>
+              <span>Top US Federal Prime Contractors Leaderboard (Market Share &amp; Concentration)</span>
+            </h2>
+            <span class="badge badge-mor mono" id="govcon-top-badge">DoD · NAICS 541511 · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <select class="field-select" id="select-top-agency" aria-label="Agency for top contractors leaderboard">
+                <option value="Department of Defense" selected>Department of Defense (DoD)</option>
+                <option value="National Aeronautics and Space Administration">NASA</option>
+                <option value="Department of Homeland Security">Department of Homeland Security (DHS)</option>
+                <option value="Department of Health and Human Services">Health &amp; Human Services (HHS)</option>
+                <option value="">All Federal Agencies</option>
+              </select>
+              <input class="field-input" id="input-top-naics" type="text" value="541511" placeholder="NAICS (e.g. 541511, 541715, 336411)" aria-label="NAICS code for top contractors" />
+              <button class="btn btn-primary btn-sm" id="btn-top-load" type="button">Rank Top Primes</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick top contractors NAICS presets">
+              <span class="preset-chips-label">Quick Sectors:</span>
+              <button class="chip-btn is-active" type="button" data-top-naics="541511">DoD 541511 (Software/AI)</button>
+              <button class="chip-btn" type="button" data-top-naics="541715">DoD 541715 (R&amp;D)</button>
+              <button class="chip-btn" type="button" data-top-naics="336411">DoD 336411 (Aerospace)</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Category Obligated USD</span>
+              <span class="telemetry-val" id="kpi-top-cat-total">--</span>
+              <span class="telemetry-sub" id="kpi-top-cat-total-sub">Trailing 12M total market</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Top Primes Sum</span>
+              <span class="telemetry-val pos-num" id="kpi-top-returned-total">--</span>
+              <span class="telemetry-sub" id="kpi-top-returned-total-sub">Sum of displayed leaders</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Top Concentration</span>
+              <span class="telemetry-val" id="kpi-top-share">--</span>
+              <span class="telemetry-sub" id="kpi-top-share-sub">Market share of shown ranks</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">#1 Prime Contractor</span>
+              <span class="telemetry-val" id="kpi-top-leader" style="font-size:0.92rem;">--</span>
+              <span class="telemetry-sub" id="kpi-top-leader-sub">Click any prime to inspect 360</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="Top ranked US federal prime contractors">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Prime Contractor (Click for 360)</th>
+                  <th>UEI / DUNS</th>
+                  <th class="th-num">Obligated USD</th>
+                  <th>Category Market Share</th>
+                  <th>Size Tier</th>
+                </tr>
+              </thead>
+              <tbody id="govcon-top-body">
+                <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="govcon-top-truncation">
+            <div id="govcon-top-truncation-text">Preview shows top 3 primes — Unlock top 50 ranked contractors per agency/NAICS with market-share concentration.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (70 APIs) &rarr;</a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/govcon-recompete-radar" target="_blank" rel="noopener">Python CLI Bot #6 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/govcon/top-contractors</code></summary>
+            <pre><code id="raw-govcon-top-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 4: US FEDERAL AGENCY BUDGET AUTHORITY & OUTLAYS
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-govcon-agencies">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-govcon-agencies">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M3 21h18"/>
+                <path d="M5 21V7l7-4 7 4v14"/>
+                <path d="M9 21v-6h6v6"/>
+              </svg>
+              <span>US Federal Agency Budget Authority, Obligations &amp; Outlay Execution</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="govcon-agencies-badge">Defense · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-agency-query" type="text" value="Defense" placeholder="Filter agency (e.g. Defense, HHS, NASA, Treasury, VA — leave blank for top cabinet agencies)" aria-label="Federal agency name or abbreviation filter" />
+              <button class="btn btn-primary btn-sm" id="btn-agency-load" type="button">Query Agency Budgets</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick federal agency budget presets">
+              <span class="preset-chips-label">Cabinet Presets:</span>
+              <button class="chip-btn is-active" type="button" data-agency-preset="Defense">Defense (DoD)</button>
+              <button class="chip-btn" type="button" data-agency-preset="HHS">HHS (Health)</button>
+              <button class="chip-btn" type="button" data-agency-preset="NASA">NASA (Space)</button>
+              <button class="chip-btn" type="button" data-agency-preset="">All Top Cabinet Agencies</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Federal Budget</span>
+              <span class="telemetry-val" id="kpi-ag-federal-total">--</span>
+              <span class="telemetry-sub" id="kpi-ag-federal-total-sub">All 111 toptier agencies</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Active Fiscal Period</span>
+              <span class="telemetry-val" id="kpi-ag-fy">--</span>
+              <span class="telemetry-sub" id="kpi-ag-fy-sub">USASpending Treasury reporting</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Matching Agencies</span>
+              <span class="telemetry-val pos-num" id="kpi-ag-matched">--</span>
+              <span class="telemetry-sub" id="kpi-ag-matched-sub">Shown vs matching registry</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Returned Authority</span>
+              <span class="telemetry-val" id="kpi-ag-returned-auth">--</span>
+              <span class="telemetry-sub" id="kpi-ag-returned-auth-sub">Obligations &amp; outlays sum</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="US federal agency budget authority, obligations and outlays">
+              <thead>
+                <tr>
+                  <th>Abbr &amp; Code</th>
+                  <th>Federal Agency</th>
+                  <th class="th-num">Budget Authority</th>
+                  <th class="th-num">Obligated</th>
+                  <th class="th-num">Outlays</th>
+                  <th class="th-num">Oblig %</th>
+                  <th class="th-num">Outlay %</th>
+                  <th class="th-num">Fed Share</th>
+                </tr>
+              </thead>
+              <tbody id="govcon-agencies-body">
+                <tr><td colspan="8"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="govcon-agencies-truncation">
+            <div id="govcon-agencies-truncation-text">Preview shows top 3 agencies — Unlock all 111 US federal cabinet &amp; independent agency budgets in 1 API call.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api" target="_blank" rel="noopener">RapidAPI #9 &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (70 APIs) &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/govcon/agency-spending</code></summary>
+            <pre><code id="raw-govcon-agencies-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 5: LIVE US FEDERAL REGISTER REGULATORY INTELLIGENCE
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-govcon-regs">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-govcon-regs">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+              <span>Live US Federal Register Rules, Executive Orders &amp; Open Comment Deadlines</span>
+            </h2>
+            <span class="badge badge-platform mono" id="govcon-regs-badge">artificial intelligence · Loading...</span>
+          </div>
+
+          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-regs-query" type="text" value="artificial intelligence" placeholder="Search Federal Register rules &amp; orders (e.g. artificial intelligence, defense acquisition, semiconductor)" aria-label="Federal Register keyword query" />
+              <select class="field-select" id="select-regs-type" style="flex:0 1 220px;" aria-label="Federal Register document types">
+                <option value="RULE,PRORULE,PRESDOCU" selected>Rules + Proposed + Exec Orders</option>
+                <option value="PRORULE">Proposed Rules Only (PRORULE)</option>
+                <option value="RULE">Final Rules Only (RULE)</option>
+                <option value="PRESDOCU">Executive Orders (PRESDOCU)</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-regs-load" type="button">Search Federal Register</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick Federal Register topic presets">
+              <span class="preset-chips-label">Regulatory Topics:</span>
+              <button class="chip-btn is-active" type="button" data-reg-preset="artificial intelligence">Artificial Intelligence</button>
+              <button class="chip-btn" type="button" data-reg-preset="defense acquisition">Defense Acquisition (FAR/DFARS)</button>
+              <button class="chip-btn" type="button" data-reg-preset="semiconductor">Semiconductors &amp; Export Controls</button>
+              <button class="chip-btn" type="button" data-reg-preset="cybersecurity">Cybersecurity &amp; CMMC</button>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total Matches</span>
+              <span class="telemetry-val pos-num" id="kpi-reg-total">--</span>
+              <span class="telemetry-sub" id="kpi-reg-total-sub">US Federal Register API v1</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Documents Shown</span>
+              <span class="telemetry-val" id="kpi-reg-returned">--</span>
+              <span class="telemetry-sub" id="kpi-reg-returned-sub">Newest-first publication order</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Open for Comment</span>
+              <span class="telemetry-val" id="kpi-reg-open">--</span>
+              <span class="telemetry-sub" id="kpi-reg-open-sub">Active public comment windows</span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Regulatory Feed</span>
+              <span class="telemetry-val" id="kpi-reg-source" style="font-size:0.95rem;">FR API v1</span>
+              <span class="telemetry-sub" id="kpi-reg-source-sub">Live rules, citations &amp; PDFs</span>
+            </div>
+          </div>
+
+          <div class="table-scroll">
+            <table class="radar-table" aria-label="US Federal Register regulatory documents">
+              <thead>
+                <tr>
+                  <th>Doc # &amp; Citation</th>
+                  <th>Type &amp; Published</th>
+                  <th>Comment Window</th>
+                  <th>Federal Agencies</th>
+                  <th>Title &amp; Abstract</th>
+                </tr>
+              </thead>
+              <tbody id="govcon-regs-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="govcon-regs-truncation">
+            <div id="govcon-regs-truncation-text">Preview shows newest 3 documents — Unlock up to 50 rules per call, full abstracts &amp; openForComment=true filtering.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (70 APIs) &rarr;</a>
+              <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api" target="_blank" rel="noopener">RapidAPI #9 &rarr;</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary>Inspect Raw Live JSON from <code>/v1/preview/govcon/federal-regulations</code></summary>
+            <pre><code id="raw-govcon-regs-json">Loading...</code></pre>
+          </details>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 6: COPY-PASTE CODE SNIPPETS (AUTO-SYNCED TO SELECTION)
+             =============================================================== -->
+        <section class="panel" aria-labelledby="heading-govcon-code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-govcon-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Copy-Paste Integration (Auto-Synced to Your NAICS, Prime Contractor, Agency &amp; Rule Query)</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="GovCon code snippet language">
+                <button class="code-tab govcon-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
+                <button class="code-tab govcon-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
+                <button class="code-tab govcon-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-govcon-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" style="border:0;border-radius:0;">
+            <pre><code id="govcon-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <!-- ===============================================================
+             PANEL 7: HIGH-INTENT CONVERSION BAND
+             =============================================================== -->
+        <section class="upgrade-band" aria-labelledby="heading-govcon-upgrade">
+          <div>
+            <h2 id="heading-govcon-upgrade">Unlock Uncapped GovCon Recompete Pipelines, 50-Award Defense Queries &amp; 111 Agency Budgets</h2>
+            <p>
+              Power GovCon capture management, defense equity research (PLTR, LMT, BAH, NOC, RTX), and regulatory compliance workflows in 30 seconds: up to 50 prime awards &amp; expiring recompetes per call, 5-year lookbacks, full agency spending across all 111 departments, Federal Register open comment filtering, and instant Slack/Discord <code>IMMINENT_30D</code> / <code>MEGA_100M</code> alerts.
+            </p>
+            <div class="table-scroll">
+              <table class="radar-table" aria-label="GovCon Intelligence free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+                <thead>
+                  <tr>
+                    <th>GovCon &amp; Regulatory Endpoint</th>
+                    <th>Free Preview ($0)</th>
+                    <th>RapidAPI #9 / Polar $19/mo / MCPize #5</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/v1/govcon/expiring-contracts</code></td>
+                    <td class="mono">Top 3 expiring contracts</td>
+                    <td class="mono pos-num">Up to 50 expiring recompetes (1–24mo ahead) + minAmount filter</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/govcon/contractor-profile</code></td>
+                    <td class="mono">Top 3 contracts &amp; agencies</td>
+                    <td class="mono pos-num">Up to 25 largest active contracts + 5-year lookback &amp; full NAICS</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/govcon/awards-search</code></td>
+                    <td class="mono">Top 3 prime contracts</td>
+                    <td class="mono pos-num">Up to 50 prime contracts filtered by recipient, agency, NAICS &amp; minAmount</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/govcon/top-contractors</code></td>
+                    <td class="mono">Top 3 ranked primes</td>
+                    <td class="mono pos-num">Top 50 ranked contractors with exact marketSharePct &amp; UEI/DUNS</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/govcon/agency-spending</code></td>
+                    <td class="mono">Top 3 matching agencies</td>
+                    <td class="mono pos-num">All 111 toptier federal agencies: budget authority, obligations &amp; outlays</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/govcon/federal-regulations</code></td>
+                    <td class="mono">Top 3 rules (trimmed abstract)</td>
+                    <td class="mono pos-num">Up to 50 full rules/orders + openForComment=true + Polar unlocks all 70 APIs</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-primary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-federal-contracts-defense-awards-govcon-api" target="_blank" rel="noopener">
+              <span>RapidAPI #9 — US Federal Contracts &amp; GovCon API</span>
+              <span class="mono">$0 / $29 / $79 / $199 &rarr;</span>
+            </a>
+            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
+              <span>Polar All-Access Direct Key (70 APIs)</span>
+              <span class="mono">$19 / mo &rarr;</span>
+            </a>
+            <a class="btn btn-indigo" href="https://mcpize.com/mcp/us-federal-contracts-govcon-mcp" target="_blank" rel="noopener">
+              <span>MCPize #5 (Claude / Cursor Hosted MCP)</span>
+              <span class="mono">Managed MCP &rarr;</span>
+            </a>
+            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/govcon-recompete-radar" target="_blank" rel="noopener">
+              <span>Zero-Dep Python CLI &amp; Webhook Bot #6</span>
+              <span class="mono">MIT GitHub &rarr;</span>
+            </a>
+            <a class="btn btn-ghost" href="./kyb-screener.html">
+              <span>Try Live Global KYB &amp; OFAC Sanctions Screener</span>
+              <span class="mono">Free Live Tool &rarr;</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
+          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
+          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+        </div>
+        <div>
+          <p class="footer-title">7 Live Playgrounds</p>
+          <ul class="footer-links">
+            <li><a href="./govcon-radar.html">US Federal Contracts &amp; GovCon Recompete Radar</a></li>
+            <li><a href="./kyb-screener.html">Global KYB, GLEIF LEI &amp; OFAC Screener</a></li>
+            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
+            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
+            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
+            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
+            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="footer-title">APIs &amp; Legal</p>
+          <ul class="footer-links">
+            <li><a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">GovCon Intel OpenAPI 3.1</a></li>
+            <li><a href="./.well-known/agent-card.json">A2A Agent Card (70 APIs · 6/6 MCP)</a></li>
+            <li><a href="./privacy.html">Privacy Policy</a></li>
+            <li><a href="./terms.html">Terms of Service</a></li>
+            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Official USASpending.gov API v2 &amp; US Federal Register API v1 public government datasets formatted for automated capture &amp; equity intelligence — not legal or investment advice.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/govcon-radar-app.js"></script>
+</body>
+</html>
