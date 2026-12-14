@@ -369,7 +369,7 @@ if (typeof document !== 'undefined') {
   }
 
   function renderOdds(payload, isFallback = false) {
-    const sample = payload?.sample || {};
+    const sample = payload?.sample || payload || {};
     const consensus = sample.consensus || {};
     const arbSummary = sample.arbitrageSummary || {};
     const opps = Array.isArray(sample.arbitrageOpportunities) ? sample.arbitrageOpportunities : [];
@@ -478,7 +478,7 @@ if (typeof document !== 'undefined') {
   }
 
   function renderFunding(payload) {
-    const sample = payload?.sample || {};
+    const sample = payload?.sample || payload || {};
     const sentiment = sample.sentiment || {};
     const arbRows = Array.isArray(sample.crossVenueArb) ? sample.crossVenueArb : [];
     const posRows = Array.isArray(sample.topPositiveFunding) ? sample.topPositiveFunding : [];
@@ -547,16 +547,30 @@ if (typeof document !== 'undefined') {
     }
     setStatus('loading', 'Syncing Edge', 'Querying Polymarket, Kalshi v2, Manifold, Hyperliquid & OKX...');
     const qs = forceFresh ? '?fresh=1' : '';
+    const activeTrialKey = typeof window !== 'undefined' ? String(window.__webinTrialApiKey || '').trim() : '';
+    const oddsUrl = activeTrialKey
+      ? `${GATEWAY_ORIGIN}/v1/prediction-market-odds?q=bitcoin&limit=15`
+      : `${ODDS_PREVIEW_URL}${qs}`;
+    const fundingUrl = activeTrialKey
+      ? `${GATEWAY_ORIGIN}/v1/crypto-funding-pulse?limit=15`
+      : `${FUNDING_PREVIEW_URL}${qs}`;
+    const reqHeaders = { Accept: 'application/json' };
+    if (activeTrialKey) reqHeaders['X-Webin-Api-Key'] = activeTrialKey;
     const t0 = performance.now();
 
     try {
       const [oddsResp, fundingResp] = await Promise.all([
-        fetch(`${ODDS_PREVIEW_URL}${qs}`, { headers: { Accept: 'application/json' } }),
-        fetch(`${FUNDING_PREVIEW_URL}${qs}`, { headers: { Accept: 'application/json' } }),
+        fetch(oddsUrl, { headers: reqHeaders }),
+        fetch(fundingUrl, { headers: reqHeaders }),
       ]);
 
       if (!oddsResp.ok || !fundingResp.ok) {
         throw new Error(`Edge returned HTTP ${oddsResp.status} / ${fundingResp.status}`);
+      }
+
+      const remHeader = fundingResp.headers.get('X-Webin-Trial-Remaining') ?? oddsResp.headers.get('X-Webin-Trial-Remaining');
+      if (remHeader !== null && typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: Number(remHeader) } }));
       }
 
       const [oddsData, fundingData] = await Promise.all([oddsResp.json(), fundingResp.json()]);
@@ -566,8 +580,14 @@ if (typeof document !== 'undefined') {
       if (banner) banner.hidden = true;
 
       const updatedUtc = new Date().toISOString().replace('T', ' ').slice(0, 19) + ' UTC';
-      const cacheTag = `${oddsData?.cache?.status || 'LIVE'} / ${fundingData?.cache?.status || 'LIVE'}`;
-      setStatus('live', 'Live Edge Connected', `${elapsed} ms RTT · Cache ${cacheTag} · ${updatedUtc}`);
+      const cacheTag = activeTrialKey
+        ? 'FULL PAID /v1/*'
+        : `${oddsData?.cache?.status || 'LIVE'} / ${fundingData?.cache?.status || 'LIVE'}`;
+      setStatus(
+        'live',
+        activeTrialKey ? 'Trial Key Active (Full Paid)' : 'Live Edge Connected',
+        `${elapsed} ms RTT · ${cacheTag} · ${updatedUtc}`
+      );
     } catch (err) {
       renderOdds(FALLBACK_ODDS_SNAPSHOT, true);
       renderFunding(FALLBACK_FUNDING_SNAPSHOT);
@@ -646,6 +666,10 @@ if (typeof document !== 'undefined') {
     } catch {
       if (btn) btn.textContent = 'Select & Copy';
     }
+  });
+
+  window.addEventListener('webin:trial-key-applied', () => {
+    refreshLiveData(true);
   });
 
   // Initial render

@@ -176,6 +176,15 @@ import {
   unwrapMacroPayload,
 } from '../docs/live/macro-liquidity-app.js';
 
+import {
+  buildQuickStartCurl,
+  formatRemainingBadge,
+  PLAYGROUND_KEY_BINDINGS,
+  POLAR_ALL_ACCESS_URL,
+  requestInstantTrialKey,
+  TRIAL_KEY_ENDPOINT,
+} from '../docs/live/trial-key-widget.js';
+
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -1064,6 +1073,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'govcon-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'cve-triage-app.js'),
     path.join(DOCS_DIR, 'live', 'macro-liquidity-app.js'),
+    path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
   ];
   for (const modPath of liveModules) {
     assert.ok(fs.existsSync(modPath), `Expected live module ${modPath}`);
@@ -1115,5 +1125,76 @@ test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs a
         `Tax Firewall violation (${rx}) detected in ${path.relative(REPO_ROOT, fp)}`
       );
     }
+  }
+});
+
+// =========================================================================
+// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 10 PAGES)
+// =========================================================================
+
+test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 9 playgrounds', async () => {
+  assert.equal(
+    TRIAL_KEY_ENDPOINT,
+    'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key'
+  );
+  assert.equal(
+    POLAR_ALL_ACCESS_URL,
+    'https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K'
+  );
+  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 6);
+
+  const curlCmd = buildQuickStartCurl('WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef', 'https://example.workers.dev/v1/test');
+  assert.ok(curlCmd.includes('X-Webin-Api-Key: WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef'));
+  assert.ok(curlCmd.includes('https://example.workers.dev/v1/test'));
+
+  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 7 Gateways (82 APIs)');
+  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 7 Gateways (82 APIs)');
+
+  // Mock 200 issuance
+  const minted = await requestInstantTrialKey(async (url, opts) => {
+    assert.equal(url, TRIAL_KEY_ENDPOINT);
+    assert.equal(opts.method, 'POST');
+    return new Response(
+      JSON.stringify({
+        ok: true,
+        apiKey: 'WEBIN_TRIAL_1797337958_deadbeef_0123456789abcdef',
+        callsIncluded: 25,
+        ttlHours: 24,
+      }),
+      { status: 200, headers: { 'Content-Type': 'application/json' } }
+    );
+  });
+  assert.equal(minted.apiKey, 'WEBIN_TRIAL_1797337958_deadbeef_0123456789abcdef');
+  assert.equal(minted.callsIncluded, 25);
+
+  // Mock 429 IP cap
+  await assert.rejects(
+    () =>
+      requestInstantTrialKey(async () =>
+        new Response(
+          JSON.stringify({ ok: false, code: 'trial_ip_limit_reached', message: 'Max 3 keys per IP', upgradeUrl: POLAR_ALL_ACCESS_URL }),
+          { status: 429, headers: { 'Content-Type': 'application/json' } }
+        )
+      ),
+    (err) => err.status === 429 && err.code === 'trial_ip_limit_reached' && err.upgradeUrl === POLAR_ALL_ACCESS_URL
+  );
+
+  // Verify index.html + all 9 live playgrounds mount the widget & load ./live/trial-key-widget.js
+  const wiredPages = [
+    'index.html',
+    'sec-radar.html',
+    'fda-catalysts.html',
+    'kyb-screener.html',
+    'govcon-radar.html',
+    'cve-triage.html',
+    'macro-liquidity.html',
+    'arbitrage.html',
+    'guardrail.html',
+    'scanner.html',
+  ];
+  for (const page of wiredPages) {
+    const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
+    assert.ok(html.includes('data-webin-trial-widget'), `${page} missing data-webin-trial-widget mount`);
+    assert.ok(html.includes('./live/trial-key-widget.js'), `${page} missing ./live/trial-key-widget.js script tag`);
   }
 });

@@ -441,24 +441,35 @@ if (typeof document !== 'undefined') {
 
     const body = { text, sql, urls, strict, mode, placeholderStyle, dialect };
     const t0 = performance.now();
+    const activeTrialKey = typeof window !== 'undefined' ? String(window.__webinTrialApiKey || '').trim() : '';
+    const targetUrl = activeTrialKey ? GUARDRAIL_PAID_URL : GUARDRAIL_PREVIEW_URL;
+    const reqHeaders = { 'Content-Type': 'application/json', Accept: 'application/json' };
+    if (activeTrialKey) reqHeaders['X-Webin-Api-Key'] = activeTrialKey;
 
     try {
-      const resp = await fetch(GUARDRAIL_PREVIEW_URL, {
+      const resp = await fetch(targetUrl, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        headers: reqHeaders,
         body: JSON.stringify(body),
       });
       const rttMs = Math.round(performance.now() - t0);
       const data = await resp.json();
 
       if (!resp.ok) {
-        throw new Error(data?.details || data?.error || `Edge returned HTTP ${resp.status}`);
+        throw new Error(data?.message || data?.details || data?.error || `Edge returned HTTP ${resp.status}`);
+      }
+
+      const remHeader = resp.headers.get('X-Webin-Trial-Remaining');
+      if (remHeader !== null && typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+        window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: Number(remHeader) } }));
       }
 
       renderVerdict(data, rttMs);
       if (statusPill) {
+        const cpuMs = data?.sample?.latencyMs ?? data?.latencyMs ?? 0;
+        const modeTag = activeTrialKey ? 'Full Paid /v1/guardrail-batch' : 'Live Edge';
         statusPill.className = 'status-pill status-pill-live';
-        statusPill.innerHTML = `<span class="pulse-dot" aria-hidden="true"></span>Live Edge · ${data?.sample?.latencyMs ?? 0}ms CPU / ${rttMs}ms RTT`;
+        statusPill.innerHTML = `<span class="pulse-dot" aria-hidden="true"></span>${modeTag} · ${cpuMs}ms CPU / ${rttMs}ms RTT`;
       }
     } catch (err) {
       if (errBox) {
@@ -537,6 +548,10 @@ if (typeof document !== 'undefined') {
     } catch {
       if (btn) btn.textContent = 'Select & Copy';
     }
+  });
+
+  window.addEventListener('webin:trial-key-applied', () => {
+    runLiveFirewall();
   });
 
   // Boot with Preset 1 (Invisible Unicode Tag backdoor — live edge demo immediately visible!)
