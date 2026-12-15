@@ -1,4 +1,4 @@
-// Webin Studio — Live Cloud, AI & SaaS Outage Radar, LLM Failover Health & Global Internet Disruption Playground (#15 — 13th Gateway · 118 Paid APIs!)
+// Webin Studio — Cloud & AI Outage Radar · 28 vendors · 6 LLM providers
 // Connects directly to webinstudio-cloud-status-api.thenthenthen.workers.dev
 // (zero-signup /v1/preview/status/* or full /v1/status/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
@@ -18,13 +18,20 @@ export const STATUS_CTAS = {
 export const SUPPORTED_VENDORS = [
   'openai',
   'anthropic',
+  'groq',
+  'cohere',
+  'elevenlabs',
+  'aws',
+  'gcp',
   'cloudflare',
   'vercel',
   'netlify',
   'digitalocean',
   'render',
+  'flyio',
   'hashicorp',
   'github',
+  'cursor',
   'sentry',
   'npm',
   'pypi',
@@ -34,28 +41,35 @@ export const SUPPORTED_VENDORS = [
   'stripe',
   'twilio',
   'supabase',
+  'pinecone',
   'mongodb',
   'snowflake',
 ];
 
-export const FAILOVER_PRESETS = ['anthropic', 'openai'];
+export const FAILOVER_PRESETS = ['anthropic', 'openai', 'gcp', 'aws', 'groq', 'cohere'];
 
 export const VENDOR_PRESETS = [
+  'aws',
+  'gcp',
   'openai',
   'anthropic',
+  'groq',
+  'cohere',
+  'elevenlabs',
+  'pinecone',
+  'cursor',
+  'flyio',
   'cloudflare',
   'github',
   'stripe',
   'vercel',
-  'supabase',
-  'hashicorp',
 ];
 
 export const STACK_PRESETS = [
-  { label: 'AI SaaS Core', vendors: 'openai,anthropic,stripe,github,cloudflare,vercel' },
-  { label: 'DevOps CI/CD', vendors: 'github,npm,pypi,sentry,linear,atlassian' },
-  { label: 'Payments & Data', vendors: 'stripe,twilio,supabase,mongodb,snowflake' },
-  { label: 'Cloud Edge', vendors: 'cloudflare,vercel,netlify,digitalocean,render,hashicorp' },
+  { label: 'AI SaaS Core', vendors: 'aws,gcp,openai,anthropic,groq,cloudflare' },
+  { label: 'AI Agents & Vector', vendors: 'openai,anthropic,cohere,elevenlabs,pinecone,cursor' },
+  { label: 'Cloud & Edge', vendors: 'aws,gcp,cloudflare,vercel,flyio,render' },
+  { label: 'DevOps & Payments', vendors: 'github,cursor,stripe,supabase,sentry,npm' },
 ];
 
 export const INCIDENT_CATEGORY_PRESETS = ['all', 'ai', 'cloud', 'devtools', 'payments', 'databases'];
@@ -74,6 +88,23 @@ export const PROBE_PRESETS = [
   'https://api.github.com',
 ];
 
+const offlineLlmVendors = [
+  { slug: 'anthropic', name: 'Anthropic', category: 'ai', latencyMs: 32 },
+  { slug: 'gcp', name: 'GCP (Gemini & Vertex)', category: 'cloud', latencyMs: 48 },
+  { slug: 'groq', name: 'Groq', category: 'ai', latencyMs: 52 },
+  { slug: 'cohere', name: 'Cohere', category: 'ai', latencyMs: 67 },
+  { slug: 'aws', name: 'AWS (Bedrock & Cloud)', category: 'cloud', latencyMs: 85 },
+  {
+    slug: 'openai', name: 'OpenAI', category: 'ai', latencyMs: 250,
+    statusVerdict: 'MINOR_OUTAGE', indicator: 'minor', activeIncidentCount: 1, degradedComponentCount: 2,
+    description: 'Partial System Degradation',
+    topIncident: { name: 'Delays opening and sharing files in ChatGPT', status: 'monitoring', impact: 'minor' },
+  },
+].map(vendor => ({
+  statusVerdict: 'HEALTHY', indicator: 'none', activeIncidentCount: 0, degradedComponentCount: 0,
+  description: 'All Systems Operational', topIncident: null, ...vendor,
+}));
+
 export const FALLBACK_AI_FAILOVER = {
   preview: true,
   endpoint: '/v1/status/ai-failover',
@@ -82,25 +113,16 @@ export const FALLBACK_AI_FAILOVER = {
     source: 'Webin Studio AI Stack Failover Radar (Offline Snapshot)',
     routingVerdict: 'FAILOVER_RECOMMENDED',
     recommendedLlmProvider: 'anthropic',
-    fallbackLlmProvider: 'openai',
-    llmHealth: {
-      openai: { statusVerdict: 'MINOR_OUTAGE', indicator: 'minor', activeIncidentCount: 1, degradedComponentCount: 2, description: 'Partial System Degradation' },
-      anthropic: { statusVerdict: 'HEALTHY', indicator: 'none', activeIncidentCount: 0, degradedComponentCount: 0, description: 'All Systems Operational' },
-    },
-    totalVendorsChecked: 6,
+    fallbackLlmProvider: 'gcp',
+    rankedLlmProviders: offlineLlmVendors.map(v => v.slug),
+    llmHealth: Object.fromEntries(offlineLlmVendors.map(v => [v.slug, v])),
+    totalVendorsChecked: offlineLlmVendors.length,
     healthyCount: 5,
     degradedCount: 1,
-    degradedVendors: [{ slug: 'openai', name: 'OpenAI', statusVerdict: 'MINOR_OUTAGE', activeIncidentCount: 1, description: 'Partial System Degradation' }],
-    vendors: [
-      { slug: 'anthropic', name: 'Anthropic', category: 'ai', statusVerdict: 'HEALTHY', activeIncidentCount: 0, degradedComponentCount: 0, latencyMs: 32, description: 'All Systems Operational', topIncident: null },
-      { slug: 'openai', name: 'OpenAI', category: 'ai', statusVerdict: 'MINOR_OUTAGE', activeIncidentCount: 1, degradedComponentCount: 2, latencyMs: 250, description: 'Partial System Degradation', topIncident: { name: 'Delays opening and sharing files in ChatGPT', status: 'monitoring', impact: 'minor' } },
-      { slug: 'cloudflare', name: 'Cloudflare', category: 'cloud', statusVerdict: 'HEALTHY', activeIncidentCount: 0, degradedComponentCount: 0, latencyMs: 85, description: 'All Systems Operational', topIncident: null },
-      { slug: 'github', name: 'GitHub', category: 'devtools', statusVerdict: 'HEALTHY', activeIncidentCount: 0, degradedComponentCount: 0, latencyMs: 21, description: 'All Systems Operational', topIncident: null },
-      { slug: 'vercel', name: 'Vercel', category: 'cloud', statusVerdict: 'HEALTHY', activeIncidentCount: 0, degradedComponentCount: 0, latencyMs: 120, description: 'All Systems Operational', topIncident: null },
-      { slug: 'supabase', name: 'Supabase', category: 'databases', statusVerdict: 'HEALTHY', activeIncidentCount: 0, degradedComponentCount: 0, latencyMs: 190, description: 'All Systems Operational', topIncident: null },
-    ],
+    degradedVendors: offlineLlmVendors.filter(v => v.statusVerdict !== 'HEALTHY'),
+    vendors: offlineLlmVendors,
     routingAdvice: {
-      summary: 'Route primary LLM traffic to Anthropic (OpenAI reports MINOR_OUTAGE: Partial System Degradation).',
+      summary: 'Use Anthropic as primary and GCP as fallback while OpenAI reports degraded service.',
       actions: ['Route primary LLM traffic to Anthropic.'],
       retryBackoffRecommended: true,
     },
@@ -174,8 +196,8 @@ export const FALLBACK_INCIDENTS_FEED = {
     ok: true,
     source: 'Webin Studio Multi-Vendor Cloud & AI Incidents Feed (Offline Snapshot)',
     category: 'all',
-    vendorsScanned: 20,
-    vendorsReachable: 20,
+    vendorsScanned: 28,
+    vendorsReachable: 28,
     vendorsWithActiveIncidents: 4,
     totalActiveIncidents: 8,
     returnedCount: 3,
@@ -310,7 +332,7 @@ export function statusPillClass(val) {
   if (['CRITICAL', 'CRITICAL_OUTAGE', 'MAJOR', 'MAJOR_OUTAGE', 'RED', 'MAJOR_DISRUPTION', 'DOWN', 'MULTI_VENDOR_DEGRADED', 'SSRF_BLOCKED'].includes(v)) {
     return 'signal-sell';
   }
-  if (['MINOR', 'MINOR_OUTAGE', 'AMBER', 'ELEVATED', 'FAILOVER_RECOMMENDED', 'MAINTENANCE', 'SLOW_DEGRADED', 'CLIENT_ERROR', 'DEGRADED_PERFORMANCE', 'MONITORING', 'INVESTIGATING', 'IDENTIFIED'].includes(v)) {
+  if (['MINOR', 'MINOR_OUTAGE', 'OUTAGE', 'PARTIAL_OUTAGE', 'DEGRADED', 'AMBER', 'ELEVATED', 'FAILOVER_RECOMMENDED', 'MAINTENANCE', 'SLOW_DEGRADED', 'CLIENT_ERROR', 'DEGRADED_PERFORMANCE', 'MONITORING', 'INVESTIGATING', 'IDENTIFIED'].includes(v)) {
     return 'signal-warn';
   }
   return 'signal-neutral';
@@ -329,15 +351,19 @@ export function buildStatusEndpointUrl(resource, params = {}, apiKey = '') {
   return `${STATUS_API_ORIGIN}${prefix}${resource}${qs ? `?${qs}` : ''}`;
 }
 
+function records(items) {
+  return Array.isArray(items) ? items.filter(item => item && typeof item === 'object') : [];
+}
+
 export function renderFailoverVendorsRows(vendors) {
-  const list = Array.isArray(vendors) ? vendors : [];
+  const list = records(vendors);
   if (list.length === 0) {
     return '<tr><td colspan="6" style="text-align:center;color:var(--text-muted);padding:16px;">No AI stack vendor status returned.</td></tr>';
   }
   return list
     .map((v) => {
       const verdict = v.statusVerdict || 'UNKNOWN';
-      const detail = v.topIncident?.name || v.description || 'All Systems Operational';
+      const detail = v.topIncident?.name || v.description || '—';
       return `<tr>
         <td style="font-weight:700;color:var(--text);">${escapeHtml(v.name || v.slug || '—')}</td>
         <td class="mono" style="color:var(--text-secondary);">${escapeHtml(v.category || '—')}</td>
@@ -352,8 +378,8 @@ export function renderFailoverVendorsRows(vendors) {
 
 export function renderVendorDetailsRows(data) {
   const d = data || {};
-  const incidents = Array.isArray(d.activeIncidents) ? d.activeIncidents : [];
-  const degraded = Array.isArray(d.degradedComponents) ? d.degradedComponents : [];
+  const incidents = records(d.activeIncidents);
+  const degraded = records(d.degradedComponents);
   const rows = [];
 
   for (const inc of incidents) {
@@ -377,20 +403,20 @@ export function renderVendorDetailsRows(data) {
   }
 
   if (rows.length === 0) {
-    return '<tr><td colspan="5" style="text-align:center;color:var(--emerald-bright);padding:16px;">All components operational — zero active incidents or degradations.</td></tr>';
+    return '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">No incident or component details returned.</td></tr>';
   }
   return rows.join('');
 }
 
 export function renderStackHealthRows(vendors) {
-  const list = Array.isArray(vendors) ? vendors : [];
+  const list = records(vendors);
   if (list.length === 0) {
     return '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);padding:16px;">No stack vendors evaluated.</td></tr>';
   }
   return list
     .map((v) => {
       const verdict = v.statusVerdict || 'UNKNOWN';
-      const signal = v.topIncident?.name || v.description || 'All Systems Operational';
+      const signal = v.topIncident?.name || v.description || '—';
       return `<tr>
         <td style="font-weight:700;color:var(--text);">${escapeHtml(v.name || v.slug || '—')}</td>
         <td class="mono" style="color:var(--text-secondary);">${escapeHtml(v.category || '—')}</td>
@@ -403,7 +429,7 @@ export function renderStackHealthRows(vendors) {
 }
 
 export function renderIncidentsFeedRows(incidents) {
-  const list = Array.isArray(incidents) ? incidents : [];
+  const list = records(incidents);
   if (list.length === 0) {
     return '<tr><td colspan="5" style="text-align:center;color:var(--emerald-bright);padding:16px;">No active incidents matching this category right now.</td></tr>';
   }
@@ -422,7 +448,7 @@ export function renderIncidentsFeedRows(incidents) {
 }
 
 export function renderInternetOutagesRows(alerts) {
-  const list = Array.isArray(alerts) ? alerts : [];
+  const list = records(alerts);
   if (list.length === 0) {
     return '<tr><td colspan="6" style="text-align:center;color:var(--emerald-bright);padding:16px;">No Georgia Tech IODA internet outage alerts matching this filter.</td></tr>';
   }
@@ -442,7 +468,7 @@ export function renderInternetOutagesRows(alerts) {
 }
 
 export function renderEndpointProbeRows(hops) {
-  const list = Array.isArray(hops) ? hops : [];
+  const list = records(hops);
   if (list.length === 0) {
     return '<tr><td colspan="4" style="text-align:center;color:var(--text-muted);padding:16px;">No HTTP hop trace recorded.</td></tr>';
   }
@@ -463,7 +489,7 @@ export function renderEndpointProbeRows(hops) {
 export function getStatusCodeSnippets(state = {}) {
   const preferredLlm = String(state.preferredLlm || 'anthropic').trim();
   const vendor = String(state.vendorSlug || 'openai').trim();
-  const stack = String(state.stackVendors || 'openai,anthropic,stripe,github,cloudflare,vercel').trim();
+  const stack = String(state.stackVendors || STACK_PRESETS[0].vendors).trim();
   const category = String(state.incidentsCategory || 'all').trim();
   const hours = String(state.outagesHours || '24').trim();
   const entityType = String(state.outagesEntity || 'all').trim();
@@ -486,7 +512,7 @@ curl -sS -X POST "${STATUS_API_ORIGIN}/v1/trial-key"
 curl -sS "${STATUS_API_ORIGIN}/v1/status/ai-failover?preferred_llm=${encodeURIComponent(preferredLlm)}" \\
   -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
 
-    python: `# Zero-dependency Python 3.9+ (or run Starter Bot #14: ${STATUS_CTAS.starterBotUrl})
+    python: `# Zero-dependency Python 3.9+ (or run the Python starter bot at ${STATUS_CTAS.starterBotUrl})
 import json, os, urllib.parse, urllib.request
 
 BASE = "${STATUS_API_ORIGIN}"
@@ -524,7 +550,7 @@ print("Probe:", probe["verdict"], "| HTTP", probe["httpStatus"], "| TTFB:", prob
   }
 }
 
-// Option B: Direct Streamable HTTP MCP — Official MCP Registry #15 (${STATUS_CTAS.registryId})
+// Option B: Direct Streamable HTTP MCP — Official MCP Registry (${STATUS_CTAS.registryId})
 {
   "mcpServers": {
     "webin-cloud-status-outage": {
@@ -536,7 +562,7 @@ print("Probe:", probe["verdict"], "| HTTP", probe["httpStatus"], "| TTFB:", prob
     }
   }
 }
-// Ask Claude: "Run status_ai_failover to pick between OpenAI and Anthropic right now, check stack_health for ${stack}, and probe ${probeUrl}."`,
+// Ask Claude: "Run status_ai_failover to rank all 6 LLM providers with ${preferredLlm} preferred, check stack_health for ${stack}, and probe ${probeUrl}."`,
   };
 }
 
@@ -549,7 +575,7 @@ if (typeof document !== 'undefined') {
   const state = {
     preferredLlm: 'anthropic',
     vendorSlug: 'openai',
-    stackVendors: 'openai,anthropic,stripe,github,cloudflare,vercel',
+    stackVendors: STACK_PRESETS[0].vendors,
     incidentsCategory: 'all',
     outagesHours: '24',
     outagesEntity: 'all',
@@ -645,27 +671,37 @@ if (typeof document !== 'undefined') {
 
   function renderFailover(payload, isFallback = false) {
     const { data, isTruncated } = unwrapStatusPayload(payload);
-    const verdict = data.routingVerdict || 'ALL_PRIMARY_HEALTHY';
-    const rec = String(data.recommendedLlmProvider || 'anthropic').toUpperCase();
-    const fb = String(data.fallbackLlmProvider || 'openai').toUpperCase();
+    const verdict = data.routingVerdict || 'UNKNOWN';
+    const ranked = Array.isArray(data.rankedLlmProviders)
+      ? data.rankedLlmProviders
+          .map(entry => typeof entry === 'string' ? entry : entry?.provider || entry?.slug)
+          .filter(Boolean)
+          .map(provider => String(provider).toUpperCase())
+      : [];
+    const rec = String(data.recommendedLlmProvider || ranked[0] || '—').toUpperCase();
+    const fb = String(data.fallbackLlmProvider || ranked.find(provider => provider !== rec) || '—').toUpperCase();
+    const primary = data.llmHealth?.[rec.toLowerCase()];
     const oai = data.llmHealth?.openai || {};
     const ant = data.llmHealth?.anthropic || {};
     const advice = data.routingAdvice || {};
 
     getEl('cs-failover-badge').textContent = isFallback
       ? 'AI Failover · Offline Snapshot'
-      : `Route -> ${rec} · ${formatInt(data.healthyCount)}/${formatInt(data.totalVendorsChecked)} healthy`;
+      : `Route → ${rec} · ${formatInt(data.healthyCount)}/${formatInt(data.totalVendorsChecked)} healthy`;
 
     const banner = getEl('cs-failover-banner');
     if (banner) banner.className = `verdict-banner ${failoverBannerClass(verdict)}`;
     getEl('cs-failover-verdict-badge').textContent = verdict;
-    getEl('cs-failover-title').textContent = `Recommended Primary LLM: ${rec} (Fallback: ${fb})`;
-    getEl('cs-failover-sub').textContent = advice.summary || 'Live 6-vendor AI agent stack health and failover telemetry.';
+    getEl('cs-failover-title').textContent = `Primary LLM: ${rec} · Fallback: ${fb}`;
+    getEl('cs-failover-sub').textContent = advice.summary || 'The ranking reflects provider health and your preferred LLM.';
+    getEl('cs-failover-ranked').innerHTML = ranked
+      .map((provider, index) => `<li>${index + 1}. ${escapeHtml(provider)}</li>`)
+      .join('');
     getEl('cs-failover-rec-val').textContent = rec;
     getEl('cs-failover-health-val').textContent = `${formatInt(data.healthyCount)}/${formatInt(data.totalVendorsChecked)}`;
 
-    getEl('kpi-f-rec').innerHTML = `<span class="signal-pill signal-buy">${escapeHtml(rec)}</span>`;
-    getEl('kpi-f-rec-sub').textContent = `Fallback: ${fb}`;
+    getEl('kpi-f-rec').innerHTML = `<span class="signal-pill ${statusPillClass(primary?.statusVerdict)}">${escapeHtml(rec)}</span>`;
+    getEl('kpi-f-rec-sub').textContent = `Fallback: ${fb} · ${ranked.length} LLMs ranked`;
 
     getEl('kpi-f-openai').innerHTML = `<span class="signal-pill ${statusPillClass(oai.statusVerdict)}">${escapeHtml(oai.statusVerdict || 'UNKNOWN')}</span>`;
     getEl('kpi-f-openai-sub').textContent = `${formatInt(oai.activeIncidentCount)} active inc · ${formatInt(oai.degradedComponentCount)} degraded`;
@@ -673,8 +709,10 @@ if (typeof document !== 'undefined') {
     getEl('kpi-f-anthropic').innerHTML = `<span class="signal-pill ${statusPillClass(ant.statusVerdict)}">${escapeHtml(ant.statusVerdict || 'UNKNOWN')}</span>`;
     getEl('kpi-f-anthropic-sub').textContent = `${formatInt(ant.activeIncidentCount)} active inc · ${formatInt(ant.degradedComponentCount)} degraded`;
 
-    const backoff = advice.retryBackoffRecommended ? 'BACKOFF ON' : 'NOMINAL';
-    getEl('kpi-f-backoff').innerHTML = `<span class="signal-pill ${advice.retryBackoffRecommended ? 'signal-warn' : 'signal-buy'}">${backoff}</span>`;
+    const retry = advice.retryBackoffRecommended;
+    const backoff = retry == null ? 'UNKNOWN' : retry ? 'BACKOFF ON' : 'NOMINAL';
+    const backoffClass = retry == null ? 'signal-neutral' : retry ? 'signal-warn' : 'signal-buy';
+    getEl('kpi-f-backoff').innerHTML = `<span class="signal-pill ${backoffClass}">${backoff}</span>`;
     getEl('kpi-f-backoff-sub').textContent = `${formatInt(data.degradedCount)} degraded stack vendor(s)`;
 
     getEl('cs-failover-body').innerHTML = renderFailoverVendorsRows(data.vendors);
@@ -688,9 +726,12 @@ if (typeof document !== 'undefined') {
     const { data, isTruncated } = unwrapStatusPayload(payload);
     const v = data.vendor || {};
     const comp = data.componentSummary || {};
-    const verdict = data.statusVerdict || 'HEALTHY';
-    const incCount = Array.isArray(data.activeIncidents) ? data.activeIncidents.length : 0;
-    const maintCount = Array.isArray(data.scheduledMaintenances) ? data.scheduledMaintenances.length : 0;
+    const verdict = data.statusVerdict || 'UNKNOWN';
+    const hasInventory = comp.total > 0;
+    const affected = data.degradedComponentsCount ?? records(data.degradedComponents).length;
+    const health = hasInventory ? formatFloat(comp.healthPct, 1, '%') : '—';
+    const incCount = data.activeIncidentsCount ?? records(data.activeIncidents).length;
+    const maintCount = data.scheduledMaintenancesCount ?? records(data.scheduledMaintenances).length;
 
     getEl('cs-vendor-badge').textContent = isFallback
       ? 'Vendor Status · Offline Snapshot'
@@ -701,14 +742,19 @@ if (typeof document !== 'undefined') {
     getEl('cs-vendor-verdict-badge').textContent = verdict;
     getEl('cs-vendor-title').textContent = `${v.name || state.vendorSlug} (${v.category || 'cloud'}) — ${data.description || 'Statuspage Telemetry'}`;
     getEl('cs-vendor-sub').textContent = `Status page: ${data.statusPageUrl || v.statusPageUrl || '—'} · Updated ${data.pageUpdatedAt || data.fetchedAt || '—'}`;
-    getEl('cs-vendor-health-val').textContent = formatFloat(comp.healthPct, 1, '%');
+    getEl('cs-vendor-health-val').textContent = health;
     getEl('cs-vendor-inc-val').textContent = formatInt(incCount);
 
-    getEl('kpi-v-ops').textContent = `${formatInt(comp.operational)} / ${formatInt(comp.total)}`;
-    getEl('kpi-v-ops-sub').textContent = `Component health ${formatFloat(comp.healthPct, 1, '%')}`;
+    getEl('kpi-v-ops-label').textContent = hasInventory ? 'Operational' : 'Service events';
+    getEl('kpi-v-ops').textContent = hasInventory
+      ? `${formatInt(comp.operational)} / ${formatInt(comp.total)}`
+      : affected > 0 ? `${formatInt(affected)} affected` : 'Event feed';
+    getEl('kpi-v-ops-sub').textContent = hasInventory ? `Component health ${health}` : 'No fixed component inventory';
 
-    getEl('kpi-v-deg').textContent = formatInt(comp.degradedPerformance);
-    getEl('kpi-v-deg-sub').textContent = `Partial ${formatInt(comp.partialOutage)} · Major ${formatInt(comp.majorOutage)}`;
+    getEl('kpi-v-deg').textContent = formatInt(hasInventory ? comp.degradedPerformance : affected);
+    getEl('kpi-v-deg-sub').textContent = hasInventory
+      ? `Partial ${formatInt(comp.partialOutage)} · Major ${formatInt(comp.majorOutage)}`
+      : 'Affected services reported';
 
     getEl('kpi-v-inc').textContent = formatInt(incCount);
     getEl('kpi-v-inc-sub').textContent = `Indicator: ${data.indicator || 'none'}`;
@@ -779,7 +825,7 @@ if (typeof document !== 'undefined') {
     if (banner) banner.className = `verdict-banner ${bannerCls}`;
     getEl('cs-inc-sev-badge').textContent = crit > 0 ? `${crit} CRITICAL` : maj > 0 ? `${maj} MAJOR` : 'MONITORING';
     getEl('cs-inc-title').textContent = `Cross-Vendor Active Incidents Feed (${String(data.category || 'all').toUpperCase()})`;
-    getEl('cs-inc-sub').textContent = `Scanned ${formatInt(data.vendorsReachable)}/${formatInt(data.vendorsScanned)} tier-1 vendors · ${formatInt(data.vendorsWithActiveIncidents)} reporting active incidents`;
+    getEl('cs-inc-sub').textContent = `Scanned ${formatInt(data.vendorsReachable)}/${formatInt(data.vendorsScanned)} vendors · ${formatInt(data.vendorsWithActiveIncidents)} reporting active incidents`;
     getEl('cs-inc-total-val').textContent = formatInt(data.totalActiveIncidents);
     getEl('cs-inc-crit-val').textContent = formatInt(crit + maj);
 
@@ -881,16 +927,19 @@ if (typeof document !== 'undefined') {
     updateSnippetPanel();
     const btn = getEl('btn-failover-load');
     if (btn) { btn.disabled = true; btn.textContent = 'Checking...'; }
+    const requested = state.preferredLlm;
     try {
-      const json = await fetchStatusJson('ai-failover', { preferred_llm: state.preferredLlm });
+      const json = await fetchStatusJson('ai-failover', { preferred_llm: requested });
+      if (requested !== state.preferredLlm) return false;
       renderFailover(json, false);
       clearError();
       return true;
     } catch (err) {
+      if (requested !== state.preferredLlm) return false;
       showError(`AI Failover check failed: ${err.message}`);
       return false;
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'Check AI Failover'; }
+      if (btn && requested === state.preferredLlm) { btn.disabled = false; btn.textContent = 'Check AI Failover'; }
     }
   }
 
@@ -901,36 +950,42 @@ if (typeof document !== 'undefined') {
     updateSnippetPanel();
     const btn = getEl('btn-vendor-load');
     if (btn) { btn.disabled = true; btn.textContent = 'Checking...'; }
+    const requested = state.vendorSlug;
     try {
-      const json = await fetchStatusJson('vendor', { vendor: state.vendorSlug });
+      const json = await fetchStatusJson('vendor', { vendor: requested });
+      if (requested !== state.vendorSlug) return false;
       renderVendor(json, false);
       clearError();
       return true;
     } catch (err) {
+      if (requested !== state.vendorSlug) return false;
       showError(`Vendor check failed: ${err.message}`);
       return false;
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'Check Vendor'; }
+      if (btn && requested === state.vendorSlug) { btn.disabled = false; btn.textContent = 'Check Vendor'; }
     }
   }
 
   async function loadStack(vendors) {
-    state.stackVendors = String(vendors || 'openai,anthropic,stripe,github,cloudflare,vercel').trim();
+    state.stackVendors = String(vendors || STACK_PRESETS[0].vendors).trim();
     if (getEl('input-stack-vendors')) getEl('input-stack-vendors').value = state.stackVendors;
     syncActiveChips();
     updateSnippetPanel();
     const btn = getEl('btn-stack-load');
     if (btn) { btn.disabled = true; btn.textContent = 'Scoring...'; }
+    const requested = state.stackVendors;
     try {
-      const json = await fetchStatusJson('stack-health', { vendors: state.stackVendors });
+      const json = await fetchStatusJson('stack-health', { vendors: requested });
+      if (requested !== state.stackVendors) return false;
       renderStack(json, false);
       clearError();
       return true;
     } catch (err) {
+      if (requested !== state.stackVendors) return false;
       showError(`Stack Health failed: ${err.message}`);
       return false;
     } finally {
-      if (btn) { btn.disabled = false; btn.textContent = 'Score Stack Health'; }
+      if (btn && requested === state.stackVendors) { btn.disabled = false; btn.textContent = 'Score Stack Health'; }
     }
   }
 
@@ -1001,9 +1056,11 @@ if (typeof document !== 'undefined') {
     setStatus(
       'loading',
       state.apiKey ? (isTrial ? 'Querying Trial /v1/status/*' : 'Querying Pro /v1/status/*') : 'Connecting Live Edge...',
-      'Probing 20 tier-1 vendor Statuspage feeds, AI Failover router, Georgia Tech IODA v2 & SSRF-guarded synthetic probe...'
+      'Checking 28 vendors, ranking 6 LLM providers and loading IODA alerts and endpoint latency…'
     );
     const t0 = performance.now();
+    // A quick pick can finish while the other feeds are still loading.
+    const requested = { ...state };
     const results = await Promise.allSettled([
       fetchStatusJson('ai-failover', { preferred_llm: state.preferredLlm }),
       fetchStatusJson('vendor', { vendor: state.vendorSlug }),
@@ -1017,21 +1074,22 @@ if (typeof document !== 'undefined') {
     let okCount = 0;
     const errors = [];
     const handlers = [
-      ['ai-failover', renderFailover, FALLBACK_AI_FAILOVER],
-      ['vendor', renderVendor, FALLBACK_VENDOR_STATUS],
-      ['stack-health', renderStack, FALLBACK_STACK_HEALTH],
+      ['ai-failover', renderFailover, FALLBACK_AI_FAILOVER, 'preferredLlm'],
+      ['vendor', renderVendor, FALLBACK_VENDOR_STATUS, 'vendorSlug'],
+      ['stack-health', renderStack, FALLBACK_STACK_HEALTH, 'stackVendors'],
       ['incidents-feed', renderIncidents, FALLBACK_INCIDENTS_FEED],
       ['internet-outages', renderOutages, FALLBACK_INTERNET_OUTAGES],
       ['endpoint-probe', renderProbe, FALLBACK_ENDPOINT_PROBE],
     ];
 
     results.forEach((res, idx) => {
-      const [label, renderFn, fallback] = handlers[idx];
+      const [label, renderFn, fallback, field] = handlers[idx];
+      const stillSelected = !field || requested[field] === state[field];
       if (res.status === 'fulfilled') {
-        renderFn(res.value, false);
+        if (stillSelected) renderFn(res.value, false);
         okCount += 1;
       } else {
-        renderFn(fallback, true);
+        if (stillSelected) renderFn(fallback, true);
         errors.push(`${label}: ${res.reason?.message || 'error'}`);
       }
     });
@@ -1047,8 +1105,8 @@ if (typeof document !== 'undefined') {
       showError(`Partial live telemetry (${okCount}/6 loaded): ${errors.join(' | ')}`);
       setStatus('fallback', `Partial Live (${okCount}/6)`, `Fallback snapshot shown for offline panels (${elapsedMs}ms)`);
     } else {
-      showError(`Unable to reach Cloud Status edge worker (${errors[0] || 'network error'}). Showing verified offline snapshots.`);
-      setStatus('fallback', 'Offline Snapshot', 'Edge worker unreachable — displaying verified snapshots');
+      showError(`Unable to reach Cloud Status edge worker (${errors[0] || 'network error'}). Showing offline examples.`);
+      setStatus('fallback', 'Offline Snapshot', 'Edge worker unreachable — displaying offline examples');
     }
   }
 
@@ -1063,7 +1121,7 @@ if (typeof document !== 'undefined') {
       btn.addEventListener('click', () => loadFailover(btn.dataset.failoverPreset));
     });
 
-    // Panel 2: 20-Vendor Checker
+    // Panel 2: Vendor status
     getEl('btn-vendor-load')?.addEventListener('click', () => loadVendor(getEl('select-vendor-slug')?.value));
     getEl('select-vendor-slug')?.addEventListener('change', (e) => loadVendor(e.target.value));
     document.querySelectorAll('[data-vendor-preset]').forEach((btn) => {

@@ -1905,9 +1905,12 @@ test('DOM Integrity (georisk-radar.html): every element ID referenced by georisk
 
 test('cloud-status-radar.html: live endpoints, CTAs, presets, URL builder, 6 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
   assert.equal(STATUS_API_ORIGIN, 'https://webinstudio-cloud-status-api.thenthenthen.workers.dev');
-  assert.equal(SUPPORTED_VENDORS.length, 20);
-  assert.deepEqual(FAILOVER_PRESETS, ['anthropic', 'openai']);
-  assert.ok(STATUS_VENDOR_PRESETS.includes('openai') && STATUS_VENDOR_PRESETS.includes('anthropic'));
+  assert.equal(SUPPORTED_VENDORS.length, 28);
+  for (const v of ['aws', 'gcp', 'groq', 'cohere', 'elevenlabs', 'pinecone', 'cursor', 'flyio']) {
+    assert.ok(SUPPORTED_VENDORS.includes(v), `SUPPORTED_VENDORS missing upgraded vendor "${v}"`);
+  }
+  assert.deepEqual(FAILOVER_PRESETS, ['anthropic', 'openai', 'gcp', 'aws', 'groq', 'cohere']);
+  assert.ok(STATUS_VENDOR_PRESETS.includes('openai') && STATUS_VENDOR_PRESETS.includes('anthropic') && STATUS_VENDOR_PRESETS.includes('aws') && STATUS_VENDOR_PRESETS.includes('gcp'));
   assert.equal(STACK_PRESETS.length, 4);
   assert.equal(INCIDENT_CATEGORY_PRESETS.length, 6);
   assert.equal(OUTAGES_PRESETS.length, 4);
@@ -2043,6 +2046,8 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'georisk-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'cloud-status-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'repo-audit-app.js'),
+    path.join(DOCS_DIR, 'live', 'activate-app.js'),
+    path.join(DOCS_DIR, 'live', 'pseo-runner.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
     path.join(DOCS_DIR, 'live', 'hub-console.js'),
   ];
@@ -2054,7 +2059,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'repo-audit.html', 'cloud-status-radar.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'activate.html', 'securityheaders-api-alternative.html', 'korea-krx-dart-api.html', 'openai-outage-failover-api.html', 'repo-audit.html', 'cloud-status-radar.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
@@ -2230,12 +2235,36 @@ test('Instant GitHub Repo Security Auditor (repo-audit.html & repo-audit-app.js)
   assert.equal(gradeKev.grade, 'F');
   assert.equal(gradeKev.gateStatus, 'blocked');
 
+  assert.equal(
+    mod.buildRepoBadgeUrl('expressjs/express'),
+    'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/badge/repo/expressjs/express.svg'
+  );
   const md = mod.buildReadmeBadgeMarkdown({ repoSlug: 'expressjs/express', status: 'pass', grade: 'A', kev: 0, pkgs: 25 });
-  assert.ok(md.includes('/badge/gate.svg?status=pass&grade=A&kev=0&pkgs=25'));
+  assert.ok(md.includes('/badge/repo/expressjs/express.svg'));
   assert.ok(md.includes('repo-audit.html?repo=expressjs%2Fexpress'));
+  assert.ok(mod.buildGateBadgeUrl({ status: 'pass', grade: 'A', kev: 0, pkgs: 25 }).includes('/badge/gate.svg?status=pass&grade=A&kev=0&pkgs=25'));
 
   assert.ok(mod.buildGitHubActionYaml('short').includes('uses: webinstudio-plugins/cve-kev-sbom-gate-action@v1'));
   assert.ok(mod.buildGitHubActionYaml('full').includes('WEBIN_API_KEY'));
+  assert.ok(mod.buildPrivateRepoActionYaml().includes('secrets.WEBIN_API_KEY'));
+
+  const sampleReport = {
+    repoSlug: 'expressjs/express',
+    branch: 'master',
+    manifestPath: 'package.json',
+    scannedCount: 2,
+    totalDiscovered: 2,
+    gradeInfo: { grade: 'A', score: 100, gateStatus: 'pass', verdictLabel: 'PASS · ZERO KNOWN CVES' },
+    sbomSummary: { totalKevHits: 0, highestEpss: 0, totalUniqueVulnerabilities: 0 },
+    scorecard: { score: 8.9, postureGrade: 'A', strengths: [{ name: 'Maintained', score: 10 }], criticalWeaknesses: [] },
+    packages: [
+      { ecosystem: 'npm', name: 'accepts', version: '1.3.8', rawSpec: '~1.3.8', specKind: 'range-floor', vulnerabilitiesCount: 0, kevCount: 0, maxEpss: 0, thesisVerdictLabel: 'NO KNOWN CVE', recommendedUpgradeVersion: null },
+    ],
+  };
+  const mdReport = mod.formatAuditMarkdownReport(sampleReport);
+  assert.ok(mdReport.includes('expressjs/express') && mdReport.includes('accepts') && mdReport.includes('/badge/repo/expressjs/express.svg'));
+  const csvReport = mod.formatAuditCsvReport(sampleReport);
+  assert.ok(csvReport.includes('repo,branch,manifest,grade,score') && csvReport.includes('expressjs/express') && csvReport.includes('accepts'));
 
   const html = fs.readFileSync(path.join(DOCS_DIR, 'repo-audit.html'), 'utf8');
   const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'repo-audit-app.js'), 'utf8');
@@ -2346,11 +2375,14 @@ test('Stream C P0 Invariants: polyglot balanced sampling, floor-range grading, p
     else globalThis.localStorage = prevStorage;
   }
 
-  // 6. Stream C HTML copy & trust hygiene across index, repo-audit & all 6 pSEO pages
+  // 6. Stream C HTML copy & trust hygiene across index, repo-audit & all 8 pSEO pages
   const streamCPages = [
     'index.html',
     'repo-audit.html',
+    'activate.html',
     'builtwith-alternative-api.html',
+    'securityheaders-api-alternative.html',
+    'korea-krx-dart-api.html',
     'cisa-kev-epss-github-action.html',
     'ofac-sanctions-screening-api.html',
     'openai-outage-failover-api.html',
@@ -2362,7 +2394,7 @@ test('Stream C P0 Invariants: polyglot balanced sampling, floor-range grading, p
     assert.ok(html.includes('rel="icon"'), `${page} missing inline SVG favicon`);
     assert.ok(html.includes('expense-trust-strip'), `${page} missing expense-trust-strip`);
     assert.equal(/Lemon Squeezy|SELF-SERVE PLG|Self-Serve PLG|#13 OSS|Mint Another|\$89\/mo/i.test(html), false, `${page} contains forbidden stale copy`);
-    if (page !== 'index.html' && page !== 'repo-audit.html') {
+    if (!['index.html', 'repo-audit.html', 'activate.html'].includes(page)) {
       const codeBlocks = [...html.matchAll(/<pre[^>]*>[\s\S]*?<\/pre>/gi)].map((m) => m[0]);
       assert.ok(codeBlocks.length >= 3, `${page} expected >= 3 copy-paste <pre> snippets`);
       for (const block of codeBlocks) {
@@ -2371,5 +2403,87 @@ test('Stream C P0 Invariants: polyglot balanced sampling, floor-range grading, p
       assert.ok(html.includes('X-Webin-Api-Key'), `${page} code snippets must show X-Webin-Api-Key header`);
       assert.ok(html.includes('/v1/trial-key'), `${page} code snippets must mention free 25-call POST /v1/trial-key`);
     }
+  }
+});
+
+test('P1 Deliverables: SecurityHeaders & Korea KRX pSEO pages, Activate Key Verifier & SEO cross-links', async () => {
+  const actMod = await import('../docs/live/activate-app.js');
+  assert.equal(
+    actMod.VERIFY_ENDPOINT,
+    'https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/ai-failover?preferred_llm=anthropic'
+  );
+  assert.equal(actMod.maskApiKey('WEBIN_API_live_secret_12345'), 'WEBIN_API_••••••••');
+  assert.equal(actMod.maskApiKey('WEBIN_TRIAL_123_abc'), 'WEBIN_TRIAL_••••••••');
+
+  const unmasked = actMod.buildActivationSnippets('WEBIN_API_demo_key_99', { masked: false });
+  assert.ok(unmasked.mcp.includes('uvx webin-mcp --set-key WEBIN_API_demo_key_99'));
+  assert.ok(unmasked.mcp.includes('uvx webin-mcp --install claude --suite devsecops'));
+  assert.ok(unmasked.gha.includes('gh secret set WEBIN_API_KEY --body "WEBIN_API_demo_key_99"'));
+  assert.ok(unmasked.curl.includes('X-Webin-Api-Key: WEBIN_API_demo_key_99'));
+  assert.ok(unmasked.python.includes('"X-Webin-Api-Key": "WEBIN_API_demo_key_99"'));
+
+  const masked = actMod.buildActivationSnippets('WEBIN_API_demo_key_99', { masked: true });
+  assert.equal(masked.mcp.includes('demo_key_99'), false);
+  assert.ok(masked.mcp.includes('WEBIN_API_••••••••'));
+
+  // Mock live verification: Pro 200, Trial 200, Rejected 402, Network error
+  const proOk = await actMod.verifyWebinApiKey('WEBIN_API_valid_key', async () =>
+    new Response(JSON.stringify({ ok: true, recommendedLlmProvider: 'anthropic' }), { status: 200 })
+  );
+  assert.equal(proOk.ok, true);
+  assert.equal(proOk.isTrial, false);
+  assert.equal(proOk.recommendedLlmProvider, 'anthropic');
+
+  const trialOk = await actMod.verifyWebinApiKey('WEBIN_TRIAL_valid_key', async () =>
+    new Response(JSON.stringify({ ok: true, data: { recommendedLlmProvider: 'gcp' } }), {
+      status: 200,
+      headers: { 'X-Webin-Trial-Remaining': '24' },
+    })
+  );
+  assert.equal(trialOk.ok, true);
+  assert.equal(trialOk.isTrial, true);
+  assert.equal(trialOk.remaining, 24);
+
+  const rejected = await actMod.verifyWebinApiKey('WEBIN_API_bad_key', async () =>
+    new Response(JSON.stringify({ error: 'Payment Required', code: 'polar_key_rejected' }), { status: 402 })
+  );
+  assert.equal(rejected.ok, false);
+  assert.equal(rejected.status, 402);
+  assert.equal(rejected.error, 'polar_key_rejected');
+
+  // Strict in-memory privacy check on activate-app.js: ZERO localStorage/sessionStorage/document.cookie
+  const actJs = fs.readFileSync(path.join(DOCS_DIR, 'live', 'activate-app.js'), 'utf8');
+  assert.equal(/localStorage|sessionStorage|document\.cookie/.test(actJs), false, 'activate-app.js must NEVER write keys to storage or cookies');
+
+  // DOM integrity for activate.html
+  const actHtml = fs.readFileSync(path.join(DOCS_DIR, 'activate.html'), 'utf8');
+  for (const m of actJs.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    assert.ok(actHtml.includes(`id="${m[1]}"`), `activate.html missing DOM ID "${m[1]}"`);
+  }
+
+  // Cross-links across index.html, support.html, sitemap.xml, llms.txt
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  const supportHtml = fs.readFileSync(path.join(DOCS_DIR, 'support.html'), 'utf8');
+  const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+
+  for (const page of ['securityheaders-api-alternative.html', 'korea-krx-dart-api.html', 'activate.html']) {
+    assert.ok(fs.existsSync(path.join(DOCS_DIR, page)), `Missing docs/${page}`);
+    assert.ok(sitemapXml.includes(`/${page}`), `sitemap.xml missing /${page}`);
+    assert.ok(llmsTxt.includes(`/${page}`), `llms.txt missing /${page}`);
+    assert.ok(indexHtml.includes(`./${page}`), `index.html missing ./${page} cross-link`);
+  }
+  assert.ok(supportHtml.includes('./activate.html'), 'support.html missing ./activate.html cross-link');
+
+  // Verify SecurityHeaders & Korea KRX pages wire pseo-runner modes & GitHub Actions tab
+  const shHtml = fs.readFileSync(path.join(DOCS_DIR, 'securityheaders-api-alternative.html'), 'utf8');
+  assert.ok(shHtml.includes('data-pseo-page="securityheaders"') && shHtml.includes('data-code-tab="gha"'));
+  const krHtml = fs.readFileSync(path.join(DOCS_DIR, 'korea-krx-dart-api.html'), 'utf8');
+  assert.ok(krHtml.includes('data-pseo-page="krx-dart"') && krHtml.includes('/v1/kr/investor-flow') && krHtml.includes('/v1/kr/financials') && krHtml.includes('/v1/kr/quote'));
+
+  // Verify openai-outage-failover-api.html supports all 6 LLMs
+  const oaiHtml = fs.readFileSync(path.join(DOCS_DIR, 'openai-outage-failover-api.html'), 'utf8');
+  for (const llm of ['openai', 'anthropic', 'gcp', 'aws', 'groq', 'cohere']) {
+    assert.ok(oaiHtml.includes(`value="${llm}"`), `openai-outage-failover-api.html missing LLM option "${llm}"`);
   }
 });

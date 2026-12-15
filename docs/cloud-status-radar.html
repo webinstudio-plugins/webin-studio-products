@@ -4,19 +4,19 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cloud &amp; AI Outage Radar | Webin Studio</title>
-  <meta name="description" content="Compare OpenAI and Anthropic for failover, track 20 vendors, score your stack, review active incidents and Georgia Tech IODA outages, and test endpoint latency." />
+  <meta name="description" content="Track 28 vendors and compare 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere) for failover. Check stack health, incidents, IODA outages and latency." />
   <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Webin Studio" />
   <meta property="og:title" content="Cloud &amp; AI Outage Radar | Webin Studio" />
-  <meta property="og:description" content="Compare OpenAI and Anthropic for failover, track 20 vendors, score your stack, review active incidents and Georgia Tech IODA outages, and test endpoint latency." />
+  <meta property="og:description" content="Track 28 vendors and compare 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere) for failover. Check stack health, incidents, IODA outages and latency." />
   <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html" />
   <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Cloud &amp; AI Outage Radar | Webin Studio" />
-  <meta name="twitter:description" content="Compare OpenAI and Anthropic for failover, track 20 vendors, score your stack, review active incidents and Georgia Tech IODA outages, and test endpoint latency." />
+  <meta name="twitter:description" content="Track 28 vendors and compare 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere) for failover. Check stack health, incidents, IODA outages and latency." />
   <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -28,8 +28,33 @@
     .live-status-card .orbit { right: 0; max-height: 100% }
     .truncation-banner[hidden] + .raw-details .preview-path { display: none }
     .upgrade-band .raw-details p { padding: 0 var(--pad) 15px }
+    #cs-failover-ranked {
+      display: grid;
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+      gap: 8px;
+      list-style: none;
+      margin: 0;
+      padding: 14px var(--pad);
+      border-bottom: 1px solid var(--line);
+      font: 600 12px var(--mono);
+    }
+    #cs-failover-ranked:empty { display: none }
+    #cs-failover-ranked li {
+      padding: 8px;
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      background: var(--raised);
+      color: var(--text-secondary);
+      text-align: center;
+    }
+    #cs-failover-ranked li:first-child { color: var(--sky-bright); border-color: #356988 }
+    @media (max-width: 860px) {
+      #cs-failover-ranked { grid-template-columns: repeat(3, minmax(0, 1fr)) }
+    }
     @media (max-width: 650px) {
       .live-status-card .orbit { width: 34% }
+      #cs-failover-ranked { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+      #select-failover-llm, #select-vendor-slug { flex-basis: 100% }
     }
     /* Pair the four resource links beside the CTA until Astra expands the trial result. */
     .plan-actions { display: grid; grid-template-columns: 1fr auto auto; row-gap: 6px }
@@ -54,7 +79,7 @@
         "operatingSystem": "Web",
         "url": "https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html",
         "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
-        "description": "Compare OpenAI and Anthropic for failover, track 20 vendors, score your stack, review active incidents and Georgia Tech IODA outages, and test endpoint latency.",
+        "description": "Track 28 vendors and compare 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere) for failover. Check stack health, incidents, IODA outages and latency.",
         "publisher": {
           "@type": "Organization",
           "name": "Webin Studio",
@@ -88,7 +113,7 @@
             "name": "How does the radar recommend a primary LLM?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Choose your preferred provider. The radar checks OpenAI, Anthropic and four supporting services, then recommends a primary provider, a fallback and whether to delay retries. Your application controls traffic routing."
+              "text": "The radar tracks 28 vendors. It uses live health signals and your preference to rank 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere). It recommends a primary, a fallback and whether to delay retries. Your application controls traffic routing."
             }
           },
           {
@@ -133,7 +158,7 @@
           <div class="intro">
             <div class="eyebrow"><i class="pulse-dot is-pulsing" aria-hidden="true"></i><span>13 Edge Gateways · 118 Paid APIs · Cloudflare Workers</span></div>
             <h1 id="page-title">Cloud &amp; AI <em>Outage Radar</em></h1>
-            <p>Use live status data to plan LLM failover between OpenAI and Anthropic. Track 20 vendors, score your stack’s health and review active incidents. Check global internet disruptions with Georgia Tech IODA and test public endpoints with an SSRF-guarded synthetic probe.</p>
+            <p>Track 28 vendors and plan failover across 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere). Score your stack, review active incidents, check global internet disruptions with Georgia Tech IODA and test public endpoint latency.</p>
           </div>
           <div class="live-status-card">
             <svg class="orbit" viewBox="0 0 220 180" aria-hidden="true" fill="none">
@@ -201,7 +226,7 @@
               <a href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI <span aria-hidden="true">↗</span></a>
               <a href="https://pypi.org/project/webin-mcp/" target="_blank" rel="noopener">PyPI · <code>uvx webin-mcp</code> <span aria-hidden="true">↗</span></a>
               <a href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot #14 <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot <span aria-hidden="true">↗</span></a>
             </div>
           </section>
         </div>
@@ -256,8 +281,12 @@
           <div class="panel-body">
             <div class="search-bar-row">
               <select class="field-select" id="select-failover-llm" aria-label="Preferred LLM provider">
-                <option value="anthropic" selected>Prefer Anthropic</option>
-                <option value="openai">Prefer OpenAI</option>
+                <option value="anthropic" selected>Prefer Anthropic (Claude)</option>
+                <option value="openai">Prefer OpenAI (GPT)</option>
+                <option value="gcp">Prefer GCP (Gemini / Vertex)</option>
+                <option value="aws">Prefer AWS (Bedrock)</option>
+                <option value="groq">Prefer Groq (LPU)</option>
+                <option value="cohere">Prefer Cohere</option>
               </select>
               <button class="btn btn-primary btn-sm" id="btn-failover-load" type="button">Check AI Failover</button>
             </div>
@@ -265,6 +294,10 @@
               <span class="preset-chips-label">Preferred LLM</span>
               <button class="chip-btn is-active" type="button" data-failover-preset="anthropic">Anthropic</button>
               <button class="chip-btn" type="button" data-failover-preset="openai">OpenAI</button>
+              <button class="chip-btn" type="button" data-failover-preset="gcp">GCP / Gemini</button>
+              <button class="chip-btn" type="button" data-failover-preset="aws">AWS Bedrock</button>
+              <button class="chip-btn" type="button" data-failover-preset="groq">Groq</button>
+              <button class="chip-btn" type="button" data-failover-preset="cohere">Cohere</button>
             </div>
           </div>
 
@@ -272,7 +305,7 @@
             <div class="verdict-left">
               <span class="verdict-badge" id="cs-failover-verdict-badge">PENDING</span>
               <div class="verdict-meta">
-                <h3 id="cs-failover-title">Checking OpenAI and Anthropic…</h3>
+                <h3 id="cs-failover-title">Checking 6 LLM providers…</h3>
                 <p id="cs-failover-sub">Comparing vendor health to recommend a primary provider and a fallback.</p>
               </div>
             </div>
@@ -287,6 +320,8 @@
               </div>
             </div>
           </div>
+
+          <ol id="cs-failover-ranked" aria-label="LLM failover priority" aria-live="polite"></ol>
 
           <div class="telemetry-strip">
             <div class="telemetry-cell">
@@ -354,39 +389,61 @@
           <div class="panel-body">
             <div class="search-bar-row">
               <select class="field-select" id="select-vendor-slug" aria-label="Vendor status page">
-                <option value="openai" selected>OpenAI</option>
-                <option value="anthropic">Anthropic</option>
-                <option value="cloudflare">Cloudflare</option>
-                <option value="vercel">Vercel</option>
-                <option value="netlify">Netlify</option>
-                <option value="digitalocean">DigitalOcean</option>
-                <option value="render">Render</option>
-                <option value="hashicorp">HashiCorp</option>
-                <option value="github">GitHub</option>
-                <option value="sentry">Sentry</option>
-                <option value="npm">npm</option>
-                <option value="pypi">PyPI</option>
-                <option value="linear">Linear</option>
-                <option value="atlassian">Atlassian</option>
-                <option value="discord">Discord</option>
-                <option value="stripe">Stripe</option>
-                <option value="twilio">Twilio</option>
-                <option value="supabase">Supabase</option>
-                <option value="mongodb">MongoDB</option>
-                <option value="snowflake">Snowflake</option>
+                <optgroup label="AI &amp; LLMs">
+                  <option value="openai" selected>OpenAI</option>
+                  <option value="anthropic">Anthropic</option>
+                  <option value="groq">Groq</option>
+                  <option value="cohere">Cohere</option>
+                  <option value="elevenlabs">ElevenLabs</option>
+                </optgroup>
+                <optgroup label="Cloud &amp; Edge">
+                  <option value="aws">AWS (Bedrock &amp; Cloud)</option>
+                  <option value="gcp">GCP (Gemini &amp; Vertex)</option>
+                  <option value="cloudflare">Cloudflare</option>
+                  <option value="vercel">Vercel</option>
+                  <option value="netlify">Netlify</option>
+                  <option value="digitalocean">DigitalOcean</option>
+                  <option value="render">Render</option>
+                  <option value="flyio">Fly.io</option>
+                  <option value="hashicorp">HashiCorp</option>
+                </optgroup>
+                <optgroup label="DevTools &amp; Collaboration">
+                  <option value="github">GitHub</option>
+                  <option value="cursor">Cursor</option>
+                  <option value="sentry">Sentry</option>
+                  <option value="npm">npm</option>
+                  <option value="pypi">PyPI</option>
+                  <option value="linear">Linear</option>
+                  <option value="atlassian">Atlassian</option>
+                  <option value="discord">Discord</option>
+                </optgroup>
+                <optgroup label="Payments &amp; Databases">
+                  <option value="stripe">Stripe</option>
+                  <option value="twilio">Twilio</option>
+                  <option value="supabase">Supabase</option>
+                  <option value="pinecone">Pinecone</option>
+                  <option value="mongodb">MongoDB</option>
+                  <option value="snowflake">Snowflake</option>
+                </optgroup>
               </select>
               <button class="btn btn-primary btn-sm" id="btn-vendor-load" type="button">Check Vendor</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Quick picks">
               <span class="preset-chips-label">Quick picks</span>
+              <button class="chip-btn" type="button" data-vendor-preset="aws">AWS (Bedrock)</button>
+              <button class="chip-btn" type="button" data-vendor-preset="gcp">GCP (Gemini)</button>
               <button class="chip-btn is-active" type="button" data-vendor-preset="openai">OpenAI</button>
               <button class="chip-btn" type="button" data-vendor-preset="anthropic">Anthropic</button>
+              <button class="chip-btn" type="button" data-vendor-preset="groq">Groq</button>
+              <button class="chip-btn" type="button" data-vendor-preset="cohere">Cohere</button>
+              <button class="chip-btn" type="button" data-vendor-preset="elevenlabs">ElevenLabs</button>
+              <button class="chip-btn" type="button" data-vendor-preset="pinecone">Pinecone</button>
+              <button class="chip-btn" type="button" data-vendor-preset="cursor">Cursor</button>
+              <button class="chip-btn" type="button" data-vendor-preset="flyio">Fly.io</button>
               <button class="chip-btn" type="button" data-vendor-preset="cloudflare">Cloudflare</button>
               <button class="chip-btn" type="button" data-vendor-preset="github">GitHub</button>
               <button class="chip-btn" type="button" data-vendor-preset="stripe">Stripe</button>
               <button class="chip-btn" type="button" data-vendor-preset="vercel">Vercel</button>
-              <button class="chip-btn" type="button" data-vendor-preset="supabase">Supabase</button>
-              <button class="chip-btn" type="button" data-vendor-preset="hashicorp">HashiCorp</button>
             </div>
           </div>
 
@@ -412,7 +469,7 @@
 
           <div class="telemetry-strip">
             <div class="telemetry-cell">
-              <span class="telemetry-label">Operational</span>
+              <span class="telemetry-label" id="kpi-v-ops-label">Operational</span>
               <span class="telemetry-val" id="kpi-v-ops">—</span>
               <span class="telemetry-sub" id="kpi-v-ops-sub"></span>
             </div>
@@ -474,15 +531,15 @@
 
           <div class="panel-body">
             <div class="search-bar-row">
-              <input class="field-input" id="input-stack-vendors" type="text" value="openai,anthropic,stripe,github,cloudflare,vercel" aria-label="Vendor slugs, separated by commas" spellcheck="false" autocomplete="off" autocapitalize="none" />
+              <input class="field-input" id="input-stack-vendors" type="text" value="aws,gcp,openai,anthropic,groq,cloudflare" aria-label="Vendor slugs, separated by commas" spellcheck="false" autocomplete="off" autocapitalize="none" />
               <button class="btn btn-primary btn-sm" id="btn-stack-load" type="button">Score Stack Health</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Stack presets">
               <span class="preset-chips-label">Stack presets</span>
-              <button class="chip-btn is-active" type="button" data-stack-preset="openai,anthropic,stripe,github,cloudflare,vercel">AI SaaS Core</button>
-              <button class="chip-btn" type="button" data-stack-preset="github,npm,pypi,sentry,linear,atlassian">DevOps CI/CD</button>
-              <button class="chip-btn" type="button" data-stack-preset="stripe,twilio,supabase,mongodb,snowflake">Payments &amp; Data</button>
-              <button class="chip-btn" type="button" data-stack-preset="cloudflare,vercel,netlify,digitalocean,render,hashicorp">Cloud Edge</button>
+              <button class="chip-btn is-active" type="button" data-stack-preset="aws,gcp,openai,anthropic,groq,cloudflare">AI SaaS Core</button>
+              <button class="chip-btn" type="button" data-stack-preset="openai,anthropic,cohere,elevenlabs,pinecone,cursor">AI Agents &amp; Vector</button>
+              <button class="chip-btn" type="button" data-stack-preset="aws,gcp,cloudflare,vercel,flyio,render">Cloud &amp; Edge</button>
+              <button class="chip-btn" type="button" data-stack-preset="github,cursor,stripe,supabase,sentry,npm">DevOps &amp; Payments</button>
             </div>
           </div>
 
@@ -942,7 +999,7 @@
             </div>
             <details class="raw-details">
               <summary>How does the radar recommend a primary LLM?</summary>
-              <p>Choose your preferred provider. The radar checks OpenAI, Anthropic and four supporting services, then recommends a primary provider, a fallback and whether to delay retries. Your application controls traffic routing.</p>
+              <p>The radar tracks 28 vendors. It uses live health signals and your preference to rank 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere). It recommends a primary, a fallback and whether to delay retries. Your application controls traffic routing.</p>
             </details>
             <details class="raw-details">
               <summary>What does a Webin Studio key cover?</summary>
@@ -954,7 +1011,7 @@
             <a class="btn" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI <span>Hub ↗</span></a>
             <a class="btn" href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize <span>Marketplace ↗</span></a>
             <a class="btn" href="https://pypi.org/project/webin-mcp/" target="_blank" rel="noopener">PyPI webin-mcp <span>v1.2.0 ↗</span></a>
-            <a class="btn" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot #14 <span>GitHub ↗</span></a>
+            <a class="btn" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot <span>GitHub ↗</span></a>
             <a class="related" href="./georisk-radar.html">Try GeoRisk Radar →</a>
           </div>
         </section>

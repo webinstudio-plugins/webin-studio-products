@@ -25,6 +25,24 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/securityheaders-api-alternative.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/korea-krx-dart-api.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/activate.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.90</priority>
+  </url>
+  <url>
     <loc>https://webinstudio-plugins.github.io/webin-studio-products/openai-outage-failover-api.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>

@@ -581,9 +581,11 @@ export async function fetchPublicRepoManifest(repoInput, fetchImpl = fetch) {
     );
   }
 
-  throw new Error(
+  const error = new Error(
     `Could not locate package.json, requirements.txt, pyproject.toml, go.mod, or Cargo.lock on public repo "${parsed.slug}". For private repos or full lockfile scans, run our zero-dependency MIT GitHub Action.`
   );
+  error.code = 'PUBLIC_MANIFEST_UNAVAILABLE';
+  throw error;
 }
 
 /**
@@ -776,10 +778,17 @@ export function buildGateBadgeUrl({ status = 'pass', grade = null, kev = 0, pkgs
   return `${CVE_API_ORIGIN}/badge/gate.svg?${qs.toString()}`;
 }
 
+export function buildRepoBadgeUrl(repoSlug) {
+  const parsed = parseGitHubRepoInput(repoSlug);
+  if (!parsed) return `${CVE_API_ORIGIN}/badge/repo/expressjs/express.svg`;
+  return `${CVE_API_ORIGIN}/badge/repo/${encodeURIComponent(parsed.owner)}/${encodeURIComponent(parsed.repo)}.svg`;
+}
+
 export function buildReadmeBadgeMarkdown({ repoSlug, status = 'pass', grade = 'A', kev = 0, pkgs = 0 } = {}) {
-  const badgeUrl = buildGateBadgeUrl({ status, grade, kev, pkgs });
-  const auditUrl = buildShareableAuditUrl(repoSlug || 'expressjs/express');
-  return `[![CISA KEV Security Gate](${badgeUrl})](${auditUrl})`;
+  const targetSlug = repoSlug || 'expressjs/express';
+  const badgeUrl = buildRepoBadgeUrl(targetSlug);
+  const auditUrl = buildShareableAuditUrl(targetSlug);
+  return `[![Webin Security Audit](${badgeUrl})](${auditUrl})`;
 }
 
 export function buildGitHubActionYaml(mode = 'short') {
@@ -813,9 +822,16 @@ export function buildGitHubActionYaml(mode = 'short') {
   ].join('\n');
 }
 
+export function buildPrivateRepoActionYaml() {
+  return [buildGitHubActionYaml('short'), '    webin-api-key: ${{ secrets.WEBIN_API_KEY }}'].join('\n');
+}
+
+function epssPercentage(score) {
+  return Number.isFinite(Number(score)) ? (Number(score) * 100).toFixed(1) : '0.0';
+}
+
 export function formatEpssPct(score) {
-  if (score === null || score === undefined || !Number.isFinite(Number(score))) return '0.0%';
-  return `${(Number(score) * 100).toFixed(1)}%`;
+  return `${epssPercentage(score)}%`;
 }
 
 export function formatCompactNumber(num) {
@@ -833,6 +849,12 @@ export function normalizeOssEcosystem(eco) {
   if (low === 'crates.io' || low === 'cargo') return 'cargo';
   if (low === 'go') return 'go';
   return 'npm';
+}
+
+function recommendedFix(pkg) {
+  if (pkg.recommendedUpgradeVersion) return pkg.recommendedUpgradeVersion;
+  if (!Number(pkg.vulnerabilitiesCount)) return 'No known CVE';
+  return pkg.specKind === 'range-floor' ? 'Verify lockfile' : 'Check advisory';
 }
 
 export function renderPackagesTableRows(packages = [], filter = 'all', { isReadyState = false } = {}) {
@@ -875,9 +897,7 @@ export function renderPackagesTableRows(packages = [], filter = 'all', { isReady
                 : `<span class="pill pill-green">0 CVE</span>`;
       const fixVer = aligned.recommendedUpgradeVersion
         ? `<code>${escapeHtml(aligned.recommendedUpgradeVersion)}</code>`
-        : vulnCount > 0
-          ? `<span class="muted">${isFloor ? 'Verify lockfile' : 'Check advisory'}</span>`
-          : `<span class="muted">No known CVE</span>`;
+        : `<span class="muted">${recommendedFix(aligned)}</span>`;
       const verLabel = isFloor && aligned.rawSpec && !aligned.rawSpec.startsWith('@')
         ? aligned.rawSpec
         : `@${aligned.version || 'latest'}`;
@@ -899,16 +919,7 @@ export function renderPackagesTableRows(packages = [], filter = 'all', { isReady
     .join('');
 }
 
-export function renderVulnerabilityCards(packages = [], { isReadyState = false } = {}) {
-  if (isReadyState) {
-    return [
-      '<div class="ra-ready-callout">',
-      '<strong>Ready for a Live CISA KEV + FIRST EPSS Audit</strong>',
-      '<p>Enter any public GitHub repository above or click a popular preset to fetch manifests live, sample polyglot ecosystems proportionally, and separate active KEV / High-EPSS blockers from low-risk declared floor ranges.</p>',
-      '</div>',
-    ].join('');
-  }
-
+function prioritizedFindings(packages) {
   const findings = [];
   for (const pkg of Array.isArray(packages) ? packages : []) {
     for (const v of Array.isArray(pkg.topVulnerabilities) ? pkg.topVulnerabilities : []) {
@@ -927,11 +938,110 @@ export function renderVulnerabilityCards(packages = [], { isReadyState = false }
     }
   }
 
-  findings.sort((a, b) => {
+  return findings.sort((a, b) => {
     if (a.inCisaKev !== b.inCisaKev) return a.inCisaKev ? -1 : 1;
     return (Number(b.epssScore) || 0) - (Number(a.epssScore) || 0);
   });
+}
 
+function markdownRow(...cells) {
+  const values = cells.map((cell) => String(cell ?? '—')
+    .replace(/[\r\n]+/g, ' ')
+    .replace(/([\\|`*[\]~])/g, '\\$1')
+    .replace(/</g, '&lt;'));
+  return `| ${values.join(' | ')} |`;
+}
+
+export function formatAuditMarkdownReport(report) {
+  const { repoSlug, gradeInfo: grade, sbomSummary: summary, scorecard, packages = [] } = report;
+  const findings = prioritizedFindings(packages);
+  const lines = [
+    `# Webin Studio Security Audit — ${repoSlug}`, '',
+    '| Metric | Result |',
+    '| --- | --- |',
+    markdownRow('Security Grade', `${grade.grade} (${grade.score}/100)`),
+    markdownRow('Verdict', grade.verdictLabel),
+    markdownRow('Branch & Manifest', `${report.branch} · ${report.manifestPath}`),
+    markdownRow('Coverage', `${report.scannedCount}/${report.totalDiscovered} deps`),
+    markdownRow('CISA KEV Exploited', summary.totalKevHits),
+    markdownRow('Highest 30d EPSS', formatEpssPct(summary.highestEpss)),
+    markdownRow('Unique CVEs', summary.totalUniqueVulnerabilities),
+    markdownRow('OpenSSF Scorecard', Number.isFinite(scorecard?.score) ? `${scorecard.score.toFixed(1)}/10` : 'Not Indexed'),
+    markdownRow('Scan Timestamp', report.scannedAt),
+  ];
+  if (report.scannedCount < report.totalDiscovered) {
+    lines.push('', 'Partial scan. Findings apply only to the sampled dependencies.');
+  }
+  lines.push('', '## Prioritized CVE & KEV Findings', '');
+  if (findings.length) {
+    lines.push('| Advisory | Dependency | CISA KEV | 30d EPSS | Severity | Fixed versions | Summary |',
+      '| --- | --- | --- | --- | --- | --- | --- |');
+    for (const f of findings) {
+      lines.push(markdownRow(f.id, f.pkgName, f.inCisaKev ? 'Yes' : 'No', formatEpssPct(f.epssScore),
+        f.severity, f.fixedVersions.join(', ') || 'See advisory', f.summary));
+    }
+  } else {
+    lines.push(summary.totalUniqueVulnerabilities || packages.some(p => p.vulnerabilitiesCount > 0)
+      ? 'Individual advisory details were unavailable for this scan.'
+      : 'No known CVEs were reported for the scanned dependencies.');
+  }
+
+  lines.push('', '## Scanned Dependencies', '',
+    '| Ecosystem | Package | Version / Spec | Action Verdict | CVEs / KEV | Max EPSS | Recommended Fix |',
+    '| --- | --- | --- | --- | --- | --- | --- |');
+  for (const pkg of packages) {
+    const p = pkg.thesisVerdictLabel ? pkg : alignPackageWithThesis(pkg);
+    const spec = p.rawSpec && p.rawSpec !== p.version ? `${p.version} / ${p.rawSpec}` : p.version;
+    lines.push(markdownRow(p.ecosystem, p.name, spec, p.thesisVerdictLabel,
+      `${p.vulnerabilitiesCount ?? 0} / ${p.kevCount ?? 0}`, formatEpssPct(p.maxEpss), recommendedFix(p)));
+  }
+
+  if (scorecard?.strengths?.length || scorecard?.criticalWeaknesses?.length) {
+    lines.push('', '## OpenSSF Scorecard Checks', '', '| Category | Check | Score |', '| --- | --- | --- |');
+    for (const [category, checks] of [['Strengths', scorecard.strengths], ['Critical weaknesses', scorecard.criticalWeaknesses]]) {
+      for (const check of checks || []) {
+        lines.push(markdownRow(category, check.name ?? check, check.score == null ? '—' : `${check.score}/10`));
+      }
+    }
+  }
+  lines.push('', '---', '', `[Run a live audit](${buildShareableAuditUrl(repoSlug)})`, '',
+    buildReadmeBadgeMarkdown({ repoSlug }), '');
+  return lines.join('\n');
+}
+
+function csvCell(value) {
+  const text = String(value ?? '');
+  return /[",\r\n]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
+}
+
+export function formatAuditCsvReport(report) {
+  const { repoSlug, branch, manifestPath, gradeInfo, scorecard, packages = [], sbomSummary } = report;
+  const metadata = [repoSlug, branch, manifestPath, gradeInfo.grade, gradeInfo.score, scorecard?.score];
+  const lines = ['repo,branch,manifest,grade,score,openssf_score,ecosystem,package,version,raw_spec,spec_kind,action_verdict,cves,cisa_kev,max_epss_pct,recommended_fix'];
+  const addRow = (...cells) => lines.push([...metadata, ...cells].map(csvCell).join(','));
+  if (!packages.length) {
+    addRow('', '', '', '', '', gradeInfo.verdictLabel, sbomSummary.totalUniqueVulnerabilities,
+      sbomSummary.totalKevHits, epssPercentage(sbomSummary.highestEpss), '');
+  }
+  for (const pkg of packages) {
+    const p = pkg.thesisVerdictLabel ? pkg : alignPackageWithThesis(pkg);
+    addRow(p.ecosystem, p.name, p.version, p.rawSpec, p.specKind, p.thesisVerdictLabel,
+      p.vulnerabilitiesCount ?? 0, p.kevCount ?? 0, epssPercentage(p.maxEpss), recommendedFix(p));
+  }
+  return lines.join('\r\n') + '\r\n';
+}
+
+export function renderVulnerabilityCards(packages = [], { isReadyState = false } = {}) {
+  if (isReadyState) {
+    return [
+      '<div class="ra-ready-callout">',
+      '<strong>Ready for a Live CISA KEV + FIRST EPSS Audit</strong>',
+      '<p>Enter any public GitHub repository above or click a popular preset to fetch manifests live, sample polyglot ecosystems proportionally, and separate active KEV / High-EPSS blockers from low-risk declared floor ranges.</p>',
+      '</div>',
+    ].join('');
+  }
+
+  const findings = prioritizedFindings(packages);
   if (findings.length === 0) {
     return [
       '<div class="ra-clean-callout">',
@@ -1125,7 +1235,7 @@ export async function executeLiveRepoAudit(
       });
       if (tkResp.ok) {
         const tkData = await tkResp.json();
-        if (tkData?.ok && tkData?.apiKey) {
+        if (tkData?.ok && isTrialApiKey(tkData.apiKey)) {
           activeKey = tkData.apiKey;
           trialKeyState.key = activeKey;
           authMode = 'free-trial';
@@ -1305,6 +1415,7 @@ export async function executeLiveRepoAudit(
   return {
     isReadyState: false,
     isSnapshot: false,
+    scannedAt: new Date().toISOString(),
     usedPreviewFallback: sbomOutcome.usedPreview,
     repoSlug: parsed.slug,
     branch: manifest.branch,
@@ -1359,6 +1470,29 @@ export function initRepoAuditApp() {
       el.classList.remove('is-visible');
       el.hidden = true;
     }, 2600);
+  }
+
+  function downloadReport(format) {
+    const { report } = state;
+    if (report.isReadyState) {
+      showToast('Run a repository audit first to export a report.');
+      return;
+    }
+    const markdown = format === 'md';
+    const content = markdown ? formatAuditMarkdownReport(report) : formatAuditCsvReport(report);
+    const type = markdown ? 'text/markdown;charset=utf-8' : 'text/csv;charset=utf-8';
+    const safeSlug = report.repoSlug.replace(/[^a-zA-Z0-9._-]+/g, '-');
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(new Blob([content], { type }));
+    link.download = `${safeSlug}-security-audit.${format}`;
+    document.body.appendChild(link);
+    try {
+      link.click();
+      showToast(markdown ? 'Markdown audit report downloaded!' : 'CSV audit report downloaded!');
+    } finally {
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    }
   }
 
   async function copyText(text, successMsg) {
@@ -1496,11 +1630,6 @@ export function initRepoAuditApp() {
       }
     }
 
-    const badgeCaption = getEl('badge-caption');
-    if (badgeCaption) {
-      badgeCaption.textContent = isReady ? 'Sample' : 'Snapshot SVG';
-    }
-
     const gradeLetter = getEl('ra-grade-letter');
     if (gradeLetter) gradeLetter.textContent = isReady ? '—' : g.grade;
 
@@ -1586,33 +1715,33 @@ export function initRepoAuditApp() {
     const shareCode = getEl('ra-share-url-code');
     if (shareCode) shareCode.textContent = isReady ? REPO_AUDIT_PAGE_URL : shareUrl;
 
-    // Snapshot SVG Badge Preview + Copyable Markdown
+    // The snapshot is only a visual fallback. README links always use the live SVG.
     const badgeStatus = isReady ? 'pass' : g.gateStatus === 'partial' ? 'warn' : g.gateStatus;
     const badgeGrade = isReady ? 'A' : g.grade;
     const badgePkgs = isReady ? 25 : report.scannedCount ?? 0;
     const badgeKev = isReady ? 0 : s.totalKevHits ?? 0;
-    const badgeUrl = buildGateBadgeUrl({
+    const previewUrl = buildGateBadgeUrl({
       status: badgeStatus,
       grade: badgeGrade,
       kev: badgeKev,
       pkgs: badgePkgs,
     });
     const badgeImg = getEl('ra-badge-preview-img');
+    const badgeCaption = getEl('badge-caption');
+    if (badgeCaption) badgeCaption.textContent = isReady ? 'Preview' : 'Dynamic Edge SVG';
     if (badgeImg) {
-      badgeImg.src = badgeUrl;
-      badgeImg.alt = isReady
-        ? 'Sample CISA KEV Security Gate badge'
-        : `CISA KEV Security Gate badge for ${report.repoSlug}`;
+      badgeImg.hidden = true;
+      badgeImg.alt = isReady ? 'Sample Webin Security Audit badge' : `Webin Security Audit for ${report.repoSlug}`;
+      badgeImg.onload = () => { badgeImg.hidden = false; };
+      badgeImg.onerror = isReady ? null : () => {
+        badgeImg.onerror = null;
+        badgeImg.src = previewUrl;
+        if (badgeCaption) badgeCaption.textContent = 'Snapshot Preview · Dynamic SVG endpoint live after cache warm';
+      };
+      badgeImg.src = isReady ? previewUrl : buildRepoBadgeUrl(report.repoSlug);
     }
-    const badgeMd = buildReadmeBadgeMarkdown({
-      repoSlug: shareSlug,
-      status: badgeStatus,
-      grade: badgeGrade,
-      kev: badgeKev,
-      pkgs: badgePkgs,
-    });
     const badgeMdEl = getEl('ra-badge-md-code');
-    if (badgeMdEl) badgeMdEl.textContent = badgeMd;
+    if (badgeMdEl) badgeMdEl.textContent = buildReadmeBadgeMarkdown({ repoSlug: report.repoSlug });
 
     // Packages & Vulnerabilities
     setActiveFilter(state.filter);
@@ -1678,6 +1807,13 @@ export function initRepoAuditApp() {
     updateAuthPill(report);
   }
 
+  function showAuditError(message, recoverySlug = '') {
+    getEl('ra-error-message').textContent = message;
+    getEl('ra-error-repo').textContent = recoverySlug;
+    getEl('ra-error-recovery').hidden = !recoverySlug;
+    getEl('ra-error-banner').hidden = false;
+  }
+
   async function runAudit(repoValue, { pushQuery = true } = {}) {
     if (state.busy) return;
     const errEl = getEl('ra-error-banner');
@@ -1687,10 +1823,7 @@ export function initRepoAuditApp() {
 
     const parsed = parseGitHubRepoInput(repoValue);
     if (!parsed) {
-      if (errEl) {
-        errEl.textContent = 'Enter a valid public GitHub repository such as "expressjs/express" or "https://github.com/vercel/next.js".';
-        errEl.hidden = false;
-      }
+      showAuditError('Enter a valid public GitHub repository such as "expressjs/express" or "https://github.com/vercel/next.js".');
       return;
     }
 
@@ -1733,9 +1866,10 @@ export function initRepoAuditApp() {
       }
     } catch (err) {
       renderReport(INITIAL_READY_STATE);
-      if (errEl) {
-        errEl.textContent = err?.message || 'Audit failed. Verify the repository is public and contains a supported manifest.';
-        errEl.hidden = false;
+      if (err?.code === 'PUBLIC_MANIFEST_UNAVAILABLE') {
+        showAuditError('', parsed.slug);
+      } else {
+        showAuditError(err?.message || 'Audit failed. Verify the repository is public and contains a supported manifest.');
       }
       if (statusEl) statusEl.textContent = 'Audit could not complete — see details below.';
     } finally {
@@ -1746,6 +1880,48 @@ export function initRepoAuditApp() {
       }
     }
   }
+
+  const publicTab = getEl('ra-tab-public');
+  const privateTab = getEl('ra-tab-private');
+  const tabs = [publicTab, privateTab];
+  function selectTab(selected) {
+    for (const tab of tabs) {
+      const active = tab === selected;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+      getEl(tab.getAttribute('aria-controls')).hidden = !active;
+    }
+    selected.focus({ preventScroll: true });
+    window.ScrollTrigger?.refresh();
+  }
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => selectTab(tab));
+    tab.addEventListener('keydown', (event) => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      if (event.key === 'Home') selectTab(publicTab);
+      else if (event.key === 'End') selectTab(privateTab);
+      else selectTab(tab === publicTab ? privateTab : publicTab);
+    });
+  }
+  getEl('ra-error-private-btn').addEventListener('click', () => {
+    selectTab(privateTab);
+    privateTab.parentElement.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'start',
+    });
+  });
+
+  const privateYaml = buildPrivateRepoActionYaml();
+  getEl('ra-private-yaml-code').textContent = privateYaml;
+  getEl('ra-copy-private-secret-btn').addEventListener('click', () => {
+    copyText(getEl('ra-private-secret-code').textContent, 'GitHub secret command copied!');
+  });
+  getEl('ra-copy-private-yaml-btn').addEventListener('click', () => {
+    copyText(privateYaml, 'Private GitHub Action YAML copied!');
+  });
+  getEl('ra-export-md-btn').addEventListener('click', () => downloadReport('md'));
+  getEl('ra-export-csv-btn').addEventListener('click', () => downloadReport('csv'));
 
   // Wire form & presets
   const form = getEl('ra-form');

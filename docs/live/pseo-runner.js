@@ -14,6 +14,15 @@ const pages = {
     'security-headers': ['asm/security-headers', 'domain'],
     'site-dossier': ['asm/site-dossier', 'domain'],
   }],
+  securityheaders: ['https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev', {
+    'security-headers': ['asm/security-headers', 'domain'],
+    'site-dossier': ['asm/site-dossier', 'domain'],
+  }],
+  'krx-dart': ['https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev', {
+    'kr-investor-flow': ['kr/investor-flow', 'query'],
+    'kr-financials': ['kr/financials', 'query'],
+    'kr-quote': ['kr/quote', 'query'],
+  }],
   'openai-failover': ['https://webinstudio-cloud-status-api.thenthenthen.workers.dev', {
     'ai-failover': ['status/ai-failover', 'preferred_llm'],
     'stack-health': ['status/stack-health', 'vendors'],
@@ -82,9 +91,9 @@ function renderStatusBadge(raw) {
   const map = {
     P0_ACTIVE_KEV: ['P0 · ACTIVE KEV', 'sev-critical'],
     P1_HIGH_EPSS: ['P1 · HIGH EPSS', 'sev-high'],
-    P2_CRITICAL_CVSS: ['P2 · CRITICAL CVSS', 'sev-high'],
+    P2_CRITICAL_CVSS: ['P2 · CRITICAL CVSS', 'sev-critical'],
     P2_HIGH_CVSS: ['P2 · HIGH CVSS', 'sev-high'],
-    P3_MEDIUM: ['P3 · MEDIUM', 'sev-info'],
+    P3_MEDIUM: ['P3 · MEDIUM', 'sev-high'],
     P4_LOW: ['P4 · LOW', 'sev-neutral'],
     MAJOR_OUTAGE: ['MAJOR OUTAGE', 'sev-critical'],
     CRITICAL_OUTAGE: ['MAJOR OUTAGE', 'sev-critical'],
@@ -101,19 +110,24 @@ function renderStatusBadge(raw) {
     CLEAR: ['CLEAR', 'sev-ok'],
     CRITICAL: ['CRITICAL', 'sev-critical'],
     HIGH: ['HIGH', 'sev-high'],
-    MEDIUM: ['MEDIUM', 'sev-info'],
-    LOW: ['LOW', 'sev-ok'],
+    MEDIUM: ['MEDIUM', 'sev-high'],
+    LOW: ['LOW', 'sev-info'],
+    FOREIGN_INST_DOUBLE_SELL: ['FOREIGN + INST SELL', 'sev-critical'],
+    FOREIGN_INST_DOUBLE_BUY: ['FOREIGN + INST BUY', 'sev-ok'],
+    FOREIGN_BUY_INST_SELL: ['FOREIGN BUY / INST SELL', 'sev-info'],
+    INST_BUY_FOREIGN_SELL: ['INST BUY / FOREIGN SELL', 'sev-info'],
+    MIXED: ['MIXED', 'sev-info'],
   };
   if (map[key]) {
     const [label, cls] = map[key];
     return `<span class="sev-pill ${cls}">${escapeHtml(label)}</span>`;
   }
   const human = key.replace(/_/g, ' ');
-  const cls = /KEV|CRITICAL|MAJOR|BLOCK|FAIL|EXPLOIT/.test(key)
+  const cls = /^(D[+-]?|F)$|KEV|CRITICAL|MAJOR|BLOCK|FAIL|EXPLOIT|SELL|UNHEALTHY/.test(key)
     ? 'sev-critical'
-    : /EPSS|MINOR|DEGRADED|WARN|REVIEW|HIGH/.test(key)
+    : /^C[+-]?$|EPSS|MINOR|DEGRADED|WARN|REVIEW|HIGH|MEDIUM|DISTRIBUTION/.test(key)
       ? 'sev-high'
-      : /OPERATIONAL|CLEAR|PASS|OK|SAFE|HEALTHY/.test(key)
+      : /^[AB][+-]?$|(^|_)(OPERATIONAL|CLEAR|PASS|OK|SAFE|HEALTHY|ACCUMULATION)$/.test(key)
         ? 'sev-ok'
         : 'sev-info';
   return `<span class="sev-pill ${cls}">${escapeHtml(human)}</span>`;
@@ -154,12 +168,13 @@ function table(title, rows, columns, { totalCount = null } = {}) {
     const keys = [...new Set(sample.flatMap(row => row && typeof row === 'object' ? Object.keys(row) : []))];
     columns = keys.length ? Object.fromEntries(keys.map(k => [humanizeHeader(k), k])) : { Entry: row => row };
   }
-  const heading = Object.keys(columns).map(k => `<th scope="col">${safe(k)}</th>`).join('');
-  const body = sample.map(row => '<tr>' + Object.values(columns)
-    .map(col => {
+  const entries = Object.entries(columns);
+  const heading = entries.map(([k]) => `<th scope="col">${safe(k)}</th>`).join('');
+  const body = sample.map(row => '<tr>' + entries
+    .map(([label, col]) => {
       const rawVal = typeof col === 'function' ? col(row ?? {}) : row?.[col];
       const cell = rawVal && typeof rawVal === 'object' && '__html' in rawVal ? rawVal.__html : safe(rawVal);
-      return `<td>${cell}</td>`;
+      return `<td data-label="${safe(label)}">${cell}</td>`;
     })
     .join('') + '</tr>').join('');
 
@@ -207,6 +222,48 @@ function scoreBars(checks) {
   return '<h3>Scorecard checks</h3><ul class="score-bars">' + rows.join('') + '</ul>';
 }
 
+function compactMoney(value, currency) {
+  if (!Number.isFinite(value)) return '—';
+  const magnitude = Math.abs(value);
+  const [scale, suffix] = [[1e12, 'T'], [1e9, 'B'], [1e6, 'M']].find(([n]) => magnitude >= n) ?? [1, ''];
+  const digits = scale === 1 ? (currency === '$' ? 2 : 0) : magnitude < 10 * scale ? 2 : 1;
+  return (value < 0 ? '-' : '') + currency + (magnitude / scale).toLocaleString('en-US', {
+    minimumFractionDigits: digits, maximumFractionDigits: digits,
+  }) + suffix;
+}
+
+const won = value => compactMoney(value, '₩');
+const dollars = value => compactMoney(value, '$');
+const company = d => [d.companyNameEn, d.companyNameKo, d.ticker].filter(Boolean).join(' · ');
+const amounts = (krw, usd) => [Number.isFinite(krw) && won(krw), Number.isFinite(usd) && dollars(usd)]
+  .filter(Boolean).join(' / ') || '—';
+const periodName = p => p.periodLabel ?? p.label ?? p.period ?? p.periodKey ?? p.key ?? '—';
+
+// The full gateway indexes metrics by period and stores statement amounts in 억원.
+// Row-based responses and latestSummary already use single won.
+function statementRows(statement) {
+  if (Array.isArray(statement)) return statement;
+  return list(statement?.periods).map(period => {
+    const read = (key, scale = 1) => {
+      const n = statement.metrics?.[key]?.valuesByPeriod?.[period.key]?.numeric;
+      return Number.isFinite(n) ? n * scale : null;
+    };
+    return { ...period, revenueKrw: read('revenue_100m_krw', 1e8),
+      operatingIncomeKrw: read('operating_income_100m_krw', 1e8), netIncomeKrw: read('net_income_100m_krw', 1e8),
+      operatingMarginPct: read('operating_margin_pct'), roePct: read('roe_pct'), epsKrw: read('eps_krw') };
+  });
+}
+
+function statements(title, rows) {
+  if (!rows.length) return '';
+  return table(title, rows, {
+    Period: periodName, Type: r => r.isConsensus ? 'Consensus' : 'Reported',
+    Revenue: r => won(r.revenueKrw), 'Op. Income': r => won(r.operatingIncomeKrw),
+    'Net Income': r => won(r.netIncomeKrw), 'Op. Margin': r => pct(r.operatingMarginPct),
+    ROE: r => pct(r.roePct), EPS: r => won(r.epsKrw),
+  });
+}
+
 const render = {
   'tech-stack'(d) {
     const dns = d.dnsSummary ?? {};
@@ -222,11 +279,26 @@ const render = {
         Nameservers: dns.nameservers, MX: dns.mxRecords, SPF: dns.hasSpf });
   },
   'security-headers'(d) {
-    const gradeStr = String(d.grade || '').toUpperCase();
-    const tone = /^[DF]/.test(gradeStr) ? 'block' : /^C/.test(gradeStr) ? 'review' : 'ok';
-    return metrics({ Grade: d.grade, Score: d.securityScore, Passed: d.passedChecks?.length,
-      Missing: d.missingHeaders?.length }, { tone })
-      + facts({ Passed: d.passedChecks, Missing: d.missingHeaders, Warnings: d.warnings })
+    const h = d.parsedHeaders ?? {};
+    const c = d.cookieAudit;
+    const check = (name, value) => {
+      if (list(d.missingHeaders).includes(name) || value === false) return 'Missing';
+      if (value || list(d.passedChecks).some(item => String(item).startsWith(name))) return value || 'Present';
+      return '—';
+    };
+    const flags = c?.totalCookies ? [
+      'Secure missing ' + display(c.missingSecureCount),
+      'HttpOnly missing ' + display(c.missingHttpOnlyCount),
+      'SameSite missing ' + display(c.missingSameSiteCount),
+    ] : 'No cookies returned';
+    return metrics({ Grade: htmlCell(renderStatusBadge(d.grade)),
+      Score: Number.isFinite(d.securityScore) ? d.securityScore + '/100' : null,
+      Passed: d.passedChecks?.length, Missing: d.missingHeaders?.length, Cookies: d.cookieAudit?.totalCookies ?? 0 })
+      + facts({ HSTS: check('Strict-Transport-Security', h.hsts?.present),
+        CSP: check('Content-Security-Policy', h.csp?.present), XFO: check('X-Frame-Options', h.xFrameOptions),
+        nosniff: check('X-Content-Type-Options', h.xContentTypeOptions),
+        Referrer: check('Referrer-Policy', h.referrerPolicy), 'Cookie flags': flags,
+        Missing: d.missingHeaders, Warnings: d.warnings })
       + table('Remediation', d.remediation, {
         Priority: r => htmlCell(renderStatusBadge(r.priority)),
         Header: 'header',
@@ -234,17 +306,61 @@ const render = {
       });
   },
   'site-dossier'(d) {
-    const risk = String(d.attackSurfaceRiskTier || '').toUpperCase();
-    const tone = /HIGH|CRITICAL/.test(risk) ? 'block' : /MEDIUM|MODERATE/.test(risk) ? 'review' : 'ok';
-    return metrics({ Grade: d.postureGrade, Posture: d.postureScore, Risk: htmlCell(renderStatusBadge(d.attackSurfaceRiskTier)) }, { tone })
+    return metrics({ Grade: htmlCell(renderStatusBadge(d.postureGrade)), Posture: d.postureScore,
+      Risk: htmlCell(renderStatusBadge(d.attackSurfaceRiskTier)) })
       + facts({ Summary: d.executiveSummary, Technologies: d.techStackSummary,
         Headers: d.securityHeadersSummary, 'AI crawlers': d.aiCrawlerSummary, 'CT summary': d.ctSubdomainSummary });
+  },
+  'kr-investor-flow'(d) {
+    const flow = d.cumulative5D ?? {};
+    const days = list(d.dailyFlow);
+    return metrics({ Ticker: d.ticker, 'Foreign 5D USD': dollars(flow.estimatedForeignNetUsd),
+      'Inst. 5D USD': dollars(flow.estimatedInstitutionalNetUsd), 'Foreign Own %': pct(d.latestForeignOwnershipPct) })
+      + facts({ Company: company(d), Signal: htmlCell(renderStatusBadge(d.flowSignal)),
+        'Foreign Streak': d.foreignStreakDays == null ? '—' : d.foreignStreakDays + ' days',
+        Close: won(d.closePriceKrw ?? days[0]?.closePriceKrw), 'USD/KRW': d.usdKrwRate, 'Latest Date': d.latestDate })
+      + table('Daily Investor Flow (수급)', days, {
+        Date: 'date', 'Close (KRW)': r => won(r.closePriceKrw), 'Foreign (Shares)': 'foreignNetShares',
+        'Foreign (USD)': r => dollars(r.estimatedForeignNetUsd), Institution: 'institutionalNetShares',
+        Retail: 'retailNetShares', 'Foreign %': r => pct(r.foreignOwnershipPct),
+      }, { totalCount: d.tradingDaysReturned })
+      + '<p class="note">Institution and retail figures are net shares. USD estimates use daily closing prices. A negative streak counts consecutive net selling days.</p>';
+  },
+  'kr-financials'(d) {
+    const quarters = statementRows(d.quarterly);
+    const years = statementRows(d.annual);
+    const latest = rows => rows.filter(r => !r.isConsensus).at(-1) ?? rows.at(-1);
+    const s = d.quarterlyLatestSummary ?? d.quarterly?.latestSummary ?? latest(quarters)
+      ?? d.annual?.latestSummary ?? latest(years) ?? {};
+    return metrics({ Revenue: amounts(s.revenueKrw, s.revenueUsd), 'Op. Income': amounts(s.operatingIncomeKrw, s.operatingIncomeUsd),
+      'Op. Margin': pct(s.operatingMarginPct), ROE: pct(s.roePct) })
+      + facts({ Company: company(d), Exchange: d.exchange, Period: periodName(s) + (s.isConsensus ? ' (consensus)' : ''),
+        'Net Income': amounts(s.netIncomeKrw, s.netIncomeUsd), 'Debt Ratio': pct(s.debtRatioPct),
+        'EPS (KRW)': won(s.epsKrw), 'USD/KRW': d.usdKrwRate })
+      + table('Quarterly periods', d.quarterlyPeriods, {
+        Period: r => typeof r === 'string' ? r : periodName(r),
+        Type: r => r.isConsensus ? 'Consensus' : 'Reported',
+      })
+      + statements('Quarterly financials', quarters) + statements('Annual financials', years);
+  },
+  'kr-quote'(d) {
+    const q = d.quote ?? {};
+    const v = d.valuation ?? {};
+    return metrics({ 'Close (KRW)': won(q.closePriceKrw), 'Close (USD)': dollars(q.closePriceUsd),
+      Change: pct(q.changePct), 'Foreign Own %': pct(v.foreignOwnershipPct) })
+      + facts({ Company: company(d), Exchange: d.exchange, 'Market Cap': amounts(v.marketCapKrw, v.marketCapUsd),
+        'PER / PBR': display(v.per) + ' / ' + display(v.pbr), 'EPS / BPS': won(v.epsKrw) + ' / ' + won(v.bpsKrw),
+        'Dividend Yield': pct(v.dividendYieldPct), '52W Range': won(v.low52WeekKrw) + ' – ' + won(v.high52WeekKrw),
+        'Analyst Target': amounts(v.consensusTargetPriceKrw, v.consensusTargetPriceUsd),
+        Volume: q.tradingVolume, 'Market Status': q.marketStatus, 'USD/KRW': d.usdKrwRate });
   },
   'ai-failover'(d) {
     const tone = d.degradedCount > 0 ? 'review' : 'ok';
     return metrics({ Recommended: d.recommendedLlmProvider, Fallback: d.fallbackLlmProvider,
       Healthy: d.healthyCount, Degraded: d.degradedCount }, { tone })
-      + facts({ Verdict: htmlCell(renderStatusBadge(d.routingVerdict)), Advice: d.routingAdvice?.summary, Checked: d.totalVendorsChecked }) + vendors(d);
+      + facts({ Verdict: htmlCell(renderStatusBadge(d.routingVerdict)),
+        'Ranked 6 LLMs': list(d.rankedLlmProviders).map((p, i) => `${i + 1}. ${String(p).toUpperCase()}`).join(' → '),
+        Advice: d.routingAdvice?.summary, Checked: d.totalVendorsChecked }) + vendors(d);
   },
   'stack-health'(d) {
     const tone = d.affectedCount > 0 ? 'review' : 'ok';
@@ -531,7 +647,8 @@ function boot() {
     }
     const prefix = apiKey ? '/v1' : '/v1/preview';
     const url = origin + prefix + '/' + path + '?' + new URLSearchParams(params);
-    endpoint.textContent = url;
+    // Allow wrapping at URL delimiters while preserving the exact request text.
+    endpoint.replaceChildren(...url.split(/(?<=[./?=&,-])/).flatMap(part => [part, document.createElement('wbr')]));
     report(current === 'site-dossier' ? 'Scanning live site…' : 'Requesting…', 'pending');
     result.setAttribute('aria-busy', 'true');
     result.innerHTML = `<p class="loading-hint">${escapeHtml(
@@ -579,7 +696,7 @@ function boot() {
           return;
         }
       }
-      const d = json?.data ?? json;
+      const d = json?.data ?? json?.sample ?? json;
       const failed = json?.ok === false || d?.ok === false;
       if (current === 'scorecard' && (response.status === 404 || (response.ok && failed && /404|not found|not indexed|unindexed/i.test(body)))) {
         report(http, 'warning', 'Unindexed on api.securityscorecards.dev. A missing score says nothing about vulnerabilities. Check the owner and repository name. Maintainers can publish with ossf/scorecard-action and publish_results: true.');
@@ -592,7 +709,11 @@ function boot() {
         report(http, 'error', hint);
         return;
       }
-      result.innerHTML = render[current](d);
+      result.innerHTML = render[current](d, params);
+      if (!apiKey && current.startsWith('kr-') && d.ticker === '005930' && params.query !== d.ticker) {
+        result.insertAdjacentHTML('afterbegin', `<p class="notice">Preview shows Samsung Electronics (005930).
+          Apply a <a href="#trial">free 25-call key</a> or Pro key to look up ${safe(params.query)}.</p>`);
+      }
       if (d.previewTruncated) result.insertAdjacentHTML('beforeend', '<p class="note">Preview shows a subset. Apply a free 25-call trial key or $19/mo Pro key for full rows.</p>');
       if (current === 'scorecard' || current === 'cve-triage') showBadges(origin, current, params, d);
       report(http, 'success');
@@ -655,9 +776,8 @@ function boot() {
   bindTabs('.mode-tabs [data-mode]', tab => {
     const previous = formFor(mode);
     mode = tab.dataset.mode;
-    if (document.body.dataset.pseoPage === 'builtwith') {
-      formFor(mode).elements.domain.value = previous.elements.domain.value;
-    }
+    const field = modes[mode][1];
+    if (['domain', 'query'].includes(field)) formFor(mode).elements[field].value = previous.elements[field].value;
     run();
   });
   for (const form of all('form[data-query]')) {

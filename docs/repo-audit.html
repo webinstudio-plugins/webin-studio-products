@@ -36,7 +36,7 @@
         "mainEntity":[
           {"@type":"Question","name":"What does the free browser audit cover?","acceptedAnswer":{"@type":"Answer","text":"Your browser reads public GitHub manifests and checks up to 25 dependencies against OSV, CISA KEV and FIRST EPSS. The report also shows the OpenSSF Scorecard when available. Run the MIT GitHub Action for full lockfile coverage."}},
           {"@type":"Question","name":"What does the shareable deep-link include?","acceptedAnswer":{"@type":"Answer","text":"The link includes only ?repo=owner/name so teammates can run a live audit in one click. Pro keys stay in memory. Trial keys are stored locally in this browser for reuse across Webin Studio pages."}},
-          {"@type":"Question","name":"How do I add the snapshot badge or GitHub Action to my repo?","acceptedAnswer":{"@type":"Answer","text":"After a scan, click Copy README Badge and paste the Markdown into README.md. The badge shows that scan’s results. Use Copy GitHub Action YAML to automate checks on pull requests."}}
+          {"@type":"Question","name":"How do I add the live badge or GitHub Action to my repo?","acceptedAnswer":{"@type":"Answer","text":"After a scan, click Copy README Badge and paste the Markdown into README.md. The edge-cached SVG at /badge/repo/owner/repo.svg refreshes automatically from your latest public manifest. Query parameters cannot set the grade. Use Copy GitHub Action YAML to automate checks on pull requests."}}
         ]
       }
     ]
@@ -173,7 +173,10 @@
     .stat .ic{width:16px;height:16px;color:#89a3be}
     .stat strong{font:600 15px var(--mono);letter-spacing:-.45px;white-space:nowrap}
     #ra-stat-kev,#ra-stat-scorecard{color:var(--muted)}
-    .share{padding:17px 24px;border-top:1px solid var(--edge);background:#09101d;gap:10px}
+    .share{padding:17px 24px;border-top:1px solid var(--edge);background:#09101d;gap:10px;flex-wrap:wrap}
+    .report-actions{flex:1 0 100%;display:grid;grid-template-columns:1.25fr 1.2fr .95fr;gap:8px}
+    .report-actions button{padding-inline:6px;gap:6px;font-size:12px;min-height:38px}
+    .report-actions .ic{color:var(--mint)}
     .share>.ic{color:var(--muted);width:16px}
     #ra-share-url-code{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:11px}
     .copy{background:#142033;border-color:#2e4057;min-height:38px;padding:9px 13px;font-size:12px}
@@ -184,9 +187,10 @@
     .kit{display:flex;flex-direction:column;gap:16px}
     .kit .title>.ic{color:var(--sky)}
     .kit .bar{margin-top:auto}
-    /* The app supplies example badge and share targets until a scan finishes. */
-    main:has(#ra-grade-ring[data-grade=ready]) :is(.share,.snapshot-kit .preview,.snapshot-kit pre,.snapshot-kit .bar),
+    /* Keep example targets out of copy actions until a scan finishes. */
+    main:has(#ra-grade-ring[data-grade=ready]) :is(.share>.ic,#ra-share-url-code,#ra-copy-share-btn,.snapshot-kit pre,.snapshot-kit .bar),
     main:has(#ra-grade-ring:not([data-grade=ready])) .snapshot-kit .ra-ready-callout{display:none}
+    #ra-report-section:has([data-grade=ready]) .report-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
     .subtitle{font-size:13px;line-height:1.65;margin-top:6px}
     .preview{display:flex;align-items:center;gap:10px;min-height:36px;flex-wrap:wrap}
     .preview img,.badge img{max-width:100%;object-fit:contain;object-position:left}
@@ -200,6 +204,18 @@
     .segmented button{padding:7px 12px;border:1px solid transparent;border-radius:6px;font-size:12px;color:var(--muted);line-height:1.4}
     .segmented button:hover{color:var(--text)}
     .segmented .is-active{color:var(--text);border-color:#2a3b53;background:#1b293e}
+    .scan-tabs{margin-bottom:16px;scroll-margin-top:92px}
+    .scan-tabs button{min-height:36px}
+    .scan-tabs [aria-selected=true]{color:var(--mint);background:#0b2928;border-color:#227660}
+    .ci-card,.ci-recovery{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
+    .ci-card,#ra-error-banner:has(.ci-recovery:not([hidden])){padding:18px;border:1px solid #215049;border-radius:14px;background:linear-gradient(130deg,#0c2226,var(--panel) 65%)}
+    .ci-card .pill,.ci-recovery .pill{white-space:normal;text-wrap:balance}
+    .ci-card h3{flex:1 1 180px;font-size:13px;color:var(--text);line-height:1.5}
+    .ci-card .copy{min-height:32px;padding:6px 10px}
+    .ci-card pre,.ci-recovery pre{padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere;color:#aeddd7;font-size:11px}
+    .ci-card pre{margin-top:7px}
+    .ci-card .row,.ci-recovery .row{gap:10px 16px}
+    .ci-card .primary,.ci-recovery .primary{text-align:center;text-wrap:balance}
     #ra-vulns-list{margin-top:18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
     .ra-ready-callout{border:1px solid #263954;border-radius:11px;background:rgba(56,189,248,.06);color:var(--sub);padding:16px;font-size:13px}
     .ra-ready-callout strong{display:block;color:#fff;font-weight:700;margin-bottom:4px}
@@ -290,6 +306,12 @@
       .chips{gap:6px}.preset-chip{font-size:11px;gap:6px;padding-inline:10px}
       .access{margin-top:14px}.access summary{gap:10px}.access .pill{font-size:10px}
       .panel,.report-body{padding:18px}.report-top,.share{padding:14px 16px}
+      .report-actions{grid-template-columns:1.2fr 1fr}
+      #ra-copy-share-btn{grid-column:1/-1}
+      .report-actions button{min-height:42px}
+      .scan-tabs{width:100%}.scan-tabs button{flex:1 1 auto}
+      .ci-card .row,.ci-recovery .row{justify-content:center}
+      .ci-card .primary,.ci-recovery .primary{width:100%}
       .report-top .title{font-size:14px;gap:6px}
       .report-top{padding:12px;gap:6px}
       .report-top .title .ic{width:18px}
@@ -332,6 +354,7 @@
     <symbol id="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
     <symbol id="key" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4L2 18v4h5v-3h3v-2Z"/><circle cx="16.5" cy="7.5" r="1"/></symbol>
     <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
+    <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M3 15v4q0 2 2 2h14q2 0 2-2v-4"/></symbol>
     <symbol id="alert" viewBox="0 0 24 24"><path d="M10.2 4a2.1 2.1 0 0 1 3.6 0l8 14a2 2 0 0 1-1.8 3H4a2 2 0 0 1-1.8-3ZM12 10v4m0 3h.01"/></symbol>
     <symbol id="pulse" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></symbol>
     <symbol id="bug" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="15" rx="6"/><path d="M9 6 6 3m9 3 3-3M6 11h12M12 11v10M3 7l3 3m12 0 3-3M2 14h4m12 0h4M3 21l4-3m10 0 4 3"/></symbol>
@@ -361,35 +384,76 @@
         <div class="command">
           <h1>GitHub Repo <span>Security Audit</span></h1>
           <p class="intro">Review dependency risks, known exploits, and OpenSSF scores in one repository report.</p>
-          <form id="ra-form">
-            <div class="query">
-              <svg class="github" aria-hidden="true"><use href="#github"/></svg>
-              <input id="ra-repo-input" type="text" placeholder="owner/repo or https://github.com/owner/repo (e.g. expressjs/express)" value="" autocomplete="off" spellcheck="false" aria-label="GitHub repository" required />
-              <button id="ra-scan-btn" type="submit" class="primary" aria-describedby="ra-status-bar">Audit Repo Now</button>
-            </div>
-          </form>
-          <p class="preset-label">Popular repositories</p>
-          <div id="ra-presets" role="group" aria-label="Popular repositories" class="chips">
-            <button type="button" class="preset-chip" data-repo="vercel/next.js"><svg viewBox="0 0 20 20" aria-hidden="true"><circle fill="currentColor" cx="10" cy="10" r="9"/><path d="M6 14V6l9 11M13 6v6" fill="none" stroke="#101828" stroke-width="1.5"/></svg>Next.js</button>
-            <button type="button" class="preset-chip" data-repo="langchain-ai/langchain"><svg class="ic" aria-hidden="true"><use href="#link"/></svg>LangChain</button>
-            <button type="button" class="preset-chip" data-repo="modelcontextprotocol/servers"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m3 12 8-8a3.6 3.6 0 1 1 5 5l-7 7m-3-1 8-8a3.6 3.6 0 1 1 5 5l-7 7 3 3"/></svg>MCP Servers</button>
-            <button type="button" class="preset-chip" data-repo="openai/openai-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="loop" d="M8 14V6a5 5 0 0 1 9-2"/><use href="#loop" transform="rotate(60 12 12)"/><use href="#loop" transform="rotate(120 12 12)"/><use href="#loop" transform="rotate(180 12 12)"/><use href="#loop" transform="rotate(240 12 12)"/><use href="#loop" transform="rotate(300 12 12)"/></svg>OpenAI</button>
-            <button type="button" class="preset-chip" data-repo="anthropics/anthropic-sdk-python"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1 20 7 4h4l6 16h-4l-1-3H6l-1 3ZM7 14h4L9 8Zm7-10h4l6 16h-4Z"/></svg>Anthropic</button>
-            <button type="button" class="preset-chip" data-repo="expressjs/express"><span class="express" aria-hidden="true">ex</span>Express</button>
+          <div class="segmented scan-tabs" role="tablist" aria-label="Repository audit mode">
+            <button type="button" id="ra-tab-public" role="tab" aria-selected="true" aria-controls="ra-panel-public">Public Repo Scan</button>
+            <button type="button" id="ra-tab-private" role="tab" aria-selected="false" aria-controls="ra-panel-private" tabindex="-1">Private Repo / Org CI</button>
           </div>
-          <details class="access">
-            <summary><span id="ra-auth-pill" class="pill pill-green">Zero-Signup Ready · 25 Free Calls</span><span class="key-label"><svg class="ic" aria-hidden="true"><use href="#key"/></svg>API key<svg class="ic chevron" aria-hidden="true"><use href="#chev"/></svg></span></summary>
-            <div class="key-box">
-              <p class="muted">Pro keys stay in memory. Trial keys are stored locally in this browser for reuse across Webin Studio pages.</p>
-              <div class="row">
-                <input id="ra-api-key-input" type="password" placeholder="Optional X-Webin-Api-Key (Pro / Trial)" autocomplete="off" aria-label="Optional API key" />
-                <button id="ra-api-key-apply" type="button" class="small-btn">Apply Key</button>
-                <button id="ra-api-key-clear" type="button" class="small-btn">Clear</button>
+          <div id="ra-panel-public" role="tabpanel" aria-labelledby="ra-tab-public">
+            <form id="ra-form">
+              <div class="query">
+                <svg class="github" aria-hidden="true"><use href="#github"/></svg>
+                <input id="ra-repo-input" type="text" placeholder="owner/repo or https://github.com/owner/repo (e.g. expressjs/express)" value="" autocomplete="off" spellcheck="false" aria-label="GitHub repository" required />
+                <button id="ra-scan-btn" type="submit" class="primary" aria-describedby="ra-status-bar">Audit Repo Now</button>
+              </div>
+            </form>
+            <p class="preset-label">Popular repositories</p>
+            <div id="ra-presets" role="group" aria-label="Popular repositories" class="chips">
+              <button type="button" class="preset-chip" data-repo="vercel/next.js"><svg viewBox="0 0 20 20" aria-hidden="true"><circle fill="currentColor" cx="10" cy="10" r="9"/><path d="M6 14V6l9 11M13 6v6" fill="none" stroke="#101828" stroke-width="1.5"/></svg>Next.js</button>
+              <button type="button" class="preset-chip" data-repo="langchain-ai/langchain"><svg class="ic" aria-hidden="true"><use href="#link"/></svg>LangChain</button>
+              <button type="button" class="preset-chip" data-repo="modelcontextprotocol/servers"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m3 12 8-8a3.6 3.6 0 1 1 5 5l-7 7m-3-1 8-8a3.6 3.6 0 1 1 5 5l-7 7 3 3"/></svg>MCP Servers</button>
+              <button type="button" class="preset-chip" data-repo="openai/openai-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="loop" d="M8 14V6a5 5 0 0 1 9-2"/><use href="#loop" transform="rotate(60 12 12)"/><use href="#loop" transform="rotate(120 12 12)"/><use href="#loop" transform="rotate(180 12 12)"/><use href="#loop" transform="rotate(240 12 12)"/><use href="#loop" transform="rotate(300 12 12)"/></svg>OpenAI</button>
+              <button type="button" class="preset-chip" data-repo="anthropics/anthropic-sdk-python"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1 20 7 4h4l6 16h-4l-1-3H6l-1 3ZM7 14h4L9 8Zm7-10h4l6 16h-4Z"/></svg>Anthropic</button>
+              <button type="button" class="preset-chip" data-repo="expressjs/express"><span class="express" aria-hidden="true">ex</span>Express</button>
+            </div>
+            <details class="access">
+              <summary><span id="ra-auth-pill" class="pill pill-green">Zero-Signup Ready · 25 Free Calls</span><span class="key-label"><svg class="ic" aria-hidden="true"><use href="#key"/></svg>API key<svg class="ic chevron" aria-hidden="true"><use href="#chev"/></svg></span></summary>
+              <div class="key-box">
+                <p class="muted">Pro keys stay in memory. Trial keys are stored locally in this browser for reuse across Webin Studio pages.</p>
+                <div class="row">
+                  <input id="ra-api-key-input" type="password" placeholder="Optional X-Webin-Api-Key (Pro / Trial)" autocomplete="off" aria-label="Optional API key" />
+                  <button id="ra-api-key-apply" type="button" class="small-btn">Apply Key</button>
+                  <button id="ra-api-key-clear" type="button" class="small-btn">Clear</button>
+                </div>
+              </div>
+            </details>
+            <div id="ra-status-bar" role="status" aria-live="polite">Paste a public GitHub URL or choose a preset to check up to 25 dependencies.</div>
+            <div id="ra-error-banner" role="alert" hidden>
+              <p id="ra-error-message"></p>
+              <div id="ra-error-recovery" class="ci-recovery" hidden>
+                <p>Could not read public manifests for "<strong id="ra-error-repo"></strong>" — if this is a private repository or uses a custom lockfile path, run our zero-upload MIT GitHub Action inside your CI.</p>
+                <span class="pill pill-green">1 $19/mo Pro key covers unlimited private repos · zero source code uploaded</span>
+                <pre><code>gh secret set WEBIN_API_KEY --body "WEBIN_API_..."</code></pre>
+                <div class="row">
+                  <button id="ra-error-private-btn" type="button" class="primary">Open Private Repo / Org CI Setup →</button>
+                  <a class="text-link" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Get Pro · $19/mo ↗</a>
+                </div>
               </div>
             </div>
-          </details>
-          <div id="ra-status-bar" role="status" aria-live="polite">Paste a public GitHub URL or choose a preset to check up to 25 dependencies.</div>
-          <div id="ra-error-banner" role="alert" hidden></div>
+          </div>
+          <div id="ra-panel-private" role="tabpanel" aria-labelledby="ra-tab-private" hidden>
+            <div class="ci-card">
+              <h2 class="pill pill-green dot">Zero Source Code Uploaded · Unlimited Private Repos</h2>
+              <p>Your CI runner reads lockfiles locally and sends only package@version tuples to our stateless edge scanner. One $19/mo Pro key covers unlimited private repositories across your GitHub org.</p>
+              <div>
+                <div class="bar">
+                  <h3>Step 1 — Add your Pro Key as a GitHub Secret</h3>
+                  <button type="button" class="copy" id="ra-copy-private-secret-btn" aria-label="Copy GitHub secret command">Copy</button>
+                </div>
+                <pre><code id="ra-private-secret-code">gh secret set WEBIN_API_KEY --body "WEBIN_API_YOUR_KEY"</code></pre>
+              </div>
+              <div>
+                <div class="bar">
+                  <h3>Step 2 — Add the 4-Line CISA KEV + EPSS Security Gate to <code>.github/workflows/security.yml</code></h3>
+                  <button type="button" class="copy" id="ra-copy-private-yaml-btn" aria-label="Copy private repository action YAML">Copy</button>
+                </div>
+                <pre><code id="ra-private-yaml-code"></code></pre>
+              </div>
+              <div class="row">
+                <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Get $19/mo Pro Key (Unlimited Private Repos)</a>
+                <a class="text-link" href="./activate.html">Already have a key? Activate &amp; Verify →</a>
+              </div>
+            </div>
+          </div>
         </div>
         <section id="ra-report-section" class="panel" aria-labelledby="ra-repo-title">
           <div class="bar report-top">
@@ -431,7 +495,11 @@
           <div class="share">
             <svg class="ic" aria-hidden="true"><use href="#link"/></svg>
             <code id="ra-share-url-code"></code>
-            <button id="ra-copy-share-btn" type="button" class="copy">Copy Shareable Link</button>
+            <div class="report-actions">
+              <button id="ra-copy-share-btn" type="button" class="copy">Copy Shareable Link</button>
+              <button id="ra-export-md-btn" type="button" class="small-btn"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>Export Markdown</button>
+              <button id="ra-export-csv-btn" type="button" class="small-btn"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>Export CSV</button>
+            </div>
           </div>
         </section>
       </div>
@@ -440,13 +508,13 @@
       <div class="pair">
         <section class="panel kit snapshot-kit">
           <div>
-            <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>Snapshot README Badge</h2>
-            <p class="subtitle">Embed this scan snapshot in README.md — or auto-update on every PR via the MIT GitHub Action.</p>
+            <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>Live Dynamic README Badge</h2>
+            <p class="subtitle">Edge-cached SVG dynamically scanned from your repository — zero spoofable query params. Auto-refreshes with your latest manifest.</p>
           </div>
           <p class="ra-ready-callout"><strong>Run an audit to create your badge</strong>Preview the result here, then copy the Markdown into your README.</p>
           <div class="preview">
-            <img id="ra-badge-preview-img" loading="lazy" alt="CISA KEV Security Gate badge" height="20" />
-            <span class="muted" id="badge-caption"></span>
+            <img id="ra-badge-preview-img" alt="Webin Security Audit badge" height="20" hidden />
+            <span class="muted" id="badge-caption">Preview</span>
           </div>
           <pre><code id="ra-badge-md-code"></code></pre>
           <div class="bar"><button id="ra-copy-badge-btn" type="button" class="copy">Copy README Badge</button></div>
@@ -556,8 +624,8 @@
           <p>The link includes only <code>?repo=owner/name</code> so teammates can run a live audit in one click. Pro keys stay in memory. Trial keys are stored locally in this browser for reuse across Webin Studio pages.</p>
         </details>
         <details>
-          <summary>How do I add the snapshot badge or GitHub Action to my repo?</summary>
-          <p>After a scan, click <strong>Copy README Badge</strong> and paste the Markdown into <code>README.md</code>. The badge shows that scan’s results. Use <strong>Copy GitHub Action YAML</strong> to automate checks on pull requests.</p>
+          <summary>How do I add the live badge or GitHub Action to my repo?</summary>
+          <p>After a scan, click <strong>Copy README Badge</strong> and paste the Markdown into <code>README.md</code>. The edge-cached SVG at <code>/badge/repo/owner/repo.svg</code> refreshes automatically from your latest public manifest. Query parameters cannot set the grade. Use <strong>Copy GitHub Action YAML</strong> to automate checks on pull requests.</p>
         </details>
       </section>
     </div>
@@ -593,7 +661,7 @@
       });
       window.matchMedia('(min-width:981px)').addEventListener('change', () => toggleMenu(false));
     }
-    document.querySelectorAll('img').forEach(img => {
+    document.querySelectorAll('.badge img').forEach(img => {
       function fallback() {
         img.classList.add('badge-fallback');
         img.title = 'Badge preview unavailable — Markdown copy still works.';
@@ -608,7 +676,7 @@
     window.addEventListener('DOMContentLoaded', () => {
       if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.registerPlugin(ScrollTrigger);
-        gsap.from('.command h1, .command .intro, #ra-form, .preset-label, #ra-presets, .access, #ra-report-section', {
+        gsap.from('.command h1, .command .intro, .scan-tabs, #ra-form, .preset-label, #ra-presets, .access, #ra-report-section', {
           y:16, duration:0.56, ease:'power3.out', stagger:0.055, immediateRender:false, clearProps:'transform'
         });
         document.querySelectorAll('.stack .panel').forEach(panel => {

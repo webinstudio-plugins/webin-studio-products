@@ -1,0 +1,293 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060911">
+  <meta name="referrer" content="no-referrer">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
+  <title>Activate your API key · Webin Studio</title>
+  <meta name="description" content="Verify your Webin Studio API key with a live request and copy setup commands for MCP, GitHub Actions, cURL or Python.">
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/activate.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webin Studio">
+  <meta property="og:title" content="Activate your API key · Webin Studio">
+  <meta property="og:description" content="Verify your key live and set up MCP, GitHub Actions, cURL or Python.">
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/activate.html">
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Activate your API key · Webin Studio">
+  <meta name="twitter:description" content="Verify your key live and set up MCP, GitHub Actions, cURL or Python.">
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Webin Studio API Key Activation",
+    "url": "https://webinstudio-plugins.github.io/webin-studio-products/activate.html",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "publisher": {
+      "@type": "Organization", "name": "Webin Studio",
+      "identifier": "145-65-00656", "email": "support@webinstudio.co.kr"
+    }
+  }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./live/pseo-guide.css">
+  <style>
+    body, p, li, code, pre { overflow-wrap: normal; word-break: normal }
+    .wrap { width: min(1112px, 92%) }
+    .navbar .btn { color: var(--mint); border-color: #305355; background: #0a1a21 }
+    .navbar .btn:hover { border-color: var(--mint) }
+    .pseo-hero { padding: 0 0 28px }
+    .hero-title { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 238px }
+    h1 { font-size: clamp(36px, 4.25vw, 60px) }
+    h1 span { display: inline }
+    .intro { margin: 14px 0 0; max-width: min(60%, 55ch); text-wrap: pretty }
+    .key-art { position: absolute; right: 0; width: 39%; height: 100%; pointer-events: none }
+    .lab-card, .code-workbench { --pad: clamp(16px, 2vw, 26px); padding: 0 }
+    .lab-card > .bar, .code-workbench > .bar { padding: 21px var(--pad) 0; border: none }
+    .title, .chip, #act-show-btn, [role="tab"], .launch a { display: flex; align-items: center; gap: 9px }
+    .lab-card .title, .title { font-size: 21px; letter-spacing: -.035em }
+    .title .ic { color: var(--mint); width: 22px; height: 22px }
+    .chip { border: 1px solid #293b51; background: #0c1727; color: var(--sub); border-radius: 30px; padding: 5px 11px; font-size: 12px; gap: 6px }
+    .chip .ic { color: var(--sky); width: 14px }
+    .lab-card form { padding: 20px var(--pad) 23px }
+    .query { gap: 10px; align-items: stretch }
+    .field { padding-right: 4px; border-color: #394b65; background: var(--bg) }
+    .field input { height: 50px; padding: 0 }
+    .field input::placeholder { color: #93a4bc; font-size: 13px }
+    #act-show-btn { flex: none; font: 700 12px var(--sans); padding: 12px; color: var(--sub); gap: 6px }
+    #act-show-btn:hover { color: white }
+    .query .primary { font-size: 14px }
+    .primary:disabled { background: var(--raised); color: var(--sub); border-color: var(--line); cursor: wait }
+    #act-result-card { margin: 0 var(--pad) var(--pad); padding: 16px; border: 1px solid; border-radius: 10px; font-size: 13px }
+    [data-state="pro"] { background: #10b98110; color: var(--mint); border-color: var(--green) !important }
+    [data-state="trial"], [data-state="busy"] { background: #38bdf810; color: #91dcff; border-color: var(--sky) !important }
+    [data-state="error"] { background: #ef444412; color: #ff99a1; border-color: var(--red) !important }
+    [data-state="warning"] { background: #f59e0b10; color: #ffd084; border-color: var(--amber) !important }
+    #act-result-title { font: 700 14px/1.6 var(--mono); margin-bottom: 4px }
+    #act-result-detail { display: flex; flex-wrap: wrap; gap: 3px 22px; color: var(--sub) }
+    #act-result-detail span { text-wrap: balance }
+    #act-result-card a { color: inherit }
+    #act-help { margin-top: 8px; color: var(--sub) }
+    .check { flex: none; cursor: pointer; color: var(--sub) }
+    .check input { margin: 0; width: 16px; height: 16px; cursor: pointer; accent-color: var(--sky) }
+    .code-workbench .toolbar { padding: 13px var(--pad) 0; border-bottom: 1px solid var(--edge) }
+    .code-tabs { gap: 0 clamp(12px, 2vw, 30px) }
+    [role="tab"] { padding: 14px 0 16px; gap: 7px }
+    .code-workbench .copy { margin-bottom: 8px; min-width: 88px }
+    pre { background: #070d18; padding: 19px var(--pad) 23px; line-height: 1.9; max-height: none; overflow: visible }
+    .line { display: block; position: relative; padding-left: 3.2em; min-height: 1.9em }
+    .line::before { content: attr(data-line); position: absolute; left: 0; color: #647893; text-align: right; width: 1.3em; user-select: none }
+    .comment { color: #91a5c1 }
+    .cmd { color: var(--mint) }
+    .token { color: #ffcf88; display: inline-block; vertical-align: bottom; max-width: 100%; white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+    .launch { padding-block: 42px }
+    .launch h2 { font-size: 26px; margin-bottom: 20px }
+    .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px }
+    .cards > * { padding: 22px; border: 1px solid var(--edge); background: var(--panel); border-radius: 14px }
+    .launch a { font-size: 15px; color: var(--text); font-weight: 700; text-decoration: none; line-height: 1.5 }
+    .launch .card { display: block }
+    .launch .card:hover, .cards > div:focus-within { border-color: #3e586f }
+    .launch a:hover { color: var(--mint) }
+    .cards p, .billing p { margin-top: 8px; color: var(--muted); font-size: 13px }
+    .card-icon { color: var(--sky); width: 24px; height: 24px; margin-bottom: 16px }
+    .card .ic:last-of-type { float: right; color: var(--muted) }
+    .cards div a { justify-content: space-between; font-size: 14px }
+    .cards div a + a { border-top: 1px solid var(--line); padding-top: 10px; margin-top: 10px }
+    .billing { border-top: 1px solid var(--line); padding: 28px 0 32px }
+    .billing h2 { font-size: 18px }
+    .billing .expense-trust-strip { margin-top: 18px; color: var(--sub); font-size: 12px; background: #0c1524; border-color: var(--edge) }
+    .foot { margin-block: 0; padding: 0; border: none }
+    .pseo-toast { color: var(--text); background: var(--raised); border-color: #445778 }
+    .pseo-toast[data-state="error"] { color: #ff99a1 }
+    @media (max-width: 980px) {
+      .code-workbench { position: relative }
+      .code-workbench .copy { position: absolute; top: 16px; right: var(--pad) }
+      .check { margin-right: 104px }
+      .code-tabs { flex: 1; justify-content: space-between }
+      [role="tab"] .ic { display: none }
+      .cards { grid-template-columns: 1fr }
+      .hero-title { min-height: 200px }
+    }
+    @media (max-width: 760px) {
+      .query { display: grid; grid-template-columns: 1.6fr 1fr }
+      .field { grid-column: 1 / -1 }
+      .code-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px }
+      [role="tab"] { justify-content: center; padding: 10px 4px; text-wrap: balance }
+      [role="tab"][aria-selected="true"] { background: #43e5b20b; border-radius: 6px 6px 0 0 }
+      .check { flex-basis: 100%; margin: 5px 0 0 }
+      .hero-title { padding: 32px 0; min-height: auto }
+      .key-art { display: none }
+      .intro { max-width: 52ch }
+      .navbar .links a:first-child { display: none }
+    }
+    @media (max-width: 560px) {
+      .navbar .links { display: none }
+      .navbar .btn { margin-left: auto; font-size: 12px; padding-inline: 11px }
+      h1 { font-size: clamp(29px, 8.55vw, 38px) }
+      .lab-card .title, .title { font-size: 18px }
+      .lab-card > .bar { gap: 9px }
+      .chip { font-size: 11px; padding: 4px 8px }
+      .lab-card form { padding-block: 14px 16px }
+      .field { gap: 2px }
+      .field input::placeholder { font: 500 clamp(10px, 2.9vw, 12px) var(--sans) }
+      .field > .ic, #act-show-btn .ic { display: none }
+      #act-show-btn { padding: 10px 7px }
+      .code-workbench .copy { min-width: 72px }
+      pre { font-size: 12px; padding: 16px }
+      .line { padding-left: 0 }
+      .line::before { display: none }
+      .launch { padding-block: 30px }
+      .pseo-hero { padding-bottom: 18px }
+    }
+    @media (max-width: 370px) {
+      .title .ic, .lab-card .title .ic, .primary .ic { display: none }
+      .query .primary, .query .btn { padding-inline: 6px; font-size: 12px }
+      .code-workbench .copy { right: 10px }
+    }
+  </style>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+    <symbol id="pulse" viewBox="0 0 24 24"><path d="M1 12h5l4-10 5 20 3-10h5"/></symbol>
+    <symbol id="terminal" viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="18" rx="3"/><path d="m6 8 4 4-4 4m7 0h5"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M2 12q10-16 20 0-10 16-20 0Z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6Z"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m2 7 10-5 10 5-10 5Zm0 5 10 5 10-5M2 17l10 5 10-5"/></symbol>
+  </svg>
+  <a class="skip" href="#act-key-input">Skip to API key</a>
+  <header class="site-header">
+    <div class="wrap navbar">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#10b981" d="M0 3h8l6 17L20 3h7L17 30h-7Z"/><path fill="#34e2ad" d="M16 3h8l5 17 6-17h7L32 30h-7Z"/></svg>
+        Webin Studio
+      </a>
+      <nav class="links" aria-label="Main">
+        <a href="./index.html">API Hub</a>
+        <a href="#setup">Setup</a>
+        <a href="./support.html#api-pro">Support &amp; Billing</a>
+      </nav>
+      <a class="btn" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Get Pro <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </header>
+  <main>
+    <div class="pseo-hero">
+      <div class="wrap">
+        <div class="hero-title">
+          <h1>Activate your <span>API key</span></h1>
+          <p class="intro">Paste the key from your Polar.sh receipt to verify access, then copy the setup commands for your tools.</p>
+          <svg class="key-art" aria-hidden="true" viewBox="0 0 440 238" fill="none">
+            <defs>
+              <linearGradient id="face" x2=".8" y2="1"><stop stop-color="#edfff9"/><stop offset=".4" stop-color="#60ffd1"/><stop offset="1" stop-color="#16bab0"/></linearGradient>
+              <linearGradient id="rim"><stop stop-color="#118472"/><stop offset=".35" stop-color="#2ed6b2"/><stop offset=".6" stop-color="#095555"/><stop offset="1" stop-color="#188a89"/></linearGradient>
+              <radialGradient id="halo"><stop stop-color="#16d5aa" stop-opacity=".28"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/></radialGradient>
+              <path id="plate" d="M104 130q-9-5 0-10l123-66q9-5 18 0l123 66q9 5 0 10l-123 66q-9 5-18 0Z"/>
+              <path id="key" fill-rule="evenodd" d="M36 15H143l14-14-13-16h-15v10h-14v-10H99v10H85v-10H36A39 39 0 1 0 36 15ZM-24 0a10 10 0 1 0 20 0 10 10 0 1 0-20 0Z"/>
+            </defs>
+            <ellipse fill="url(#halo)" cx="236" cy="114" rx="200" ry="114"/>
+            <g stroke="#328899" stroke-opacity=".55">
+              <path d="M8 151h77l78-42M44 99h57l84 45M62 65h72l34 18m141 83 36 20h58m-67-85 50-27h41m-94 61 29 16h75M236 25v185" stroke-dasharray="4 4"/>
+              <use href="#plate" y="23"/><use href="#plate" y="12" fill="#0a2430" fill-opacity=".6"/>
+              <use href="#plate" stroke="#43e5b2" fill="#124441" fill-opacity=".42"/>
+              <use href="#plate" transform="translate(35 19) scale(.85)" stroke="#43e5b2" stroke-dasharray="3 5"/>
+            </g>
+            <g fill="#38bdf8"><circle cx="44" cy="99" r="3"/><circle cx="386" cy="74" r="3"/><circle cx="403" cy="186" r="3"/></g>
+            <g fill="#43e5b2"><circle cx="85" cy="151" r="3"/><circle cx="134" cy="65" r="3"/><circle cx="362" cy="151" r="3"/></g>
+            <g transform="matrix(.98 -.53 -.83 -.5 179 122)" stroke-linejoin="round">
+              <use href="#key" y="-29" x="-24" fill="#03171e" opacity=".55"/>
+              <use href="#key" y="-11" x="-9.3" fill="url(#rim)" stroke="#42cdb9"/>
+              <use href="#key" y="-6" x="-5.1" fill="url(#rim)"/>
+              <use href="#key" fill="url(#face)" stroke="#b1fff1" stroke-width="2"/>
+              <path d="M45 5h89" stroke="#087c74" stroke-width="4" stroke-linecap="round"/>
+            </g>
+          </svg>
+        </div>
+        <section class="lab-card" aria-labelledby="verifier">
+          <div class="bar">
+            <h2 class="title" id="verifier"><svg class="ic" aria-hidden="true"><use href="#pulse"/></svg>Live key verifier</h2>
+            <span class="chip"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v2"/></svg>In-Memory Only · Never saved to localStorage</span>
+          </div>
+          <form id="act-verify-form" autocomplete="off">
+            <div class="query">
+              <div class="field">
+                <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a6 6 0 1 0-4-4L2 17v5h5v-3h3v-3Z"/><circle cx="17" cy="7" r="1"/></svg>
+                <input id="act-key-input" type="password" placeholder="WEBIN_API_... (from your Polar.sh receipt)" aria-label="Webin API key" autocomplete="off" autocapitalize="none" spellcheck="false" required>
+                <button id="act-show-btn" type="button" aria-controls="act-key-input"><svg class="ic" aria-hidden="true"><use href="#eye"/></svg><span>Show</span></button>
+              </div>
+              <button id="act-verify-btn" type="submit" class="primary"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>Verify Key Live</button>
+              <button id="act-clear-btn" type="button" class="btn">Clear Key</button>
+            </div>
+          </form>
+          <noscript>Enable JavaScript to verify your key and generate setup commands.</noscript>
+          <div role="status" aria-live="polite" aria-atomic="true">
+            <div id="act-result-card" hidden>
+              <h3 id="act-result-title"></h3>
+              <div id="act-result-detail"></div>
+              <p id="act-help" hidden>Check for trailing spaces, verify the key in your Polar.sh receipt email and confirm your subscription is active. If you still need help, email <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a> with your order ID. Keep your key private.</p>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+    <div class="wrap">
+      <section class="code-workbench" id="setup" aria-labelledby="setup-title">
+        <div class="bar">
+          <h2 class="title" id="setup-title"><svg class="ic" aria-hidden="true"><use href="#terminal"/></svg>Setup workbench</h2>
+          <label class="check"><input id="act-mask" type="checkbox" autocomplete="off">Mask key in snippets</label>
+        </div>
+        <div class="bar toolbar">
+          <div class="code-tabs" role="tablist" aria-label="Setup method">
+            <button type="button" id="tab-mcp" role="tab" aria-selected="true" aria-controls="act-panel" data-tab="mcp"><svg class="ic" aria-hidden="true"><use href="#layers"/></svg>Claude / Cursor / Cline MCP</button>
+            <button type="button" id="tab-gha" role="tab" aria-selected="false" aria-controls="act-panel" data-tab="gha" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="3"/><circle cx="6" cy="19" r="3"/><circle cx="18" cy="6" r="3"/><path d="M6 8v8m0 0c0-6 12-1 12-7"/></svg>GitHub Actions Secret</button>
+            <button type="button" id="tab-curl" role="tab" aria-selected="false" aria-controls="act-panel" data-tab="curl" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 6-6 6 6 6m10-12 6 6-6 6M14 3l-4 18"/></svg>cURL / REST Quick Test</button>
+            <button type="button" id="tab-python" role="tab" aria-selected="false" aria-controls="act-panel" data-tab="python" tabindex="-1"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6V4q0-2 4-2t4 2v6q0 2-3 2H8q-3 0-3 4-3 0-3-4t3-4h7m4 10v2q0 2-4 2t-4-2v-5m4 1h7q3 0 3-4t-3-4v1M11 5h.1M13 19h.1"/></svg>Python Quick Test</button>
+          </div>
+          <button id="act-copy-btn" class="copy" type="button"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M15 5V3H3v12h2"/></svg>Copy</button>
+        </div>
+        <div id="act-panel" role="tabpanel" aria-labelledby="tab-mcp" tabindex="0"><pre><code id="act-code"></code></pre></div>
+      </section>
+      <section class="launch" aria-labelledby="launch-title">
+        <h2 id="launch-title">Quick launch</h2>
+        <div class="cards">
+          <a class="card" href="./repo-audit.html">
+            <svg class="ic card-icon" aria-hidden="true"><use href="#shield"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg>
+            GitHub Repo Security Auditor
+            <p>Scan dependencies and configure CI gates for private repositories.</p>
+          </a>
+          <a class="card" href="./cloud-status-radar.html">
+            <svg class="ic card-icon" aria-hidden="true"><use href="#pulse"/></svg>
+            <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg>
+            28-Vendor Cloud &amp; AI Outage Radar
+            <p>Monitor AWS, GCP and 6 LLM providers live.</p>
+          </a>
+          <div>
+            <svg class="ic card-icon" aria-hidden="true"><use href="#layers"/></svg>
+            <a href="./securityheaders-api-alternative.html">SecurityHeaders API &amp; Web ASM <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a href="./korea-krx-dart-api.html">Korea KRX &amp; DART API <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
+        </div>
+      </section>
+      <section class="billing">
+        <h2>Billing &amp; receipts</h2>
+        <p>Need a Polar Business VAT Invoice, receipt resend, or 1-click cancellation? Visit your Polar Customer Portal email link or see <a href="./support.html#api-pro">Support &amp; Billing</a>.</p>
+        <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div class="row"><span>Webin Studio · BRN 145-65-00656</span><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></div>
+      <nav class="row" aria-label="Footer"><a href="./privacy.html">Privacy</a><a href="./terms.html">Terms</a><a href="./support.html">Support</a></nav>
+    </div>
+  </footer>
+  <div id="act-toast" class="pseo-toast" role="status" hidden></div>
+  <script type="module" src="./live/activate-app.js"></script>
+</body>
+</html>

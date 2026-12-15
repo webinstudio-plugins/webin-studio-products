@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060911">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
+  <title>Korea KRX Investor Flow (수급) &amp; GAAP Financials API | KOSPI &amp; KOSDAQ · Webin Studio</title>
+  <meta name="description" content="Look up 2,700+ Korean stocks by ticker, English or Korean name. Get foreign and institutional flow, GAAP financials and USD/KRW quotes for OpenDART research.">
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/korea-krx-dart-api.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webin Studio">
+  <meta property="og:title" content="Korea KRX Investor Flow (수급) &amp; GAAP Financials API | KOSPI &amp; KOSDAQ · Webin Studio">
+  <meta property="og:description" content="Look up 2,700+ Korean stocks by ticker, English or Korean name. Get foreign and institutional flow, GAAP financials and USD/KRW quotes for OpenDART research.">
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/korea-krx-dart-api.html">
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Korea KRX Investor Flow (수급) &amp; GAAP Financials API | KOSPI &amp; KOSDAQ · Webin Studio">
+  <meta name="twitter:description" content="Look up 2,700+ Korean stocks by ticker, English or Korean name. Get foreign and institutional flow, GAAP financials and USD/KRW quotes for OpenDART research.">
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./live/pseo-guide.css">
+  <style>
+    body, p, li, td, th, summary { word-break: keep-all }
+    pre, code, #pseo-endpoint, .facts dd, .compare-table :is(td, th) { overflow-wrap: normal; word-break: keep-all }
+    .compare-table { table-layout: auto }
+    .compare-table th:first-child { width: 17% }
+    .kpi-grid dd { font-size: clamp(15px, 2.9cqi, 18px) }
+    .sev-pill { white-space: normal; text-align: center }
+    .lab-card .table-scroll table { width: 100% }
+    .lab-card td { min-width: 0; overflow-wrap: normal }
+    @container (width < 720px) {
+      .lab-card table:has(th:nth-child(4)) :is(tbody, td) { display: block }
+      .lab-card table:has(th:nth-child(4)) thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .lab-card table:has(th:nth-child(4)) tr { display: grid; grid-template-columns: repeat(auto-fit, minmax(138px, 1fr)); border-bottom: 1px solid var(--edge) }
+      .lab-card table:has(th:nth-child(4)) td { max-width: none; padding: 7px 10px; border: 0 }
+      .lab-card table:has(th:nth-child(4)) td::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 600 }
+    }
+    @media (max-width: 900px) {
+      .compare-table { min-width: 0 }
+      .compare-table :is(tbody, tr, td) { display: block }
+      .compare-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .compare-table td { padding: 12px 16px }
+      .compare-table td:first-child { background: var(--raised) }
+      .compare-table td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 700 }
+      .compare-table td:nth-child(2)::before { color: var(--mint) }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Korea KRX Investor Flow (수급) & GAAP Financials API | KOSPI & KOSDAQ",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/korea-krx-dart-api.html",
+        "description": "Look up 2,700+ Korean stocks by ticker, English or Korean name. Get foreign and institutional flow, GAAP financials and USD/KRW quotes for OpenDART research.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "identifier": "145-65-00656",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Live preview",
+            "price": 0,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "All-Access Pro monthly",
+            "price": 19,
+            "priceCurrency": "USD",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Why does the preview show Samsung for SK Hynix?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "All three previews return live Samsung Electronics (005930) data. Apply a free 25-call trial key or a Pro key to run the selected query. The flow preview shows three daily rows and a five-day total."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I search in Korean or English?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Pass a six-digit ticker such as 000660, an English name such as SK Hynix, or a Korean name such as 삼성전자 as query. Keep tickers as strings to preserve leading zeros."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How are foreign and institutional USD flows calculated?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The API multiplies net shares by the daily close in won and converts the estimate with the supplied USD/KRW rate. Actual execution prices can differ. Negative values indicate net selling."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the financials endpoint return original OpenDART filings?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The API uses Naver Finance for normalized financial tables. Use OpenDART to verify reported amounts against the original filing. Consensus periods contain estimates."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "한국 주식의 외국인·기관 수급은 어떻게 조회하나요?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "무료 체험 키를 적용한 뒤 종목 코드나 회사명을 입력하세요. 수급 탭에서 외국인과 기관의 최근 5거래일 순매수 추정액과 일별 순매수 수량을 확인할 수 있습니다."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-pseo-page="krx-dart">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap navbar">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 42 32" aria-hidden="true"><path fill="rgb(16,185,129)" d="M0 3h8l6 17L20 3h7L17 30h-7Z"/><path fill="#34e2ad" d="M16 3h8l5 17 6-17h7L32 30h-7Z"/></svg>
+        Webin Studio
+      </a>
+      <nav id="site-nav" class="links" aria-label="Main">
+        <a href="./index.html">API Hub</a>
+        <a href="#code">Code samples</a>
+        <a href="#comparison">Compare plans</a>
+        <a href="#trial">Free trial</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" id="nav-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="pseo-hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">South Korea / KOSPI + KOSDAQ · EN/KO</p>
+          <h1>KRX investor flow <span>수급 &amp; financials API</span></h1>
+          <p class="intro">Track foreign and institutional net buying, then check GAAP earnings and valuation for the same stock. The bilingual REST API covers 2,700+ KOSPI and KOSDAQ listings. Search by ticker, English name or Korean name. The free preview always shows Samsung Electronics (<code>005930</code>).</p>
+          <div class="trust">
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0m-13 0 3 3 5-6"/></svg>EN / KO · 종목 검색</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg>KRW + USD</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.01"/></svg>Pro $19/mo · 10k calls</span>
+          </div>
+          <div class="row"><a class="jump" href="#code">View code <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="jump" href="#comparison">Compare plans <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+        </div>
+
+        <section class="lab-card" aria-labelledby="tester">
+          <div class="bar">
+            <h2 id="tester"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Live API tester</h2>
+            <span class="method">GET / JSON</span>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="API mode">
+            <button type="button" role="tab" id="tab-kr-investor-flow" data-mode="kr-investor-flow" aria-controls="panel-kr-investor-flow" aria-selected="true" tabindex="0">Foreign &amp; Inst. Flow (수급)</button>
+            <button type="button" role="tab" id="tab-kr-financials" data-mode="kr-financials" aria-controls="panel-kr-financials" aria-selected="false" tabindex="-1">GAAP Financials</button>
+            <button type="button" role="tab" id="tab-kr-quote" data-mode="kr-quote" aria-controls="panel-kr-quote" aria-selected="false" tabindex="-1">Live Quote + USD/KRW</button>
+          </div>
+          <div role="tabpanel" id="panel-kr-investor-flow" aria-labelledby="tab-kr-investor-flow">
+            <form data-query="kr-investor-flow">
+              <div class="query">
+                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-5m6 5V4m6 12V8"/></svg>
+                  <input type="text" name="query" required aria-label="Six-digit ticker or company name in English or Korean" value="005930" spellcheck="false" autocomplete="off" autocapitalize="off">
+                </label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="005930">005930 · Samsung</button>
+                <button type="button" data-preset="000660">000660 · SK Hynix</button>
+                <button type="button" data-preset="035420">035420 · NAVER</button>
+                <button type="button" data-preset="005380">005380 · Hyundai</button>
+                <button type="button" data-preset="035720">035720 · Kakao</button>
+              </div>
+            </form>
+          </div>
+          <div role="tabpanel" id="panel-kr-financials" aria-labelledby="tab-kr-financials" hidden>
+            <form data-query="kr-financials">
+              <div class="query">
+                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-5m6 5V4m6 12V8"/></svg>
+                  <input type="text" name="query" required aria-label="Six-digit ticker or company name in English or Korean" value="005930" spellcheck="false" autocomplete="off" autocapitalize="off">
+                </label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="005930">005930 · Samsung</button>
+                <button type="button" data-preset="000660">000660 · SK Hynix</button>
+                <button type="button" data-preset="035420">035420 · NAVER</button>
+                <button type="button" data-preset="005380">005380 · Hyundai</button>
+                <button type="button" data-preset="035720">035720 · Kakao</button>
+              </div>
+            </form>
+          </div>
+          <div role="tabpanel" id="panel-kr-quote" aria-labelledby="tab-kr-quote" hidden>
+            <form data-query="kr-quote">
+              <div class="query">
+                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M6 16v-5m6 5V4m6 12V8"/></svg>
+                  <input type="text" name="query" required aria-label="Six-digit ticker or company name in English or Korean" value="005930" spellcheck="false" autocomplete="off" autocapitalize="off">
+                </label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="005930">005930 · Samsung</button>
+                <button type="button" data-preset="000660">000660 · SK Hynix</button>
+                <button type="button" data-preset="035420">035420 · NAVER</button>
+                <button type="button" data-preset="005380">005380 · Hyundai</button>
+                <button type="button" data-preset="035720">035720 · Kakao</button>
+              </div>
+            </form>
+          </div>
+          <details class="key-drawer">
+            <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a5.5 5.5 0 1 0-3-3L3 18v3h4v-3h3v-2zM16 7h.01"/></svg>X-Webin-Api-Key <span id="pseo-key-mode">Zero-Signup Preview</span></summary>
+            <div class="row key-row">
+              <input type="password" id="pseo-api-key" aria-label="Trial or Pro API key" placeholder="Trial or Pro key" autocomplete="off" spellcheck="false">
+              <button type="button" class="btn" id="pseo-key-apply">Apply</button>
+              <button type="button" class="btn" id="pseo-key-clear">Clear</button>
+            </div>
+            <p>Trial keys are shared across guides in this browser. Pro keys stay in page memory. Applying a key uses one call. <a href="#trial">Get 25 trial calls</a></p>
+          </details>
+          <div class="telemetry" role="status" aria-atomic="true">
+            <span id="pseo-status">Ready</span>
+            <span id="pseo-latency"></span>
+            <span id="pseo-endpoint"></span>
+          </div>
+          <noscript>Enable JavaScript for live results or use the code samples below.</noscript>
+          <div id="pseo-results" role="region" aria-label="Structured response" tabindex="0"></div>
+          <details class="raw" hidden>
+            <summary>Raw JSON</summary>
+            <button type="button" class="copy" data-copy-target="pseo-json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy JSON</button>
+            <pre tabindex="0"><code id="pseo-json"></code></pre>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="section split" id="code">
+        <div>
+          <p class="eyebrow">Integration</p>
+          <h2>Query flow, earnings and prices</h2>
+          <p>Get a free 25-call key with <code>POST /v1/trial-key</code> and set <code>WEBIN_API_KEY</code>. Each example makes three production calls for Samsung flow, SK Hynix financials and a NAVER quote.</p>
+          <p class="note">Use Python 3, Node.js 18+ or cURL. To follow one company across all three responses, use the same six-digit ticker in each query.</p>
+          <div class="row"><a href="https://github.com/webinstudio-plugins/krx-foreign-flow-screener">Open-source Python CLI starter kit ↗</a></div>
+        </div>
+        <div class="code-workbench">
+          <div class="bar">
+            <div class="code-tabs" role="tablist" aria-label="Code language">
+              <button type="button" role="tab" id="tab-python" data-code-tab="python" aria-controls="panel-python" aria-selected="true" tabindex="0">Python</button>
+              <button type="button" role="tab" id="tab-node" data-code-tab="node" aria-controls="panel-node" aria-selected="false" tabindex="-1">Node.js</button>
+              <button type="button" role="tab" id="tab-curl" data-code-tab="curl" aria-controls="panel-curl" aria-selected="false" tabindex="-1">cURL</button>
+            </div>
+            <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
+          </div>
+          <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
+            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">import</span> json, os
+<span class="kw">from</span> urllib.request <span class="kw">import</span> Request, urlopen
+
+base = <span class="str">"https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev"</span>
+headers = {<span class="str">"X-Webin-Api-Key"</span>: os.environ[<span class="str">"WEBIN_API_KEY"</span>]}
+<span class="kw">for</span> path <span class="kw">in</span> (
+    <span class="str">"/v1/kr/investor-flow?query=005930"</span>,
+    <span class="str">"/v1/kr/financials?query=000660"</span>,
+    <span class="str">"/v1/kr/quote?query=035420"</span>,
+):
+    req = Request(base + path, headers=headers)
+    <span class="kw">with</span> urlopen(req, timeout=20) <span class="kw">as</span> response:
+        print(path, json.load(response))</code></pre>
+          </div>
+          <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
+            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">const</span> base = <span class="str">"https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev"</span>;
+<span class="kw">const</span> headers = { <span class="str">"X-Webin-Api-Key"</span>: process.env.WEBIN_API_KEY };
+<span class="kw">for</span> (<span class="kw">const</span> path of [
+  <span class="str">"/v1/kr/investor-flow?query=005930"</span>,
+  <span class="str">"/v1/kr/financials?query=000660"</span>,
+  <span class="str">"/v1/kr/quote?query=035420"</span>,
+]) {
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(base + path, {
+    headers, signal: AbortSignal.timeout(20000)
+  });
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="str">"HTTP "</span> + res.status);
+  console.log(path, <span class="kw">await</span> res.json());
+}</code></pre>
+          </div>
+          <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
+            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
+  <span class="str">'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/investor-flow?query=005930'</span>
+<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
+  <span class="str">'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/financials?query=000660'</span>
+<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
+  <span class="str">'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/quote?query=035420'</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="comparison">
+        <p class="eyebrow">Feature comparison</p>
+        <h2>KRX data for research and trading systems</h2>
+        <div class="table-scroll compare" role="region" aria-label="KRX data for research and trading systems" tabindex="0">
+          <table class="compare-table">
+            <thead><tr><th scope="col">Decision</th><th scope="col">Webin Studio Pro</th><th scope="col">pykrx / DIY Naver &amp; KRX scrapers</th><th scope="col">Bloomberg / Refinitiv / KRX direct feeds</th></tr></thead>
+            <tbody>
+              <tr><td>Cost</td><td data-label="Webin Studio Pro"><strong>$19/mo · 10,000 calls/mo</strong></td><td data-label="pykrx / DIY Naver &amp; KRX scrapers">Open-source library plus maintenance time.</td><td data-label="Bloomberg / Refinitiv / KRX direct feeds">Enterprise seats can cost <a href="https://www.erc.gov.ph/Files/Render/media/Notarized-TerminalScheduleofService_Bloomberg_final.pdf/">$2,000+/mo</a> at Bloomberg. Other seats and direct feed contracts vary.</td></tr>
+              <tr><td>Access</td><td data-label="Webin Studio Pro">One REST key for quant screens, fintech apps and AI trading agents.</td><td data-label="pykrx / DIY Naver &amp; KRX scrapers">KRX authentication changes <a href="https://github.com/sharebook-kr/pykrx/issues/278">broke older integrations</a>. Track login updates and session cookies.</td><td data-label="Bloomberg / Refinitiv / KRX direct feeds">Negotiate exchange access, usage rights and redistribution terms.</td></tr>
+              <tr><td>Data preparation</td><td data-label="Webin Studio Pro">Look up names in English or Korean and read KRW and USD values in JSON.</td><td data-label="pykrx / DIY Naver &amp; KRX scrapers">Map Korean column names and add your own USD conversion.</td><td data-label="Bloomberg / Refinitiv / KRX direct feeds">Coverage, currency fields and market depth depend on the feed.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="limits">
+        <p class="eyebrow">Field notes</p>
+        <h2>Honest Trade-Offs &amp; Limitations</h2>
+        <div class="tradeoffs-grid">
+          <article>
+            <h3>What it does well</h3>
+            <ul>
+              <li>Compare foreign, institutional and retail net shares at the close. Five-day USD estimates help you compare flows across stocks.</li>
+              <li>Combine GAAP fundamentals, valuation ratios and USD/KRW snapshots. Check reported figures against <a href="https://opendart.fss.or.kr/guide/main.do?apiGrpCd=DE003">OpenDART financial statements</a>.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Where it falls short</h3>
+            <ul>
+              <li>The zero-signup preview serves live Samsung Electronics (005930) data. A free 25-call key or $19/mo Pro key unlocks all 2,700+ KOSPI and KOSDAQ symbols.</li>
+              <li>Investor flow is designed for end-of-day (EOD) analysis. Quotes are snapshots. Microsecond HFT and Level-2 order books require a dedicated market data feed.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="trial" class="upgrade-band">
+        <div class="bar">
+          <h2>Run your first screen across Korean stocks</h2>
+          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+        <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
+        <p>Apply a trial key to try SK Hynix, NAVER or your own watchlist. Switch tabs to keep the same company in view. Each request uses one call.</p>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/investor-flow?query=005930"></div>
+        <nav class="row" aria-label="Related tools">
+          <a href="https://github.com/webinstudio-plugins/krx-foreign-flow-screener">Python flow screener</a>
+          <a href="https://opendart.fss.or.kr/guide/main.do?apiGrpCd=DE003">OpenDART filings</a>
+          <a href="./activate.html">Activate Pro</a>
+        </nav>
+      </section>
+
+      <section class="section split faq" id="faq">
+        <h2>Developer FAQ</h2>
+        <div>
+          <details>
+            <summary>Why does the preview show Samsung for SK Hynix?</summary>
+            <p>All three previews return live Samsung Electronics (005930) data. Apply a free 25-call trial key or a Pro key to run the selected query. The flow preview shows three daily rows and a five-day total.</p>
+          </details>
+          <details>
+            <summary>Can I search in Korean or English?</summary>
+            <p>Yes. Pass a six-digit ticker such as 000660, an English name such as SK Hynix, or a Korean name such as 삼성전자 as query. Keep tickers as strings to preserve leading zeros.</p>
+          </details>
+          <details>
+            <summary>How are foreign and institutional USD flows calculated?</summary>
+            <p>The API multiplies net shares by the daily close in won and converts the estimate with the supplied USD/KRW rate. Actual execution prices can differ. Negative values indicate net selling.</p>
+          </details>
+          <details>
+            <summary>Does the financials endpoint return original OpenDART filings?</summary>
+            <p>The API uses Naver Finance for normalized financial tables. Use OpenDART to verify reported amounts against the original filing. Consensus periods contain estimates.</p>
+          </details>
+          <details>
+            <summary lang="ko">한국 주식의 외국인·기관 수급은 어떻게 조회하나요?</summary>
+            <p lang="ko">무료 체험 키를 적용한 뒤 종목 코드나 회사명을 입력하세요. 수급 탭에서 외국인과 기관의 최근 5거래일 순매수 추정액과 일별 순매수 수량을 확인할 수 있습니다.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <nav class="row" aria-label="Developer guides and playgrounds">
+        <a href="./securityheaders-api-alternative.html">SecurityHeaders alternative</a>
+        <a href="./korea-krx-dart-api.html" aria-current="page">Korea KRX &amp; DART</a>
+        <a href="./builtwith-alternative-api.html">BuiltWith alternative</a>
+        <a href="./openai-outage-failover-api.html">OpenAI failover</a>
+        <a href="./cisa-kev-epss-github-action.html">KEV + EPSS</a>
+        <a href="./sec-form4-insider-api.html">SEC Form 4</a>
+        <a href="./ofac-sanctions-screening-api.html">OFAC &amp; KYB</a>
+        <a href="./openssf-scorecard-checker.html">OpenSSF Scorecard</a>
+        <a href="./activate.html">Activate Pro</a>
+      </nav>
+      <div class="foot">
+        <span>Webin Studio (145-65-00656) · <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></span>
+        <nav class="row" aria-label="Footer">
+          <a href="./index.html">Hub</a>
+          <a href="./repo-audit.html">Repo Audit</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <div class="pseo-toast" role="status" hidden></div>
+  <script type="module" src="./live/pseo-runner.js"></script>
+  <script type="module" src="./live/trial-key-widget.js"></script>
+</body>
+</html>
