@@ -552,7 +552,7 @@ curl -sS "${OSS_API_ORIGIN}/v1/preview/oss/openssf-scorecard?repo=${encodeURICom
 curl -sS "${OSS_API_ORIGIN}/v1/preview/oss/license-compliance?packages=${encodeURIComponent(licensePackages)}"
 curl -sS "${OSS_API_ORIGIN}/v1/preview/oss/supply-chain-triage?ecosystem=${encodeURIComponent(triageEco)}&name=${encodeURIComponent(triageName)}"
 
-# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 9 gateways / 94 APIs)
+# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 12 gateways / 112 APIs)
 curl -sS -X POST "${OSS_API_ORIGIN}/v1/trial-key"
 
 # 3. Full Uncapped Paid Call (Free Trial Key, Polar $19/mo All-Access Key, or RapidAPI #13)
@@ -563,7 +563,7 @@ curl -sS "${OSS_API_ORIGIN}/v1/oss/supply-chain-triage?ecosystem=${encodeURIComp
 import json, os, urllib.parse, urllib.request
 
 BASE = "${OSS_API_ORIGIN}"
-API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (94 APIs)
+API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (112 APIs)
 
 def oss_get(resource: str, params: dict):
     prefix = "/v1/oss/" if API_KEY else "/v1/preview/oss/"

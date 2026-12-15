@@ -624,7 +624,7 @@ curl -sS "${MACRO_API_ORIGIN}/v1/preview/macro/treasury-debt"
 curl -sS "${MACRO_API_ORIGIN}/v1/preview/macro/fx-rates?base=${encodeURIComponent(fxBase)}&symbols=${encodeURIComponent(fxSymbols)}"
 curl -sS "${MACRO_API_ORIGIN}/v1/preview/macro/country-macro?countries=${encodeURIComponent(countries)}"
 
-# 2. Uncapped 180-Day Liquidity/Debt, 15-Currency FX & 10-Country Macro (Polar $19/mo unlocks ALL 82 APIs across 7 gateways, or RapidAPI #11)
+# 2. Uncapped 180-Day Liquidity/Debt, 15-Currency FX & 10-Country Macro (Polar $19/mo unlocks ALL 112 APIs across 12 gateways, or RapidAPI #11)
 curl -sS "${MACRO_API_ORIGIN}/v1/macro/macro-dashboard?base=${encodeURIComponent(fxBase)}&country=${encodeURIComponent(focusCountry)}" \\
   -H "X-Webin-Api-Key: WEBIN_API_YOUR_PRO_KEY"
 
@@ -635,7 +635,7 @@ curl -sS "${MACRO_API_ORIGIN}/v1/macro/fed-liquidity?days=180" \\
 import json, os, urllib.parse, urllib.request
 
 BASE = "${MACRO_API_ORIGIN}"
-API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Optional: Polar $19/mo All-Access Key (82 APIs)
+API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Optional: Polar $19/mo All-Access Key (112 APIs)
 
 def macro_get(resource: str, params: dict):
     prefix = "/v1/macro/" if API_KEY else "/v1/preview/macro/"

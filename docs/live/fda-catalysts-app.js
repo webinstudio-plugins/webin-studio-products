@@ -319,7 +319,7 @@ curl -sS "${FDA_API_ORIGIN}/v1/preview/fda/adverse-events?drug=${encodeURICompon
 curl -sS "${FDA_API_ORIGIN}/v1/preview/fda/drug-recalls?classification=Class+I&status=Ongoing"
 curl -sS "${FDA_API_ORIGIN}/v1/preview/fda/drug-label?drug=${encodeURIComponent(labelDrug)}"
 
-# 2. Uncapped Pro Data (Polar $19/mo All-Access Key unlocks all 58 APIs, or RapidAPI #7)
+# 2. Uncapped Pro Data (Polar $19/mo All-Access Key unlocks all 112 APIs, or RapidAPI #7)
 curl -sS "${FDA_API_ORIGIN}/v1/fda/catalyst-calendar?${catQueryStr}&limit=25" \\
   -H "X-Webin-Api-Key: WEBIN_API_YOUR_PRO_KEY"
 
@@ -814,12 +814,12 @@ if (typeof document !== 'undefined') {
           ? data.boxedWarning.join(' ')
           : String(data.boxedWarning || 'FDA Boxed Warning present on SPL label.');
         boxWrap.innerHTML = `<div class="boxed-warning-alert">
-          <h4>&#9888; FDA Black-Box Warning Detected (hasBoxedWarning: true)</h4>
+          <h4>&#9888; FDA boxed warning</h4>
           <p>${escapeHtml(bwText)}</p>
         </div>`;
       } else {
         boxWrap.innerHTML = `<div class="boxed-warning-clear">
-          <strong>&#10003; No FDA Black-Box Warning (hasBoxedWarning: false)</strong> — Verify immune-mediated or standard warnings highlight below. Try clicking <code>ozempic</code>, <code>mounjaro</code>, or <code>humira</code> above to see live Boxed Warning extraction.
+          <strong>No boxed warning in this record.</strong> See Warnings &amp; Precautions below for other label information.
         </div>`;
       }
     }

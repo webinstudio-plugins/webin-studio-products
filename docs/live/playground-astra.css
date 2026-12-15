@@ -12,7 +12,9 @@
   --cyan: #38bdf8;
   --amber: #f59e0b;
   --red: #ef4444;
-  /* Inline tokens used by the four result renderers. */
+  /* Inline tokens used by the result renderers. */
+  --sky: var(--cyan);
+  --border: var(--line);
   --text-muted: var(--muted);
   --text-secondary: #c3cfe1;
   --emerald-bright: var(--mint);
@@ -150,8 +152,8 @@ h1 { margin: 17px 0 14px; font-size: clamp(34px, 3.35vw, 48px); letter-spacing: 
 .live-status-card p { margin-block: 10px 14px; font: 12px/1.6 var(--mono); color: #bfcee1 }
 .live-status-card .btn { background: #162339 }
 .live-status-card .icon { color: var(--mint) }
-/* SEC replaces the entire button text while syncing. */
-#btn-sec-refresh-all::before { content: '↻'; color: var(--mint); font: 17px/1 var(--mono) }
+/* These controllers replace the entire button text while syncing. */
+#btn-sec-refresh-all::before, #btn-fda-refresh-all::before, #btn-refresh-live::before { content: '↻'; color: var(--mint); font: 17px/1 var(--mono) }
 
 /* Matched free and paid access cards */
 .access { grid-template-columns: .95fr 1.05fr; gap: 16px }
@@ -234,6 +236,25 @@ details[open] summary::after { content: '−' }
 #input-kyb-country { flex: 0 1 95px }
 #input-pkg-version, #select-pkg-ecosystem { flex: 0 1 155px }
 #select-kev-ransomware, #select-sanctions-minscore { flex: 0 1 260px }
+#select-cat-phase, #select-trial-phase { flex: 0 1 190px }
+#select-cat-months, #select-expiring-months { flex: 0 1 165px }
+#select-recall-class, #select-regs-type, #input-email-dkim { flex: 0 1 245px }
+#select-recall-status, #select-fx-base, #input-expiring-naics, #input-top-naics { flex: 0 1 145px }
+#select-liq-days { flex: 0 1 300px }
+#select-health-eco, #select-tree-eco, #select-triage-eco { flex: 0 1 130px }
+#input-health-version, #input-tree-version, #input-triage-version { flex: 0 1 175px }
+.filter-row { flex-wrap: nowrap }
+.filter-row .btn { flex-shrink: 0 }
+#input-cat-sponsor, #input-cat-condition, #input-regs-query, #input-email-domain { flex-basis: 120px }
+#toggle-faers-serious { accent-color: var(--mint); margin: 0 }
+#fda-faers label { cursor: pointer }
+#input-verify-title { flex-grow: 1.4 }
+#input-verify-author, #select-search-sort, #select-pubmed-sort, #select-arxiv-cat, #select-quakes-mag, #select-risk-radius { flex: 0 1 165px }
+#input-verify-year { flex: 0 1 92px }
+#input-search-from-year { flex: 0 1 115px }
+#kpi-author-orcid, #sci-frontier-domain-val { font-size: 14px }
+.check-label { display: inline-flex; align-items: center; gap: 8px; cursor: pointer; font-size: 12px; font-weight: 600; color: var(--text-secondary) }
+.check-label input { accent-color: var(--mint); cursor: pointer; margin: 0; width: 16px; height: 16px }
 .preset-chips, .chip-list, .dns-pill-row { gap: 7px }
 .preset-chips-label { font-size: 12px; color: var(--muted); margin-right: 4px }
 .chip-btn, .code-tab {
@@ -263,18 +284,18 @@ details[open] summary::after { content: '−' }
 }
 .status-pill, .chip { border-radius: 20px }
 .status-pill { padding-inline: 11px; font-size: 12px }
-.status-pill-live, .badge-mor, .signal-buy, .diff-NEW_BUY, .diff-ADDED, .sev-LOW, .verdict-CLEAR, .boxed-warning-clear, .webin-trial-mount .wt-pill {
+.status-pill-live, .badge-mor, .signal-buy, .diff-NEW_BUY, .diff-ADDED, .sev-LOW, .verdict-CLEAR, .verdict-ALLOW, .notice-box-ok, .venue-kalshi, .boxed-warning-clear, .webin-trial-mount .wt-pill {
   --ink: var(--mint); --tint: #10b98116; --stroke: #10b98155;
 }
-.status-pill-loading, .badge-x402, .sev-INFO, .webin-trial-mount .wt-pill-applied {
+.status-pill-loading, .badge-x402, .venue-manifold, .sev-INFO, .urgency-MID_TERM, .recall-class-iii, .webin-trial-mount .wt-pill-applied {
   --ink: var(--sky-bright); --tint: #38bdf813; --stroke: #38bdf84a;
 }
-.badge-platform { --ink: #c8c6ff; --tint: #818cf815; --stroke: #818cf851 }
+.badge-platform, .venue-polymarket { --ink: #c8c6ff; --tint: #818cf815; --stroke: #818cf851 }
 .signal-neutral, .diff-UNCHANGED { --ink: #c2cfe0; --tint: #172236; --stroke: #34445e }
-.status-pill-fallback, .signal-warn, .diff-TRIMMED, .sev-MEDIUM, .verdict-REVIEW, .notice-box-warn {
+.status-pill-fallback, .signal-warn, .urgency-NEAR_TERM_90D, .recall-class-ii, .diff-TRIMMED, .sev-MEDIUM, .verdict-REVIEW, .verdict-REDACT, .venue-metaculus, .notice-box-warn {
   --ink: var(--amber-bright); --tint: #f59e0b10; --stroke: #f59e0b4d;
 }
-.status-pill-error, .signal-sell, .diff-SOLD_OUT, .sev-CRITICAL, .verdict-BLOCK, .boxed-warning-alert {
+.status-pill-error, .signal-sell, .urgency-IMMINENT_30D, .recall-class-i, .diff-SOLD_OUT, .sev-CRITICAL, .verdict-BLOCK, .notice-box-danger, .boxed-warning-alert {
   --ink: var(--red-bright); --tint: #ef444414; --stroke: #ef444460;
 }
 .sev-HIGH { --ink: #ffac81; --tint: #f9731617; --stroke: #f9731659 }
@@ -289,6 +310,8 @@ details[open] summary::after { content: '−' }
   font-size: 13px;
 }
 .notice-box > span, .truncation-banner > div:first-child { flex: 1 1 360px }
+#fda-label .boxed-warning-alert h4 { margin: 0 0 7px; font-size: 15px; line-height: 1.4; color: var(--ink) }
+#fda-label .boxed-warning-alert p { max-width: 90ch; color: var(--text); line-height: 1.75; white-space: pre-line }
 .verdict-banner { padding: 20px var(--pad); background: var(--tint); border-bottom: 1px solid var(--stroke) }
 .verdict-left, .verdict-metrics { display: flex; align-items: center; gap: 18px }
 .verdict-left { flex: 1 1 460px }
@@ -302,7 +325,7 @@ details[open] summary::after { content: '−' }
 /* Data grids and local horizontal scrolling */
 .telemetry-strip, .kv-grid, .tree-grid-3 { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 1px; background: var(--line); border-bottom: 1px solid var(--line) }
 .telemetry-cell { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 17px var(--pad); background: #0e1727 }
-.telemetry-label, .verdict-stat-label, .kv-card-title, th {
+.telemetry-label, .verdict-stat-label, .kv-card-title, .field-label, th {
   font: 600 11px/1.5 var(--mono);
   text-transform: uppercase;
   color: #acbcd2;
@@ -311,6 +334,15 @@ details[open] summary::after { content: '−' }
 .telemetry-val { font: 600 clamp(16px, 1.42vw, 21px)/1.36 var(--mono); max-width: 100%; letter-spacing: -.04em }
 .telemetry-val .signal-pill { letter-spacing: normal; font-size: 12px }
 .telemetry-sub { font-size: 12px; color: var(--muted) }
+#kpi-cat-nearterm, #kpi-recalls-c2 { color: var(--amber-bright) }
+#kpi-con-top-agency, #kpi-con-top-naics, #kpi-top-leader { font-size: 15px }
+.result-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px }
+.tool-grid-2 { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 14px }
+.result-card { border: 1px solid var(--line); border-radius: 12px; overflow: clip }
+.result-card .panel-header { padding: 14px 16px; gap: 8px }
+.result-card .panel-title { font-size: 15px }
+.result-card .radar-table { min-width: 400px }
+.result-card :is(th,td) { padding: 12px }
 .kv-grid, .tree-grid-3 { grid-template-columns: repeat(2,minmax(0,1fr)); background: none; border: none; gap: 14px }
 .tree-grid-3 { grid-template-columns: repeat(3,minmax(0,1fr)) }
 .kv-card, .tree-node-card { background: var(--raised); border: 1px solid var(--line); border-radius: 12px; padding: 16px }
@@ -332,12 +364,90 @@ th:last-child, td:last-child { padding-right: var(--pad) }
 .th-num, .td-num { text-align: right; white-space: nowrap }
 tbody tr:hover { background: #1723378c }
 .meter-bar-track { height: 6px; border-radius: 4px; background: #29374d; overflow: hidden; margin-top: 6px }
+.prob-bar-wrap { display: flex; align-items: center; gap: 10px; min-width: 125px }
+.prob-bar-wrap .meter-bar-track { flex: 1; margin-top: 0 }
+#faers-serious-bar { width: 0 }
 .meter-bar-fill { height: 100%; max-width: 100%; background: var(--cyan); border-radius: inherit }
 .meter-fill-red { background: var(--red) }
 .meter-fill-amber { background: var(--amber) }
 .meter-fill-emerald { background: var(--emerald) }
 .meter-fill-sky { background: var(--cyan) }
 .skeleton-line { height: 18px; border-radius: 6px; background: linear-gradient(100deg,#152034 25%,#26364b 48%,#152034 72%) 0 0 / 220% 100% }
+
+/* Market feeds and cross-venue calculator */
+.feed-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; padding-top: 14px }
+.feed-actions .check-label { margin-right: auto; min-height: 36px }
+.feed-actions .btn { color: var(--sky-bright) }
+.market-results { gap: 22px }
+.market-results > div:not(.tool-grid-2) { display: grid; gap: 12px }
+.market-results .result-heading .mono { font-size: 11px; color: var(--muted) }
+.market-results .table-scroll { border-radius: 11px; border: 1px solid var(--line) }
+.market-results tbody tr:last-child td { border-bottom: 0 }
+.tool-grid-2 > .panel { box-shadow: none; border-color: #2c3a50 }
+.tool-grid-2 > .panel .table-scroll { border: 0; border-radius: 0 }
+.venue-tag { display: inline-block; white-space: nowrap; color: var(--ink); background: var(--tint); border: 1px solid var(--stroke); border-radius: 20px; padding: 4px 9px; font: 500 11.5px/1.45 var(--mono) }
+.prob-bar-track { flex: 1; height: 6px; background: #29374d; border-radius: 5px; overflow: hidden }
+.prob-bar-fill { height: 100%; max-width: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--cyan), var(--mint)) }
+.calculator { padding-top: 20px; border-top: 1px solid var(--line) }
+.sim-grid, .engine-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.sim-grid { align-items: end; gap: 14px }
+.sim-grid > div { display: grid; gap: 7px }
+.sim-grid .telemetry-val { min-height: 42px; display: flex; align-items: center }
+.sim-strip { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 11px; overflow: clip }
+.sim-strip .telemetry-val { font-size: 15px }
+
+/* Guardrail payload builder */
+.guard-workbench-grid { display: grid; grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); gap: 20px; align-items: start }
+.preset-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; padding: 20px var(--pad) 0 }
+.preset-btn { display: grid; align-content: start; gap: 7px; text-align: left; padding: 13px; background: var(--raised); border: 1px solid #2c3a50; border-radius: 11px }
+.preset-btn[data-preset="clean"] { grid-column: 1 / -1 }
+.preset-btn:hover { border-color: #567088; background: #152034 }
+.preset-btn.is-active { background: #10b98112; border-color: #10b98199; color: var(--mint); box-shadow: inset 0 0 18px #10b9810a, 0 0 14px #10b98112 }
+.preset-btn-title, .finding-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; font-size: 13px; font-weight: 700 }
+.preset-btn-title :is(.sev-pill, .badge) { font-size: 10px; padding: 3px 6px }
+.preset-btn-sub, .engine-detail { font-size: 12px; color: var(--muted) }
+.guard-workbench-grid :is(.field-input, .field-select) { width: 100% }
+.guard-workbench-grid .field-label { display: block }
+.guard-workbench-grid .field-label + *, .guard-workbench-grid .result-heading + * { margin-top: 7px }
+.guard-workbench-grid .result-heading .char-meter { margin-top: 0 }
+.field-textarea {
+  display: block;
+  width: 100%;
+  min-height: 150px;
+  resize: vertical;
+  padding: 11px 13px;
+  border: 1px solid #40516a;
+  border-radius: 9px;
+  background: #070d18;
+  color: var(--text);
+  font: 13px/1.65 var(--mono);
+  transition: border-color .18s, box-shadow .18s;
+}
+.field-textarea-sm { min-height: 84px }
+.field-textarea::placeholder { color: var(--muted) }
+.field-textarea:focus { border-color: var(--mint); box-shadow: 0 0 0 3px #10b98118 }
+.options-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px }
+.char-meter { font: 11px/1.5 var(--mono); color: var(--muted) }
+.char-meter.is-over { color: var(--red-bright) }
+
+/* Guardrail verdicts and evidence can include unbroken machine-generated strings. */
+.guard-workbench-grid .verdict-metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; gap: 10px }
+.guard-workbench-grid .verdict-stat { padding-left: 10px }
+.guard-workbench-grid .verdict-stat-val { font-size: 16px }
+.engine-grid { gap: 1px; background: var(--line); border-bottom: 1px solid var(--line) }
+.engine-cell { padding: 15px 12px; background: #0e1727 }
+.engine-name { font-size: 12px; font-weight: 700; color: var(--text-secondary) }
+.engine-status { margin-block: 6px; font: 600 14px var(--mono) }
+.engine-detail { font-size: 11px }
+#unicode-xray-box { display: grid; gap: 4px; padding: 13px }
+.redacted-box, .finding-evidence { padding: 12px; border-radius: 9px; background: #060b15; font: 12px/1.65 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere }
+.redacted-box { max-height: 260px; overflow: auto; scrollbar-width: thin; color: #a4ebd6; border: 1px solid #235247 }
+.finding-list { display: grid; gap: 10px }
+.finding-item { display: grid; gap: 9px; padding: 14px; border: 1px solid #2c3a50; border-radius: 11px; background: var(--raised) }
+.finding-id { font: 600 12px/1.5 var(--mono) }
+.finding-msg { color: var(--text-secondary) }
+.finding-evidence { color: var(--amber-bright) }
+.finding-fix { color: #a4ebd6; font-size: 12px; border-left: 2px solid #267460; padding-left: 10px }
 
 /* Preview limits, responses and integration */
 .truncation-banner { padding: 15px var(--pad); font-size: 13px; color: #d7e2f2; background: #101c2d }
@@ -403,6 +513,9 @@ address { font-style: normal; line-height: 1.8 }
   .upgrade-actions { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .related { grid-column: 1/-1 }
 }
+@media (max-width: 1040px) {
+  .guard-workbench-grid { grid-template-columns: 100% }
+}
 @media (max-width: 900px) {
   .overview, .access { grid-template-columns: 100%; gap: 16px }
   .overview { margin-bottom: 16px }
@@ -413,7 +526,11 @@ address { font-style: normal; line-height: 1.8 }
   .plan-actions { justify-content: flex-start; column-gap: 18px }
   .plan-actions .btn { flex-basis: auto }
   .telemetry-strip { grid-template-columns: repeat(2,minmax(0,1fr)) }
-  .tree-grid-3, .kv-grid { grid-template-columns: 100% }
+  .filter-row { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)) }
+  #btn-cat-filter { grid-column: 1/-1 }
+  #btn-verify-load, #btn-search-load { grid-column: 1/-1 }
+  .sim-grid, .engine-grid { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .tree-grid-3, .kv-grid, .tool-grid-2 { grid-template-columns: 100% }
   .footer-grid { grid-template-columns: 1fr 1fr }
   .footer-grid > :first-child { grid-column: 1/-1 }
 }
@@ -446,6 +563,14 @@ address { font-style: normal; line-height: 1.8 }
   .search-bar-row { display: grid; grid-template-columns: minmax(0,1fr) }
   .search-bar-row > *, .api-key-row input { width: 100% }
   .field-input, .field-select { font-size: 16px }
+  .field-textarea { font-size: 16px }
+  .sim-grid, .sim-strip, .preset-grid, .options-row { grid-template-columns: 100% }
+  .guard-workbench-grid { gap: 17px }
+  .guard-workbench-grid .verdict-metrics { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+  .feed-actions { gap: 8px }
+  .feed-actions .check-label { flex-basis: 100% }
+  .feed-actions .btn { flex: 1; padding-inline: 6px }
+  .sim-grid .telemetry-val { min-height: auto }
   .api-key-row input { flex-basis: 100% }
   .api-key-row .btn { flex: auto }
   .preset-chips-label { flex-basis: 100% }
@@ -475,7 +600,7 @@ address { font-style: normal; line-height: 1.8 }
 }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth }
-  .status-pill-live .pulse-dot, .status-pill-loading .pulse-dot { animation: pulse 2.8s ease-in-out infinite }
+  .pulse-dot.is-pulsing, .status-pill-live .pulse-dot, .status-pill-loading .pulse-dot { animation: pulse 2.8s ease-in-out infinite }
   .skeleton-line { animation: shimmer 1.8s linear infinite }
   @keyframes pulse { 50% { box-shadow: 0 0 0 4px #10b98124, 0 0 13px currentColor } }
   @keyframes shimmer { to { background-position: -220% 0 } }

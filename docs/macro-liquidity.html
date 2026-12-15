@@ -20,9 +20,10 @@
   <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./live-tools.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="./live/playground-astra.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +55,7 @@
           },
           {
             "@type": "Offer",
-            "name": "Polar $19/mo All-Access Direct API Key (82 APIs across 7 Gateways)",
+            "name": "Polar $19/mo Pro Key (112 Paid Edge APIs · 12 Edge Gateways)",
             "price": "19",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
@@ -94,7 +95,7 @@
             "name": "How do I unlock 180-day liquidity/debt series, 15-currency ECB FX analytics, and 10-country World Bank comparisons?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Subscribe via RapidAPI #11, get a Polar $19/mo All-Access Direct Key covering all 82 Webin Studio APIs across all 7 gateways, or connect Official MCP Registry #8 (io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0) / MCPize #7. You can also paste your X-Webin-Api-Key into the in-memory browser drawer above to switch directly from /v1/preview/macro/* to uncapped /v1/macro/*."
+              "text": "Subscribe via RapidAPI #11, get a Polar $19/mo All-Access Direct Key covering all 112 APIs across all 12 gateways, or connect Official MCP Registry #8 (io.github.webinstudio-plugins/macro-liquidity-mcp@1.0.0) / MCPize #7. You can also paste your X-Webin-Api-Key into the in-memory browser drawer above to switch directly from /v1/preview/macro/* to uncapped /v1/macro/*."
             }
           }
         ]
@@ -104,88 +105,126 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
-          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
-        </svg>
-        <span>Webin Studio</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html#catalog">Catalog</a>
-        <a class="nav-scanner active" href="./macro-liquidity.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>Fed Macro</a>
-        <a class="nav-scanner" href="./cve-triage.html"><span class="nav-scanner-dot" aria-hidden="true"></span>CVE &amp; KEV</a>
-        <a class="nav-scanner" href="./govcon-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>GovCon Radar</a>
-        <a class="nav-scanner" href="./kyb-screener.html"><span class="nav-scanner-dot" aria-hidden="true"></span>KYB &amp; OFAC</a>
-        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC Radar</a>
-        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
+  <a class="skip" href="#macro-liq">Skip to workbench</a>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="./index.html">Hub</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#playgrounds">All 14 Playgrounds</a>
+        <a href="./macro-liquidity.html" aria-current="page">Macro Liquidity</a>
+        <a href="./sec-radar.html">SEC Radar</a>
         <a href="./arbitrage.html">Arb Radar</a>
-        <a href="./guardrail.html">Guardrail</a>
-        <a href="./scanner.html">Scanner</a>
-        <a class="nav-cta" href="./support.html">Support</a>
+        <a href="./govcon-radar.html">GovCon Radar</a>
       </nav>
+      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">$19/mo Pro Key <span aria-hidden="true">↗</span></a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+      </button>
     </div>
   </header>
 
   <main>
-    <section class="tool-hero">
+    <section class="hero" aria-labelledby="page-title">
       <div class="container">
-        <div class="tool-hero-row">
-          <div>
-            <h1>US Fed <span class="hero-accent">Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX &amp; Global Macro</span> Terminal</h1>
-            <p class="tool-hero-lead">
-              Zero-signup institutional central-bank &amp; sovereign macro intelligence terminal joining <strong>NY Fed SOMA + US Treasury TGA + ON RRP Net Liquidity</strong>, <strong>SOFR / EFFR / OBFR policy &amp; funding stress spreads</strong>, <strong>US Sovereign Debt ($40.8T) &amp; Treasury rates</strong>, <strong>official ECB FX cross-rates &amp; realized volatility</strong>, and <strong>World Bank API v2 sovereign fundamentals</strong> via <code>webinstudio-macro-liquidity-api</code>.
-            </p>
+        <div class="overview">
+          <div class="intro">
+            <div class="eyebrow"><i class="pulse-dot is-pulsing" aria-hidden="true"></i><span>12 Edge Gateways · 112 Paid APIs · Cloudflare Workers</span></div>
+            <h1 id="page-title">Fed Liquidity <em>&amp; Global Macro</em></h1>
+            <p>Track US dollar liquidity alongside overnight rates and Treasury debt. Compare ECB exchange rates and World Bank indicators across countries.</p>
           </div>
-          <div class="live-status-card" role="status" aria-live="polite">
-            <div class="live-status-row">
-              <span class="status-pill status-pill-loading" id="macro-status-pill">
-                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
-              </span>
-              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">Fed Macro v1.0</span>
+          <div class="live-status-card">
+            <svg class="orbit" viewBox="0 0 220 180" aria-hidden="true" fill="none">
+              <defs>
+                <radialGradient id="halo" cx=".65" cy=".32" r=".72">
+                  <stop stop-color="#43e5b2" stop-opacity=".25"/><stop offset="1" stop-color="#0b1120" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="meridian" x2=".85" y2=".8">
+                  <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#43e5b2"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(116 90) rotate(-21)" stroke="url(#meridian)" stroke-width=".85">
+                <circle r="76" fill="url(#halo)"/>
+                <g stroke-dasharray="1 3" stroke-linecap="round">
+                  <ellipse rx="70" ry="76"/><ellipse rx="55" ry="76"/><ellipse rx="32" ry="76"/><ellipse rx="9" ry="76"/>
+                  <ellipse rx="76" ry="14"/><ellipse rx="70" ry="13" cy="-28"/><ellipse rx="70" ry="13" cy="28"/>
+                  <ellipse rx="56" ry="10" cy="-51"/><ellipse rx="56" ry="10" cy="51"/>
+                  <ellipse rx="34" ry="6" cy="-68"/><ellipse rx="34" ry="6" cy="68"/>
+                </g>
+                <ellipse rx="108" ry="27" transform="rotate(-11)" stroke-opacity=".55"/>
+                <path d="M-68 25Q-51-52 12-31T70 18Q25-4-24 39T-68 25Z"/>
+                <g stroke="#43e5b2" stroke-opacity=".3" stroke-width="7" fill="#cafff1">
+                  <circle cx="-68" cy="25" r="3"/><circle cx="12" cy="-31" r="3"/>
+                  <circle cx="70" cy="18" r="3"/><circle cx="-24" cy="39" r="2"/>
+                </g>
+              </g>
+            </svg>
+            <div role="status" aria-live="polite">
+              <span class="status-pill status-pill-loading" id="macro-status-pill"><span class="pulse-dot" aria-hidden="true"></span>Connecting…</span>
+              <p id="macro-status-detail">Loading Macro Liquidity feeds…</p>
             </div>
-            <div class="mono" id="macro-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Loading NY Fed Net Liquidity, SOFR/EFFR repo rates, US Treasury Debt, ECB FX matrix &amp; World Bank macro...</div>
+            <button class="btn btn-sm" id="btn-macro-refresh-all" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
+              Refresh All Feeds
+            </button>
           </div>
         </div>
 
-        <div class="tool-controls-bar">
-          <div class="control-group">
-            <button class="btn btn-primary btn-sm" id="btn-macro-refresh-all" type="button">Refresh All 5 Feeds</button>
-            <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api" target="_blank" rel="noopener">RapidAPI #11 ($0–$199)</a>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker" target="_blank" rel="noopener">Python CLI Bot #8 (MIT)</a>
-          </div>
-          <div class="control-group">
-            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (82 APIs)</a>
-            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/mcp/us-fed-liquidity-treasury-macro-mcp" target="_blank" rel="noopener">MCPize #7 (Claude / Cursor MCP)</a>
-          </div>
+        <div class="access">
+          <section class="trial">
+            <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
+            <h2>25 free API calls for 24 hours</h2>
+            <p>No sign-up or credit card required. Your trial key applies to this tab automatically.</p>
+            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/macro/fed-liquidity?days=30"></div>
+          </section>
+          <section class="pro">
+            <div class="plan-label">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              Polar Pro <a href="./index.html#pricing" title="See the Hub’s example budget comparison">Save 94%</a>
+            </div>
+            <h2>Unlock All 112 APIs + 12 Gateways</h2>
+            <p>One key covers 10,000 calls per month across REST and MCP. <a href="./index.html#pricing">Compare plans</a></p>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener" aria-label="Unlock All 112 APIs + 12 Gateways — $19/mo Pro Key (Save 94%)">$19/mo Pro Key <span aria-hidden="true">→</span></a>
+              <a href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api" target="_blank" rel="noopener">RapidAPI <span aria-hidden="true">↗</span></a>
+              <a href="https://mcpize.com/mcp/us-fed-liquidity-treasury-macro-mcp" target="_blank" rel="noopener">MCPize <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker" target="_blank" rel="noopener">MIT Python CLI Starter Bot <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
         </div>
 
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/macro/fed-liquidity?days=30"></div>
-
-        <!-- Optional In-Memory-Only X-Webin-Api-Key Drawer -->
         <details class="api-key-drawer">
           <summary>
-            <span>&#128273; Unlock Full 180-Day Liquidity/Debt Series, 15-Currency ECB FX &amp; 10-Country World Bank Data with <code>X-Webin-Api-Key</code> (switches from <code>/v1/preview/macro/*</code> to <code>/v1/macro/*</code>)</span>
+            <span>Use your own <code>X-Webin-Api-Key</code></span>
             <span class="badge badge-x402" id="macro-key-mode-badge">Free Preview Mode (Trimmed Window)</span>
           </summary>
           <div class="api-key-drawer-body">
             <div class="api-key-row">
-              <input class="field-input" id="input-macro-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped US Fed Liquidity, Treasury, ECB FX and World Bank macro data" />
+              <input class="field-input" id="input-macro-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your trial or Pro key" aria-label="X-Webin-Api-Key for Macro Liquidity data" />
               <button class="btn btn-primary btn-sm" id="btn-apply-macro-key" type="button">Unlock Full Data</button>
               <button class="btn btn-ghost btn-sm" id="btn-clear-macro-key" type="button">Clear Key</button>
             </div>
             <p class="api-key-note">
-              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies or localStorage, never logged, and sent only as the <code>X-Webin-Api-Key</code> header directly to <code>webinstudio-macro-liquidity-api.thenthenthen.workers.dev</code>. Need a key? <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access Key (all 82 APIs across 7 gateways)</a>.
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-macro-liquidity-api.thenthenthen.workers.dev</code>.
             </p>
           </div>
         </details>
       </div>
     </section>
 
-    <section class="tool-main">
+    <nav class="jump-bar" aria-label="Workbench panels">
+      <div class="container">
+        <a href="#macro-liq"><span aria-hidden="true">01</span>Fed liquidity</a>
+        <a href="#macro-rates"><span aria-hidden="true">02</span>Rates</a>
+        <a href="#macro-debt"><span aria-hidden="true">03</span>Treasury debt</a>
+        <a href="#macro-fx"><span aria-hidden="true">04</span>ECB FX</a>
+        <a href="#macro-country"><span aria-hidden="true">05</span>Countries</a>
+        <a href="#macro-code"><span aria-hidden="true">06</span>Code &amp; MCP</a>
+      </div>
+    </nav>
+
+    <section class="tool-main" aria-label="Macro Liquidity workbench">
       <div class="container tool-stack">
         <!-- Global Error / Offline Notice -->
         <div class="notice-box notice-box-warn" id="macro-error-banner" hidden role="alert">
@@ -193,23 +232,20 @@
           <button class="btn btn-secondary btn-sm" id="btn-macro-retry" type="button">Retry Live Edge</button>
         </div>
 
-        <!-- ===============================================================
-             PANEL 1: US FED NET LIQUIDITY PULSE (SOMA - TGA - ON RRP)
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-macro-liq">
+        <section class="panel" id="macro-liq" aria-labelledby="heading-macro-liq">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-macro-liq">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
               </svg>
-              <span>Panel 1 · US Fed Net Liquidity Pulse (SOMA &minus; TGA &minus; ON RRP)</span>
+              <span>Fed net liquidity (SOMA &minus; TGA &minus; ON RRP)</span>
             </h2>
             <span class="badge badge-mor mono" id="macro-liq-badge">Fed Liquidity · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
-              <select class="field-select" id="select-liq-days" style="flex:0 1 240px;" aria-label="Liquidity observation window in days">
+              <select class="field-select" id="select-liq-days" aria-label="Liquidity observation window in days">
                 <option value="10">10-Day Window (Free Preview)</option>
                 <option value="30" selected>30-Day Liquidity Delta</option>
                 <option value="90">90-Day Quarter Series (Pro Key)</option>
@@ -218,7 +254,7 @@
               <button class="btn btn-primary btn-sm" id="btn-liq-load" type="button">Update Liquidity</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Quick liquidity lookback windows">
-              <span class="preset-chips-label">Lookback Window:</span>
+              <span class="preset-chips-label">Lookback Window</span>
               <button class="chip-btn" type="button" data-days-preset="10">10d Preview</button>
               <button class="chip-btn is-active" type="button" data-days-preset="30">30d Delta</button>
               <button class="chip-btn" type="button" data-days-preset="90">90d Quarter</button>
@@ -269,7 +305,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Aligned daily US Fed Net Liquidity series">
             <table class="radar-table" aria-label="Aligned daily US Fed Net Liquidity series">
               <thead>
                 <tr>
@@ -287,30 +323,27 @@
           </div>
 
           <div class="truncation-banner" id="macro-liq-truncation">
-            <div>Preview caps liquidity series to 10d window &amp; newest 5 sessions — Unlock full 180-day aligned SOMA/TGA/ON RRP series with Polar $19/mo (82 APIs) or RapidAPI #11.</div>
+            <div>Preview caps liquidity series to 10d window &amp; newest 5 sessions — Unlock full 180-day aligned SOMA/TGA/ON RRP series with Polar $19/mo (112 APIs) or RapidAPI #11.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (82 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
               <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api" target="_blank" rel="noopener">RapidAPI #11 &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/macro/fed-liquidity</code></summary>
-            <pre><code id="raw-macro-liq-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/macro/fed-liquidity</code></span></summary>
+            <pre tabindex="0"><code id="raw-macro-liq-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 2: NY FED POLICY & REPO RATES (SOFR / EFFR / OBFR)
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-macro-rates">
+        <section class="panel" id="macro-rates" aria-labelledby="heading-macro-rates">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-macro-rates">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <line x1="12" y1="1" x2="12" y2="23"/>
                 <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/>
               </svg>
-              <span>Panel 2 · NY Fed Policy &amp; Overnight Repo Rates (SOFR / EFFR / OBFR / TGCR / BGCR)</span>
+              <span>NY Fed overnight rates</span>
             </h2>
             <span class="badge badge-platform mono" id="macro-rates-badge">NY Fed Rates · Loading...</span>
           </div>
@@ -338,7 +371,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Official NY Fed reference overnight funding rates">
             <table class="radar-table" aria-label="Official NY Fed reference overnight funding rates">
               <thead>
                 <tr>
@@ -365,15 +398,12 @@
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/macro/policy-rates</code></summary>
-            <pre><code id="raw-macro-rates-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/macro/policy-rates</code></span></summary>
+            <pre tabindex="0"><code id="raw-macro-rates-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 3: US SOVEREIGN DEBT ($40.8T) & TREASURY AVERAGE RATES
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-macro-debt">
+        <section class="panel" id="macro-debt" aria-labelledby="heading-macro-debt">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-macro-debt">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -381,7 +411,7 @@
                 <path d="M5 21V7l7-4 7 4v14"/>
                 <path d="M9 21v-8h6v8"/>
               </svg>
-              <span>Panel 3 · US Sovereign Debt ($40.8T) &amp; Treasury Average Interest Rates</span>
+              <span>US Treasury debt &amp; interest rates</span>
             </h2>
             <span class="badge badge-mor mono" id="macro-debt-badge">US Treasury · Loading...</span>
           </div>
@@ -409,7 +439,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="US Treasury average interest rates by security class">
             <table class="radar-table" aria-label="US Treasury average interest rates by security class">
               <thead>
                 <tr>
@@ -429,21 +459,18 @@
           <div class="truncation-banner" id="macro-debt-truncation">
             <div>Preview shows top 5 security classes &amp; 10-day debt window — Unlock full 180-day Debt to the Penny series &amp; all marketable/non-marketable Treasury yield classes.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (82 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
               <a class="btn btn-secondary btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker" target="_blank" rel="noopener">Python CLI Bot #8 &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/macro/treasury-debt</code></summary>
-            <pre><code id="raw-macro-debt-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/macro/treasury-debt</code></span></summary>
+            <pre tabindex="0"><code id="raw-macro-debt-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 4: OFFICIAL ECB FX CROSS-RATE MATRIX
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-macro-fx">
+        <section class="panel" id="macro-fx" aria-labelledby="heading-macro-fx">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-macro-fx">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -451,14 +478,14 @@
                 <line x1="2" y1="12" x2="22" y2="12"/>
                 <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
               </svg>
-              <span>Panel 4 · Official ECB FX Cross-Rate Matrix &amp; Realized Volatility</span>
+              <span>ECB cross rates &amp; volatility</span>
             </h2>
             <span class="badge badge-x402 mono" id="macro-fx-badge">ECB FX (USD) · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
-              <select class="field-select" id="select-fx-base" style="flex:0 1 170px;" aria-label="Base currency for ECB FX matrix">
+              <select class="field-select" id="select-fx-base" aria-label="Base currency for ECB FX matrix">
                 <option value="USD" selected>Base: USD</option>
                 <option value="EUR">Base: EUR</option>
                 <option value="KRW">Base: KRW</option>
@@ -469,7 +496,7 @@
               <button class="btn btn-primary btn-sm" id="btn-fx-load" type="button">Load ECB FX</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Interactive ECB base currency selector">
-              <span class="preset-chips-label">Base Currency:</span>
+              <span class="preset-chips-label">Base Currency</span>
               <button class="chip-btn is-active" type="button" data-fx-base-preset="USD">USD</button>
               <button class="chip-btn" type="button" data-fx-base-preset="EUR">EUR</button>
               <button class="chip-btn" type="button" data-fx-base-preset="KRW">KRW</button>
@@ -501,7 +528,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Official European Central Bank FX cross-rates and annualized volatility">
             <table class="radar-table" aria-label="Official European Central Bank FX cross-rates and annualized volatility">
               <thead>
                 <tr>
@@ -523,20 +550,17 @@
             <div>Preview caps ECB FX to 3 target currencies &amp; 7 trading sessions — Unlock up to 15 simultaneous ECB currencies &amp; 120-day realized volatility histories.</div>
             <div class="truncation-actions">
               <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api" target="_blank" rel="noopener">RapidAPI #11 &rarr;</a>
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (82 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/macro/fx-rates</code></summary>
-            <pre><code id="raw-macro-fx-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/macro/fx-rates</code></span></summary>
+            <pre tabindex="0"><code id="raw-macro-fx-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 5: WORLD BANK GLOBAL MACRO COMPARATOR
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-macro-country">
+        <section class="panel" id="macro-country" aria-labelledby="heading-macro-country">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-macro-country">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -544,18 +568,18 @@
                 <line x1="12" y1="20" x2="12" y2="4"/>
                 <line x1="6" y1="20" x2="6" y2="14"/>
               </svg>
-              <span>Panel 5 · World Bank v2 Global Macro Comparator (GDP, Growth, CPI, Unemployment, Debt &amp; Current Account)</span>
+              <span>World Bank country comparison</span>
             </h2>
             <span class="badge badge-platform mono" id="macro-country-badge">World Bank v2 · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <input class="field-input" id="input-country-codes" type="text" value="USA,KOR,JPN,DEU" placeholder="Comma-separated ISO3 codes (e.g. USA,KOR,JPN,DEU or USA,CHN,IND,GBR)" aria-label="World Bank ISO3 country codes" />
               <button class="btn btn-primary btn-sm" id="btn-country-load" type="button">Compare Countries</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Quick World Bank sovereign country presets">
-              <span class="preset-chips-label">Country Presets:</span>
+              <span class="preset-chips-label">Country Presets</span>
               <button class="chip-btn is-active" type="button" data-country-preset="USA,KOR,JPN,DEU">USA, KOR, JPN, DEU</button>
               <button class="chip-btn" type="button" data-country-preset="USA,CHN,IND,GBR">USA, CHN, IND, GBR</button>
               <button class="chip-btn" type="button" data-country-preset="FRA,ITA,ESP,CAN">FRA, ITA, ESP, CAN</button>
@@ -585,7 +609,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="World Bank v2 sovereign macroeconomic comparison table">
             <table class="radar-table" aria-label="World Bank v2 sovereign macroeconomic comparison table">
               <thead>
                 <tr>
@@ -605,119 +629,97 @@
           </div>
 
           <div class="truncation-banner" id="macro-country-truncation">
-            <div>Preview caps sovereign comparisons to 2 countries — Unlock up to 10 countries per request with Polar $19/mo (82 APIs) or RapidAPI #11.</div>
+            <div>Preview caps sovereign comparisons to 2 countries — Unlock up to 10 countries per request with Polar $19/mo (112 APIs) or RapidAPI #11.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (82 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
               <a class="btn btn-sky btn-sm" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api" target="_blank" rel="noopener">RapidAPI #11 &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/macro/country-macro</code></summary>
-            <pre><code id="raw-macro-country-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/macro/country-macro</code></span></summary>
+            <pre tabindex="0"><code id="raw-macro-country-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 6: COPY-PASTE CODE SNIPPETS (AUTO-SYNCED TO SELECTION)
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-macro-code">
+        <section class="panel" id="macro-code" aria-labelledby="heading-macro-code">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-macro-code">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6"/>
                 <polyline points="8 6 2 12 8 18"/>
               </svg>
-              <span>Copy-Paste Integration (Auto-Synced to Your Liquidity Window, FX Base &amp; Countries)</span>
+              <span>Integration snippets</span>
             </h2>
             <div class="control-group">
               <div class="code-tabs" role="tablist" aria-label="Macro API code snippet language">
-                <button class="code-tab macro-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
-                <button class="code-tab macro-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
-                <button class="code-tab macro-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+                <button class="code-tab macro-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl" id="tab-curl" aria-controls="snippet">curl</button>
+                <button class="code-tab macro-code-tab" type="button" role="tab" aria-selected="false" data-lang="python" id="tab-python" aria-controls="snippet">Python</button>
+                <button class="code-tab macro-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp" id="tab-mcp" aria-controls="snippet">Claude Desktop MCP</button>
               </div>
               <button class="btn btn-ghost btn-sm" id="btn-copy-macro-code" type="button">Copy Snippet</button>
             </div>
           </div>
-          <div class="code-panel" style="border:0;border-radius:0;">
-            <pre><code id="macro-code-pre"></code></pre>
+          <div class="code-panel" id="snippet" role="tabpanel" aria-labelledby="tab-curl">
+            <pre tabindex="0"><code id="macro-code-pre"></code></pre>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PANEL 7: HIGH-INTENT CONVERSION BAND
-             =============================================================== -->
         <section class="upgrade-band" aria-labelledby="heading-macro-upgrade">
           <div>
-            <h2 id="heading-macro-upgrade">Unlock 180-Day Fed Liquidity, 15-Currency ECB FX &amp; Single-Call Macro Regime API</h2>
-            <p>
-              Replace fragmented FRED scrapers and paid terminal feeds across quant trading bots, treasury desks, and AI research agents: fuse official NY Fed SOMA/ON RRP/SOFR/EFFR, US Treasury Fiscal Data ($40.8T Debt &amp; yields), ECB SDMX FX volatility, and World Bank v2 sovereign macro in one edge call — with Slack/Discord <code>DRAINING</code> &amp; <code>ELEVATED</code>/<code>STRESSED</code> alerts and 1-click Claude Desktop / Cursor MCP integration.
-            </p>
-            <div class="table-scroll">
-              <table class="radar-table" aria-label="US Fed Liquidity and Global Macro API free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+            <span class="plan-label">Preview vs. full access</span>
+            <h2 id="heading-macro-upgrade">Compare longer market histories</h2>
+            <p>Track six months of liquidity and Treasury debt, compare 15 currencies and bring up to 10 countries into one request.</p>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Macro Liquidity preview and full access">
+              <table class="radar-table" aria-label="Macro Liquidity preview and full access">
                 <thead>
                   <tr>
-                    <th>Central-Bank &amp; Macro Endpoint</th>
+                    <th>API endpoint</th>
                     <th>Free Preview ($0)</th>
-                    <th>RapidAPI #11 / Polar $19/mo / MCPize #7</th>
+                    <th>Full access · Polar Pro $19/mo</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>/v1/macro/fed-liquidity</code></td>
-                    <td class="mono">10d window · 5 rows</td>
-                    <td class="mono pos-num">Up to 180-day aligned SOMA &minus; TGA &minus; ON RRP series + SOMA mix</td>
+                    <td class="mono">5 rows over 10 days</td>
+                    <td class="mono pos-num">Up to 180 days of aligned balances and SOMA holdings</td>
                   </tr>
                   <tr>
                     <td><code>/v1/macro/policy-rates</code></td>
-                    <td class="mono">5d window · 3 history</td>
-                    <td class="mono pos-num">Up to 90-day SOFR/EFFR/OBFR/TGCR/BGCR + bps funding stress</td>
+                    <td class="mono">5 days, 3 past rates</td>
+                    <td class="mono pos-num">Up to 90 days of overnight rates and funding spreads</td>
                   </tr>
                   <tr>
                     <td><code>/v1/macro/treasury-debt</code></td>
-                    <td class="mono">10d window · 5 classes</td>
-                    <td class="mono pos-num">Up to 180-day Debt to the Penny + all Treasury yield classes</td>
+                    <td class="mono">10 days, 5 classes</td>
+                    <td class="mono pos-num">Up to 180 days of debt and all Treasury security classes</td>
                   </tr>
                   <tr>
                     <td><code>/v1/macro/fx-rates</code></td>
-                    <td class="mono">3 symbols · 7 sessions</td>
-                    <td class="mono pos-num">Up to 15 ECB symbols &times; 120 sessions + realized volatility</td>
+                    <td class="mono">3 currencies, 7 sessions</td>
+                    <td class="mono pos-num">15 currencies over 120 sessions with realized volatility</td>
                   </tr>
                   <tr>
                     <td><code>/v1/macro/country-macro</code></td>
-                    <td class="mono">2 countries max</td>
-                    <td class="mono pos-num">Up to 10 World Bank WDI sovereign profiles per call</td>
+                    <td class="mono">2 countries</td>
+                    <td class="mono pos-num">Up to 10 World Bank country profiles per call</td>
                   </tr>
                   <tr>
                     <td><code>/v1/macro/macro-dashboard</code></td>
-                    <td class="mono">Trimmed FX &amp; signals</td>
-                    <td class="mono pos-num">Full single-call regime snapshot · Polar unlocks ALL 82 APIs</td>
+                    <td class="mono">Selected FX and signals</td>
+                    <td class="mono pos-num">Full liquidity, rates, debt and FX snapshot in one call</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
           <div class="upgrade-actions">
-            <a class="btn btn-primary" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api" target="_blank" rel="noopener">
-              <span>RapidAPI #11 — US Fed Liquidity &amp; Macro API</span>
-              <span class="mono">$0 / $29 / $79 / $199 &rarr;</span>
-            </a>
-            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
-              <span>Polar All-Access Direct Key (82 APIs)</span>
-              <span class="mono">$19 / mo &rarr;</span>
-            </a>
-            <a class="btn btn-indigo" href="https://mcpize.com/mcp/us-fed-liquidity-treasury-macro-mcp" target="_blank" rel="noopener">
-              <span>MCPize #7 (Claude / Cursor Hosted MCP)</span>
-              <span class="mono">Managed MCP &rarr;</span>
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker" target="_blank" rel="noopener">
-              <span>Zero-Dep Python Macro CLI Bot #8</span>
-              <span class="mono">MIT GitHub &rarr;</span>
-            </a>
-            <a class="btn btn-ghost" href="./sec-radar.html">
-              <span>Try Live SEC EDGAR Form 4 &amp; 13F Radar</span>
-              <span class="mono">Free Live Tool &rarr;</span>
-            </a>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · 112 APIs <span>$19/mo →</span></a>
+            <a class="btn" href="https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/us-fed-liquidity-treasury-fx-global-macro-api" target="_blank" rel="noopener">RapidAPI <span>Macro Liquidity ↗</span></a>
+            <a class="btn" href="https://mcpize.com/mcp/us-fed-liquidity-treasury-macro-mcp" target="_blank" rel="noopener">MCPize <span>Claude / Cursor ↗</span></a>
+            <a class="btn" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker" target="_blank" rel="noopener">Python CLI Starter Bot <span>MIT ↗</span></a>
+            <a class="related" href="./sec-radar.html">Try SEC Radar →</a>
           </div>
         </section>
       </div>
@@ -728,43 +730,34 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
-          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
-          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+          <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
+          <p>112 Paid Edge APIs · 12 Edge Gateways · 13 Official MCP Servers · <a href="./index.html#playgrounds">14 Live Playgrounds</a></p>
+          <address>Webin Studio (145-65-00656)<br>602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</address>
         </div>
-        <div>
-          <p class="footer-title">9 Live Playgrounds</p>
-          <ul class="footer-links">
-            <li><a href="./macro-liquidity.html">US Fed Liquidity, Treasury Debt &amp; ECB FX Terminal</a></li>
-            <li><a href="./cve-triage.html">Real-Time CVE Triage, CISA KEV &amp; OSV SBOM</a></li>
-            <li><a href="./govcon-radar.html">US Federal Contracts &amp; GovCon Recompete Radar</a></li>
-            <li><a href="./kyb-screener.html">Global KYB, GLEIF LEI &amp; OFAC Screener</a></li>
-            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
-            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
-            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
-            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
-            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
-          </ul>
+        <div class="footer-links">
+          <strong>Developer resources</strong>
+          <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">Macro Liquidity OpenAPI 3.1</a>
+          <a href="./.well-known/agent-card.json">A2A Agent Card</a>
+          <a href="https://rapidapi.com/organization/webinstudio-plugins">RapidAPI Hub</a>
+          <a href="https://mcpize.com/marketplace">MCPize Marketplace</a>
         </div>
-        <div>
-          <p class="footer-title">APIs &amp; Legal</p>
-          <ul class="footer-links">
-            <li><a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">Macro Liquidity OpenAPI 3.1</a></li>
-            <li><a href="./.well-known/agent-card.json">A2A Agent Card (82 APIs · 8/8 MCP)</a></li>
-            <li><a href="./privacy.html">Privacy Policy</a></li>
-            <li><a href="./terms.html">Terms of Service</a></li>
-            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
-          </ul>
+        <div class="footer-links">
+          <strong>Support &amp; legal</strong>
+          <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
+          <a href="./support.html">Support</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Webin Studio. All rights reserved.</span>
-        <span>Aggregates official NY Fed Markets, US Treasury Fiscal Data, European Central Bank SDMX &amp; World Bank API v2 feeds for macro research &amp; automated quant workflows.</span>
+        <span>Data from the New York Fed, US Treasury, European Central Bank and World Bank.</span>
       </div>
     </div>
   </footer>
 
   <script type="module" src="./live/macro-liquidity-app.js"></script>
   <script type="module" src="./live/trial-key-widget.js"></script>
+  <script type="module" src="./live/playground-motion.js"></script>
 </body>
 </html>

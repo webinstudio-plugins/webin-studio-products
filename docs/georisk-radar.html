@@ -20,9 +20,10 @@
   <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./styles.css" />
-  <link rel="stylesheet" href="./live-tools.css" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="./live/playground-astra.css" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -54,7 +55,7 @@
           },
           {
             "@type": "Offer",
-            "name": "Polar $19/mo All-Access Direct API Key (112 APIs across 12 Gateways)",
+            "name": "Polar $19/mo Pro Key (112 Paid Edge APIs · 12 Edge Gateways)",
             "price": "19",
             "priceCurrency": "USD",
             "availability": "https://schema.org/InStock",
@@ -88,121 +89,151 @@
   </script>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="./index.html" aria-label="Webin Studio Home">
-        <svg class="brand-mark" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-          <rect x="1" y="1" width="34" height="34" rx="9" fill="#0F172A" stroke="#2D426B" stroke-width="1.5"/>
-          <path d="M9.5 12L13.5 24.5L18 14.5L22.5 24.5L26.5 12" stroke="#22C58B" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
-          <circle cx="18" cy="9.5" r="2" fill="#818CF8"/>
-        </svg>
-        <span>Webin Studio</span>
-      </a>
-      <nav class="nav-links" aria-label="Primary">
-        <a href="./index.html#catalog">Catalog</a>
-        <a class="nav-scanner active" href="./georisk-radar.html" aria-current="page"><span class="nav-scanner-dot" aria-hidden="true"></span>GeoRisk &amp; Weather</a>
-        <a class="nav-scanner" href="./web-asm-scanner.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Web ASM &amp; Tech</a>
-        <a class="nav-scanner" href="./citation-verifier.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Citation Verifier</a>
-        <a class="nav-scanner" href="./oss-supplychain.html"><span class="nav-scanner-dot" aria-hidden="true"></span>OSS Supply Chain</a>
-        <a class="nav-scanner" href="./domain-audit.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Domain &amp; BGP</a>
-        <a class="nav-scanner" href="./macro-liquidity.html"><span class="nav-scanner-dot" aria-hidden="true"></span>Fed Macro</a>
-        <a class="nav-scanner" href="./cve-triage.html"><span class="nav-scanner-dot" aria-hidden="true"></span>CVE &amp; KEV</a>
-        <a class="nav-scanner" href="./govcon-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>GovCon Radar</a>
-        <a class="nav-scanner" href="./kyb-screener.html"><span class="nav-scanner-dot" aria-hidden="true"></span>KYB &amp; OFAC</a>
-        <a class="nav-scanner" href="./sec-radar.html"><span class="nav-scanner-dot" aria-hidden="true"></span>SEC Radar</a>
-        <a class="nav-scanner" href="./fda-catalysts.html"><span class="nav-scanner-dot" aria-hidden="true"></span>FDA Catalysts</a>
-        <a href="./arbitrage.html">Arb Radar</a>
-        <a href="./guardrail.html">Guardrail</a>
-        <a href="./scanner.html">Scanner</a>
-        <a class="nav-cta" href="./support.html">Support</a>
+  <a class="skip" href="#geo-weather">Skip to workbench</a>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="./index.html">Hub</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#playgrounds">All 14 Playgrounds</a>
+        <a href="./georisk-radar.html" aria-current="page">GeoRisk Radar</a>
+        <a href="./macro-liquidity.html">Macro Liquidity</a>
+        <a href="./fda-catalysts.html">FDA Catalysts</a>
+        <a href="./govcon-radar.html">GovCon Radar</a>
       </nav>
+      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">$19/mo Pro Key <span aria-hidden="true">↗</span></a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+      </button>
     </div>
   </header>
 
   <main>
-    <section class="tool-hero">
+    <section class="hero" aria-labelledby="page-title">
       <div class="container">
-        <div class="tool-hero-row">
-          <div>
-            <h1>Global <span class="hero-accent">Supply-Chain Weather</span>, <span class="hero-accent">Marine Sea-State</span>, <span class="hero-accent">Air Quality</span>, <span class="hero-accent">USGS Earthquakes</span> &amp; <span class="hero-accent">NOAA Space Weather</span> Radar</h1>
-            <p class="tool-hero-lead">
-              <strong>12th Edge Gateway · 112 Paid Commercial APIs:</strong> zero-signup live supply-chain environmental &amp; hazard intelligence fusing <strong>Open-Meteo Operational Weather</strong>, <strong>CAMS Air Quality (US/EU AQI &amp; WHO Advisories)</strong>, <strong>ECMWF WAM Marine Sea-State &amp; WMO Douglas Scale (0–9)</strong>, <strong>USGS Real-Time Earthquakes</strong>, <strong>NASA EONET Active Natural Hazards</strong> &amp; <strong>NOAA SWPC Space Weather Kp / GNSS Drift</strong> for global ports &amp; factories via <code>webinstudio-georisk-weather-api</code>.
-            </p>
+        <div class="overview">
+          <div class="intro">
+            <div class="eyebrow"><i class="pulse-dot is-pulsing" aria-hidden="true"></i><span>12 Edge Gateways · 112 Paid APIs · Cloudflare Workers</span></div>
+            <h1 id="page-title">Supply Chain <em>GeoRisk Radar</em></h1>
+            <p>Check weather, air quality and sea conditions for a port or city. See how earthquakes, nearby hazards and space weather affect the same location.</p>
           </div>
-          <div class="live-status-card" role="status" aria-live="polite">
-            <div class="live-status-row">
-              <span class="status-pill status-pill-loading" id="geo-status-pill">
-                <span class="pulse-dot" aria-hidden="true"></span>Connecting...
-              </span>
-              <span class="mono" style="font-size:0.76rem;color:var(--text-muted);">GeoRisk v1.0 · 112 APIs</span>
+          <div class="live-status-card">
+            <svg class="orbit" viewBox="0 0 220 180" aria-hidden="true" fill="none">
+              <defs>
+                <radialGradient id="halo" cx=".65" cy=".32" r=".72">
+                  <stop stop-color="#43e5b2" stop-opacity=".25"/><stop offset="1" stop-color="#0b1120" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="meridian" x2=".85" y2=".8">
+                  <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#43e5b2"/>
+                </linearGradient>
+              </defs>
+              <g transform="translate(116 90) rotate(-21)" stroke="url(#meridian)" stroke-width=".85">
+                <circle r="76" fill="url(#halo)"/>
+                <g stroke-dasharray="1 3" stroke-linecap="round">
+                  <ellipse rx="70" ry="76"/><ellipse rx="55" ry="76"/><ellipse rx="32" ry="76"/><ellipse rx="9" ry="76"/>
+                  <ellipse rx="76" ry="14"/><ellipse rx="70" ry="13" cy="-28"/><ellipse rx="70" ry="13" cy="28"/>
+                  <ellipse rx="56" ry="10" cy="-51"/><ellipse rx="56" ry="10" cy="51"/>
+                  <ellipse rx="34" ry="6" cy="-68"/><ellipse rx="34" ry="6" cy="68"/>
+                </g>
+                <ellipse rx="108" ry="27" transform="rotate(-11)" stroke-opacity=".55"/>
+                <path d="M-68 25Q-51-52 12-31T70 18Q25-4-24 39T-68 25Z"/>
+                <g stroke="#43e5b2" stroke-opacity=".3" stroke-width="7" fill="#cafff1">
+                  <circle cx="-68" cy="25" r="3"/><circle cx="12" cy="-31" r="3"/>
+                  <circle cx="70" cy="18" r="3"/><circle cx="-24" cy="39" r="2"/>
+                </g>
+              </g>
+            </svg>
+            <div role="status" aria-live="polite">
+              <span class="status-pill status-pill-loading" id="geo-status-pill"><span class="pulse-dot" aria-hidden="true"></span>Connecting…</span>
+              <p id="geo-status-detail">Loading GeoRisk feeds…</p>
             </div>
-            <div class="mono" id="geo-status-detail" style="font-size:0.77rem;color:var(--text-secondary);">Querying Weather Ops, Air Quality, Marine Douglas Scale, USGS Earthquakes, NOAA Space Weather &amp; 6-Source Supply-Chain Risk...</div>
+            <button class="btn btn-sm" id="btn-geo-refresh-all" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
+              Refresh All Feeds
+            </button>
           </div>
         </div>
 
-        <div class="tool-controls-bar">
-          <div class="control-group">
-            <button class="btn btn-primary btn-sm" id="btn-geo-refresh-all" type="button">Refresh All 6 GeoRisk Feeds</button>
-            <a class="btn btn-sky btn-sm" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI Hub (16 Storefronts)</a>
-            <a class="btn btn-ghost btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/georisk-supplychain-radar" target="_blank" rel="noopener">Python CLI Bot #13 (MIT)</a>
-          </div>
-          <div class="control-group">
-            <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo All-Access Key (112 APIs)</a>
-            <a class="btn btn-indigo btn-sm" href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize &amp; Official MCP #13</a>
-          </div>
+        <div class="access">
+          <section class="trial">
+            <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
+            <h2>25 free API calls for 24 hours</h2>
+            <p>No sign-up or credit card required. Your trial key applies to this tab automatically.</p>
+            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/geo/supply-chain-risk?city=Busan&amp;radius_km=500"></div>
+          </section>
+          <section class="pro">
+            <div class="plan-label">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              Polar Pro <a href="./index.html#pricing" title="See the Hub’s example budget comparison">Save 94%</a>
+            </div>
+            <h2>Unlock All 112 APIs + 12 Gateways</h2>
+            <p>One key covers 10,000 calls per month across REST and MCP. <a href="./index.html#pricing">Compare plans</a></p>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener" aria-label="Unlock All 112 APIs + 12 Gateways — $19/mo Pro Key (Save 94%)">$19/mo Pro Key <span aria-hidden="true">→</span></a>
+              <a href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI <span aria-hidden="true">↗</span></a>
+              <a href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/georisk-supplychain-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
         </div>
 
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/geo/supply-chain-risk?city=Busan&amp;radius_km=500"></div>
-
-        <!-- Optional In-Memory-Only X-Webin-Api-Key Drawer (Auto-populated by 1-Click Free Trial Key widget!) -->
         <details class="api-key-drawer">
           <summary>
-            <span>&#128273; Unlock Full 7-Day Weather, 100-Event USGS Seismic Feeds &amp; 30 NOAA SWPC Alerts with <code>X-Webin-Api-Key</code> (auto-filled by 1-Click Free Trial Key or Polar $19/mo Pro Key)</span>
+            <span>Use your own <code>X-Webin-Api-Key</code></span>
             <span class="badge badge-x402" id="geo-key-mode-badge">Free Preview Mode (Trimmed Records)</span>
           </summary>
           <div class="api-key-drawer-body">
             <div class="api-key-row">
-              <input class="field-input" id="input-geo-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste WEBIN_TRIAL_... or WEBIN_API_... key (kept strictly in browser tab memory)" aria-label="X-Webin-Api-Key for uncapped GeoRisk and Weather data" />
+              <input class="field-input" id="input-geo-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your trial or Pro key" aria-label="X-Webin-Api-Key for uncapped GeoRisk data" />
               <button class="btn btn-primary btn-sm" id="btn-apply-geo-key" type="button">Unlock Full Data</button>
               <button class="btn btn-ghost btn-sm" id="btn-clear-geo-key" type="button">Clear Key</button>
             </div>
             <p class="api-key-note">
-              Security guarantee: Your key stays strictly in JavaScript memory for this browser tab — never stored in cookies or localStorage, never logged, and sent only as the <code>X-Webin-Api-Key</code> header directly to <code>webinstudio-georisk-weather-api.thenthenthen.workers.dev</code>. Need unlimited daily calls? <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Get Polar $19/mo All-Access Key (all 112 APIs across 12 gateways)</a>.
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-georisk-weather-api.thenthenthen.workers.dev</code>.
             </p>
           </div>
         </details>
       </div>
     </section>
 
-    <section class="tool-main">
+    <nav class="jump-bar" aria-label="Workbench panels">
+      <div class="container">
+        <a href="#geo-weather"><span aria-hidden="true">01</span>Weather</a>
+        <a href="#geo-aqi"><span aria-hidden="true">02</span>Air quality</a>
+        <a href="#geo-marine"><span aria-hidden="true">03</span>Marine</a>
+        <a href="#geo-quakes"><span aria-hidden="true">04</span>Earthquakes</a>
+        <a href="#geo-space"><span aria-hidden="true">05</span>Space weather</a>
+        <a href="#geo-risk"><span aria-hidden="true">06</span>Supply chain</a>
+        <a href="#geo-code"><span aria-hidden="true">07</span>Code &amp; MCP</a>
+      </div>
+    </nav>
+
+    <section class="tool-main" aria-label="GeoRisk Radar workbench">
       <div class="container tool-stack">
-        <!-- Global Error / Offline Notice -->
         <div class="notice-box notice-box-warn" id="geo-error-banner" hidden role="alert">
           <span id="geo-error-msg">Unable to reach Global Supply-Chain Weather &amp; GeoRisk edge worker.</span>
           <button class="btn btn-secondary btn-sm" id="btn-geo-retry" type="button">Retry Live Edge</button>
         </div>
 
-        <!-- ===============================================================
-             PANEL 1: OPERATIONAL WEATHER RISK & LOGISTICS SUITABILITY
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-geo-weather">
+        <section class="panel" id="geo-weather" aria-labelledby="heading-geo-weather">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-geo-weather">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/>
               </svg>
-              <span>Panel 1 · Operational Weather Risk, WMO Codes &amp; Drone/Aviation/Road/Crane Suitability</span>
+              <span>Operational weather forecast</span>
             </h2>
             <span class="badge badge-mor mono" id="geo-weather-badge">Weather Ops · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <input class="field-input" id="input-weather-city" type="text" value="Busan" placeholder="Global port or city (e.g. Busan, Tokyo, Rotterdam, New York)" aria-label="City for operational weather risk" />
               <button class="btn btn-primary btn-sm" id="btn-weather-load" type="button">Run Weather Ops</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Weather Ops hub presets">
-              <span class="preset-chips-label">Hub Presets:</span>
+              <span class="preset-chips-label">Hub Presets</span>
               <button class="chip-btn is-active" type="button" data-weather-preset="Busan">Busan</button>
               <button class="chip-btn" type="button" data-weather-preset="Tokyo">Tokyo</button>
               <button class="chip-btn" type="button" data-weather-preset="Rotterdam">Rotterdam</button>
@@ -253,7 +284,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Multi-day operational weather forecast">
             <table class="radar-table" aria-label="Multi-day operational weather forecast">
               <thead>
                 <tr>
@@ -271,39 +302,36 @@
           </div>
 
           <div class="truncation-banner" id="geo-weather-truncation">
-            <div>Preview shows 3-day outlook — Mint a Free 25-Call Trial Key above or Polar $19/mo (112 APIs) for full 7-day operational forecasts.</div>
+            <div>The preview covers three days. A trial or Pro key extends the forecast to seven days.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/geo/weather-ops</code></summary>
-            <pre><code id="raw-geo-weather-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/geo/weather-ops</code></span></summary>
+            <pre tabindex="0"><code id="raw-geo-weather-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 2: GLOBAL AIR QUALITY (US/EU AQI, PM2.5/PM10/UV & WHO)
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-geo-aqi">
+        <section class="panel" id="geo-aqi" aria-labelledby="heading-geo-aqi">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-geo-aqi">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/>
               </svg>
-              <span>Panel 2 · Global Air Quality (US/EU AQI, PM2.5/PM10, UV) &amp; WHO Workforce Advisory</span>
+              <span>Air quality &amp; pollutants</span>
             </h2>
             <span class="badge badge-platform mono" id="geo-aqi-badge">Air Quality · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <input class="field-input" id="input-aqi-city" type="text" value="Seoul" placeholder="City for CAMS air quality (e.g. Seoul, Busan, Tokyo, Rotterdam, New York)" aria-label="City for air quality monitoring" />
               <button class="btn btn-primary btn-sm" id="btn-aqi-load" type="button">Check Air Quality</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Air quality city presets">
-              <span class="preset-chips-label">City Presets:</span>
+              <span class="preset-chips-label">City Presets</span>
               <button class="chip-btn is-active" type="button" data-aqi-preset="Seoul">Seoul</button>
               <button class="chip-btn" type="button" data-aqi-preset="Busan">Busan</button>
               <button class="chip-btn" type="button" data-aqi-preset="Tokyo">Tokyo</button>
@@ -355,7 +383,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Air quality pollutants and WHO guideline checks">
             <table class="radar-table" aria-label="Air quality pollutants and WHO guideline checks">
               <thead>
                 <tr>
@@ -372,22 +400,19 @@
           </div>
 
           <div class="truncation-banner" id="geo-aqi-truncation">
-            <div>Preview mode active — Unlock commercial SLA &amp; high-rate global AQI feeds with Free Trial or Polar $19/mo (112 APIs).</div>
+            <div>The preview uses cached readings. Use a key for the full pollutant breakdown and 48-hour outlook.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/geo/air-quality</code></summary>
-            <pre><code id="raw-geo-aqi-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/geo/air-quality</code></span></summary>
+            <pre tabindex="0"><code id="raw-geo-aqi-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 3: MARINE SEA-STATE, DOUGLAS SCALE & PORT-DELAY RISK
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-geo-marine">
+        <section class="panel" id="geo-marine" aria-labelledby="heading-geo-marine">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-geo-marine">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -395,18 +420,18 @@
                 <path d="M2 12c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
                 <path d="M2 18c.6.5 1.2 1 2.5 1 2.5 0 2.5-2 5-2 2.6 0 2.4 2 5 2 2.5 0 2.5-2 5-2 1.3 0 1.9.5 2.5 1"/>
               </svg>
-              <span>Panel 3 · Marine Sea-State, WMO Douglas Scale (0–9) &amp; Port-Delay Risk</span>
+              <span>Marine conditions &amp; port delays</span>
             </h2>
             <span class="badge badge-x402 mono" id="geo-marine-badge">Marine Sea-State · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <input class="field-input" id="input-marine-city" type="text" value="Busan" placeholder="Coastal port city or lat, lon (e.g. Busan, Tokyo, New York, 51.96, 4.00)" aria-label="Coastal port or offshore lat lon for marine sea-state" />
               <button class="btn btn-primary btn-sm" id="btn-marine-load" type="button">Check Sea-State</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Maritime port presets">
-              <span class="preset-chips-label">Port Presets:</span>
+              <span class="preset-chips-label">Port Presets</span>
               <button class="chip-btn is-active" type="button" data-marine-preset="Busan">Busan Port</button>
               <button class="chip-btn" type="button" data-marine-preset="Tokyo">Tokyo Bay</button>
               <button class="chip-btn" type="button" data-marine-preset="New York">New York Harbor</button>
@@ -457,7 +482,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="3-day maritime wave height and Douglas scale outlook">
             <table class="radar-table" aria-label="3-day maritime wave height and Douglas scale outlook">
               <thead>
                 <tr>
@@ -475,36 +500,33 @@
           </div>
 
           <div class="truncation-banner" id="geo-marine-truncation">
-            <div>Preview trims marine outlook to 2 days — Unlock full 3-day maritime forecasts across every global harbor with Free Trial or Polar $19/mo.</div>
+            <div>The preview covers two days. A key extends the marine outlook to three days.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/geo/marine-sea-state</code></summary>
-            <pre><code id="raw-geo-marine-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/geo/marine-sea-state</code></span></summary>
+            <pre tabindex="0"><code id="raw-geo-marine-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 4: REAL-TIME USGS EARTHQUAKES & SEISMIC ALERT TIER
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-geo-quakes">
+        <section class="panel" id="geo-quakes" aria-labelledby="heading-geo-quakes">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-geo-quakes">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/>
               </svg>
-              <span>Panel 4 · Real-Time USGS Earthquakes, Tsunami Warnings, PAGER Alerts &amp; Haversine Distance</span>
+              <span>USGS earthquakes &amp; alerts</span>
             </h2>
             <span class="badge badge-mor mono" id="geo-quakes-badge">USGS Earthquakes · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <input class="field-input" id="input-quakes-city" type="text" value="" placeholder="Optional hub city (e.g. Tokyo, Busan, New York) — leave blank for Global" aria-label="Optional city for USGS regional earthquake filter" />
-              <select class="field-input" id="select-quakes-mag" style="max-width:140px;" aria-label="Minimum earthquake magnitude">
+              <select class="field-select" id="select-quakes-mag" aria-label="Minimum earthquake magnitude">
                 <option value="4.5" selected>M &ge; 4.5</option>
                 <option value="5.0">M &ge; 5.0</option>
                 <option value="5.5">M &ge; 5.5</option>
@@ -515,7 +537,7 @@
               <button class="btn btn-primary btn-sm" id="btn-quakes-load" type="button">Scan USGS Quakes</button>
             </div>
             <div class="preset-chips" role="group" aria-label="USGS earthquake presets">
-              <span class="preset-chips-label">Seismic Presets:</span>
+              <span class="preset-chips-label">Seismic Presets</span>
               <button class="chip-btn is-active" type="button" data-quakes-preset="global" data-quakes-city="" data-quakes-mag="4.5">Global M&ge;4.5</button>
               <button class="chip-btn" type="button" data-quakes-preset="tokyo" data-quakes-city="Tokyo" data-quakes-mag="4.0">Tokyo (500 km)</button>
               <button class="chip-btn" type="button" data-quakes-preset="busan" data-quakes-city="Busan" data-quakes-mag="3.5">Busan (500 km)</button>
@@ -566,7 +588,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Real-time USGS earthquake events">
             <table class="radar-table" aria-label="Real-time USGS earthquake events">
               <thead>
                 <tr>
@@ -585,22 +607,19 @@
           </div>
 
           <div class="truncation-banner" id="geo-quakes-truncation">
-            <div>Preview caps USGS events at top 5 — Unlock up to 100 events &amp; 30-day rolling seismic history with Free Trial or Polar $19/mo.</div>
+            <div>The preview shows five events. A key returns up to 100 events over 30 days.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/geo/earthquakes</code></summary>
-            <pre><code id="raw-geo-quakes-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/geo/earthquakes</code></span></summary>
+            <pre tabindex="0"><code id="raw-geo-quakes-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 5: NOAA SWPC SPACE WEATHER KP & GNSS DRIFT RISK
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-geo-space">
+        <section class="panel" id="geo-space" aria-labelledby="heading-geo-space">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-geo-space">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -612,7 +631,7 @@
                 <line x1="1" y1="12" x2="3" y2="12"/>
                 <line x1="21" y1="12" x2="23" y2="12"/>
               </svg>
-              <span>Panel 5 · NOAA SWPC Planetary Kp Index, Geomagnetic Storm Scale (G0–G5) &amp; GNSS/Satellite Risk</span>
+              <span>NOAA space weather &amp; satellite risk</span>
             </h2>
             <div class="control-group">
               <span class="badge badge-platform mono" id="geo-space-badge">NOAA SWPC · Loading...</span>
@@ -663,7 +682,7 @@
             </div>
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Latest official NOAA SWPC space weather alerts">
             <table class="radar-table" aria-label="Latest official NOAA SWPC space weather alerts">
               <thead>
                 <tr>
@@ -679,22 +698,19 @@
           </div>
 
           <div class="truncation-banner" id="geo-space-truncation">
-            <div>Preview trims NOAA SWPC bulletins to top 3 — Unlock up to 30 official alerts &amp; full 24h Kp bins with Free Trial or Polar $19/mo.</div>
+            <div>The preview shows three NOAA alerts. A key returns up to 30 alerts and 24 hours of Kp readings.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/geo/space-weather</code></summary>
-            <pre><code id="raw-geo-space-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/geo/space-weather</code></span></summary>
+            <pre tabindex="0"><code id="raw-geo-space-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 6: UNIFIED 6-SOURCE SUPPLY-CHAIN DISRUPTION RISK
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-geo-risk">
+        <section class="panel" id="geo-risk" aria-labelledby="heading-geo-risk">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-geo-risk">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -702,15 +718,15 @@
                 <polyline points="2 17 12 22 22 17"/>
                 <polyline points="2 12 12 17 22 12"/>
               </svg>
-              <span>Panel 6 · Unified 6-Source Supply-Chain Disruption Risk Synthesis (Weather + AQI + Marine + USGS + NASA EONET + NOAA Kp)</span>
+              <span>Supply chain risk by location</span>
             </h2>
             <span class="badge badge-mor mono" id="geo-risk-badge">Supply-Chain Risk · Loading...</span>
           </div>
 
-          <div class="panel-body" style="padding-bottom:14px;border-bottom:1px solid var(--border);display:flex;flex-direction:column;gap:12px;">
+          <div class="panel-body">
             <div class="search-bar-row">
               <input class="field-input" id="input-risk-city" type="text" value="Busan" placeholder="Port, factory, or logistics hub (e.g. Busan, Tokyo, Rotterdam, New York)" aria-label="Target hub for unified supply-chain disruption risk" />
-              <select class="field-input" id="select-risk-radius" style="max-width:150px;" aria-label="Hazard radius in kilometers">
+              <select class="field-select" id="select-risk-radius" aria-label="Hazard radius in kilometers">
                 <option value="250">250 km radius</option>
                 <option value="500" selected>500 km radius</option>
                 <option value="1000">1,000 km radius</option>
@@ -719,7 +735,7 @@
               <button class="btn btn-primary btn-sm" id="btn-risk-load" type="button">Compute Supply-Chain Risk</button>
             </div>
             <div class="preset-chips" role="group" aria-label="Supply-chain risk hub presets">
-              <span class="preset-chips-label">Logistics Hubs:</span>
+              <span class="preset-chips-label">Logistics Hubs</span>
               <button class="chip-btn is-active" type="button" data-risk-preset="Busan">Busan</button>
               <button class="chip-btn" type="button" data-risk-preset="Tokyo">Tokyo</button>
               <button class="chip-btn" type="button" data-risk-preset="Rotterdam">Rotterdam</button>
@@ -770,11 +786,11 @@
             </div>
           </div>
 
-          <div class="panel-body" style="padding:12px 18px;border-bottom:1px solid var(--border);font-size:0.84rem;color:var(--text-secondary);" id="geo-risk-summary">
+          <div class="panel-body" id="geo-risk-summary">
             Loading unified executive supply-chain geo-risk summary...
           </div>
 
-          <div class="table-scroll">
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Unified 6-source supply-chain geo-risk breakdown">
             <table class="radar-table" aria-label="Unified 6-source supply-chain geo-risk breakdown">
               <thead>
                 <tr>
@@ -791,119 +807,97 @@
           </div>
 
           <div class="truncation-banner" id="geo-risk-truncation">
-            <div>Preview trims nearby USGS &amp; NASA EONET hazard arrays to top 3 — Unlock full multi-hub risk synthesis with Free Trial or Polar $19/mo (112 APIs).</div>
+            <div>The preview shows three nearby hazards. A key returns the complete USGS and NASA EONET lists.</div>
             <div class="truncation-actions">
-              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar $19/mo (112 APIs) &rarr;</a>
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo &rarr;</a>
               <a class="btn btn-secondary btn-sm" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/georisk-supplychain-radar" target="_blank" rel="noopener">Python CLI Bot #13 &rarr;</a>
             </div>
           </div>
 
           <details class="raw-details">
-            <summary>Inspect Raw Live JSON from <code>/v1/preview/geo/supply-chain-risk</code></summary>
-            <pre><code id="raw-geo-risk-json">Loading...</code></pre>
+            <summary><span>Raw JSON <code>/v1/preview/geo/supply-chain-risk</code></span></summary>
+            <pre tabindex="0"><code id="raw-geo-risk-json">Loading...</code></pre>
           </details>
         </section>
 
-        <!-- ===============================================================
-             PANEL 7: COPY-PASTE CODE SNIPPETS (AUTO-SYNCED)
-             =============================================================== -->
-        <section class="panel" aria-labelledby="heading-geo-code">
+        <section class="panel" id="geo-code" aria-labelledby="heading-geo-code">
           <div class="panel-header">
             <h2 class="panel-title" id="heading-geo-code">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                 <polyline points="16 18 22 12 16 6"/>
                 <polyline points="8 6 2 12 8 18"/>
               </svg>
-              <span>Panel 7 · Auto-Synced Copy-Paste Integration Snippets (curl / Python / Claude Desktop MCP)</span>
+              <span>Integration snippets</span>
             </h2>
             <div class="control-group">
               <div class="code-tabs" role="tablist" aria-label="GeoRisk API code snippet language">
-                <button class="code-tab geo-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl">curl</button>
-                <button class="code-tab geo-code-tab" type="button" role="tab" aria-selected="false" data-lang="python">Python</button>
-                <button class="code-tab geo-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp">Claude Desktop MCP</button>
+                <button class="code-tab geo-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl" id="tab-curl" aria-controls="snippet">curl</button>
+                <button class="code-tab geo-code-tab" type="button" role="tab" aria-selected="false" data-lang="python" id="tab-python" aria-controls="snippet">Python</button>
+                <button class="code-tab geo-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp" id="tab-mcp" aria-controls="snippet">Claude Desktop MCP</button>
               </div>
               <button class="btn btn-ghost btn-sm" id="btn-copy-geo-code" type="button">Copy Snippet</button>
             </div>
           </div>
-          <div class="code-panel" style="border:0;border-radius:0;">
-            <pre><code id="geo-code-pre"></code></pre>
+          <div class="code-panel" id="snippet" role="tabpanel" aria-labelledby="tab-curl">
+            <pre tabindex="0"><code id="geo-code-pre"></code></pre>
           </div>
         </section>
 
-        <!-- ===============================================================
-             PANEL 8: HIGH-INTENT CONVERSION BAND (112 PAID APIS · 12 GATEWAYS!)
-             =============================================================== -->
         <section class="upgrade-band" aria-labelledby="heading-geo-upgrade">
           <div>
-            <h2 id="heading-geo-upgrade">Protect Global Supply Chains, Ports &amp; Fleets — Unlock All 112 Paid APIs Under One Key</h2>
-            <p>
-              Fuse Open-Meteo operational weather &amp; logistics suitability, CAMS US/EU Air Quality &amp; WHO advisories, ECMWF WAM maritime wave &amp; Douglas Sea Scale port-delay telemetry, USGS real-time earthquakes, NASA EONET active wildfires/storms/volcanoes, and NOAA SWPC planetary Kp space weather — plus unlock all <strong>112 commercial Webin Studio APIs across 12 Cloudflare edge gateways</strong> with one flat <strong>Polar $19/mo All-Access Pro Key</strong> or 1-click free 25-call trial key.
-            </p>
-            <div class="table-scroll">
-              <table class="radar-table" aria-label="GeoRisk API free preview vs paid tier comparison" style="border:1px solid var(--border);border-radius:10px;overflow:hidden;">
+            <span class="plan-label">Preview vs. full access</span>
+            <h2 id="heading-geo-upgrade">Compare risks across your supply chain</h2>
+            <p>Use a trial or Pro key to extend forecasts, review seismic history and check nearby hazards for each hub.</p>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="GeoRisk Radar free preview vs paid tier comparison">
+              <table class="radar-table" aria-label="GeoRisk Radar free preview vs paid tier comparison">
                 <thead>
                   <tr>
-                    <th>Supply-Chain Weather &amp; GeoRisk Endpoint</th>
-                    <th>Free Preview ($0)</th>
-                    <th>Free Trial (25 Calls) · Polar $19/mo (112 APIs) · x402 USDC</th>
+                    <th>Endpoint</th>
+                    <th>Free preview</th>
+                    <th>Polar Pro · $19/mo</th>
                   </tr>
                 </thead>
                 <tbody>
                   <tr>
                     <td><code>/v1/geo/weather-ops</code></td>
-                    <td class="mono">3-day trimmed outlook</td>
-                    <td class="mono pos-num">Full 7-day NWP forecast, WMO decoding &amp; drone/aviation/road/crane flags ($0.008/call)</td>
+                    <td class="mono">3 days</td>
+                    <td class="mono pos-num">7 days with aviation, drone, road and crane risk flags</td>
                   </tr>
                   <tr>
                     <td><code>/v1/geo/air-quality</code></td>
-                    <td class="mono">Cached preview</td>
-                    <td class="mono pos-num">Full CAMS US/EU AQI, PM2.5/PM10/O3/NO2/SO2/CO/UV &amp; 48h peak outlook ($0.008/call)</td>
+                    <td class="mono">Cached readings</td>
+                    <td class="mono pos-num">US and EU AQI, pollutants and 48-hour peaks</td>
                   </tr>
                   <tr>
                     <td><code>/v1/geo/marine-sea-state</code></td>
-                    <td class="mono">2-day trimmed outlook</td>
-                    <td class="mono pos-num">Full 3-day wave/swell/ocean current &amp; WMO Douglas Sea Scale 0–9 port risk ($0.01/call)</td>
+                    <td class="mono">2 days</td>
+                    <td class="mono pos-num">3 days of waves, swell, currents and port risk</td>
                   </tr>
                   <tr>
                     <td><code>/v1/geo/earthquakes</code></td>
-                    <td class="mono">Top 5 events</td>
-                    <td class="mono pos-num">Up to 100 USGS events, 30d history, tsunami flags, PAGER alerts &amp; Haversine km ($0.01/call)</td>
+                    <td class="mono">5 events</td>
+                    <td class="mono pos-num">Up to 100 events over 30 days with PAGER alerts</td>
                   </tr>
                   <tr>
                     <td><code>/v1/geo/space-weather</code></td>
-                    <td class="mono">Top 3 SWPC alerts</td>
-                    <td class="mono pos-num">Full 24h Kp bins, NOAA G0–G5 scale, GNSS/LEO risk &amp; 30 official alerts ($0.008/call)</td>
+                    <td class="mono">3 alerts</td>
+                    <td class="mono pos-num">Up to 30 alerts and 24 hours of Kp readings</td>
                   </tr>
                   <tr>
                     <td><code>/v1/geo/supply-chain-risk</code></td>
-                    <td class="mono">Top 3 nearby hazards</td>
-                    <td class="mono pos-num">Full 6-source synthesis + NASA EONET ($0.02/call) · Polar unlocks ALL 112 APIs (12 gateways)</td>
+                    <td class="mono">3 nearby hazards</td>
+                    <td class="mono pos-num">All six sources with USGS and NASA EONET details</td>
                   </tr>
                 </tbody>
               </table>
             </div>
           </div>
           <div class="upgrade-actions">
-            <a class="btn btn-amber" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">
-              <span>Polar All-Access Direct Key (112 APIs · 12 Gateways)</span>
-              <span class="mono">$19 / mo &rarr;</span>
-            </a>
-            <a class="btn btn-primary" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">
-              <span>RapidAPI Hub (16 Live Storefronts)</span>
-              <span class="mono">Credit Card &rarr;</span>
-            </a>
-            <a class="btn btn-indigo" href="https://mcpize.com/marketplace" target="_blank" rel="noopener">
-              <span>MCPize &amp; Official MCP Registry #13</span>
-              <span class="mono">13/13 MCP &rarr;</span>
-            </a>
-            <a class="btn btn-secondary" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/georisk-supplychain-radar" target="_blank" rel="noopener">
-              <span>Zero-Dep Python GeoRisk Radar Bot #13</span>
-              <span class="mono">MIT GitHub &rarr;</span>
-            </a>
-            <a class="btn btn-ghost" href="./macro-liquidity.html">
-              <span>Pair with Live US Fed Liquidity &amp; Macro</span>
-              <span class="mono">Free Live Tool &rarr;</span>
-            </a>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · 112 APIs <span>$19/mo →</span></a>
+            <a class="btn" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI <span>Hub ↗</span></a>
+            <a class="btn" href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize <span>Marketplace ↗</span></a>
+            <a class="btn" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/georisk-supplychain-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot <span>GitHub ↗</span></a>
+            <a class="related" href="./macro-liquidity.html">Try Macro Liquidity →</a>
           </div>
         </section>
       </div>
@@ -914,48 +908,34 @@
     <div class="container">
       <div class="footer-grid">
         <div>
-          <p class="footer-title">Webin Studio (웹인스튜디오)</p>
-          <p style="margin:0 0 8px;">Business Registration Number (BRN): <code class="mono">145-65-00656</code></p>
-          <p style="margin:0;">602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</p>
+          <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
+          <p>112 Paid Edge APIs · 12 Edge Gateways · 13 Official MCP Servers · <a href="./index.html#playgrounds">14 Live Playgrounds</a></p>
+          <address>Webin Studio (145-65-00656)<br>602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</address>
         </div>
-        <div>
-          <p class="footer-title">14 Live Playgrounds</p>
-          <ul class="footer-links">
-            <li><a href="./georisk-radar.html">Global Supply-Chain Weather, Marine, Seismic &amp; Space Weather Radar</a></li>
-            <li><a href="./web-asm-scanner.html">Website Tech Stack, Security Headers, CT Subdomains &amp; AI Policy</a></li>
-            <li><a href="./citation-verifier.html">AI Citation Hallucination Verifier, OpenAlex, PubMed &amp; arXiv</a></li>
-            <li><a href="./oss-supplychain.html">Open-Source Supply Chain, OpenSSF Scorecard &amp; deps.dev</a></li>
-            <li><a href="./domain-audit.html">Domain Security, Email Auth, RDAP &amp; BGP/RPKI</a></li>
-            <li><a href="./macro-liquidity.html">US Fed Liquidity, Treasury Debt &amp; ECB FX Terminal</a></li>
-            <li><a href="./cve-triage.html">Real-Time CVE Triage, CISA KEV &amp; OSV SBOM</a></li>
-            <li><a href="./govcon-radar.html">US Federal Contracts &amp; GovCon Recompete Radar</a></li>
-            <li><a href="./kyb-screener.html">Global KYB, GLEIF LEI &amp; OFAC Screener</a></li>
-            <li><a href="./sec-radar.html">Live SEC EDGAR Form 4 &amp; 13F Radar</a></li>
-            <li><a href="./fda-catalysts.html">Live US FDA Biotech Catalyst Radar</a></li>
-            <li><a href="./arbitrage.html">Polymarket &times; Kalshi Arb Radar</a></li>
-            <li><a href="./guardrail.html">&lt;2ms LLM Guardrail Firewall</a></li>
-            <li><a href="./scanner.html">Local AI Config Scanner</a></li>
-          </ul>
+        <div class="footer-links">
+          <strong>Developer resources</strong>
+          <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">GeoRisk OpenAPI 3.1</a>
+          <a href="./.well-known/agent-card.json">A2A Agent Card</a>
+          <a href="https://rapidapi.com/organization/webinstudio-plugins">RapidAPI Hub</a>
+          <a href="https://mcpize.com/marketplace">MCPize Marketplace</a>
         </div>
-        <div>
-          <p class="footer-title">APIs &amp; Legal</p>
-          <ul class="footer-links">
-            <li><a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">GeoRisk OpenAPI 3.1</a></li>
-            <li><a href="./.well-known/agent-card.json">A2A Agent Card (112 APIs · 13/13 MCP)</a></li>
-            <li><a href="./privacy.html">Privacy Policy</a></li>
-            <li><a href="./terms.html">Terms of Service</a></li>
-            <li><a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></li>
-          </ul>
+        <div class="footer-links">
+          <strong>Support &amp; legal</strong>
+          <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
+          <a href="./support.html">Support</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
         </div>
       </div>
       <div class="footer-bottom">
         <span>&copy; 2026 Webin Studio. All rights reserved.</span>
-        <span>Live Open-Meteo Forecast/CAMS/Marine, USGS Earthquakes, NASA EONET &amp; NOAA SWPC Space Weather intelligence for supply-chain, maritime, insurance &amp; drone ops.</span>
+        <span>Confirm local conditions with the relevant authorities before making operational decisions.</span>
       </div>
     </div>
   </footer>
 
   <script type="module" src="./live/georisk-radar-app.js"></script>
   <script type="module" src="./live/trial-key-widget.js"></script>
+  <script type="module" src="./live/playground-motion.js"></script>
 </body>
 </html>

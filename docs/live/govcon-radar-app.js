@@ -638,7 +638,7 @@ curl -sS "${GOVCON_API_ORIGIN}/v1/preview/govcon/top-contractors?${expParams.toS
 curl -sS "${GOVCON_API_ORIGIN}/v1/preview/govcon/agency-spending${agParams.toString() ? `?${agParams.toString()}` : ''}"
 curl -sS "${GOVCON_API_ORIGIN}/v1/preview/govcon/federal-regulations?${regParams.toString()}"
 
-# 2. Uncapped Production GovCon Recompete & Defense Awards (Polar $19/mo All-Access Key unlocks all 70 APIs, or RapidAPI #9)
+# 2. Uncapped Production GovCon Recompete & Defense Awards (Polar $19/mo All-Access Key unlocks all 112 APIs, or RapidAPI #9)
 curl -sS "${GOVCON_API_ORIGIN}/v1/govcon/expiring-contracts?${expParams.toString()}&monthsAhead=${encodeURIComponent(months)}&limit=50" \\
   -H "X-Webin-Api-Key: WEBIN_API_YOUR_PRO_KEY"
 
@@ -649,7 +649,7 @@ curl -sS "${GOVCON_API_ORIGIN}/v1/govcon/contractor-profile?${conParams.toString
 import json, os, urllib.parse, urllib.request
 
 BASE = "${GOVCON_API_ORIGIN}"
-API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Optional: Polar $19/mo All-Access Key (70 APIs)
+API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Optional: Polar $19/mo All-Access Key (112 APIs)
 
 def govcon_get(resource: str, params: dict):
     prefix = "/v1/govcon/" if API_KEY else "/v1/preview/govcon/"
@@ -821,7 +821,7 @@ if (typeof document !== 'undefined') {
     const truncText = getEl('govcon-expiring-truncation-text');
     if (truncEl && truncText) {
       truncEl.hidden = !isTruncated;
-      truncText.innerHTML = `Showing top <strong>${contracts.length} of ${formatInt(totalFound)} matching expiring contracts</strong> — Unlock up to <strong>50 soonest-expiring recompetes per call</strong> with Polar $19/mo (70 APIs) or RapidAPI #9.`;
+      truncText.innerHTML = `Showing top <strong>${contracts.length} of ${formatInt(totalFound)} matching expiring contracts</strong> — Unlock up to <strong>50 soonest-expiring recompetes per call</strong> with Polar $19/mo (112 APIs) or RapidAPI #9.`;
     }
     getEl('raw-govcon-expiring-json').textContent = JSON.stringify(payload, null, 2);
   }
@@ -1218,7 +1218,7 @@ if (typeof document !== 'undefined') {
       const target = e.target?.closest?.('[data-inspect-contractor]');
       if (target && target.dataset.inspectContractor) {
         loadContractor(target.dataset.inspectContractor);
-        getEl('heading-govcon-contractor')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        getEl('heading-govcon-contractor')?.scrollIntoView({ block: 'start' });
       }
     });
 

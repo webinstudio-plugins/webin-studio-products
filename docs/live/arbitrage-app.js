@@ -249,7 +249,7 @@ curl -sS -X POST "${GATEWAY_ORIGIN}/v1/crypto-funding-pulse" \\
   -H "X-Webin-Api-Key: WEBIN_API_YOUR_PRO_KEY" \\
   -d '{"symbol":"SOL","limit":25}'`,
     node: `// Node.js 20+ — Poll Polymarket × Kalshi × Manifold arbitrage + Hyperliquid/OKX funding
-const API_KEY = process.env.WEBIN_API_KEY; // $19/mo Polar Pro (all 41 APIs)
+const API_KEY = process.env.WEBIN_API_KEY; // $19/mo Polar Pro (all 112 APIs)
 const BASE = "${GATEWAY_ORIGIN}";
 
 async function scanArbitrage(query = "fed rate") {
@@ -331,9 +331,10 @@ print("Fear & Greed:", funding["sentiment"])`,
   };
 }
 
-function safeHref(url) {
-  if (typeof url !== 'string') return '#';
-  return /^https?:\/\//i.test(url) ? url : '#';
+function marketTitle({ url, title }) {
+  const label = escapeHtml(title);
+  if (typeof url !== 'string' || !/^https?:\/\//i.test(url)) return label;
+  return `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${label}</a>`;
 }
 
 function venueClass(venue) {
@@ -395,7 +396,7 @@ if (typeof document !== 'undefined') {
         : 'Preview slice capped at 3 contracts';
 
     const venues = Array.isArray(consensus.venuesWithMatches) ? consensus.venuesWithMatches : [];
-    getEl('kpi-venues-count').textContent = `${venues.length} live`;
+    getEl('kpi-venues-count').textContent = `${venues.length} ${isFallback ? 'in snapshot' : 'live'}`;
     getEl('kpi-venues-sub').textContent = venues.length ? venues.join(' · ') : 'Polymarket · Kalshi · Manifold';
 
     // Source health pills
@@ -455,7 +456,7 @@ if (typeof document !== 'undefined') {
           return `<tr>
             <td><span class="venue-tag ${venueClass(m.venue)}">${escapeHtml(m.venue)}</span></td>
             <td>
-              <a href="${escapeHtml(safeHref(m.url))}" target="_blank" rel="noopener" style="color:var(--text);font-weight:600;">${escapeHtml(m.title)}</a>
+              ${marketTitle(m)}
               <div class="mono" style="font-size:0.75rem;color:var(--text-muted);margin-top:2px;">ID: ${escapeHtml(m.id)} · Closes ${escapeHtml(formatDateShort(m.closeTime))}</div>
             </td>
             <td>

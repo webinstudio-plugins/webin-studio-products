@@ -447,7 +447,7 @@ curl -sS "${DOMAIN_API_ORIGIN}/v1/preview/net/ip-bgp-intel?ip=${encodeURICompone
 curl -sS "${DOMAIN_API_ORIGIN}/v1/preview/net/asn-profile?asn=${encodeURIComponent(targetAsn)}"
 curl -sS "${DOMAIN_API_ORIGIN}/v1/preview/net/domain-risk-triage?domain=${encodeURIComponent(triageDomain)}"
 
-# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 8 gateways / 88 APIs)
+# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 12 gateways / 112 APIs)
 curl -sS -X POST "${DOMAIN_API_ORIGIN}/v1/trial-key"
 
 # 3. Full Uncapped Paid Call (Free Trial Key, Polar $19/mo All-Access Key, or RapidAPI #12)
@@ -458,7 +458,7 @@ curl -sS "${DOMAIN_API_ORIGIN}/v1/net/domain-risk-triage?domain=${encodeURICompo
 import json, os, urllib.parse, urllib.request
 
 BASE = "${DOMAIN_API_ORIGIN}"
-API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (88 APIs)
+API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (112 APIs)
 
 def net_get(resource: str, params: dict):
     prefix = "/v1/net/" if API_KEY else "/v1/preview/net/"

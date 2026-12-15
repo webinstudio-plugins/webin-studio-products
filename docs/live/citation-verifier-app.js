@@ -1,5 +1,5 @@
 // Webin Studio — Live AI Citation Hallucination Verifier, OpenAlex 250M+ Papers,
-// NCBI PubMed & arXiv Research Intelligence Playground (#12 — Historic 100th Paid API Milestone!)
+// NCBI PubMed & arXiv Research Intelligence Playground
 // Connects directly to webinstudio-sci-citation-api.thenthenthen.workers.dev
 // (zero-signup /v1/preview/sci/* or full /v1/sci/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
@@ -597,10 +597,10 @@ curl -sS "${SCI_API_ORIGIN}/v1/preview/sci/pubmed-clinical?query=${encodeURIComp
 curl -sS "${SCI_API_ORIGIN}/v1/preview/sci/arxiv-radar?category=${encodeURIComponent(arxivCat)}"
 curl -sS "${SCI_API_ORIGIN}/v1/preview/sci/topic-frontier?topic=${encodeURIComponent(frontierTopic)}"
 
-# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 10 gateways / 100 APIs!)
+# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 12 gateways / 112 APIs!)
 curl -sS -X POST "${SCI_API_ORIGIN}/v1/trial-key"
 
-# 3. Full Uncapped Paid Call (Free Trial Key or Polar $19/mo All-Access Key unlocking 100 APIs)
+# 3. Full Uncapped Paid Call (Free Trial Key or Polar $19/mo All-Access Key unlocking 112 APIs)
 curl -sS "${SCI_API_ORIGIN}/v1/sci/verify-citation?${verifyQs}" \\
   -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
 
@@ -608,7 +608,7 @@ curl -sS "${SCI_API_ORIGIN}/v1/sci/verify-citation?${verifyQs}" \\
 import json, os, urllib.parse, urllib.request
 
 BASE = "${SCI_API_ORIGIN}"
-API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (100 APIs)
+API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (112 APIs)
 
 def sci_get(resource: str, params: dict):
     prefix = "/v1/sci/" if API_KEY else "/v1/preview/sci/"
@@ -631,7 +631,7 @@ frontier = sci_get("topic-frontier", {"topic": "${frontierTopic.replace(/"/g, '\
 print("Topic Frontier:", frontier["frontierMaturity"], "| Signals:", frontier["totalAcademicSignals"])`,
 
     mcp: `// Claude Desktop / Cursor / Windsurf (~/.cursor/mcp.json or claude_desktop_config.json)
-// Official MCP Registry #11 (${SCI_CTAS.registryId}) — 100th Paid API Milestone!
+// Official MCP Registry #11 (${SCI_CTAS.registryId})
 {
   "mcpServers": {
     "webin-sci-citation-direct": {
