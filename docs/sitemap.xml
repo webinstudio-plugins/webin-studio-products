@@ -19,6 +19,42 @@
     <priority>1.0</priority>
   </url>
   <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/builtwith-alternative-api.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/openai-outage-failover-api.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/cisa-kev-epss-github-action.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/sec-form4-insider-api.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/ofac-sanctions-screening-api.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/openssf-scorecard-checker.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>daily</changefreq>

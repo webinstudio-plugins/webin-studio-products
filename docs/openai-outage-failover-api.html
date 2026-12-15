@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060911">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
+  <title>OpenAI Outage Detection API &amp; Python LLM Failover · Webin Studio</title>
+  <meta name="description" content="Route between OpenAI and Anthropic with a live failover API, a 60-second Python cache, timeout fallback and status badges for a 20-vendor stack.">
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/openai-outage-failover-api.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webin Studio">
+  <meta property="og:title" content="OpenAI Outage Detection API &amp; Python LLM Failover · Webin Studio">
+  <meta property="og:description" content="Route between OpenAI and Anthropic with a live failover API, a 60-second Python cache, timeout fallback and status badges for a 20-vendor stack.">
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/openai-outage-failover-api.html">
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenAI Outage Detection API &amp; Python LLM Failover · Webin Studio">
+  <meta name="twitter:description" content="Route between OpenAI and Anthropic with a live failover API, a 60-second Python cache, timeout fallback and status badges for a 20-vendor stack.">
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./live/pseo-guide.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OpenAI Outage Detection API & Python LLM Failover",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/openai-outage-failover-api.html",
+        "description": "Route between OpenAI and Anthropic with a live failover API, a 60-second Python cache, timeout fallback and status badges for a 20-vendor stack.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "identifier": "145-65-00656",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Live preview",
+            "price": 0,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "All-Access Pro monthly",
+            "price": 19,
+            "priceCurrency": "USD",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Will this API switch my application to Anthropic?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The API returns a recommendation. Your application chooses the provider and makes the model request. The Python example starts with OpenAI if the first status check fails."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why is the badge green when my requests time out?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The badge reflects public vendor updates. A regional incident, account limit or local network failure may only show up in your own logs."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I monitor just my vendors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Select 20-Vendor Stack Health and enter comma-separated vendor slugs. Run the request and copy the Markdown for that selection. The AI failover badge is shared across both provider preferences."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-pseo-page="openai-failover">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap navbar">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#10b981" d="M0 3h8l6 17L20 3h7L17 30h-7Z"/><path fill="#34e2ad" d="M16 3h8l5 17 6-17h7L32 30h-7Z"/></svg>
+        Webin Studio
+      </a>
+      <nav id="site-nav" class="links" aria-label="Main">
+        <a href="./index.html">API Hub</a>
+        <a href="#code">Code samples</a>
+        <a href="#coverage">Vendor coverage</a>
+        <a href="#trial">Free trial</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" id="nav-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="pseo-hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Cloud status / REST API</p>
+          <h1>OpenAI outage <span>&amp; LLM failover</span></h1>
+          <p class="intro">Get a routing verdict for OpenAI and Anthropic in one JSON request. Check the rest of your stack against 20 vendor feeds before switching providers.</p>
+          <div class="trust">
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0m-13 0 3 3 5-6"/></svg>Zero signup</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg>Live latency</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.01"/></svg>Pro $19/mo</span>
+          </div>
+          <div class="row"><a class="jump" href="#code">Python router <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="jump" href="#coverage">Vendor coverage <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+        </div>
+
+        <section class="lab-card" aria-labelledby="tester">
+          <div class="bar">
+            <h2 id="tester"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Live API tester</h2>
+            <span class="method">GET / JSON</span>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="API mode">
+            <button type="button" role="tab" id="tab-ai-failover" data-mode="ai-failover" aria-controls="panel-ai-failover" aria-selected="true" tabindex="0">AI LLM Failover</button>
+              <button type="button" role="tab" id="tab-stack-health" data-mode="stack-health" aria-controls="panel-stack-health" aria-selected="false" tabindex="-1">20-Vendor Stack Health</button>
+          </div>
+          <div role="tabpanel" id="panel-ai-failover" aria-labelledby="tab-ai-failover">
+            <form data-query="ai-failover">
+              <div class="query">
+                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+                  <select name="preferred_llm" aria-label="Preferred LLM"><option value="openai">OpenAI</option><option value="anthropic">Anthropic</option></select>
+                </label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+            </form>
+          </div>
+          <div role="tabpanel" id="panel-stack-health" aria-labelledby="tab-stack-health" hidden>
+            <form data-query="stack-health">
+              <div class="query">
+                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+                  <input type="text" name="vendors" required aria-label="Comma-separated vendor slugs" value="openai,anthropic,cloudflare,github,stripe" spellcheck="false" autocomplete="off" autocapitalize="off">
+                </label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="openai,anthropic,cloudflare,github,stripe">openai,anthropic,cloudflare,github,stripe</button>
+                <button type="button" data-preset="openai,vercel,supabase,sentry,npm">openai,vercel,supabase,sentry,npm</button>
+                <button type="button" data-preset="openai,anthropic,github,hashicorp,stripe">openai,anthropic,github,hashicorp,stripe</button>
+              </div>
+            </form>
+          </div>
+          <details class="key-drawer">
+            <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a5.5 5.5 0 1 0-3-3L3 18v3h4v-3h3v-2zM16 7h.01"/></svg>X-Webin-Api-Key <span id="pseo-key-mode">Zero-Signup Preview</span></summary>
+            <div class="row key-row">
+              <input type="password" id="pseo-api-key" aria-label="Trial or Pro API key" placeholder="Trial or Pro key" autocomplete="off" spellcheck="false">
+              <button type="button" class="btn" id="pseo-key-apply">Apply</button>
+              <button type="button" class="btn" id="pseo-key-clear">Clear</button>
+            </div>
+            <p>Kept in page memory. Applying a key runs the current request and uses one call. <a href="#trial">Get 25 trial calls</a></p>
+          </details>
+          <div class="telemetry" role="status" aria-atomic="true">
+            <span id="pseo-status">Ready</span>
+            <span id="pseo-latency"></span>
+            <span id="pseo-endpoint"></span>
+          </div>
+          <noscript>Enable JavaScript for live results or use the code samples below.</noscript>
+          <div id="pseo-results" role="region" aria-label="Structured response" tabindex="0"></div>
+          <div class="badge-studio" role="group" aria-label="Live SVG badge" hidden></div>
+          <details class="raw" hidden>
+            <summary>Raw JSON</summary>
+            <button type="button" class="copy" data-copy-target="pseo-json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy JSON</button>
+            <pre tabindex="0"><code id="pseo-json"></code></pre>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="section split" id="code">
+        <div>
+          <p class="eyebrow">Integration</p>
+          <h2>Cache the route for 60 seconds</h2>
+          <p>Install <code>requests</code> for Python 3. Set <code>WEBIN_API_KEY</code>, <code>OPENAI_API_KEY</code>, <code>ANTHROPIC_API_KEY</code>, <code>OPENAI_MODEL</code> and <code>ANTHROPIC_MODEL</code> in the process environment. Pick models that accept the request bodies shown. The Node.js and cURL examples read the public preview.</p>
+          <div class="row"><a href="https://developers.openai.com/api/reference/resources/chat">OpenAI Chat API</a>
+            <a href="https://platform.claude.com/docs/en/api/messages/create">Anthropic Messages API</a>
+            <a href="./cloud-status-radar.html">Cloud Status Radar</a>
+            <a href="https://github.com/webinstudio-plugins/ai-stack-health-gate-action">Stack health action</a></div>
+        </div>
+        <div class="code-workbench">
+          <div class="bar">
+            <div class="code-tabs" role="tablist" aria-label="Code language">
+              <button type="button" role="tab" id="tab-python" data-code-tab="python" aria-controls="panel-python" aria-selected="true" tabindex="0">Python</button>
+              <button type="button" role="tab" id="tab-node" data-code-tab="node" aria-controls="panel-node" aria-selected="false" tabindex="-1">Node.js</button>
+              <button type="button" role="tab" id="tab-curl" data-code-tab="curl" aria-controls="panel-curl" aria-selected="false" tabindex="-1">cURL</button>
+            </div>
+            <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
+          </div>
+          <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
+            <pre tabindex="0"><code id="code-python"><span class="kw">import</span> os
+<span class="kw">from</span> time <span class="kw">import</span> monotonic
+<span class="kw">import</span> requests
+
+STATUS = <span class="str">&quot;https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/ai-failover&quot;</span>
+cached = (<span class="str">&quot;openai&quot;</span>, <span class="str">&quot;anthropic&quot;</span>)
+expires = 0.0
+
+<span class="kw">def</span> route():
+    global cached, expires
+    <span class="kw">if</span> monotonic() &lt; expires:
+        <span class="kw">return</span> cached
+    <span class="kw">try</span>:
+        r = requests.get(STATUS, params={<span class="str">&quot;preferred_llm&quot;</span>: <span class="str">&quot;openai&quot;</span>},
+            headers={<span class="str">&quot;X-Webin-Api-Key&quot;</span>: os.environ[<span class="str">&quot;WEBIN_API_KEY&quot;</span>]},
+            timeout=(1, 2))
+        r.raise_for_status()
+        payload = r.json()
+        data = payload.get(<span class="str">&quot;data&quot;</span>) or payload
+        first = data[<span class="str">&quot;recommendedLlmProvider&quot;</span>]
+        <span class="kw">if</span> first <span class="kw">in</span> (<span class="str">&quot;openai&quot;</span>, <span class="str">&quot;anthropic&quot;</span>):
+            other = <span class="str">&quot;anthropic&quot;</span> <span class="kw">if</span> first == <span class="str">&quot;openai&quot;</span> <span class="kw">else</span> <span class="str">&quot;openai&quot;</span>
+            cached = (first, other)
+    <span class="kw">except</span> (requests.RequestException, ValueError, KeyError, TypeError, AttributeError):
+        <span class="comment"># Keep the last route if the status feed is unavailable.</span>
+        pass
+    expires = monotonic() + 60
+    <span class="kw">return</span> cached
+
+<span class="kw">def</span> call(provider, prompt):
+    messages = [{<span class="str">&quot;role&quot;</span>: <span class="str">&quot;user&quot;</span>, <span class="str">&quot;content&quot;</span>: prompt}]
+    <span class="kw">if</span> provider == <span class="str">&quot;openai&quot;</span>:
+        url = <span class="str">&quot;https://api.openai.com/v1/chat/completions&quot;</span>
+        headers = {<span class="str">&quot;Authorization&quot;</span>: <span class="str">&quot;Bearer &quot;</span> + os.environ[<span class="str">&quot;OPENAI_API_KEY&quot;</span>]}
+        model = os.environ[<span class="str">&quot;OPENAI_MODEL&quot;</span>]
+    <span class="kw">else</span>:
+        url = <span class="str">&quot;https://api.anthropic.com/v1/messages&quot;</span>
+        headers = {<span class="str">&quot;x-api-key&quot;</span>: os.environ[<span class="str">&quot;ANTHROPIC_API_KEY&quot;</span>],
+                   <span class="str">&quot;anthropic-version&quot;</span>: <span class="str">&quot;2023-06-01&quot;</span>}
+        model = os.environ[<span class="str">&quot;ANTHROPIC_MODEL&quot;</span>]
+    r = requests.post(url, headers=headers, timeout=(3, 15),
+        json={<span class="str">&quot;model&quot;</span>: model, <span class="str">&quot;messages&quot;</span>: messages, <span class="str">&quot;max_tokens&quot;</span>: 256})
+    r.raise_for_status()
+    body = r.json()
+    <span class="kw">if</span> provider == <span class="str">&quot;openai&quot;</span>:
+        <span class="kw">return</span> body[<span class="str">&quot;choices&quot;</span>][0][<span class="str">&quot;message&quot;</span>][<span class="str">&quot;content&quot;</span>]
+    <span class="kw">return</span> next(item[<span class="str">&quot;text&quot;</span>] for item <span class="kw">in</span> body[<span class="str">&quot;content&quot;</span>] <span class="kw">if</span> item[<span class="str">&quot;type&quot;</span>] == <span class="str">&quot;text&quot;</span>)
+
+<span class="kw">def</span> complete(prompt):
+    first, other = route()
+    <span class="kw">try</span>:
+        <span class="kw">return</span> call(first, prompt)
+    <span class="kw">except</span> (requests.Timeout, requests.ConnectionError):
+        <span class="kw">return</span> call(other, prompt)
+    <span class="kw">except</span> requests.HTTPError <span class="kw">as</span> error:
+        <span class="kw">if</span> error.response.status_code <span class="kw">in</span> (408, 429) or error.response.status_code &gt;= 500:
+            <span class="kw">return</span> call(other, prompt)
+        <span class="kw">raise</span>
+
+<span class="kw">if</span> __name__ == <span class="str">&quot;__main__&quot;</span>:
+    print(complete(<span class="str">&quot;Explain a circuit breaker in one sentence.&quot;</span>))</code></pre>
+          </div>
+          <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
+            <pre tabindex="0"><code id="code-node"><span class="kw">const</span> url = <span class="str">&quot;https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/ai-failover?preferred_llm=openai&quot;</span>;
+<span class="kw">const</span> res = <span class="kw">await</span> fetch(url, { signal: AbortSignal.timeout(15000) });
+<span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="str">&quot;HTTP &quot;</span> + res.status);
+<span class="kw">const</span> payload = <span class="kw">await</span> res.json();
+<span class="kw">const</span> data = payload.data ?? payload;
+console.log(data.recommendedLlmProvider);</code></pre>
+          </div>
+          <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
+            <pre tabindex="0"><code id="code-curl"><span class="kw">curl</span> -fsS --max-time 15 <span class="str">'https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/ai-failover?preferred_llm=openai'</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="coverage">
+        <p class="eyebrow">Vendor coverage</p>
+        <h2>Which part of the request failed?</h2>
+        <p>I check the shared services first. Switching models won’t fix a request that never made it past my hosting provider. The stack endpoint aggregates 20 official vendor Statuspage feeds.</p>
+        <div class="table-scroll compare" role="region" aria-label="Supported vendor feeds" tabindex="0">
+          <table class="compare-table">
+            <thead><tr><th scope="col">Layer</th><th scope="col">Vendor feeds</th><th scope="col">What I check</th></tr></thead>
+            <tbody>
+              <tr><td>Model API</td><td>OpenAI, Anthropic</td><td>Compare the recommended provider with local timeout rates.</td></tr>
+              <tr><td>Edge and hosting</td><td>Cloudflare, Vercel, Netlify, DigitalOcean, Render</td><td>Check whether both providers share the same failing network path.</td></tr>
+              <tr><td>Data services</td><td>Supabase, MongoDB, Snowflake</td><td>Time the retrieval step separately from generation.</td></tr>
+              <tr><td>Build and deploy</td><td>GitHub, npm, PyPI, HashiCorp</td><td>Check package downloads and deployments before rolling back a release.</td></tr>
+              <tr><td>Monitoring and operations</td><td>Stripe, Sentry, Linear, Twilio, Discord, Atlassian</td><td>Check billing, error reporting and notifications independently.</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="limits">
+        <p class="eyebrow">Field notes</p>
+        <h2>Honest Trade-Offs &amp; Limitations</h2>
+        <div class="tradeoffs-grid">
+          <article>
+            <h3>What it does well</h3>
+            <ul>
+              <li>The JSON gives a deterministic first choice and fallback. A single Python process reuses that decision for 60 seconds. A failed status read keeps the last route.</li>
+              <li>The router tries the other provider once on connection errors, timeouts, HTTP 408, 429 or 5xx. Authentication and invalid requests surface immediately.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Where it falls short</h3>
+            <ul>
+              <li>Official updates can lag a regional timeout spike by 2–10 minutes. The cache can add another minute. Pair this signal with per-request timeouts and a local circuit breaker for each provider.</li>
+              <li>AWS, GCP and Azure per-region status matrices are missing. Use their regional dashboards and run probes from your deployment region.</li>
+              <li>A timed-out request can still finish and incur charges. Only retry prompts both providers are allowed to process. Avoid replaying calls with side effects.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="trial" class="upgrade-band">
+        <div class="bar">
+          <h2>Run the full response with a trial key</h2>
+          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+        <p>Use the key in the Python router to call the full failover endpoint. Minting a key reruns the current query and spends the first of 25 calls.</p>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/ai-failover?preferred_llm=openai"></div>
+        <nav class="row" aria-label="Related tools">
+          <a href="./cloud-status-radar.html">Full playground</a>
+          <a href="./builtwith-alternative-api.html">BuiltWith alternative</a>
+          <a href="./cisa-kev-epss-github-action.html">KEV + EPSS</a>
+        </nav>
+      </section>
+
+      <section class="section split faq" id="faq">
+        <h2>Developer FAQ</h2>
+        <div>
+          <details>
+            <summary>Will this API switch my application to Anthropic?</summary>
+            <p>The API returns a recommendation. Your application chooses the provider and makes the model request. The Python example starts with OpenAI if the first status check fails.</p>
+          </details>
+          <details>
+            <summary>Why is the badge green when my requests time out?</summary>
+            <p>The badge reflects public vendor updates. A regional incident, account limit or local network failure may only show up in your own logs.</p>
+          </details>
+          <details>
+            <summary>How do I monitor just my vendors?</summary>
+            <p>Select 20-Vendor Stack Health and enter comma-separated vendor slugs. Run the request and copy the Markdown for that selection. The AI failover badge is shared across both provider preferences.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <nav class="row" aria-label="Developer guides and playgrounds">
+        <a href="./builtwith-alternative-api.html">BuiltWith alternative</a>
+        <a href="./openai-outage-failover-api.html" aria-current="page">OpenAI failover</a>
+        <a href="./cisa-kev-epss-github-action.html">KEV + EPSS</a>
+        <a href="./sec-form4-insider-api.html">SEC Form 4</a>
+        <a href="./ofac-sanctions-screening-api.html">OFAC &amp; KYB</a>
+        <a href="./openssf-scorecard-checker.html">OpenSSF Scorecard</a>
+      </nav>
+      <div class="foot">
+        <span>Webin Studio (145-65-00656) · <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></span>
+        <nav class="row" aria-label="Footer">
+          <a href="./index.html">Hub</a>
+          <a href="./repo-audit.html">Repo Audit</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <div class="pseo-toast" role="status" hidden></div>
+  <script type="module" src="./live/pseo-runner.js"></script>
+  <script type="module" src="./live/trial-key-widget.js"></script>
+</body>
+</html>

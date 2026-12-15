@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060911">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
+  <title>OpenSSF Scorecard Checker &amp; README Badge Generator · Webin Studio</title>
+  <meta name="description" content="Check a GitHub repo, copy a live SVG README badge and inspect PyPI or npm build provenance, licenses and package health with Google deps.dev data.">
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/openssf-scorecard-checker.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webin Studio">
+  <meta property="og:title" content="OpenSSF Scorecard Checker &amp; README Badge Generator · Webin Studio">
+  <meta property="og:description" content="Check a GitHub repo, copy a live SVG README badge and inspect PyPI or npm build provenance, licenses and package health with Google deps.dev data.">
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/openssf-scorecard-checker.html">
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OpenSSF Scorecard Checker &amp; README Badge Generator · Webin Studio">
+  <meta name="twitter:description" content="Check a GitHub repo, copy a live SVG README badge and inspect PyPI or npm build provenance, licenses and package health with Google deps.dev data.">
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./live/pseo-guide.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "OpenSSF Scorecard Checker & README Badge Generator",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/openssf-scorecard-checker.html",
+        "description": "Check a GitHub repo, copy a live SVG README badge and inspect PyPI or npm build provenance, licenses and package health with Google deps.dev data.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "identifier": "145-65-00656",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Live preview",
+            "price": 0,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "All-Access Pro monthly",
+            "price": 19,
+            "priceCurrency": "USD",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I put a live Scorecard badge in a README?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Check an indexed owner/name and choose Copy Markdown or Copy HTML below the results. The official SVG reads from OpenSSF and links back to this checker with the repository prefilled."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the Security Gate badge reflect my CI run?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Only the grade comes from this lookup. The sample fixes status=pass, kev=0 and pkgs=25. Replace those values with your CI output before publishing. The badge links to Repo Audit."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why can a package have provenance when its repo returns HTTP 404?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The package registry can publish attestations independently of the Scorecard index. Check the package ecosystem, resolved release and source repository separately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I use a key in my script?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Switch from /v1/preview/oss/ to /v1/oss/ and send the trial or Pro key in X-Webin-Api-Key. Keep the key out of README links and image URLs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-pseo-page="openssf">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap navbar">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#10b981" d="M0 3h8l6 17L20 3h7L17 30h-7Z"/><path fill="#34e2ad" d="M16 3h8l5 17 6-17h7L32 30h-7Z"/></svg>
+        Webin Studio
+      </a>
+      <nav id="site-nav" class="links" aria-label="Main">
+        <a href="./index.html">API Hub</a>
+        <a href="#code">Code samples</a>
+        <a href="#benchmark">Audit results</a>
+        <a href="#trial">Free trial</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" id="nav-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="pseo-hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Open source / Supply chain</p>
+          <h1>OpenSSF Scorecard <span>checker &amp; badges</span></h1>
+          <p class="intro">Enter a public GitHub repository to see each check and copy a linked SVG badge for your README. Switch to a PyPI or npm package to inspect the latest release, its build provenance and Google deps.dev data.</p>
+          <div class="trust">
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0m-13 0 3 3 5-6"/></svg>Zero signup</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg>Live latency</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.01"/></svg>Pro $19/mo</span>
+          </div>
+          <div class="row"><a class="jump" href="#code">View code <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="jump" href="#benchmark">Audit results <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+        </div>
+
+        <section class="lab-card" aria-labelledby="tester">
+          <div class="bar">
+            <h2 id="tester"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Live API tester</h2>
+            <span class="method">GET / JSON</span>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="API mode">
+            <button type="button" role="tab" id="tab-scorecard" data-mode="scorecard" aria-controls="panel-scorecard" aria-selected="true" tabindex="0">OpenSSF Scorecard Repo Check</button>
+            <button type="button" role="tab" id="tab-package-health" data-mode="package-health" aria-controls="panel-package-health" aria-selected="false" tabindex="-1">PyPI / npm Package Health &amp; Provenance</button>
+          </div>
+          <div role="tabpanel" id="panel-scorecard" aria-labelledby="tab-scorecard">
+            <form data-query="scorecard">
+              <div class="query">
+                <label class="field"><input type="text" name="repo" required aria-label="GitHub owner/name" placeholder="GitHub owner/name" value="expressjs/express" spellcheck="false" autocomplete="off" autocapitalize="off" pattern="[a-zA-Z0-9][a-zA-Z0-9\-]*\/[a-zA-Z0-9_.\-]+" title="Enter owner/name, for example expressjs/express"></label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="expressjs/express">expressjs/express · 8.9/10</button>
+                <button type="button" data-preset="openai/openai-python">openai/openai-python · 7.9/10</button>
+                <button type="button" data-preset="pydantic/pydantic">pydantic/pydantic · 6.8/10</button>
+                <button type="button" data-preset="langchain-ai/langchain">langchain-ai/langchain · 5.9/10</button>
+                <button type="button" data-preset="modelcontextprotocol/servers">modelcontextprotocol/servers · 404</button>
+              </div>
+              <p class="note">Preset scores are from December 15, 2026. Select a repo for its latest published score.</p>
+            </form>
+          </div>
+          <div role="tabpanel" id="panel-package-health" aria-labelledby="tab-package-health" hidden>
+            <form data-query="package-health">
+              <div class="query">
+                <label class="field"><select name="ecosystem" aria-label="Package ecosystem"><option value="pypi">PyPI</option><option value="npm">npm</option></select></label>
+                <label class="field"><input type="text" name="name" required aria-label="Package name" placeholder="Package name" value="openai" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="pypi" data-name="openai">pypi:openai · Provenance ✅</button>
+                <button type="button" data-preset="pypi" data-name="langchain">pypi:langchain · Provenance ❌</button>
+                <button type="button" data-preset="npm" data-name="ai">npm:ai · Provenance ✅</button>
+                <button type="button" data-preset="npm" data-name="lodash">npm:lodash</button>
+              </div>
+              <p class="note">Preset labels show December 15, 2026 results. A new release can change the attestation status.</p>
+            </form>
+          </div>
+          <details class="key-drawer">
+            <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a5.5 5.5 0 1 0-3-3L3 18v3h4v-3h3v-2zM16 7h.01"/></svg>X-Webin-Api-Key <span id="pseo-key-mode">Zero-Signup Preview</span></summary>
+            <div class="row key-row">
+              <input type="password" id="pseo-api-key" aria-label="Trial or Pro API key" placeholder="Trial or Pro key" autocomplete="off" spellcheck="false">
+              <button type="button" class="btn" id="pseo-key-apply">Apply</button>
+              <button type="button" class="btn" id="pseo-key-clear">Clear</button>
+            </div>
+            <p>Kept in page memory. Applying a key runs the current request and uses one call. <a href="#trial">Get 25 trial calls</a></p>
+          </details>
+          <div class="telemetry" role="status" aria-atomic="true">
+            <span id="pseo-status">Ready</span>
+            <span id="pseo-latency"></span>
+            <span id="pseo-endpoint"></span>
+          </div>
+          <noscript>Enable JavaScript for live results or use the code samples below.</noscript>
+          <div id="pseo-results" role="region" aria-label="Structured response" tabindex="0"></div>
+          <div class="badge-studio" role="group" aria-label="Live SVG README badge generator" hidden></div>
+          <details class="raw" hidden>
+            <summary>Raw JSON</summary>
+            <button type="button" class="copy" data-copy-target="pseo-json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy JSON</button>
+            <pre tabindex="0"><code id="pseo-json"></code></pre>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="section split" id="code">
+        <div>
+          <p class="eyebrow">Integration</p>
+          <h2>Check a repository and a release</h2>
+          <p>Use Python 3, Node.js 18+ as an ES module, or cURL. These requests are independent. The first reads a published Scorecard. The second checks a specific package name. Record <code>resolvedVersion</code> with <code>hasProvenanceAttestation</code> so you can reproduce the result.</p>
+          <div class="row"><a href="./oss-supplychain.html">OSS supply chain playground</a>
+            <a href="./repo-audit.html">Repo Audit</a></div>
+        </div>
+        <div class="code-workbench">
+          <div class="bar">
+            <div class="code-tabs" role="tablist" aria-label="Code language">
+              <button type="button" role="tab" id="tab-python" data-code-tab="python" aria-controls="panel-python" aria-selected="true" tabindex="0">Python</button>
+              <button type="button" role="tab" id="tab-node" data-code-tab="node" aria-controls="panel-node" aria-selected="false" tabindex="-1">Node.js</button>
+              <button type="button" role="tab" id="tab-curl" data-code-tab="curl" aria-controls="panel-curl" aria-selected="false" tabindex="-1">cURL</button>
+            </div>
+            <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
+          </div>
+          <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
+            <pre tabindex="0"><code id="code-python"><span class="kw">import</span> json
+<span class="kw">from</span> urllib.request <span class="kw">import</span> urlopen
+
+base = <span class="str">&quot;https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/&quot;</span>
+<span class="kw">for</span> query, field <span class="kw">in</span> [
+    (<span class="str">&quot;openssf-scorecard?repo=expressjs/express&quot;</span>, <span class="str">&quot;score&quot;</span>),
+    (<span class="str">&quot;package-health?ecosystem=pypi&amp;name=openai&quot;</span>, <span class="str">&quot;hasProvenanceAttestation&quot;</span>),
+]:
+    <span class="kw">with</span> urlopen(base + query, timeout=20) <span class="kw">as</span> response:
+        payload = json.load(response)
+    data = payload.get(<span class="str">&quot;data&quot;</span>) or payload
+    print(field, data[field])</code></pre>
+          </div>
+          <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
+            <pre tabindex="0"><code id="code-node"><span class="kw">const</span> base = <span class="str">&quot;https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/&quot;</span>;
+<span class="kw">for</span> (<span class="kw">const</span> [query, field] of [
+  [<span class="str">&quot;openssf-scorecard?repo=expressjs/express&quot;</span>, <span class="str">&quot;score&quot;</span>],
+  [<span class="str">&quot;package-health?ecosystem=pypi&amp;name=openai&quot;</span>, <span class="str">&quot;hasProvenanceAttestation&quot;</span>],
+]) {
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(base + query, {
+    signal: AbortSignal.timeout(20000)
+  });
+  <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="str">&quot;HTTP &quot;</span> + res.status);
+  <span class="kw">const</span> payload = <span class="kw">await</span> res.json();
+  console.log(field, (payload.data ?? payload)[field]);
+}</code></pre>
+          </div>
+          <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
+            <pre tabindex="0"><code id="code-curl"><span class="kw">curl</span> -fsS --max-time 20 <span class="str">'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/openssf-scorecard?repo=expressjs/express'</span>
+<span class="kw">curl</span> -fsS --max-time 20 <span class="str">'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/package-health?ecosystem=pypi&amp;name=openai'</span></code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="benchmark">
+        <p class="eyebrow">AI &amp; MCP supply-chain audit · <time datetime="2026-12-15">2026-12-15</time></p>
+        <h2>13 of 20 repositories had no published score</h2>
+        <p>We checked 20 flagship AI and MCP repositories and 18 packages. Only seven repositories returned scores, so the Token-Permissions count uses seven as its denominator. Preset labels show the audit snapshot. Run a lookup to see what has changed.</p>
+        <dl class="bench-grid">
+          <div><dt>HTTP 404 · unindexed</dt><dd>65% <small>13 of 20 repositories</small></dd></div>
+          <div><dt>Token-Permissions · 0/10</dt><dd>6 of 7 <small>Scored repositories</small></dd></div>
+          <div><dt>Missing provenance</dt><dd>5 of 18 <small>PyPI and npm packages</small></dd></div>
+          <div><dt>Monthly downloads</dt><dd>391.4M <small>Across those five packages</small></dd></div>
+        </dl>
+        <p class="note">The five releases without build provenance attestations were <code>pypi:anthropic</code>, <code>pypi:langchain</code>, <code>pypi:vllm</code>, <code>pypi:crewai</code> and <code>pypi:llama-index</code>. Later releases may carry new attestations.</p>
+      </section>
+
+      <section class="section" id="limits">
+        <p class="eyebrow">Field notes</p>
+        <h2>Honest Trade-Offs &amp; Limitations</h2>
+        <div class="tradeoffs-grid">
+          <article>
+            <h3>What the checker measures</h3>
+            <ul>
+              <li><a href="https://github.com/ossf/scorecard">OpenSSF Scorecard</a> checks repository hygiene, including token permissions, branch protection, fuzzing and pinned actions. A zero is a scored result. An inconclusive check has no score.</li>
+              <li>The provenance field reflects SLSA, PyPI Trusted Publishing or npm provenance metadata available for the latest resolved release. Verify the attestation for the artifact you actually install.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>When a score is missing</h3>
+            <ul>
+              <li>For these GitHub lookups, <code>api.securityscorecards.dev</code> covers public repos in the weekly crawl or projects publishing via <code>ossf/scorecard-action</code> with <code>publish_results: true</code>. HTTP 404 means unindexed. It says nothing about vulnerability.</li>
+              <li>Repository checks cannot establish runtime exploitability or detect zero-day bugs in code. An attestation describes how a release was produced. It cannot guarantee that the source is safe.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="trial" class="upgrade-band">
+        <div class="bar">
+          <h2>Run the full response with a trial key</h2>
+          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+        <p>Use a trial or Pro key to inspect checks and signals beyond the preview. Minting a key reruns the current query and spends the first of 25 calls.</p>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/oss/openssf-scorecard?repo=expressjs/express"></div>
+        <nav class="row" aria-label="Related tools">
+          <a href="./oss-supplychain.html">OSS supply chain playground</a>
+          <a href="./repo-audit.html">Repo Audit</a>
+        </nav>
+      </section>
+
+      <section class="section split faq" id="faq">
+        <h2>Developer FAQ</h2>
+        <div>
+          <details>
+            <summary>How do I put a live Scorecard badge in a README?</summary>
+            <p>Check an indexed owner/name and choose Copy Markdown or Copy HTML below the results. The official SVG reads from OpenSSF and links back to this checker with the repository prefilled.</p>
+          </details>
+          <details>
+            <summary>Does the Security Gate badge reflect my CI run?</summary>
+            <p>Only the grade comes from this lookup. The sample fixes status=pass, kev=0 and pkgs=25. Replace those values with your CI output before publishing. The badge links to Repo Audit.</p>
+          </details>
+          <details>
+            <summary>Why can a package have provenance when its repo returns HTTP 404?</summary>
+            <p>The package registry can publish attestations independently of the Scorecard index. Check the package ecosystem, resolved release and source repository separately.</p>
+          </details>
+          <details>
+            <summary>How do I use a key in my script?</summary>
+            <p>Switch from /v1/preview/oss/ to /v1/oss/ and send the trial or Pro key in X-Webin-Api-Key. Keep the key out of README links and image URLs.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <nav class="row" aria-label="Developer guides and playgrounds">
+        <a href="./builtwith-alternative-api.html">BuiltWith alternative</a>
+        <a href="./openai-outage-failover-api.html">OpenAI failover</a>
+        <a href="./cisa-kev-epss-github-action.html">KEV + EPSS</a>
+        <a href="./sec-form4-insider-api.html">SEC Form 4</a>
+        <a href="./ofac-sanctions-screening-api.html">OFAC &amp; KYB</a>
+        <a href="./openssf-scorecard-checker.html" aria-current="page">OpenSSF Scorecard</a>
+      </nav>
+      <div class="foot">
+        <span>Webin Studio (145-65-00656) · <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></span>
+        <nav class="row" aria-label="Footer">
+          <a href="./index.html">Hub</a>
+          <a href="./repo-audit.html">Repo Audit</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <div class="pseo-toast" role="status" hidden></div>
+  <script type="module" src="./live/pseo-runner.js"></script>
+  <script type="module" src="./live/trial-key-widget.js"></script>
+</body>
+</html>
