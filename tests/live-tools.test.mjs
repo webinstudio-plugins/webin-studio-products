@@ -2042,6 +2042,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'web-asm-scanner-app.js'),
     path.join(DOCS_DIR, 'live', 'georisk-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'cloud-status-radar-app.js'),
+    path.join(DOCS_DIR, 'live', 'repo-audit-app.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
     path.join(DOCS_DIR, 'live', 'hub-console.js'),
   ];
@@ -2053,7 +2054,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'cloud-status-radar.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'repo-audit.html', 'cloud-status-radar.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
@@ -2152,6 +2153,7 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
   // Verify index.html + all 15 live playgrounds mount the widget & load ./live/trial-key-widget.js
   const wiredPages = [
     'index.html',
+    'repo-audit.html',
     'cloud-status-radar.html',
     'georisk-radar.html',
     'web-asm-scanner.html',
@@ -2188,4 +2190,70 @@ test('Hub Console (hub-console.js): wires default All-Access (118 APIs · uvx we
   assert.ok(indexHtml.includes('io.github.webinstudio-plugins/webin-all-access-mcp'), 'index.html missing #14 Official MCP Registry link');
   assert.ok(indexHtml.includes('io.github.webinstudio-plugins/cloud-status-outage-mcp'), 'index.html missing #15 Official MCP Registry link');
   assert.ok(indexHtml.includes('https://pypi.org/project/webin-mcp/'), 'index.html missing PyPI webin-mcp link');
+  assert.ok(indexHtml.includes('./repo-audit.html'), 'index.html missing prominent repo-audit.html link');
+});
+
+test('Instant GitHub Repo Security Auditor (repo-audit.html & repo-audit-app.js): parsers, A-F grade, badges, YAML, DOM integrity & SEO', async () => {
+  const mod = await import('../docs/live/repo-audit-app.js');
+
+  assert.equal(mod.REPO_PRESETS.length, 6);
+  assert.deepEqual(mod.parseGitHubRepoInput('https://github.com/vercel/next.js.git')?.slug, 'vercel/next.js');
+  assert.deepEqual(mod.parseGitHubRepoInput('expressjs/express')?.slug, 'expressjs/express');
+  assert.equal(mod.parseGitHubRepoInput('not-a-repo'), null);
+
+  const npmPkgs = mod.parsePackageJsonManifest(JSON.stringify({ dependencies: { express: '^4.19.2', local: 'workspace:*' } }));
+  assert.equal(npmPkgs.length, 1);
+  assert.equal(npmPkgs[0].version, '4.19.2');
+
+  const pyPkgs = mod.parsePyprojectTomlManifest('[project]\ndependencies = ["httpx>=0.27.0, <1", "pydantic>=2.6.0"]');
+  assert.equal(pyPkgs.length, 2);
+  assert.equal(pyPkgs[0].ecosystem, 'PyPI');
+
+  const goPkgs = mod.parseGoModManifest('require (\n  golang.org/x/net v0.21.0\n)');
+  assert.equal(goPkgs.length, 1);
+  assert.equal(goPkgs[0].version, '0.21.0');
+
+  const cargoPkgs = mod.parseCargoManifest('[[package]]\nname = "serde"\nversion = "1.0.200"\n', 'Cargo.lock');
+  assert.equal(cargoPkgs.length, 1);
+  assert.equal(cargoPkgs[0].ecosystem, 'crates.io');
+
+  const gradeClean = mod.computeRepoSecurityGrade({
+    sbomSummary: { totalKevHits: 0, upgradeImmediatelyCount: 0, patchSoonCount: 0, monitorCount: 0, highestEpss: 0, totalUniqueVulnerabilities: 0 },
+    scorecard: { score: 8.9 },
+  });
+  assert.equal(gradeClean.grade, 'A');
+  assert.equal(gradeClean.gateStatus, 'pass');
+
+  const gradeKev = mod.computeRepoSecurityGrade({
+    sbomSummary: { totalKevHits: 1, upgradeImmediatelyCount: 1, highestEpss: 0.94, totalUniqueVulnerabilities: 3 },
+  });
+  assert.equal(gradeKev.grade, 'F');
+  assert.equal(gradeKev.gateStatus, 'blocked');
+
+  const md = mod.buildReadmeBadgeMarkdown({ repoSlug: 'expressjs/express', status: 'pass', grade: 'A', kev: 0, pkgs: 25 });
+  assert.ok(md.includes('/badge/gate.svg?status=pass&grade=A&kev=0&pkgs=25'));
+  assert.ok(md.includes('repo-audit.html?repo=expressjs%2Fexpress'));
+
+  assert.ok(mod.buildGitHubActionYaml('short').includes('uses: webinstudio-plugins/cve-kev-sbom-gate-action@v1'));
+  assert.ok(mod.buildGitHubActionYaml('full').includes('WEBIN_API_KEY'));
+
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'repo-audit.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'repo-audit-app.js'), 'utf8');
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 25, `Expected >= 25 DOM IDs in repo-audit-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by repo-audit-app.js is missing from repo-audit.html`);
+  }
+
+  assert.ok(html.includes(mod.POLAR_PRO_URL), 'repo-audit.html missing Polar $19/mo CTA');
+  assert.ok(html.includes('145-65-00656'), 'repo-audit.html missing Webin Studio BRN');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'repo-audit.html missing support email');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'repo-audit.html must not have dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'repo-audit.html must not contain placeholders');
+
+  const sitemap = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemap.includes('repo-audit.html'), 'sitemap.xml missing repo-audit.html');
 });
