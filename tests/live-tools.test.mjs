@@ -1877,6 +1877,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'web-asm-scanner-app.js'),
     path.join(DOCS_DIR, 'live', 'georisk-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
+    path.join(DOCS_DIR, 'live', 'hub-console.js'),
   ];
   for (const modPath of liveModules) {
     assert.ok(fs.existsSync(modPath), `Expected live module ${modPath}`);
@@ -2005,4 +2006,18 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     assert.ok(html.includes('data-webin-trial-widget'), `${page} missing data-webin-trial-widget mount`);
     assert.ok(html.includes('./live/trial-key-widget.js'), `${page} missing ./live/trial-key-widget.js script tag`);
   }
+});
+
+test('Hub Console (hub-console.js): wires default All-Access (112 APIs · uvx webin-mcp) PyPI v1.1.0 config & 1-command IDE installer', () => {
+  const hubJs = fs.readFileSync(path.join(DOCS_DIR, 'live', 'hub-console.js'), 'utf8');
+  assert.ok(hubJs.includes('All-Access (112 APIs · uvx webin-mcp)'), 'hub-console.js missing All-Access uvx webin-mcp option');
+  assert.ok(hubJs.includes('uvx webin-mcp --install claude'), 'hub-console.js missing 1-command --install claude hint');
+  assert.ok(hubJs.includes('uvx webin-mcp --demo'), 'hub-console.js missing --demo command');
+  assert.ok(hubJs.includes("'webin-studio'"), 'hub-console.js missing webin-studio server key');
+  assert.ok(hubJs.includes("selector.value = 'all'"), 'hub-console.js must default selector to all-access uvx bridge');
+  assert.ok(hubJs.includes("origin + '/mcp'"), 'hub-console.js must keep individual Streamable HTTP MCP URLs selectable');
+
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('io.github.webinstudio-plugins/webin-all-access-mcp'), 'index.html missing #14 Official MCP Registry link');
+  assert.ok(indexHtml.includes('https://pypi.org/project/webin-mcp/'), 'index.html missing PyPI webin-mcp link');
 });

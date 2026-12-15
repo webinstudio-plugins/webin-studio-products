@@ -16,6 +16,7 @@ function press(buttons, selected) {
 // The static reference is also the directory's search index and config source.
 const gateways = new Map();
 const selector = $('#gateway');
+selector.add(new Option('All-Access (112 APIs · uvx webin-mcp)', 'all'));
 for (const row of $$('[data-gateway]')) {
   const { gateway: id, sample, category } = row.dataset;
   const link = row.querySelector('h3 a');
@@ -39,7 +40,6 @@ for (const row of $$('[data-gateway]')) {
   });
   selector.add(new Option(link.textContent.trim() + (id === 'x402' ? ' · 46 APIs' : ''), id));
 }
-selector.add(new Option('All 12 gateways', 'all'));
 
 const samples = {
   sec: JSON.parse($('#json').textContent),
@@ -89,10 +89,82 @@ function showJSON(value, sample = false) {
 }
 
 let client = 'Claude Desktop';
+let configCopyText = '';
 function renderConfig() {
-  const key = window.__webinTrialApiKey || 'WEBIN_TRIAL_YOUR_KEY';
+  const mintedKey = window.__webinTrialApiKey || '';
+  const key = mintedKey || 'WEBIN_TRIAL_YOUR_KEY';
   const headers = { 'X-Webin-Api-Key': key };
-  const selected = selector.value === 'all' ? [...gateways.values()] : [gateways.get(selector.value)];
+  const isAllAccess = selector.value === 'all';
+  const config = $('#config');
+
+  if (isAllAccess) {
+    const installTargets = {
+      'Claude Desktop': 'claude',
+      Cursor: 'cursor',
+      Windsurf: 'windsurf',
+      'VS Code': 'vscode',
+    };
+    const allDestinations = {
+      'Claude Desktop': 'claude_desktop_config.json · 1-cmd: uvx webin-mcp --install claude',
+      Cursor: '~/.cursor/mcp.json · 1-cmd: uvx webin-mcp --install cursor',
+      Windsurf: '~/.codeium/windsurf/mcp_config.json · 1-cmd: uvx webin-mcp --install windsurf',
+      'VS Code': '.vscode/mcp.json · 1-cmd: uvx webin-mcp --install vscode',
+      'Claude Code': 'Terminal · PyPI webin-mcp v1.1.0 (12 gateways · 112 APIs)',
+      cURL: 'Terminal · 3s Live Edge Demo & REST Quickstart',
+      Python: 'Python 3 · PyPI webin-mcp v1.1.0 & requests',
+    };
+    const keyNotice = mintedKey && client !== 'VS Code' ? ' · Includes your key. Keep private.' : '';
+    $('#destination').textContent = allDestinations[client] + keyNotice;
+
+    if (client === 'Claude Code') {
+      const envFlag = mintedKey ? ` -e WEBIN_API_KEY=${mintedKey}` : '';
+      configCopyText = [
+        '# 1-command All-Access MCP bridge (12 gateways · 112 APIs · auto 25-call free trial)',
+        `claude mcp add${envFlag} webin-studio -- uvx webin-mcp`,
+        '',
+        '# Or auto-install into Claude Desktop / Cursor / Windsurf / VS Code & run 3s live demo:',
+        'uvx webin-mcp --install claude',
+        'uvx webin-mcp --demo',
+      ].join('\n');
+      config.textContent = configCopyText;
+    } else if (client === 'cURL') {
+      const sampleUrl = gateways.get('sec').paidUrl;
+      configCopyText = [
+        '# Instant 3-gateway live demo (SEC EDGAR, Web ASM, GeoRisk) via PyPI webin-mcp v1.1.0:',
+        'uvx webin-mcp --demo',
+        '',
+        '# Or call any of the 112 REST endpoints directly:',
+        buildQuickStartCurl(key, sampleUrl),
+      ].join('\n');
+      config.textContent = configCopyText;
+    } else if (client === 'Python') {
+      const sampleUrl = gateways.get('sec').paidUrl;
+      configCopyText = [
+        '# PyPI v1.1.0 1-command IDE install: uvx webin-mcp --install claude | 3s demo: uvx webin-mcp --demo',
+        'import requests',
+        '',
+        'headers = ' + JSON.stringify(headers),
+        `response = requests.get("${sampleUrl}", headers=headers, timeout=30)`,
+        'response.raise_for_status()',
+        'print(response.json())',
+      ].join('\n');
+      config.textContent = configCopyText;
+    } else {
+      const target = installTargets[client] || 'claude';
+      const entry = client === 'VS Code'
+        ? { type: 'stdio', command: 'uvx', args: ['webin-mcp'] }
+        : { command: 'uvx', args: ['webin-mcp'] };
+      if (mintedKey && client !== 'VS Code') entry.env = { WEBIN_API_KEY: mintedKey };
+      const rootKey = client === 'VS Code' ? 'servers' : 'mcpServers';
+      const jsonBlock = JSON.stringify({ [rootKey]: { 'webin-studio': entry } }, null, 2);
+      configCopyText = jsonBlock;
+      highlight(config, `// 1-command auto-install: uvx webin-mcp --install ${target}\n${jsonBlock}`);
+    }
+    config.scrollTop = 0;
+    return;
+  }
+
+  const selected = [gateways.get(selector.value)];
   const commands = [];
   const servers = {};
   const destinations = {
@@ -123,10 +195,14 @@ print(response.json())`);
     }
   }
   if (client === 'Python') commands.unshift('import requests\n\nheaders = ' + JSON.stringify(headers));
-  const config = $('#config');
-  $('#destination').textContent = destinations[client] + (window.__webinTrialApiKey ? ' · Includes your key. Keep private.' : '');
-  if (commands.length) config.textContent = commands.join('\n\n');
-  else highlight(config, JSON.stringify({ [client === 'VS Code' ? 'servers' : 'mcpServers']: servers }, null, 2));
+  $('#destination').textContent = destinations[client] + (mintedKey ? ' · Includes your key. Keep private.' : '');
+  if (commands.length) {
+    configCopyText = commands.join('\n\n');
+    config.textContent = configCopyText;
+  } else {
+    configCopyText = JSON.stringify({ [client === 'VS Code' ? 'servers' : 'mcpServers']: servers }, null, 2);
+    highlight(config, configCopyText);
+  }
   config.scrollTop = 0;
 }
 
@@ -140,10 +216,10 @@ for (const tab of tabs) tab.onclick = () => {
 
 const presets = $$('[data-preset]');
 let active;
-function selectPreset(button) {
+function selectPreset(button, syncSelector = true) {
   press(presets, button);
   active = gateways.get(button.dataset.preset);
-  selector.value = active.id;
+  if (syncSelector) selector.value = active.id;
   $('#playground').href = active.playground;
   $('#route').textContent = active.sample;
   $('#route').title = active.paidUrl;
@@ -161,7 +237,8 @@ selector.onchange = () => {
   else renderConfig();
   transition($('#config'));
 };
-selectPreset(presets[0]);
+selector.value = 'all';
+selectPreset(presets[0], false);
 
 function wireCopy(button, getText) {
   const label = button.querySelector('span') || button;
@@ -182,7 +259,7 @@ function wireCopy(button, getText) {
 
 for (const button of $$('[data-copy]')) {
   const id = button.dataset.copy;
-  wireCopy(button, () => id === 'json' ? jsonText : $('#' + id).textContent);
+  wireCopy(button, () => id === 'json' ? jsonText : id === 'config' ? (configCopyText || $('#config').textContent) : $('#' + id).textContent);
 }
 
 // The shared widget owns its own key closure. Use the shared in-memory value
