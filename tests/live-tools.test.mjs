@@ -2059,7 +2059,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'activate.html', 'securityheaders-api-alternative.html', 'korea-krx-dart-api.html', 'openai-outage-failover-api.html', 'repo-audit.html', 'cloud-status-radar.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'activate.html', 'securityheaders-api-alternative.html', 'korea-krx-dart-api.html', 'sec-13f-holdings-api.html', 'llms-txt-checker-api.html', 'mcp-devsecops-server.html', 'openai-outage-failover-api.html', 'repo-audit.html', 'cloud-status-radar.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
@@ -2383,6 +2383,9 @@ test('Stream C P0 Invariants: polyglot balanced sampling, floor-range grading, p
     'builtwith-alternative-api.html',
     'securityheaders-api-alternative.html',
     'korea-krx-dart-api.html',
+    'sec-13f-holdings-api.html',
+    'llms-txt-checker-api.html',
+    'mcp-devsecops-server.html',
     'cisa-kev-epss-github-action.html',
     'ofac-sanctions-screening-api.html',
     'openai-outage-failover-api.html',
@@ -2485,5 +2488,67 @@ test('P1 Deliverables: SecurityHeaders & Korea KRX pSEO pages, Activate Key Veri
   const oaiHtml = fs.readFileSync(path.join(DOCS_DIR, 'openai-outage-failover-api.html'), 'utf8');
   for (const llm of ['openai', 'anthropic', 'gcp', 'aws', 'groq', 'cohere']) {
     assert.ok(oaiHtml.includes(`value="${llm}"`), `openai-outage-failover-api.html missing LLM option "${llm}"`);
+  }
+});
+
+test('P2 Deliverables: SEC 13F, llms.txt & DevSecOps MCP pSEO pages + Activate checkout_id banner', async () => {
+  const actMod = await import('../docs/live/activate-app.js');
+  assert.equal(actMod.hasCheckoutConfirmation(''), false);
+  assert.equal(actMod.hasCheckoutConfirmation('?foo=bar'), false);
+  assert.equal(actMod.hasCheckoutConfirmation('?checkout_id=%20%20'), false);
+  assert.equal(actMod.hasCheckoutConfirmation('?checkout_id=demo_verified'), true);
+  assert.equal(actMod.hasCheckoutConfirmation('?utm_source=polar&checkout_id=chk_12345'), true);
+
+  const actHtml = fs.readFileSync(path.join(DOCS_DIR, 'activate.html'), 'utf8');
+  assert.ok(actHtml.includes('id="act-checkout-banner"'), 'activate.html missing #act-checkout-banner');
+  assert.ok(
+    actHtml.includes('Payment confirmed via Polar.sh') && actHtml.includes('WEBIN_API_... license key'),
+    'activate.html missing expected Polar checkout confirmation copy'
+  );
+  const actJs = fs.readFileSync(path.join(DOCS_DIR, 'live', 'activate-app.js'), 'utf8');
+  assert.equal(/localStorage|sessionStorage|document\.cookie/.test(actJs), false, 'activate-app.js must NEVER touch browser storage or cookies');
+
+  const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+
+  const p2Specs = [
+    {
+      file: 'sec-13f-holdings-api.html',
+      pageKey: 'sec-13f',
+      required: ['/v1/sec/13f-holdings', 'data-mode="13f-holdings"', 'data-mode="sec-financials"', 'berkshire', '0001067983'],
+    },
+    {
+      file: 'llms-txt-checker-api.html',
+      pageKey: 'llms-txt',
+      required: ['/v1/asm/ai-crawler-policy', 'data-mode="ai-crawler-policy"', 'data-mode="site-dossier"', 'data-code-tab="gha"', 'GPTBot', 'ClaudeBot', 'PerplexityBot'],
+    },
+    {
+      file: 'mcp-devsecops-server.html',
+      pageKey: 'mcp-devsecops',
+      required: ['--suite devsecops', '--suite fintech', '--suite all', '--set-key', '0600', 'data-code-tab="claude-code"', 'data-code-tab="cursor"', 'data-code-tab="windsurf"', 'data-code-tab="cline"', 'data-code-tab="codex"', 'data-mode="cve-triage"', 'data-mode="ai-failover"', 'data-mode="security-headers"'],
+    },
+  ];
+
+  for (const spec of p2Specs) {
+    const fp = path.join(DOCS_DIR, spec.file);
+    assert.ok(fs.existsSync(fp), `Missing docs/${spec.file}`);
+    const html = fs.readFileSync(fp, 'utf8');
+    assert.ok(html.includes(`data-pseo-page="${spec.pageKey}"`), `${spec.file} missing data-pseo-page="${spec.pageKey}"`);
+    assert.ok(html.includes(POLAR_ALL_ACCESS_URL), `${spec.file} missing Polar $19/mo CTA`);
+    assert.ok(html.includes('data-webin-trial-widget'), `${spec.file} missing trial widget mount`);
+    assert.ok(html.includes('145-65-00656') && html.includes('support@webinstudio.co.kr'), `${spec.file} missing Webin Studio attribution`);
+    assert.equal(/href=["'](#|)["']/i.test(html), false, `${spec.file} contains dead href placeholder`);
+    for (const token of spec.required) {
+      assert.ok(html.includes(token), `${spec.file} missing required token "${token}"`);
+    }
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    assert.ok(ldMatch, `${spec.file} missing JSON-LD`);
+    const types = (JSON.parse(ldMatch[1])['@graph'] || []).map((n) => n['@type']);
+    assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'), `${spec.file} JSON-LD must include SoftwareApplication and FAQPage`);
+
+    assert.ok(sitemapXml.includes(`/${spec.file}`), `sitemap.xml missing /${spec.file}`);
+    assert.ok(llmsTxt.includes(`/${spec.file}`), `llms.txt missing /${spec.file}`);
+    assert.ok(indexHtml.includes(`./${spec.file}`), `index.html missing ./${spec.file} cross-link`);
   }
 });

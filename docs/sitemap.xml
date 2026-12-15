@@ -37,6 +37,24 @@
     <priority>0.98</priority>
   </url>
   <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/sec-13f-holdings-api.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/llms-txt-checker-api.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
+    <loc>https://webinstudio-plugins.github.io/webin-studio-products/mcp-devsecops-server.html</loc>
+    <lastmod>2026-12-15</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>0.98</priority>
+  </url>
+  <url>
     <loc>https://webinstudio-plugins.github.io/webin-studio-products/activate.html</loc>
     <lastmod>2026-12-15</lastmod>
     <changefreq>weekly</changefreq>

@@ -43,6 +43,15 @@
     .navbar .btn { color: var(--mint); border-color: #305355; background: #0a1a21 }
     .navbar .btn:hover { border-color: var(--mint) }
     .pseo-hero { padding: 0 0 28px }
+    .checkout-banner {
+      margin: 24px 0 4px; padding: 15px 18px; border: 1px solid var(--green); border-radius: 12px;
+      background: linear-gradient(110deg, #10b98120, #10b98106), var(--panel);
+      color: var(--text); font-size: 14px; line-height: 1.65;
+    }
+    .checkout-banner:not([hidden]) { display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 12px }
+    .checkout-banner .ic { width: 22px; height: 22px; color: var(--mint) }
+    .checkout-banner span { overflow-wrap: anywhere; text-wrap: pretty }
+    .checkout-banner strong { color: var(--mint) }
     .hero-title { position: relative; display: flex; flex-direction: column; justify-content: center; min-height: 238px }
     h1 { font-size: clamp(36px, 4.25vw, 60px) }
     h1 span { display: inline }
@@ -127,6 +136,7 @@
       .navbar .links a:first-child { display: none }
     }
     @media (max-width: 560px) {
+      .checkout-banner { margin-top: 16px; padding: 12px; font-size: 13px }
       .navbar .links { display: none }
       .navbar .btn { margin-left: auto; font-size: 12px; padding-inline: 11px }
       h1 { font-size: clamp(29px, 8.55vw, 38px) }
@@ -179,6 +189,10 @@
   <main>
     <div class="pseo-hero">
       <div class="wrap">
+        <aside id="act-checkout-banner" class="checkout-banner" role="status" aria-live="polite" hidden>
+          <svg class="ic" aria-hidden="true"><use href="#shield"/></svg>
+          <span><strong>Payment confirmed via Polar.sh</strong> — check your receipt email or Polar Customer Portal for your WEBIN_API_... license key, then paste it below to verify &amp; configure in 10 seconds.</span>
+        </aside>
         <div class="hero-title">
           <h1>Activate your <span>API key</span></h1>
           <p class="intro">Paste the key from your Polar.sh receipt to verify access, then copy the setup commands for your tools.</p>

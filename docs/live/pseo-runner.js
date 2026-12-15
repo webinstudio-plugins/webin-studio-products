@@ -35,6 +35,28 @@ const pages = {
     'insider-trades': ['sec/insider-trades', 'ticker'],
     '13f-holdings': ['sec/13f-holdings', 'manager'],
   }],
+  'sec-13f': ['https://webinstudio-sec-edgar-api.thenthenthen.workers.dev', {
+    '13f-holdings': ['sec/13f-holdings', 'manager'],
+    'sec-financials': ['sec/financials', 'ticker'],
+  }],
+  'llms-txt': ['https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev', {
+    'ai-crawler-policy': ['asm/ai-crawler-policy', 'domain'],
+    'site-dossier': ['asm/site-dossier', 'domain'],
+  }],
+  'mcp-devsecops': ['https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev', {
+    'cve-triage': {
+      origin: 'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev',
+      path: 'vuln/cve-triage', fields: ['cve'],
+    },
+    'ai-failover': {
+      origin: 'https://webinstudio-cloud-status-api.thenthenthen.workers.dev',
+      path: 'status/ai-failover', fields: ['preferred_llm'],
+    },
+    'security-headers': {
+      origin: 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev',
+      path: 'asm/security-headers', fields: ['domain'],
+    },
+  }],
   'ofac-kyb': ['https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev', {
     'sanctions-screen': ['kyb/sanctions-screen', 'name'],
     'screen-entity': ['kyb/screen-entity', 'name', 'country', 'domain'],
@@ -117,6 +139,22 @@ function renderStatusBadge(raw) {
     FOREIGN_BUY_INST_SELL: ['FOREIGN BUY / INST SELL', 'sev-info'],
     INST_BUY_FOREIGN_SELL: ['INST BUY / FOREIGN SELL', 'sev-info'],
     MIXED: ['MIXED', 'sev-info'],
+    NEW_BUY: ['NEW BUY', 'sev-ok'],
+    ADDED: ['ADDED', 'sev-ok'],
+    TRIMMED: ['TRIMMED', 'sev-high'],
+    SOLD_OUT: ['SOLD OUT', 'sev-critical'],
+    UNCHANGED: ['UNCHANGED', 'sev-neutral'],
+    ALLOW: ['ALLOW', 'sev-ok'],
+    PARTIAL: ['PARTIAL', 'sev-info'],
+    DISALLOW: ['DISALLOW', 'sev-critical'],
+    UNSPECIFIED: ['UNSPECIFIED', 'sev-neutral'],
+    OPEN: ['OPEN', 'sev-ok'],
+    SELECTIVE: ['SELECTIVE', 'sev-info'],
+    RESTRICTIVE: ['RESTRICTIVE', 'sev-high'],
+    BLOCKED_ALL: ['BLOCKED ALL', 'sev-critical'],
+    PRESENT: ['PRESENT', 'sev-ok'],
+    MISSING: ['MISSING', 'sev-high'],
+    EXPIRED: ['EXPIRED', 'sev-critical'],
   };
   if (map[key]) {
     const [label, cls] = map[key];
@@ -264,6 +302,26 @@ function statements(title, rows) {
   });
 }
 
+function crawlerRows(d) {
+  // Preview may include a policy for every bot but only a few detailed rule sets.
+  const policies = new Map(Object.entries(d.crawlerPolicies || {}));
+  const details = new Map(list(d.crawlers).map(c => [c.bot, c]));
+  const bots = new Set([...policies.keys(), ...details.keys(),
+    'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'anthropic-ai', 'Google-Extended',
+    'PerplexityBot', 'CCBot', 'Bytespider', 'Applebot-Extended', 'Meta-ExternalAgent', 'Amazonbot',
+  ]);
+  return Array.from(bots, bot => {
+    const detail = details.get(bot);
+    return { ...detail, bot, status: detail?.status ?? policies.get(bot) };
+  });
+}
+
+function formatRules(rules, empty = '—') {
+  if (!Array.isArray(rules)) return '—';
+  if (!rules.length) return empty;
+  return rules.slice(0, 3).join(', ') + (rules.length > 3 ? ` (+${rules.length - 3})` : '');
+}
+
 const render = {
   'tech-stack'(d) {
     const dns = d.dnsSummary ?? {};
@@ -305,11 +363,60 @@ const render = {
         Recommendation: 'recommendation',
       });
   },
+  'ai-crawler-policy'(d) {
+    const s = d.crawlerSummary ?? {};
+    const llms = d.llmsTxt ?? {};
+    const security = d.securityTxt ?? {};
+    const secTxtState = security.present ? (security.isExpired ? 'EXPIRED' : 'PRESENT') : 'MISSING';
+    const llmsUrl = llms.present && typeof llms.url === 'string' && llms.url.startsWith('https://')
+      ? htmlCell(`<a href="${escapeHtml(llms.url)}">${escapeHtml(llms.url)}</a>`)
+      : llms.url || 'Not found';
+    const rows = crawlerRows(d);
+    return metrics({
+      'llms.txt': htmlCell(renderStatusBadge(llms.present ? 'PRESENT' : 'MISSING')),
+      'AI Posture': htmlCell(renderStatusBadge(d.aiTrainingPosture)),
+      '12-Bot Rules': `${s.allowed ?? 0}A / ${s.partial ?? 0}P / ${s.disallowed ?? 0}D`,
+      'security.txt': htmlCell(renderStatusBadge(secTxtState)),
+    })
+      + facts({
+        Domain: d.domain, 'llms.txt URL': llmsUrl,
+        'llms.txt Details': llms.present
+          ? `${llms.title ? llms.title + ' · ' : ''}${display(llms.byteLength)} bytes · ${display(llms.linkCount)} links · ${display(llms.sectionCount)} sections`
+          : 'Not published (HTTP 404)',
+        'robots.txt': d.robotsTxtPresent ? (d.robotsTxtUrl || 'Present') : 'Not found',
+        'RFC 9116 security.txt': security.present
+          ? `${security.url || 'Present'}${security.expires ? ' · expires ' + String(security.expires).slice(0, 10) : ''}${security.isExpired ? ' (EXPIRED)' : ''}`
+          : 'Not published',
+        Sitemaps: list(d.sitemaps).slice(0, 3),
+      })
+      + table('AI crawler rules (robots.txt)', rows, {
+        Crawler: 'bot', Rule: r => htmlCell(renderStatusBadge(r.status)),
+        'Matched By': r => r.matchedBy || (d.previewTruncated ? 'Preview summary' : '—'),
+        Disallow: r => formatRules(r.disallowRules, 'None'), Allow: r => formatRules(r.allowRules),
+      }, { totalCount: s.totalEvaluated ?? rows.length });
+  },
   'site-dossier'(d) {
-    return metrics({ Grade: htmlCell(renderStatusBadge(d.postureGrade)), Posture: d.postureScore,
-      Risk: htmlCell(renderStatusBadge(d.attackSurfaceRiskTier)) })
-      + facts({ Summary: d.executiveSummary, Technologies: d.techStackSummary,
-        Headers: d.securityHeadersSummary, 'AI crawlers': d.aiCrawlerSummary, 'CT summary': d.ctSubdomainSummary });
+    const headers = d.securityHeadersSummary;
+    const ai = d.aiCrawlerSummary;
+    const tech = d.techStackSummary;
+    const count = n => Number.isFinite(n) ? n : 0;
+    return metrics({
+      'ASM Grade': htmlCell(renderStatusBadge(d.postureGrade)),
+      'Security Grade': htmlCell(renderStatusBadge(headers?.grade)),
+      'AI Posture': htmlCell(renderStatusBadge(ai?.aiTrainingPosture)),
+      'llms.txt': htmlCell(renderStatusBadge(ai?.llmsTxtPresent ? 'PRESENT' : 'MISSING')),
+    })
+      + facts({
+        'Risk Tier': htmlCell(renderStatusBadge(d.attackSurfaceRiskTier)),
+        'Posture Score': Number.isFinite(d.postureScore) ? d.postureScore + '/100' : null,
+        Summary: d.executiveSummary,
+        'HTTP Headers': headers
+          ? `${headers.grade ?? '—'} (${Number.isFinite(headers.securityScore) ? headers.securityScore : '—'}/100 · ${count(headers.passedCount)} passed)`
+          : null,
+        'Missing Headers': headers?.missingHeaders,
+        'Tech Stack': tech ? `${count(tech.techCount)} technologies · ${count(tech.saasSignalCount)} SaaS DNS signals` : null,
+        'security.txt': ai?.securityTxtPresent == null ? null : ai.securityTxtPresent ? 'Present' : 'Missing',
+      });
   },
   'kr-investor-flow'(d) {
     const flow = d.cumulative5D ?? {};
@@ -423,14 +530,42 @@ const render = {
   },
   '13f-holdings'(d) {
     const s = d.diffSummary ?? {};
-    return metrics({ 'New buys': s.newBuysCount, Added: s.addedCount, Trimmed: s.trimmedCount, 'Sold out': s.soldOutCount })
-      + facts({ Manager: d.managerName, 'Portfolio (USD)': money(d.totalPortfolioValueUsd), Positions: d.totalUniquePositions,
-        'Report date': d.reportDate, 'Prior quarter': d.priorReportDate, 'Filing date': d.filingDate, CIK: d.cik })
+    const issuer = r => r.putCall ? `${display(r.issuer)} (${r.putCall})` : r.issuer;
+    const delta = Number.isFinite(d.totalPortfolioValueUsd) && Number.isFinite(d.priorPortfolioValueUsd)
+      ? dollars(d.totalPortfolioValueUsd - d.priorPortfolioValueUsd) : null;
+    const soldOut = list(d.soldOutPositions);
+    return metrics({ Portfolio: dollars(d.totalPortfolioValueUsd), 'New Buys': s.newBuysCount,
+      Added: s.addedCount, Trimmed: s.trimmedCount, 'Sold Out': s.soldOutCount })
+      + facts({ Manager: [d.managerName, d.notablePrincipal].filter(Boolean).join(' · '), CIK: d.cik,
+        'Report Date': d.reportDate, 'Prior Quarter': d.priorReportDate, 'Filing Date': d.filingDate,
+        'Unique Positions': d.totalUniquePositions, 'QoQ Portfolio Δ': delta })
       + edgarLink(d.cik)
-      + table('Top holdings', d.holdings, { Issuer: 'issuer', CUSIP: 'cusip', Shares: 'shares', Value: r => money(r.valueUsd),
-        Weight: r => pct(r.weightPct ?? r.portfolioWeightPct), Change: r => r.diffStatus ?? r.changeStatus,
-        'Shares Δ': r => pct(r.shareChangePct ?? r.sharesChangePct) },
-        { totalCount: d.totalUniquePositions });
+      + table('Top holdings', d.holdings, {
+        Issuer: issuer, CUSIP: 'cusip', Shares: 'shares', Value: r => dollars(r.valueUsd),
+        Weight: r => pct(r.weightPct ?? r.portfolioWeightPct),
+        'QoQ Status': r => htmlCell(renderStatusBadge(r.diffStatus ?? r.changeStatus)),
+        'Shares Δ': r => pct(r.shareChangePct ?? r.sharesChangePct) ?? (r.diffStatus === 'NEW_BUY' ? 'New' : '—'),
+      }, { totalCount: d.totalUniquePositions })
+      + (soldOut.length ? table('Sold-out positions', soldOut, {
+        Issuer: issuer, CUSIP: 'cusip', 'Prior Shares': 'prevShares', 'Prior Value': r => dollars(r.prevValueUsd),
+        Status: r => htmlCell(renderStatusBadge(r.diffStatus || 'SOLD_OUT')),
+      }, { totalCount: s.soldOutCount }) : '');
+  },
+  'sec-financials'(d) {
+    const l = d.latest ?? {};
+    const eps = r => r.epsDiluted == null ? '—' : '$' + r.epsDiluted;
+    return metrics({ Revenue: dollars(l.revenueUsd), 'Net Income': dollars(l.netIncomeUsd),
+      'Net Margin': pct(l.netMarginPct), 'YoY Growth': pct(l.revenueYoYGrowthPct) })
+      + facts({ Company: d.companyName, CIK: d.cik, 'Period End': display(l.periodEnd) + (l.form ? ' (' + l.form + ')' : ''),
+        'Operating Income': dollars(l.operatingIncomeUsd), 'Operating Margin': pct(l.operatingMarginPct),
+        'Diluted EPS': eps(l), 'Operating Cash Flow': dollars(l.operatingCashFlowUsd),
+        'Cash & Equiv.': dollars(l.cashAndEquivalentsUsd), 'Debt / Equity': l.debtToEquity })
+      + edgarLink(d.cik)
+      + table('GAAP Statements', d.statements, {
+        'Period End': 'periodEnd', Form: 'form', Revenue: r => dollars(r.revenueUsd),
+        'Op. Income': r => dollars(r.operatingIncomeUsd), 'Net Income': r => dollars(r.netIncomeUsd),
+        'Net Margin': r => pct(r.netMarginPct), EPS: eps,
+      });
   },
   'sanctions-screen'(d) {
     const meta = d.ofacIndexMeta ?? {};
@@ -582,7 +717,15 @@ function validRepo(repo) {
 
 function boot() {
   bindShell();
-  const [origin, modes] = pages[document.body.dataset.pseoPage];
+  const [pageOrigin, modes] = pages[document.body.dataset.pseoPage];
+  function modeConfig(name) {
+    const entry = modes[name];
+    if (Array.isArray(entry)) {
+      const [path, ...fields] = entry;
+      return { origin: pageOrigin, path, fields };
+    }
+    return { ...entry, origin: entry.origin ?? pageOrigin };
+  }
   let mode = $('[data-mode][aria-selected="true"]').dataset.mode;
   const hydratedTrial = loadStoredTrialKey();
   let apiKey = hydratedTrial?.apiKey || '';
@@ -622,7 +765,7 @@ function boot() {
     request = controller;
     const current = mode;
     const form = formFor(current);
-    const [path, ...fields] = modes[current];
+    const { origin, path, fields } = modeConfig(current);
     const params = {};
     for (const name of fields) {
       const input = form.elements.namedItem(name);
@@ -776,8 +919,10 @@ function boot() {
   bindTabs('.mode-tabs [data-mode]', tab => {
     const previous = formFor(mode);
     mode = tab.dataset.mode;
-    const field = modes[mode][1];
-    if (['domain', 'query'].includes(field)) formFor(mode).elements[field].value = previous.elements[field].value;
+    const [field] = modeConfig(mode).fields;
+    if (['domain', 'query'].includes(field) && previous?.elements?.[field] && formFor(mode)?.elements?.[field]) {
+      formFor(mode).elements[field].value = previous.elements[field].value;
+    }
     run();
   });
   for (const form of all('form[data-query]')) {
@@ -786,7 +931,7 @@ function boot() {
       if (e.target.matches('select, input[type="checkbox"]')) run();
     });
     form.querySelectorAll('[data-preset]').forEach(button => button.addEventListener('click', () => {
-      const [, first, ...rest] = modes[form.dataset.query];
+      const [first, ...rest] = modeConfig(form.dataset.query).fields;
       form.elements.namedItem(first).value = button.dataset.preset;
       for (const name of rest) {
         if (button.dataset[name] != null) form.elements.namedItem(name).value = button.dataset[name];

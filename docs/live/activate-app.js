@@ -3,6 +3,11 @@ const ASM_ENDPOINT = 'https://webinstudio-web-asm-techstack-api.thenthenthen.wor
 const CVE_ENDPOINT = 'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cve-triage?cve=CVE-2021-44228';
 const PLACEHOLDER = 'YOUR_WEBIN_API_KEY';
 
+export function hasCheckoutConfirmation(search = '') {
+  const value = new URLSearchParams(String(search ?? '')).get('checkout_id');
+  return Boolean(value && value.trim());
+}
+
 export function maskApiKey(rawKey) {
   const key = String(rawKey ?? '').trim();
   if (!key) return PLACEHOLDER;
@@ -148,6 +153,10 @@ function renderSnippet(container, source, key) {
 
 function initActivation() {
   const getEl = id => document.getElementById(id);
+  const checkoutBanner = getEl('act-checkout-banner');
+  if (checkoutBanner && hasCheckoutConfirmation(window.location.search)) {
+    checkoutBanner.hidden = false;
+  }
   const form = getEl('act-verify-form');
   const input = getEl('act-key-input');
   const show = getEl('act-show-btn');

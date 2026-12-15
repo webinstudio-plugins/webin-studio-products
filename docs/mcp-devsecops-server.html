@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#060911">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
+  <title>DevSecOps MCP Server for Claude Code &amp; Cursor | CISA KEV, EPSS &amp; Cloud Outages · Webin Studio</title>
+  <meta name="description" content="Install the DevSecOps MCP server for Claude Code, Cursor, Windsurf, Cline and Codex CLI with uvx webin-mcp --suite devsecops (v1.3.1). Get CISA KEV, EPSS and cloud outage checks in 6 tools with 55–65% fewer tool-schema tokens. Run --set-key once to save your key with 0600 permissions. Pro costs $19/mo.">
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/mcp-devsecops-server.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Webin Studio">
+  <meta property="og:title" content="DevSecOps MCP Server for Claude Code &amp; Cursor | CISA KEV, EPSS &amp; Cloud Outages · Webin Studio">
+  <meta property="og:description" content="Install the DevSecOps MCP server for Claude Code, Cursor, Windsurf, Cline and Codex CLI with uvx webin-mcp --suite devsecops (v1.3.1). Get CISA KEV, EPSS and cloud outage checks in 6 tools with 55–65% fewer tool-schema tokens. Run --set-key once to save your key with 0600 permissions. Pro costs $19/mo.">
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/mcp-devsecops-server.html">
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="DevSecOps MCP Server for Claude Code &amp; Cursor | CISA KEV, EPSS &amp; Cloud Outages · Webin Studio">
+  <meta name="twitter:description" content="Install the DevSecOps MCP server for Claude Code, Cursor, Windsurf, Cline and Codex CLI with uvx webin-mcp --suite devsecops (v1.3.1). Get CISA KEV, EPSS and cloud outage checks in 6 tools with 55–65% fewer tool-schema tokens. Run --set-key once to save your key with 0600 permissions. Pro costs $19/mo.">
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
+  <link rel="stylesheet" href="./live/pseo-guide.css">
+  <style>
+    .hero-copy { container-type: inline-size }
+    .hero-copy h1 { font-size: min(11.6cqi, 58px); overflow-wrap: normal }
+    pre, code, #pseo-endpoint, .facts dd, .compare-table :is(td, th) { overflow-wrap: normal; word-break: keep-all }
+    .compare-table { table-layout: auto }
+    .compare-table th:first-child { width: 17% }
+    .kpi-grid dd { font-size: clamp(15px, 2.9cqi, 18px) }
+    .sev-pill { white-space: normal; text-align: center }
+    .lab-card .table-scroll table { width: 100% }
+    .lab-card td { min-width: 0; overflow-wrap: anywhere }
+    .lab-card th { white-space: normal; min-width: 0 }
+    .hero-copy .intro + p { font-size: 14px }
+    .hero-copy .trust { margin-top: 20px }
+    pre code, .suite-cards code, .hero-copy code, .compare-table code { overflow-wrap: anywhere }
+    .suite-cards { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; margin-top: 26px }
+    .suite-cards article {
+      padding: clamp(18px, 2.4vw, 32px); border: 1px solid var(--edge);
+      border-radius: 16px; background: var(--panel);
+    }
+    .suite-cards article:first-child { grid-row: span 2; border-color: #357561 }
+    .suite-cards h3 { color: var(--mint) }
+    .suite-cards h3 + p { margin-top: 8px; font-size: 13px; font-weight: 700 }
+    .suite-cards dl, .suite-cards p + p { margin-top: 16px }
+    .suite-cards dt { color: #a9dcff; font-size: 14px }
+    .suite-cards dd { margin-top: 4px; color: var(--sub); font-size: 14px }
+    .suite-cards dd + dt { margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--line) }
+    .suite-cards ul { padding: 0; list-style: none }
+    .suite-cards li + li { margin-top: 6px }
+    @container (width < 510px) {
+      .lab-card :is(tbody, tr, td) { display: block }
+      .lab-card thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .lab-card td { max-width: none; padding: 7px 10px }
+      .facts dd { overflow-wrap: anywhere }
+      .lab-card td::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 600 }
+    }
+    @media (max-width: 900px) {
+      .suite-cards { grid-template-columns: 1fr }
+      .compare-table { min-width: 0 }
+      .compare-table :is(tbody, tr, td) { display: block }
+      .compare-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      .compare-table td { padding: 12px 16px }
+      .compare-table td:first-child { background: var(--raised) }
+      .compare-table td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 700 }
+      .compare-table td:first-child::before { display: none }
+      .compare-table td:nth-child(2)::before { color: var(--mint) }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "DevSecOps MCP Server for Claude Code & Cursor | CISA KEV, EPSS & Cloud Outages",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/mcp-devsecops-server.html",
+        "description": "Install the DevSecOps MCP server for Claude Code, Cursor, Windsurf, Cline and Codex CLI with uvx webin-mcp --suite devsecops (v1.3.1). Get CISA KEV, EPSS and cloud outage checks in 6 tools with 55–65% fewer tool-schema tokens. Run --set-key once to save your key with 0600 permissions. Pro costs $19/mo.",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "macOS, Linux, Windows",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "identifier": "145-65-00656",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Live preview",
+            "price": 0,
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "All-Access Pro monthly",
+            "price": 19,
+            "priceCurrency": "USD",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          }
+        ],
+        "softwareVersion": "1.3.1"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How do I add the DevSecOps MCP server to Claude Code or Cursor?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "With uv installed, run claude mcp add webin-studio -- uvx webin-mcp --suite devsecops for Claude Code or uvx webin-mcp --install cursor --suite devsecops for Cursor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do CISA KEV and EPSS help me prioritize a patch?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A CISA KEV entry means the vulnerability has been exploited in the wild. FIRST EPSS estimates the probability of exploitation in the next 30 days. Check whether the affected version is in your release before deciding when to patch."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does the cloud outage check send my prompts to another LLM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool reads public status feeds and recommends a fallback provider. Your application decides whether to switch. It needs no LLM proxy or provider credentials for the check."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the same key across editors?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Set WEBIN_API_KEY in your shell and run uvx webin-mcp --set-key \"$WEBIN_API_KEY\" once. Local clients share ~/.webin-mcp/credentials.json. The trial includes 25 calls for 24 hours. Pro includes 10,000 calls per month for $19/mo."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body data-pseo-page="mcp-devsecops">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap navbar">
+      <a class="brand" href="./index.html">
+        <svg viewBox="0 0 42 32" aria-hidden="true"><path fill="rgb(16,185,129)" d="M0 3h8l6 17L20 3h7L17 30h-7Z"/><path fill="#34e2ad" d="M16 3h8l5 17 6-17h7L32 30h-7Z"/></svg>
+        Webin Studio
+      </a>
+      <nav id="site-nav" class="links" aria-label="Main">
+        <a href="./index.html">API Hub</a>
+        <a href="#code">IDE setup</a>
+        <a href="#suites">Suites</a>
+        <a href="#comparison">Compare</a>
+        <a href="#trial">Free trial</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+      <button type="button" id="nav-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+    </div>
+  </header>
+  <main id="main">
+    <div class="pseo-hero">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">PyPI webin-mcp v1.3.1</p>
+          <h1>DevSecOps MCP server <span>for Claude Code &amp; Cursor</span></h1>
+          <p class="intro">Check CISA KEV and EPSS, cloud outages and HTTP headers before you deploy. Run <code>uvx webin-mcp --suite devsecops</code> to load 6 tools with <strong>55–65% fewer tool-schema tokens</strong> than the 16 tools in <code>--suite all</code>.</p>
+          <p>Activate your key once with <code>uvx webin-mcp --set-key &lt;WEBIN_API_KEY&gt;</code>. It saves the key to <code>~/.webin-mcp/credentials.json</code> with <code>0600</code> permissions on POSIX. No JSON editing required.</p>
+          <div class="trust">
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0m-13 0 3 3 5-6"/></svg>6 scoped tools</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg>25 free calls · 24h</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.01"/></svg>Pro $19/mo · 10k calls</span>
+          </div>
+          <div class="row"><a class="jump" href="#code">Set up your IDE <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="jump" href="#suites">Compare suites <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+        </div>
+
+        <section class="lab-card" aria-labelledby="tester">
+          <div class="bar">
+            <h2 id="tester"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Live MCP tool output preview</h2>
+            <span class="method">GET / JSON</span>
+          </div>
+          <div class="mode-tabs" role="tablist" aria-label="MCP tool output">
+            <button type="button" role="tab" id="tab-cve-triage" data-mode="cve-triage" aria-controls="panel-cve-triage" aria-selected="true" tabindex="0">CISA KEV + EPSS</button>
+            <button type="button" role="tab" id="tab-ai-failover" data-mode="ai-failover" aria-controls="panel-ai-failover" aria-selected="false" tabindex="-1">Cloud / LLM Outages</button>
+            <button type="button" role="tab" id="tab-security-headers" data-mode="security-headers" aria-controls="panel-security-headers" aria-selected="false" tabindex="-1">HTTP Security Headers</button>
+          </div>
+          <div role="tabpanel" id="panel-cve-triage" aria-labelledby="tab-cve-triage">
+            <form data-query="cve-triage">
+              <div class="query">
+                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3 6v5q0 7 9 11 9-4 9-11V6zM12 8v4m0 4h.01"/></svg>
+                  <input type="text" name="cve" required aria-label="CVE identifier" value="CVE-2021-44228" spellcheck="false" autocomplete="off" autocapitalize="off" pattern="[Cc][Vv][Ee]-[0-9]{4}-[0-9]{4,}" title="Enter a CVE identifier">
+                </label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="CVE-2021-44228">CVE-2021-44228</button>
+                <button type="button" data-preset="CVE-2024-3094">CVE-2024-3094</button>
+                <button type="button" data-preset="CVE-2023-44487">CVE-2023-44487</button>
+                <button type="button" data-preset="CVE-2024-6387">CVE-2024-6387</button>
+              </div>
+            </form>
+          </div>
+          <div role="tabpanel" id="panel-ai-failover" aria-labelledby="tab-ai-failover" hidden>
+            <form data-query="ai-failover">
+              <div class="query">
+                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg>
+                  <select name="preferred_llm" aria-label="Preferred LLM">
+                    <option value="anthropic" selected>Anthropic</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="gcp">GCP</option>
+                    <option value="aws">AWS</option>
+                    <option value="groq">Groq</option>
+                    <option value="cohere">Cohere</option>
+                  </select>
+                </label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="anthropic">Anthropic</button>
+                <button type="button" data-preset="openai">OpenAI</button>
+                <button type="button" data-preset="gcp">GCP</button>
+                <button type="button" data-preset="aws">AWS</button>
+                <button type="button" data-preset="groq">Groq</button>
+                <button type="button" data-preset="cohere">Cohere</button>
+              </div>
+            </form>
+          </div>
+          <div role="tabpanel" id="panel-security-headers" aria-labelledby="tab-security-headers" hidden>
+            <form data-query="security-headers">
+              <div class="query">
+                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>
+                  <input type="text" name="domain" required aria-label="Domain name" value="stripe.com" spellcheck="false" autocomplete="off" autocapitalize="off" pattern="[a-zA-Z0-9.\-]+[.][a-zA-Z]{2,}" title="Enter a domain such as stripe.com">
+                </label>
+                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
+              </div>
+              <div class="preset-row" role="group" aria-label="Try an example">
+                <button type="button" data-preset="stripe.com">stripe.com</button>
+                <button type="button" data-preset="github.com">github.com</button>
+                <button type="button" data-preset="cloudflare.com">cloudflare.com</button>
+                <button type="button" data-preset="vercel.com">vercel.com</button>
+              </div>
+            </form>
+          </div>
+          <details class="key-drawer">
+            <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a5.5 5.5 0 1 0-3-3L3 18v3h4v-3h3v-2zM16 7h.01"/></svg>X-Webin-Api-Key <span id="pseo-key-mode">Zero-Signup Preview</span></summary>
+            <div class="row key-row">
+              <input type="password" id="pseo-api-key" aria-label="Trial or Pro API key" placeholder="Trial or Pro key" autocomplete="off" spellcheck="false">
+              <button type="button" class="btn" id="pseo-key-apply">Apply</button>
+              <button type="button" class="btn" id="pseo-key-clear">Clear</button>
+            </div>
+            <p>Trial keys are shared across guides in this browser. Pro keys stay in page memory. Applying a key uses one call. <a href="#trial">Get 25 trial calls</a></p>
+          </details>
+          <div class="telemetry" role="status" aria-atomic="true">
+            <span id="pseo-status">Ready</span>
+            <span id="pseo-latency"></span>
+            <span id="pseo-endpoint"></span>
+          </div>
+          <noscript>Enable JavaScript for live results or use the code samples below.</noscript>
+          <div id="pseo-results" role="region" aria-label="Structured response" tabindex="0"></div>
+          <details class="raw" hidden>
+            <summary>Raw JSON</summary>
+            <button type="button" class="copy" data-copy-target="pseo-json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy JSON</button>
+            <pre tabindex="0"><code id="pseo-json"></code></pre>
+          </details>
+        </section>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <section class="section split" id="code">
+        <div>
+          <p class="eyebrow">IDE setup</p>
+          <h2>Set up webin-mcp in your editor</h2>
+          <p>Install <code>uv</code> for the <code>uvx</code> commands below. Choose your client and copy its setup. For Cline, paste only the JSON object into your settings and run the key command in your terminal.</p>
+          <p class="note">Before running <code>--set-key</code>, set <code>WEBIN_API_KEY</code> in your shell to your trial or Pro key. Use that same key in the <code>X-Webin-Api-Key</code> header for REST calls.</p>
+          <div class="row"><a href="#trial">Get a free 25-call key</a></div>
+        </div>
+        <div class="code-workbench">
+          <div class="bar">
+            <div class="code-tabs" role="tablist" aria-label="MCP client">
+              <button type="button" role="tab" id="tab-claude-code" data-code-tab="claude-code" aria-controls="panel-claude-code" aria-selected="true" tabindex="0">Claude Code</button>
+              <button type="button" role="tab" id="tab-cursor" data-code-tab="cursor" aria-controls="panel-cursor" aria-selected="false" tabindex="-1">Cursor</button>
+              <button type="button" role="tab" id="tab-windsurf" data-code-tab="windsurf" aria-controls="panel-windsurf" aria-selected="false" tabindex="-1">Windsurf</button>
+              <button type="button" role="tab" id="tab-cline" data-code-tab="cline" aria-controls="panel-cline" aria-selected="false" tabindex="-1">Cline</button>
+              <button type="button" role="tab" id="tab-codex" data-code-tab="codex" aria-controls="panel-codex" aria-selected="false" tabindex="-1">Codex CLI</button>
+            </div>
+            <button type="button" class="copy" data-copy-target="code-claude-code"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
+          </div>
+          <div data-code-panel="claude-code" id="panel-claude-code" role="tabpanel" aria-labelledby="tab-claude-code">
+            <pre tabindex="0"><code id="code-claude-code"><span class="comment"># 1. Add role-scoped DevSecOps MCP server (6 tools · 55-65% fewer schema tokens)</span>
+claude mcp add webin-studio -- uvx webin-mcp --suite devsecops
+
+<span class="comment"># 2. Save Pro or free 25-call key once to ~/.webin-mcp/credentials.json (0600, no JSON editing)</span>
+<span class="comment"># Free 25-call key: curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+uvx webin-mcp --set-key <span class="str">"$WEBIN_API_KEY"</span>
+
+<span class="comment"># 3. Optional: install Claude Code routing skill so Claude invokes webin_* tools automatically</span>
+uvx webin-mcp --install-skill claude</code></pre>
+          </div>
+          <div data-code-panel="cursor" id="panel-cursor" role="tabpanel" aria-labelledby="tab-cursor" hidden>
+            <pre tabindex="0"><code id="code-cursor"><span class="comment"># 1. Auto-install into ~/.cursor/mcp.json with .bak backup (zero manual JSON editing)</span>
+uvx webin-mcp --install cursor --suite devsecops
+
+<span class="comment"># 2. Save your key once to ~/.webin-mcp/credentials.json (0600 · works across all IDEs)</span>
+<span class="comment"># Free 25-call key: curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+uvx webin-mcp --set-key <span class="str">"$WEBIN_API_KEY"</span>
+
+<span class="comment"># 3. Install Cursor .cursor/rules/webin-intelligence.mdc routing rule &amp; verify live</span>
+uvx webin-mcp --install-skill cursor
+uvx webin-mcp --demo</code></pre>
+          </div>
+          <div data-code-panel="windsurf" id="panel-windsurf" role="tabpanel" aria-labelledby="tab-windsurf" hidden>
+            <pre tabindex="0"><code id="code-windsurf"><span class="comment"># 1. Auto-install into ~/.codeium/windsurf/mcp_config.json with .bak backup</span>
+uvx webin-mcp --install windsurf --suite devsecops
+
+<span class="comment"># 2. Activate key globally in ~/.webin-mcp/credentials.json (chmod 0600)</span>
+<span class="comment"># Free 25-call key: curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+uvx webin-mcp --set-key <span class="str">"$WEBIN_API_KEY"</span>
+
+<span class="comment"># 3. Optional REST health check header: X-Webin-Api-Key</span>
+uvx webin-mcp --status</code></pre>
+          </div>
+          <div data-code-panel="cline" id="panel-cline" role="tabpanel" aria-labelledby="tab-cline" hidden>
+            <pre tabindex="0"><code id="code-cline"><span class="comment">// 1. Add to cline_mcp_settings.json (auto-mints 25-call trial via POST /v1/trial-key if unset)</span>
+{
+  <span class="str">"mcpServers"</span>: {
+    <span class="str">"webin-studio"</span>: {
+      <span class="str">"command"</span>: <span class="str">"uvx"</span>,
+      <span class="str">"args"</span>: [<span class="str">"webin-mcp"</span>, <span class="str">"--suite"</span>, <span class="str">"devsecops"</span>]
+    }
+  }
+}
+<span class="comment">// 2. Then run once in your terminal (writes 0600 ~/.webin-mcp/credentials.json; sends X-Webin-Api-Key):</span>
+<span class="comment">// uvx webin-mcp --set-key "$WEBIN_API_KEY"</span></code></pre>
+          </div>
+          <div data-code-panel="codex" id="panel-codex" role="tabpanel" aria-labelledby="tab-codex" hidden>
+            <pre tabindex="0"><code id="code-codex"><span class="comment"># 1. Register role-scoped DevSecOps MCP server in ~/.codex/config.toml</span>
+codex mcp add webin-studio -- uvx webin-mcp --suite devsecops
+
+<span class="comment"># 2. Save key once to ~/.webin-mcp/credentials.json (0600 · zero config.toml secret leaks)</span>
+<span class="comment"># Free 25-call key: curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+uvx webin-mcp --set-key <span class="str">"$WEBIN_API_KEY"</span>
+
+<span class="comment"># 3. Merge routing block into AGENTS.md &amp; smoke-test live edge tools</span>
+uvx webin-mcp --install-skill codex
+uvx webin-mcp --list-tools --suite devsecops</code></pre>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="suites">
+        <p class="eyebrow">Role-scoped suites · webin-mcp v1.3.1</p>
+        <h2>Which tools does your agent need?</h2>
+        <p>Pick a suite to control which tool definitions your client loads. You can switch suites without changing your key or Pro plan.</p>
+        <div class="suite-cards">
+          <article>
+            <h3><code>--suite devsecops</code></h3>
+            <p>6 tools · 55–65% fewer schema tokens</p>
+            <dl>
+              <dt><code>webin_pre_deploy_safety_check</code></dt>
+              <dd>Get a <strong>GO / WARN / BLOCK</strong> decision in one call. The gate combines cloud outages, CISA KEV and OSV advisories, and OpenSSF Scorecard results.</dd>
+              <dt><code>webin_cve_kev_triage</code></dt>
+              <dd>Prioritize patches with CISA KEV, FIRST EPSS and a Google OSV package audit.</dd>
+              <dt><code>webin_oss_supplychain_audit</code></dt>
+              <dd>Review OpenSSF Scorecard checks, deps.dev dependency data and SPDX licenses.</dd>
+              <dt><code>webin_cloud_status_radar</code></dt>
+              <dd>Track cloud and AI outages across 28 vendors, compare 6 LLM failover options and check Georgia Tech IODA for network disruptions.</dd>
+              <dt><code>webin_web_asm_techstack</code></dt>
+              <dd>Review your site’s SecurityHeaders results, tech stack, CT subdomains, <code>llms.txt</code> and AI crawler policies.</dd>
+              <dt><code>webin_domain_bgp_security</code></dt>
+              <dd>Check SPF, DMARC and BIMI records alongside ICANN RDAP WHOIS and RIPE BGP/RPKI data.</dd>
+            </dl>
+          </article>
+          <article>
+            <h3><code>--suite fintech</code></h3>
+            <p>6 tools · 55–65% fewer schema tokens</p>
+            <ul>
+              <li><code>webin_due_diligence_dossier</code></li>
+              <li><code>webin_sec_edgar_intel</code></li>
+              <li><code>webin_kyb_ofac_screen</code></li>
+              <li><code>webin_fed_macro_liquidity</code></li>
+              <li><code>webin_fda_biotech_catalysts</code></li>
+              <li><code>webin_govcon_contracts</code></li>
+            </ul>
+          </article>
+          <article>
+            <h3><code>--suite all</code></h3>
+            <p>16 tools · All 13 Gateways / 118 Paid APIs</p>
+            <p>Load the full catalog for teams that handle DevSecOps, FinTech and compliance in one MCP server. The local <code>webin_account_status</code> tool lets you check your account from the same client.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="comparison">
+        <p class="eyebrow">Feature comparison</p>
+        <h2>Six tools, five separate services or the full suite?</h2>
+        <div class="table-scroll compare" role="region" aria-label="DevSecOps tools and monthly costs" tabindex="0">
+          <table class="compare-table">
+            <thead><tr><th scope="col">Capability</th><th scope="col"><code>uvx webin-mcp --suite devsecops</code> ($19/mo)</th><th scope="col">5 Separate DevSecOps APIs / MCP Servers</th><th scope="col"><code>uvx webin-mcp --suite all</code> (16 tools)</th></tr></thead>
+            <tbody>
+              <tr>
+                <td data-label="Capability">Tool-schema context overhead</td>
+                <td data-label="uvx webin-mcp --suite devsecops ($19/mo)"><strong>6 tools</strong> use 55–65% fewer schema tokens than the full suite.</td>
+                <td data-label="5 Separate DevSecOps APIs / MCP Servers">Each server adds its own schemas. The total depends on which tools you enable.</td>
+                <td data-label="uvx webin-mcp --suite all (16 tools)">All 16 tool definitions load, including finance and compliance tools.</td>
+              </tr>
+              <tr>
+                <td data-label="Capability">Secret management</td>
+                <td data-label="uvx webin-mcp --suite devsecops ($19/mo)">Run <code>--set-key</code> once. The shared credentials file uses <code>0600</code> on POSIX.</td>
+                <td data-label="5 Separate DevSecOps APIs / MCP Servers">Manage keys per provider. Some clients require hand-editing JSON or configuring environment variables.</td>
+                <td data-label="uvx webin-mcp --suite all (16 tools)">Same <code>--set-key</code> command and <code>0600</code> file for all suites.</td>
+              </tr>
+              <tr>
+                <td data-label="Capability">Composite pre-deploy gate</td>
+                <td data-label="uvx webin-mcp --suite devsecops ($19/mo)">One call returns <strong>GO / WARN / BLOCK</strong> using outages, advisories and OpenSSF Scorecard.</td>
+                <td data-label="5 Separate DevSecOps APIs / MCP Servers">Your team combines responses and maintains the release rules.</td>
+                <td data-label="uvx webin-mcp --suite all (16 tools)">Includes the same one-call release gate.</td>
+              </tr>
+              <tr>
+                <td data-label="Capability">Monthly cost</td>
+                <td data-label="uvx webin-mcp --suite devsecops ($19/mo)"><strong>$19/mo flat</strong> for 10,000 calls/mo across all 13 gateways.</td>
+                <td data-label="5 Separate DevSecOps APIs / MCP Servers">Pricing and usage limits vary by provider. Add up the plans your team uses.</td>
+                <td data-label="uvx webin-mcp --suite all (16 tools)">$19/mo for the same 10,000 calls/mo shared across all 13 gateways.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="limits">
+        <p class="eyebrow">Field notes</p>
+        <h2>Honest Trade-Offs &amp; Limitations</h2>
+        <div class="tradeoffs-grid">
+          <article>
+            <h3>What it does well</h3>
+            <ul>
+              <li>Loading 6 tools instead of all 16 cuts MCP tool-schema overhead by 55–65%. The reduction applies to tool definitions only. Prompt and response lengths still vary.</li>
+              <li><code>--set-key</code> validates and saves your key once in a <code>0600</code> file on POSIX. Keep the key out of workspace files like <code>.vscode/mcp.json</code> and out of Git.</li>
+              <li>Preview cloud and LLM outages or check CISA KEV and EPSS without credentials. No LLM proxy is required.</li>
+            </ul>
+          </article>
+          <article>
+            <h3>Where it falls short</h3>
+            <ul>
+              <li>Local stdio transport requires <code>uv</code> (<code>uvx</code>) or Python 3.9+. For a remote connection, use any gateway’s Streamable HTTP <code>/mcp</code> URL.</li>
+              <li>Coverage is limited to public advisories, status feeds, DNS/BGP and public HTTPS headers. The server cannot inspect private VPC internals or run local SAST.</li>
+              <li><code>chmod 0600</code> applies on macOS and Linux. Windows relies on NTFS user-profile permissions.</li>
+              <li>The auto-provisioned trial ends after 25 calls or 24 hours, whichever comes first. All-Access Pro costs $19/mo.</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+
+      <section id="trial" class="upgrade-band">
+        <div class="bar">
+          <h2>Try the DevSecOps suite free</h2>
+          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+        <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
+        <p>Get 25 production calls for 24 hours. Try the first call here, then use the same key in your editor. Pro includes 10,000 monthly calls across all 13 gateways.</p>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cve-triage?cve=CVE-2021-44228"></div>
+        <nav class="row" aria-label="Related tools">
+          <a href="./cisa-kev-epss-github-action.html">CISA KEV + EPSS in CI</a>
+          <a href="./openai-outage-failover-api.html">LLM failover</a>
+          <a href="./activate.html">Activate Pro</a>
+        </nav>
+      </section>
+
+      <section class="section split faq" id="faq">
+        <h2>Developer FAQ</h2>
+        <div>
+          <details>
+            <summary>How do I add the DevSecOps MCP server to Claude Code or Cursor?</summary>
+            <p>With uv installed, run claude mcp add webin-studio -- uvx webin-mcp --suite devsecops for Claude Code or uvx webin-mcp --install cursor --suite devsecops for Cursor.</p>
+          </details>
+          <details>
+            <summary>How do CISA KEV and EPSS help me prioritize a patch?</summary>
+            <p>A CISA KEV entry means the vulnerability has been exploited in the wild. FIRST EPSS estimates the probability of exploitation in the next 30 days. Check whether the affected version is in your release before deciding when to patch.</p>
+          </details>
+          <details>
+            <summary>Does the cloud outage check send my prompts to another LLM?</summary>
+            <p>No. The tool reads public status feeds and recommends a fallback provider. Your application decides whether to switch. It needs no LLM proxy or provider credentials for the check.</p>
+          </details>
+          <details>
+            <summary>Can I use the same key across editors?</summary>
+            <p>Yes. Set WEBIN_API_KEY in your shell and run uvx webin-mcp --set-key "$WEBIN_API_KEY" once. Local clients share ~/.webin-mcp/credentials.json. The trial includes 25 calls for 24 hours. Pro includes 10,000 calls per month for $19/mo.</p>
+          </details>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap">
+      <nav class="row" aria-label="Developer guides and playgrounds">
+        <a href="./mcp-devsecops-server.html" aria-current="page">DevSecOps MCP server</a>
+        <a href="./sec-13f-holdings-api.html">SEC 13F holdings</a>
+        <a href="./llms-txt-checker-api.html">llms.txt checker</a>
+        <a href="./securityheaders-api-alternative.html">SecurityHeaders alternative</a>
+        <a href="./korea-krx-dart-api.html">Korea KRX &amp; DART</a>
+        <a href="./builtwith-alternative-api.html">BuiltWith alternative</a>
+        <a href="./openai-outage-failover-api.html">OpenAI failover</a>
+        <a href="./cisa-kev-epss-github-action.html">KEV + EPSS</a>
+        <a href="./sec-form4-insider-api.html">SEC Form 4</a>
+        <a href="./ofac-sanctions-screening-api.html">OFAC &amp; KYB</a>
+        <a href="./openssf-scorecard-checker.html">OpenSSF Scorecard</a>
+        <a href="./activate.html">Activate Pro</a>
+      </nav>
+      <div class="foot">
+        <span>Webin Studio (145-65-00656) · <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></span>
+        <nav class="row" aria-label="Footer">
+          <a href="./index.html">Hub</a>
+          <a href="./repo-audit.html">Repo Audit</a>
+          <a href="./privacy.html">Privacy</a>
+          <a href="./terms.html">Terms</a>
+          <a href="./support.html">Support</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+  <div class="pseo-toast" role="status" hidden></div>
+  <script type="module" src="./live/pseo-runner.js"></script>
+  <script type="module" src="./live/trial-key-widget.js"></script>
+</body>
+</html>
