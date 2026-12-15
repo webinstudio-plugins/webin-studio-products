@@ -864,10 +864,10 @@ export async function executeLiveRepoAudit(
       }
     }
 
-    // Live zero-auth preview fallback (top 3 packages)
+    // Live zero-auth preview fallback (up to 25 packages — full scan for typical repos)
     authMode = 'preview-fallback';
     const previewSpecs = batchPackages
-      .slice(0, 3)
+      .slice(0, 25)
       .map((p) => `${p.ecosystem}:${p.name}@${p.version}`)
       .join(',');
     const prevResp = await fetchImpl(
@@ -1051,8 +1051,8 @@ export function initRepoAuditApp() {
       el.textContent = `Zero-Signup Auto-Trial Active${rem}`;
       el.className = 'pill pill-sky';
     } else if (report?.authMode === 'preview-fallback') {
-      el.textContent = 'Live Edge Preview (Top 3 Pkgs)';
-      el.className = 'pill pill-amber';
+      el.textContent = 'Live Edge Scan (Up to 25 Pkgs)';
+      el.className = 'pill pill-green';
     } else {
       el.textContent = 'Zero-Signup Ready · 25 Free Calls';
       el.className = 'pill pill-green';
