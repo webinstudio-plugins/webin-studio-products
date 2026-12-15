@@ -34,9 +34,9 @@
       {
         "@type":"FAQPage",
         "mainEntity":[
-          {"@type":"Question","name":"How does the 3-second zero-signup repo audit work?","acceptedAnswer":{"@type":"Answer","text":"Your browser fetches the public repository manifest (package.json, requirements.txt, pyproject.toml, go.mod, or Cargo.lock) directly from raw.githubusercontent.com and scans dependencies in real time against Google OSV.dev, CISA KEV, FIRST EPSS, and OpenSSF Scorecard via Webin Studio Edge Gateways."}},
-          {"@type":"Question","name":"What does the shareable deep-link include?","acceptedAnswer":{"@type":"Answer","text":"The shareable URL includes only ?repo=owner/name so teammates can run a live audit in one click. API keys remain strictly in memory and are never saved in the URL or localStorage."}},
-          {"@type":"Question","name":"How do I add the live SVG badge or GitHub Action to my repo?","acceptedAnswer":{"@type":"Answer","text":"Click Copy README Badge to paste a cached Cloudflare Worker SVG badge into README.md, or click Copy GitHub Action YAML to enforce automated CISA KEV and EPSS PR gates on every commit."}}
+          {"@type":"Question","name":"What does the free browser audit cover?","acceptedAnswer":{"@type":"Answer","text":"Your browser reads public GitHub manifests and checks up to 25 dependencies against OSV, CISA KEV and FIRST EPSS. The report also shows the OpenSSF Scorecard when available. Run the MIT GitHub Action for full lockfile coverage."}},
+          {"@type":"Question","name":"What does the shareable deep-link include?","acceptedAnswer":{"@type":"Answer","text":"The link includes only ?repo=owner/name so teammates can run a live audit in one click. Pro keys stay in memory. Trial keys are stored locally in this browser for reuse across Webin Studio pages."}},
+          {"@type":"Question","name":"How do I add the snapshot badge or GitHub Action to my repo?","acceptedAnswer":{"@type":"Answer","text":"After a scan, click Copy README Badge and paste the Markdown into README.md. The badge shows that scan’s results. Use Copy GitHub Action YAML to automate checks on pull requests."}}
         ]
       }
     ]
@@ -97,6 +97,8 @@
     .github{width:23px;height:23px;fill:currentColor}
     #ra-repo-input{flex:1;width:100%;font:500 15px var(--mono);background:transparent;border:0;outline:none;height:46px;padding:0}
     input::placeholder{color:#889cb6}
+    #ra-repo-input::placeholder{font:500 13px var(--sans)}
+    #ra-repo-input:placeholder-shown{text-overflow:ellipsis}
     #ra-scan-btn{min-height:48px;padding:12px 18px;font-size:14px;white-space:nowrap;flex:none}
     #ra-scan-btn::after{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(0 43%,73% 43%,41% 11%,52% 0,100% 50%,52% 100%,41% 89%,73% 57%,0 57%)}
     .preset-label{font-size:12px;color:var(--muted);font-weight:600;margin:19px 0 10px}
@@ -126,7 +128,11 @@
     .key-box{margin-top:12px}
     .key-box input{background:var(--bg);border-radius:7px;border:1px solid var(--edge);padding:10px;flex:1 1 220px}
     .pill,.eco-tag,.ver-tag{display:inline-flex;align-items:center;justify-content:center;width:fit-content;gap:6px;font-size:11px;font-weight:600;line-height:1.45;padding:4px 9px;border-radius:6px;color:var(--tone,var(--sub));border:1px solid color-mix(in srgb,currentColor 21%,transparent);background:color-mix(in srgb,currentColor 8%,transparent)}
+    .pill{white-space:nowrap}
     .pill-green{--tone:var(--mint)}.pill-amber{--tone:#ffc155}.pill-red{--tone:#ff8086}.pill-sky,.eco-tag{--tone:#69cdff}.pill-neutral,.ver-tag{--tone:var(--sub)}
+    .spec-tag{display:inline-flex;vertical-align:middle;white-space:nowrap;font:600 10px/1.4 var(--mono);padding:2px 6px;border:1px solid;border-radius:5px}
+    .spec-floor{color:#ffd180;background:#f59e0b17;border-color:#f59e0b50}
+    .spec-exact{color:#7dd3fc;background:#38bdf817;border-color:#38bdf850}
     .dot::before,#ra-auth-pill::before,#ra-grade-verdict::before{content:"";background:currentColor;flex:none;width:6px;height:6px;box-shadow:0 0 8px color-mix(in srgb,currentColor 40%,transparent);border-radius:50%}
     #ra-status-bar{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px;overflow-wrap:anywhere}
     #ra-error-banner{margin-top:12px;padding:12px 16px;border:1px solid #ef44444a;color:#ffadb0;background:#ef444414;border-radius:10px;overflow-wrap:anywhere}
@@ -141,10 +147,12 @@
     #ra-repo-title{font-size:clamp(18px,1.62vw,23px);letter-spacing:-.045em;line-height:1.4;overflow-wrap:anywhere}
     .text-link,#ra-repo-link{font-weight:600;font-size:12px;color:var(--sky)}
     .text-link:hover,#ra-repo-link:hover{color:#8fdcff;text-decoration:underline}
-    #ra-manifest-meta{font:400 12px/1.65 var(--mono);color:var(--muted);margin-top:6px;overflow-wrap:anywhere}
+    #ra-manifest-meta{font:400 12px/1.65 var(--mono);color:var(--muted);margin-top:6px;overflow-wrap:anywhere;text-wrap:pretty}
     .readout{margin-top:23px;display:grid;grid-template-columns:minmax(170px, .9fr) minmax(225px,1.25fr);gap:20px;align-items:center}
     .dial{display:grid;justify-items:center;gap:14px;min-width:0}
     #ra-grade-ring{--grade:#43e5b2;position:relative;width:min(100%,196px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;color:var(--grade);background:radial-gradient(closest-side,color-mix(in srgb,var(--grade) 12%,transparent),transparent)}
+    #ra-grade-ring[data-grade=ready]{--grade:#38bdf8}
+    #ra-grade-ring[data-grade=ready] .gauge-value{stroke-dashoffset:100}
     #ra-grade-ring[data-grade=A]{--grade:#43e5b2}
     #ra-grade-ring[data-grade=B]{--grade:#2dd4bf}
     #ra-grade-ring[data-grade=C]{--grade:#f59e0b}
@@ -154,13 +162,17 @@
     .gauge-value{filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 45%,transparent));transition:stroke-dashoffset .6s}
     #ra-grade-letter{font:800 clamp(64px,5.5vw,82px)/1 var(--sans);letter-spacing:-.065em;padding-right:.065em;text-shadow:0 0 25px #43e5b21f}
     #ra-grade-score{font:500 13px/1.6 var(--mono);color:var(--sub);margin-top:5px}
-    #ra-grade-verdict{font:600 10px/1.45 var(--mono);color:var(--mint);display:flex;align-items:center;gap:7px;text-align:center;background:#10b98112;border:1px solid #10b9813b;padding:6px 9px;border-radius:7px;overflow-wrap:anywhere}
+    #ra-grade-verdict{font:600 10px/1.45 var(--mono);color:var(--mint);display:flex;align-items:center;gap:7px;text-align:center;background:#10b98112;border:1px solid #10b9813b;padding:6px 9px;border-radius:7px;text-wrap:balance}
+    #ra-grade-verdict[data-status="partial"],#ra-grade-verdict[data-status="warn"]{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.42);color:#ffc155}
+    #ra-grade-verdict[data-status="blocked"]{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.45);color:#ff8086}
+    #ra-grade-verdict[data-status="ready"]{--sky:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35);color:#7dd3fc}
+    .partial-note{margin-top:16px;padding:10px 14px;border-radius:10px;background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.36);color:#fde68a;font-size:12px;line-height:1.55}
     .stat{min-height:49px;border-bottom:1px solid #223044;gap:7px;padding:8px 0}
     .stat:last-child{border:0}
     .stat dt{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--sub);font-weight:500;letter-spacing:-.15px}
     .stat .ic{width:16px;height:16px;color:#89a3be}
     .stat strong{font:600 15px var(--mono);letter-spacing:-.45px;white-space:nowrap}
-    #ra-stat-kev,#ra-stat-scorecard{color:var(--mint)}
+    #ra-stat-kev,#ra-stat-scorecard{color:var(--muted)}
     .share{padding:17px 24px;border-top:1px solid var(--edge);background:#09101d;gap:10px}
     .share>.ic{color:var(--muted);width:16px}
     #ra-share-url-code{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:11px}
@@ -172,6 +184,9 @@
     .kit{display:flex;flex-direction:column;gap:16px}
     .kit .title>.ic{color:var(--sky)}
     .kit .bar{margin-top:auto}
+    /* The app supplies example badge and share targets until a scan finishes. */
+    main:has(#ra-grade-ring[data-grade=ready]) :is(.share,.snapshot-kit .preview,.snapshot-kit pre,.snapshot-kit .bar),
+    main:has(#ra-grade-ring:not([data-grade=ready])) .snapshot-kit .ra-ready-callout{display:none}
     .subtitle{font-size:13px;line-height:1.65;margin-top:6px}
     .preview{display:flex;align-items:center;gap:10px;min-height:36px;flex-wrap:wrap}
     .preview img,.badge img{max-width:100%;object-fit:contain;object-position:left}
@@ -186,6 +201,8 @@
     .segmented button:hover{color:var(--text)}
     .segmented .is-active{color:var(--text);border-color:#2a3b53;background:#1b293e}
     #ra-vulns-list{margin-top:18px;display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+    .ra-ready-callout{border:1px solid #263954;border-radius:11px;background:rgba(56,189,248,.06);color:var(--sub);padding:16px;font-size:13px}
+    .ra-ready-callout strong{display:block;color:#fff;font-weight:700;margin-bottom:4px}
     .ra-clean-callout,.ra-vuln-card{border:1px solid #215049;border-radius:11px;background:#10b9810a;color:var(--mint);padding:16px;overflow-wrap:anywhere;font-size:13px}
     .ra-vuln-card{background:var(--raised);border-color:var(--edge);color:var(--text)}
     .ra-vuln-head,.ra-vuln-badges,.scorecard-pills{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -211,12 +228,16 @@
     .badge a{display:flex;align-items:center;width:100%;margin-top:auto;min-height:22px}
     [data-copy-text]{font-size:12px;color:var(--muted)}
     [data-copy-text]:hover{color:var(--mint)}
-    .upgrade{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:center;background:linear-gradient(110deg,#0c2426,#0b1321 75%);border:1px solid #20433f;padding:36px}
-    .upgrade h2{font-size:clamp(20px,2vw,29px);max-width:735px;letter-spacing:-.04em;line-height:1.4}
+    .upgrade{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,40%);gap:24px;align-items:center;background:linear-gradient(110deg,#0c2426,#0b1321 75%);border:1px solid #20433f;padding:36px}
+    .upgrade h2{font-size:clamp(20px,2vw,29px);max-width:735px;letter-spacing:-.04em;line-height:1.4;text-wrap:balance}
     .upgrade .row{margin-top:18px;gap:12px 24px}
-    .upgrade .primary{min-height:50px;padding-inline:24px;font-size:15px}
-    [data-webin-trial-widget]{grid-column:1/-1;min-width:0;overflow-wrap:anywhere}
+    .upgrade .primary{width:100%;min-height:50px;padding-inline:24px;font-size:15px}
+    .expense-trust-strip{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-top:12px;padding:10px 14px;border-radius:10px;background:rgba(16,185,129,.06);border:1px solid rgba(67,229,178,.22);font-size:12px;line-height:1.5;color:#c6d3e6;text-wrap:pretty}
+    [data-webin-trial-widget]{grid-column:1/-1;justify-self:stretch;min-width:0;overflow-wrap:anywhere}
     [data-webin-trial-widget]:empty{display:none}
+    .upgrade .wt-banner{margin-top:0}
+    .upgrade .wt-copy,.upgrade .wt-actions{min-width:0;max-width:100%}
+    .upgrade .wt-btn-upgrade,.upgrade .wt-btn-mint{white-space:normal;text-align:center;text-wrap:balance}
     .faq details{border-bottom:1px solid var(--line);padding:16px 0}
     .faq details:last-child{border:0;padding-bottom:0}
     .faq summary{font-weight:600;display:flex;justify-content:space-between;gap:14px}
@@ -287,7 +308,9 @@
       .segmented button{font-size:11px;padding:8px}
       .kit pre{font-size:11px}
       .grid{grid-template-columns:minmax(0,1fr);gap:10px}
-      .upgrade{gap:18px;padding:22px}.upgrade .primary{width:100%}
+      .upgrade{gap:18px;padding:22px}
+      .upgrade .wt-banner{padding:12px}
+      .upgrade .wt-btn-upgrade,.upgrade .wt-btn-mint{width:100%;font-size:12px;padding:10px;justify-content:center}
       .foot .row{gap:10px 18px}
     }
     @media(max-width:380px){
@@ -341,7 +364,7 @@
           <form id="ra-form">
             <div class="query">
               <svg class="github" aria-hidden="true"><use href="#github"/></svg>
-              <input id="ra-repo-input" type="text" placeholder="owner/repo or https://github.com/owner/repo" value="expressjs/express" autocomplete="off" spellcheck="false" aria-label="GitHub repository" required />
+              <input id="ra-repo-input" type="text" placeholder="owner/repo or https://github.com/owner/repo (e.g. expressjs/express)" value="" autocomplete="off" spellcheck="false" aria-label="GitHub repository" required />
               <button id="ra-scan-btn" type="submit" class="primary" aria-describedby="ra-status-bar">Audit Repo Now</button>
             </div>
           </form>
@@ -352,60 +375,62 @@
             <button type="button" class="preset-chip" data-repo="modelcontextprotocol/servers"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m3 12 8-8a3.6 3.6 0 1 1 5 5l-7 7m-3-1 8-8a3.6 3.6 0 1 1 5 5l-7 7 3 3"/></svg>MCP Servers</button>
             <button type="button" class="preset-chip" data-repo="openai/openai-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="loop" d="M8 14V6a5 5 0 0 1 9-2"/><use href="#loop" transform="rotate(60 12 12)"/><use href="#loop" transform="rotate(120 12 12)"/><use href="#loop" transform="rotate(180 12 12)"/><use href="#loop" transform="rotate(240 12 12)"/><use href="#loop" transform="rotate(300 12 12)"/></svg>OpenAI</button>
             <button type="button" class="preset-chip" data-repo="anthropics/anthropic-sdk-python"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1 20 7 4h4l6 16h-4l-1-3H6l-1 3ZM7 14h4L9 8Zm7-10h4l6 16h-4Z"/></svg>Anthropic</button>
-            <button type="button" class="preset-chip" data-repo="expressjs/express" aria-pressed="true"><span class="express" aria-hidden="true">ex</span>Express</button>
+            <button type="button" class="preset-chip" data-repo="expressjs/express"><span class="express" aria-hidden="true">ex</span>Express</button>
           </div>
           <details class="access">
             <summary><span id="ra-auth-pill" class="pill pill-green">Zero-Signup Ready · 25 Free Calls</span><span class="key-label"><svg class="ic" aria-hidden="true"><use href="#key"/></svg>API key<svg class="ic chevron" aria-hidden="true"><use href="#chev"/></svg></span></summary>
             <div class="key-box">
-              <p class="muted">Optional Polar Pro or Trial key (kept strictly in memory, never saved to storage).</p>
+              <p class="muted">Pro keys stay in memory. Trial keys are stored locally in this browser for reuse across Webin Studio pages.</p>
               <div class="row">
-                <input id="ra-api-key-input" type="password" placeholder="Optional X-Webin-Api-Key (Pro / Trial, kept in memory only)" autocomplete="off" aria-label="Optional API key" />
+                <input id="ra-api-key-input" type="password" placeholder="Optional X-Webin-Api-Key (Pro / Trial)" autocomplete="off" aria-label="Optional API key" />
                 <button id="ra-api-key-apply" type="button" class="small-btn">Apply Key</button>
                 <button id="ra-api-key-clear" type="button" class="small-btn">Clear</button>
               </div>
             </div>
           </details>
-          <div id="ra-status-bar" role="status" aria-live="polite">Ready · Paste any public GitHub repo or click a preset above for a 3-second live CISA KEV + EPSS + OpenSSF audit.</div>
+          <div id="ra-status-bar" role="status" aria-live="polite">Paste a public GitHub URL or choose a preset to check up to 25 dependencies.</div>
           <div id="ra-error-banner" role="alert" hidden></div>
         </div>
         <section id="ra-report-section" class="panel" aria-labelledby="ra-repo-title">
           <div class="bar report-top">
             <div class="title"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>Security Grade</div>
             <div class="tools">
-              <span class="pill pill-sky" id="source">Instant Snapshot</span>
+              <span class="pill pill-sky" id="source">Ready to Scan</span>
+              <span class="pill pill-amber" id="ra-partial-pill" hidden></span>
             </div>
           </div>
           <div class="report-body">
             <div class="bar">
-              <h2 id="ra-repo-title">expressjs/express</h2>
-              <a id="ra-repo-link" href="https://github.com/expressjs/express" target="_blank" rel="noopener">View on GitHub ↗</a>
+              <h2 id="ra-repo-title">Ready to audit a repository</h2>
+              <a id="ra-repo-link" hidden target="_blank" rel="noopener">View on GitHub ↗</a>
             </div>
-            <p id="ra-manifest-meta">package.json (master) · 25/31 packages scanned</p>
+            <p id="ra-manifest-meta">Enter any public GitHub repo above to run a live scan</p>
             <div class="readout">
               <div class="dial">
-                <div id="ra-grade-ring" data-grade="A">
+                <div id="ra-grade-ring" data-grade="ready">
                   <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true">
                     <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-opacity=".55" stroke-width="5" pathLength="120" stroke-dasharray=".24 1.76"/>
                     <circle cx="100" cy="100" r="84" stroke="#213244" stroke-width="9"/>
                     <circle class="gauge-value" cx="100" cy="100" r="84" transform="rotate(-90 100 100)" stroke="currentColor" stroke-width="9" pathLength="100" stroke-dasharray="100" stroke-linecap="round"/>
                     <circle cx="100" cy="100" r="74" stroke="currentColor" stroke-opacity=".18"/>
                   </svg>
-                  <span id="ra-grade-letter">A</span><span id="ra-grade-score">100 / 100</span>
+                  <span id="ra-grade-letter">—</span><span id="ra-grade-score">Ready</span>
                 </div>
-                <div id="ra-grade-verdict">PASS · ZERO KNOWN CVES</div>
+                <div id="ra-grade-verdict" data-status="ready">READY · ENTER PUBLIC GITHUB REPO ABOVE</div>
               </div>
               <dl>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#alert"/></svg>CISA KEV Exploited</dt><dd><strong id="ra-stat-kev">0</strong></dd></div>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#pulse"/></svg>Highest 30d EPSS</dt><dd><strong id="ra-stat-epss">0.0%</strong></dd></div>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#bug"/></svg>Unique CVEs</dt><dd><strong id="ra-stat-vulns">0</strong></dd></div>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#box"/></svg>Packages Scanned</dt><dd><strong id="ra-stat-pkgs">25 / 31</strong></dd></div>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>OpenSSF Scorecard</dt><dd><strong id="ra-stat-scorecard">8.9/10 (A)</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#alert"/></svg>CISA KEV Exploited</dt><dd><strong id="ra-stat-kev">—</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#pulse"/></svg>Highest 30d EPSS</dt><dd><strong id="ra-stat-epss">—</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#bug"/></svg>Unique CVEs</dt><dd><strong id="ra-stat-vulns">—</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#box"/></svg>Packages Scanned</dt><dd><strong id="ra-stat-pkgs">—</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>OpenSSF Scorecard</dt><dd><strong id="ra-stat-scorecard">—</strong></dd></div>
               </dl>
             </div>
+            <p id="ra-partial-note" class="partial-note" hidden></p>
           </div>
           <div class="share">
             <svg class="ic" aria-hidden="true"><use href="#link"/></svg>
-            <code id="ra-share-url-code">https://webinstudio-plugins.github.io/webin-studio-products/repo-audit.html?repo=expressjs%2Fexpress</code>
+            <code id="ra-share-url-code"></code>
             <button id="ra-copy-share-btn" type="button" class="copy">Copy Shareable Link</button>
           </div>
         </section>
@@ -413,16 +438,17 @@
     </div>
     <div class="wrap stack">
       <div class="pair">
-        <section class="panel kit">
+        <section class="panel kit snapshot-kit">
           <div>
-            <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>Live README Badge</h2>
-            <p class="subtitle">Add the security grade to your repository’s README.</p>
+            <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>Snapshot README Badge</h2>
+            <p class="subtitle">Embed this scan snapshot in README.md — or auto-update on every PR via the MIT GitHub Action.</p>
           </div>
+          <p class="ra-ready-callout"><strong>Run an audit to create your badge</strong>Preview the result here, then copy the Markdown into your README.</p>
           <div class="preview">
-            <img id="ra-badge-preview-img" src="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/badge/gate.svg?status=pass&amp;grade=A&amp;kev=0&amp;pkgs=25" alt="CISA KEV Security Gate badge" height="20" />
-            <span class="muted" id="badge-caption">Sample</span>
+            <img id="ra-badge-preview-img" loading="lazy" alt="CISA KEV Security Gate badge" height="20" />
+            <span class="muted" id="badge-caption"></span>
           </div>
-          <pre><code id="ra-badge-md-code">[![CISA KEV Security Gate](https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/badge/gate.svg?status=pass&amp;grade=A&amp;kev=0&amp;pkgs=25)](https://webinstudio-plugins.github.io/webin-studio-products/repo-audit.html?repo=expressjs%2Fexpress)</code></pre>
+          <pre><code id="ra-badge-md-code"></code></pre>
           <div class="bar"><button id="ra-copy-badge-btn" type="button" class="copy">Copy README Badge</button></div>
         </section>
         <section class="panel kit">
@@ -464,7 +490,7 @@
       <section class="panel">
         <div class="bar">
           <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>Supply Chain Health &amp; OpenSSF Scorecard</h2>
-          <a class="text-link" href="./oss-supplychain.html">#13 OSS Supply Chain ↗</a>
+          <a class="text-link" href="./oss-supplychain.html">OSS Supply Chain Explorer ↗</a>
         </div>
         <div id="ra-scorecard-checks" class="scorecard-pills"></div>
         <div class="table-scroll" tabindex="0" role="region" aria-label="Supply chain results">
@@ -480,7 +506,7 @@
         <pre id="ra-raw-json"></pre>
       </details>
       <section class="panel">
-        <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>Free Live README Badges</h2>
+        <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>Free Live Status Badges</h2>
         <div id="ra-bonus-badges-grid" class="grid">
           <article class="badge">
             <h3>AI LLM Failover</h3>
@@ -506,29 +532,32 @@
       </section>
       <section class="panel upgrade">
         <div>
-          <h2>Scan private repos &amp; unlimited CI runs across 118 APIs — replaces $299+/mo tools</h2>
+          <h2>Full lockfile CI scans &amp; 10,000 calls/mo across all Webin Studio APIs</h2>
           <div class="row">
             <a class="text-link" href="https://github.com/webinstudio-plugins/cve-kev-sbom-gate-action">CVE &amp; KEV Action ↗</a>
             <a class="text-link" href="https://github.com/webinstudio-plugins/ai-stack-health-gate-action">Stack Health Action ↗</a>
             <a class="text-link" href="./index.html">API Hub ↗</a>
           </div>
         </div>
-        <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Upgrade to Pro · $19/mo <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+        <div>
+          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Upgrade to Pro · $19/mo <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
+        </div>
         <div data-webin-trial-widget data-quick-endpoint="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/sbom-batch?packages=npm:lodash@4.17.20,PyPI:urllib3@1.26.4"></div>
       </section>
       <section class="panel faq">
         <h2 class="title">Developer FAQ</h2>
         <details>
-          <summary>How does the 3-second zero-signup repo audit work?</summary>
-          <p>Your browser fetches the public repository manifest (<code>package.json</code>, <code>requirements.txt</code>, <code>pyproject.toml</code>, <code>go.mod</code>, or <code>Cargo.lock</code>) directly from <code>raw.githubusercontent.com</code> and scans dependencies live against Google OSV.dev, CISA KEV, FIRST EPSS, and OpenSSF Scorecard via Webin Studio Edge Gateways.</p>
+          <summary>What does the free browser audit cover?</summary>
+          <p>Your browser reads public GitHub manifests and checks up to 25 dependencies against OSV, CISA KEV and FIRST EPSS. The report also shows the OpenSSF Scorecard when available. Run the MIT GitHub Action for full lockfile coverage.</p>
         </details>
         <details>
           <summary>What does the shareable deep-link include?</summary>
-          <p>The link includes only <code>?repo=owner/name</code> so teammates can run a live audit in one click. API keys remain strictly in memory and are never placed in the URL or saved to localStorage.</p>
+          <p>The link includes only <code>?repo=owner/name</code> so teammates can run a live audit in one click. Pro keys stay in memory. Trial keys are stored locally in this browser for reuse across Webin Studio pages.</p>
         </details>
         <details>
-          <summary>How do I add the live SVG badge or GitHub Action to my repo?</summary>
-          <p>Click <strong>Copy README Badge</strong> to paste a 60-second edge-cached Cloudflare Worker SVG badge directly into <code>README.md</code>, or click <strong>Copy GitHub Action YAML</strong> to enforce automated CISA KEV &amp; EPSS PR gates on every push.</p>
+          <summary>How do I add the snapshot badge or GitHub Action to my repo?</summary>
+          <p>After a scan, click <strong>Copy README Badge</strong> and paste the Markdown into <code>README.md</code>. The badge shows that scan’s results. Use <strong>Copy GitHub Action YAML</strong> to automate checks on pull requests.</p>
         </details>
       </section>
     </div>
@@ -569,7 +598,7 @@
         img.classList.add('badge-fallback');
         img.title = 'Badge preview unavailable — Markdown copy still works.';
       }
-      if (img.complete && !img.naturalWidth) fallback();
+      if (img.hasAttribute('src') && img.complete && !img.naturalWidth) fallback();
       img.addEventListener('error', fallback);
       img.addEventListener('load', () => { img.classList.remove('badge-fallback'); img.removeAttribute('title'); });
     });

@@ -1,4 +1,13 @@
-import { requestInstantTrialKey, buildQuickStartCurl, formatRemainingBadge } from './trial-key-widget.js';
+import {
+  requestInstantTrialKey,
+  buildQuickStartCurl,
+  formatRemainingBadge,
+  loadStoredTrialKey,
+  saveStoredTrialKey,
+  updateStoredTrialRemaining,
+  clearStoredTrialKey,
+  isTrialApiKey,
+} from './trial-key-widget.js';
 
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
@@ -273,22 +282,31 @@ wireCopy($('[data-wt-copy-curl]'), () => buildQuickStartCurl(window.__webinTrial
 let allowance = 25;
 function updateQuota(remaining) {
   $('#quota').textContent = remaining + ' / ' + allowance + ' calls left · 24h';
-  $('[data-wt-remaining]').textContent = formatRemainingBadge(remaining, allowance);
+  if ($('[data-wt-remaining]')) $('[data-wt-remaining]').textContent = formatRemainingBadge(remaining, allowance);
+  updateStoredTrialRemaining(remaining);
 }
-function applyKey({ apiKey, callsIncluded = 25, remaining = callsIncluded }) {
+function applyKey({ apiKey, callsIncluded = 25, remaining = callsIncluded, expiresAt = null }) {
   if (!apiKey) return;
   window.__webinTrialApiKey = apiKey;
+  if (isTrialApiKey(apiKey)) {
+    saveStoredTrialKey({ apiKey, callsIncluded, remaining, expiresAt });
+  }
   allowance = callsIncluded;
-  $('#key').textContent = $('[data-wt-key]').textContent = apiKey;
-  $('.key-row').hidden = $('[data-wt-result]').hidden = false;
-  $('.notice').hidden = $('[data-wt-error]').hidden = true;
-  widgetMint.textContent = 'Trial active · Mint another';
+  $('#key').textContent = apiKey;
+  if ($('[data-wt-key]')) $('[data-wt-key]').textContent = apiKey;
+  $('.key-row').hidden = false;
+  if ($('[data-wt-result]')) $('[data-wt-result]').hidden = false;
+  $('.notice').hidden = true;
+  if ($('[data-wt-error]')) $('[data-wt-error]').hidden = true;
+  if (widgetMint) widgetMint.textContent = 'Copy Active Trial Key';
   updateQuota(remaining);
   renderConfig();
 }
 window.addEventListener('webin:trial-key-applied', event => applyKey(event.detail));
 window.addEventListener('webin:trial-remaining', event => updateQuota(event.detail.remaining));
-if (window.__webinTrialApiKey) applyKey({ apiKey: window.__webinTrialApiKey });
+const hydratedTrial = loadStoredTrialKey();
+if (hydratedTrial?.apiKey) applyKey(hydratedTrial);
+else if (window.__webinTrialApiKey) applyKey({ apiKey: window.__webinTrialApiKey });
 
 const run = $('#run');
 const mintButtons = $$('[data-mint]');
@@ -307,12 +325,20 @@ function progress(message) {
   $('#run span').textContent = message;
 }
 async function mint() {
+  const existing = loadStoredTrialKey();
+  if (existing?.apiKey) {
+    applyKey(existing);
+    return;
+  }
   progress('Minting…');
   const data = await requestInstantTrialKey((url, options) =>
     fetch(url, { ...options, signal: AbortSignal.timeout(20000) }));
+  const total = data.callsIncluded || 25;
+  const rem = data.remaining ?? total;
+  saveStoredTrialKey({ apiKey: data.apiKey, expiresAt: data.expiresAt || null, remaining: rem, callsIncluded: total });
   window.__webinTrialApiKey = data.apiKey;
   window.dispatchEvent(new CustomEvent('webin:trial-key-applied', { detail: {
-    apiKey: data.apiKey, callsIncluded: data.callsIncluded || 25, appliedLabel: 'Live Edge Console'
+    apiKey: data.apiKey, callsIncluded: total, remaining: rem, expiresAt: data.expiresAt || null, appliedLabel: 'Live Edge Console'
   } }));
 }
 async function requestEdge(gateway, preview) {
@@ -327,6 +353,7 @@ async function requestEdge(gateway, preview) {
     window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: Number(left) } }));
   }
   if (!preview && [402, 429].includes(response.status)) {
+    if (isTrialApiKey(window.__webinTrialApiKey)) clearStoredTrialKey();
     notice('Paid access limited (HTTP ' + response.status + '). Requesting a free preview.');
     return requestEdge(gateway, true);
   }
@@ -488,6 +515,8 @@ function navigate() {
     selectSuite(categories[0], target);
     target = $('#catalog');
   } else if (target?.matches('details')) target.open = true;
+  const parentDetails = target?.closest?.('details');
+  if (parentDetails) parentDetails.open = true;
   if (target) target.scrollIntoView({ behavior: reduced.matches ? 'instant' : 'smooth' });
 }
 document.addEventListener('click', event => {

@@ -2257,3 +2257,119 @@ test('Instant GitHub Repo Security Auditor (repo-audit.html & repo-audit-app.js)
   const sitemap = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
   assert.ok(sitemap.includes('repo-audit.html'), 'sitemap.xml missing repo-audit.html');
 });
+
+test('Stream C P0 Invariants: polyglot balanced sampling, floor-range grading, partial-scan honesty, WEBIN_TRIAL-only persistence & copy hygiene', async () => {
+  const auditMod = await import('../docs/live/repo-audit-app.js');
+  const trialMod = await import('../docs/live/trial-key-widget.js');
+
+  // 1. Polyglot balanced sampling (simulates open-webui: 111 npm incl. @-scoped + 118 PyPI)
+  const polyglotDeps = [];
+  for (let i = 0; i < 60; i += 1) {
+    polyglotDeps.push({ name: `@scope/pkg-${String(i).padStart(2, '0')}`, version: '1.0.0', ecosystem: 'npm', rawSpec: '^1.0.0', specKind: 'range-floor' });
+  }
+  for (let i = 0; i < 51; i += 1) {
+    polyglotDeps.push({ name: `express-lib-${String(i).padStart(2, '0')}`, version: '2.0.0', ecosystem: 'npm', rawSpec: '^2.0.0', specKind: 'range-floor' });
+  }
+  for (let i = 0; i < 118; i += 1) {
+    polyglotDeps.push({ name: `py-pkg-${String(i).padStart(3, '0')}`, version: '3.0.0', ecosystem: 'PyPI', rawSpec: '==3.0.0', specKind: 'exact' });
+  }
+  const sampled = auditMod.sampleBalancedPackages(polyglotDeps, 25);
+  assert.equal(sampled.length, 25);
+  const npmCount = sampled.filter((p) => p.ecosystem === 'npm').length;
+  const pypiCount = sampled.filter((p) => p.ecosystem === 'PyPI').length;
+  assert.ok(npmCount >= 10 && npmCount <= 14, `Expected proportional npm count (10-14), got ${npmCount}`);
+  assert.ok(pypiCount >= 11 && pypiCount <= 15, `Expected proportional PyPI count (11-15), got ${pypiCount}`);
+  assert.ok(sampled.some((p) => p.ecosystem === 'npm' && !p.name.startsWith('@')), 'Expected unscoped npm packages to be included');
+
+  // 2. Declared lower-bound floor ranges (>=, ^, ~) vs exact pins
+  assert.equal(auditMod.classifyVersionSpec('>=5.3.0,<7.0.0', 'pyproject.toml'), 'range-floor');
+  assert.equal(auditMod.classifyVersionSpec('^4.19.2', 'package.json'), 'range-floor');
+  assert.equal(auditMod.classifyVersionSpec('==1.26.4', 'requirements.txt'), 'exact');
+  assert.equal(auditMod.classifyVersionSpec('1.26.4', 'package-lock.json'), 'exact');
+
+  // 3. LangChain-like floor-range CVE (PyYAML>=5.3.0, 0 KEV, EPSS 6.2%) must NOT drop repo to Grade C
+  const floorOnlyGrade = auditMod.computeRepoSecurityGrade({
+    sbomSummary: { totalKevHits: 0, highestEpss: 0.062, totalUniqueVulnerabilities: 1 },
+    packages: [
+      { name: 'PyYAML', version: '5.3.0', ecosystem: 'PyPI', specKind: 'range-floor', kevCount: 0, maxEpss: 0.062, vulnerabilitiesCount: 1 },
+      { name: 'pydantic', version: '2.7.4', ecosystem: 'PyPI', specKind: 'range-floor', kevCount: 0, maxEpss: 0, vulnerabilitiesCount: 0 },
+    ],
+    totalDiscovered: 12,
+    scannedCount: 12,
+  });
+  assert.equal(floorOnlyGrade.grade, 'A');
+  assert.equal(floorOnlyGrade.gateStatus, 'pass');
+  assert.equal(floorOnlyGrade.floorAdvisoryCount, 1);
+  assert.equal(floorOnlyGrade.isPartialScan, false);
+
+  // 4. Honest partial-scan grading when totalDiscovered > scannedCount
+  const partialGrade = auditMod.computeRepoSecurityGrade({
+    sbomSummary: { totalKevHits: 0, highestEpss: 0, totalUniqueVulnerabilities: 0 },
+    packages: [{ name: 'fastapi', version: '0.115.0', ecosystem: 'PyPI', specKind: 'exact', kevCount: 0, maxEpss: 0, vulnerabilitiesCount: 0 }],
+    totalDiscovered: 229,
+    scannedCount: 25,
+  });
+  assert.equal(partialGrade.isPartialScan, true);
+  assert.equal(partialGrade.gateStatus, 'partial');
+  assert.ok(partialGrade.verdictLabel.includes('25/229'));
+
+  // 5. Strict WEBIN_TRIAL_-only persistence (NEVER persists paid WEBIN_API_... keys)
+  const memStore = new Map();
+  const prevStorage = globalThis.localStorage;
+  globalThis.localStorage = {
+    getItem: (k) => (memStore.has(k) ? memStore.get(k) : null),
+    setItem: (k, v) => memStore.set(k, String(v)),
+    removeItem: (k) => memStore.delete(k),
+  };
+  try {
+    assert.equal(trialMod.isTrialApiKey('WEBIN_TRIAL_12345_abc'), true);
+    assert.equal(trialMod.isTrialApiKey('WEBIN_API_paid_secret_999'), false);
+    assert.equal(trialMod.saveStoredTrialKey({ apiKey: 'WEBIN_API_paid_secret_999', remaining: 9999 }), null);
+    assert.equal(memStore.has(trialMod.TRIAL_STORAGE_KEY), false);
+
+    const saved = trialMod.saveStoredTrialKey({
+      apiKey: 'WEBIN_TRIAL_1799999999_deadbeef_0123456789abcdef',
+      remaining: 24,
+      callsIncluded: 25,
+      expiresAt: new Date(Date.now() + 3600 * 1000).toISOString(),
+    });
+    assert.ok(saved && saved.remaining === 24);
+    assert.equal(trialMod.loadStoredTrialKey()?.apiKey, 'WEBIN_TRIAL_1799999999_deadbeef_0123456789abcdef');
+
+    trialMod.updateStoredTrialRemaining(22);
+    assert.equal(trialMod.loadStoredTrialKey()?.remaining, 22);
+
+    trialMod.updateStoredTrialRemaining(0);
+    assert.equal(trialMod.loadStoredTrialKey(), null);
+  } finally {
+    if (prevStorage === undefined) delete globalThis.localStorage;
+    else globalThis.localStorage = prevStorage;
+  }
+
+  // 6. Stream C HTML copy & trust hygiene across index, repo-audit & all 6 pSEO pages
+  const streamCPages = [
+    'index.html',
+    'repo-audit.html',
+    'builtwith-alternative-api.html',
+    'cisa-kev-epss-github-action.html',
+    'ofac-sanctions-screening-api.html',
+    'openai-outage-failover-api.html',
+    'openssf-scorecard-checker.html',
+    'sec-form4-insider-api.html',
+  ];
+  for (const page of streamCPages) {
+    const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
+    assert.ok(html.includes('rel="icon"'), `${page} missing inline SVG favicon`);
+    assert.ok(html.includes('expense-trust-strip'), `${page} missing expense-trust-strip`);
+    assert.equal(/Lemon Squeezy|SELF-SERVE PLG|Self-Serve PLG|#13 OSS|Mint Another|\$89\/mo/i.test(html), false, `${page} contains forbidden stale copy`);
+    if (page !== 'index.html' && page !== 'repo-audit.html') {
+      const codeBlocks = [...html.matchAll(/<pre[^>]*>[\s\S]*?<\/pre>/gi)].map((m) => m[0]);
+      assert.ok(codeBlocks.length >= 3, `${page} expected >= 3 copy-paste <pre> snippets`);
+      for (const block of codeBlocks) {
+        assert.equal(block.includes('/v1/preview/'), false, `${page} code snippet must use production /v1/* paths, not /v1/preview/`);
+      }
+      assert.ok(html.includes('X-Webin-Api-Key'), `${page} code snippets must show X-Webin-Api-Key header`);
+      assert.ok(html.includes('/v1/trial-key'), `${page} code snippets must mention free 25-call POST /v1/trial-key`);
+    }
+  }
+});

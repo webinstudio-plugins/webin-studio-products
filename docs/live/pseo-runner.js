@@ -1,5 +1,13 @@
 // One workbench per guide. Each [data-mode] selects a form with a matching
 // data-query value. Form control names are the only accepted query parameters.
+import {
+  clearStoredTrialKey,
+  isTrialApiKey,
+  loadStoredTrialKey,
+  saveStoredTrialKey,
+  updateStoredTrialRemaining,
+} from './trial-key-widget.js';
+
 const pages = {
   builtwith: ['https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev', {
     'tech-stack': ['asm/tech-stack', 'domain'],
@@ -52,31 +60,119 @@ function display(value) {
 }
 
 const safe = value => escapeHtml(display(value));
-function metrics(fields) {
-  const tone = fields.Verdict === 'BLOCK' ? 'block' : fields.Verdict === 'REVIEW' ? 'review' : '';
-  return `<dl class="kpi-grid"${tone ? ` data-verdict="${tone}"` : ''}>` + Object.entries(fields).map(([key, v]) =>
-    `<div><dt>${safe(key)}</dt><dd>${safe(v)}</dd></div>`).join('') + '</dl>';
+const htmlCell = html => ({ __html: html });
+
+function formatCategory(value) {
+  if (value == null || value === '') return '—';
+  return String(value).replace(/\s*\/\s*/g, ' / ');
+}
+
+function formatFixedVersions(versions) {
+  const arr = list(versions).map(v => String(v || '').trim()).filter(Boolean);
+  if (!arr.length) return 'None listed';
+  const semverLike = arr.filter(v => !/^[a-f0-9]{40}$/i.test(v));
+  const commits = arr.filter(v => /^[a-f0-9]{40}$/i.test(v)).map(h => `commit ${h.slice(0, 8)}`);
+  const merged = [...semverLike, ...commits.slice(0, 2)];
+  return merged.slice(0, 6).join(' · ') + (arr.length > 6 ? ` (+${arr.length - 6} more)` : '');
+}
+
+function renderStatusBadge(raw) {
+  const key = String(raw ?? '').trim().toUpperCase();
+  if (!key || key === '—') return '<span class="sev-pill sev-neutral">—</span>';
+  const map = {
+    P0_ACTIVE_KEV: ['P0 · ACTIVE KEV', 'sev-critical'],
+    P1_HIGH_EPSS: ['P1 · HIGH EPSS', 'sev-high'],
+    P2_CRITICAL_CVSS: ['P2 · CRITICAL CVSS', 'sev-high'],
+    P2_HIGH_CVSS: ['P2 · HIGH CVSS', 'sev-high'],
+    P3_MEDIUM: ['P3 · MEDIUM', 'sev-info'],
+    P4_LOW: ['P4 · LOW', 'sev-neutral'],
+    MAJOR_OUTAGE: ['MAJOR OUTAGE', 'sev-critical'],
+    CRITICAL_OUTAGE: ['MAJOR OUTAGE', 'sev-critical'],
+    MINOR_OUTAGE: ['MINOR OUTAGE', 'sev-high'],
+    PARTIAL_OUTAGE: ['MINOR OUTAGE', 'sev-high'],
+    DEGRADED: ['DEGRADED', 'sev-high'],
+    DEGRADED_PERFORMANCE: ['DEGRADED', 'sev-high'],
+    MAINTENANCE: ['MAINTENANCE', 'sev-info'],
+    OPERATIONAL: ['OPERATIONAL', 'sev-ok'],
+    HEALTHY: ['HEALTHY', 'sev-ok'],
+    ALL_OPERATIONAL: ['OPERATIONAL', 'sev-ok'],
+    BLOCK: ['BLOCK', 'sev-critical'],
+    REVIEW: ['REVIEW', 'sev-high'],
+    CLEAR: ['CLEAR', 'sev-ok'],
+    CRITICAL: ['CRITICAL', 'sev-critical'],
+    HIGH: ['HIGH', 'sev-high'],
+    MEDIUM: ['MEDIUM', 'sev-info'],
+    LOW: ['LOW', 'sev-ok'],
+  };
+  if (map[key]) {
+    const [label, cls] = map[key];
+    return `<span class="sev-pill ${cls}">${escapeHtml(label)}</span>`;
+  }
+  const human = key.replace(/_/g, ' ');
+  const cls = /KEV|CRITICAL|MAJOR|BLOCK|FAIL|EXPLOIT/.test(key)
+    ? 'sev-critical'
+    : /EPSS|MINOR|DEGRADED|WARN|REVIEW|HIGH/.test(key)
+      ? 'sev-high'
+      : /OPERATIONAL|CLEAR|PASS|OK|SAFE|HEALTHY/.test(key)
+        ? 'sev-ok'
+        : 'sev-info';
+  return `<span class="sev-pill ${cls}">${escapeHtml(human)}</span>`;
+}
+
+function metrics(fields, { tone = '' } = {}) {
+  const inferredTone =
+    tone ||
+    (fields.Verdict === 'BLOCK' ? 'block' : fields.Verdict === 'REVIEW' ? 'review' : '');
+  return `<dl class="kpi-grid"${inferredTone ? ` data-verdict="${inferredTone}"` : ''}>` + Object.entries(fields).map(([key, v]) => {
+    const body = v && typeof v === 'object' && '__html' in v ? v.__html : safe(v);
+    return `<div><dt>${safe(key)}</dt><dd>${body}</dd></div>`;
+  }).join('') + '</dl>';
 }
 
 function facts(fields) {
   return '<dl class="facts">' + Object.entries(fields).filter(([, v]) => v != null)
-    .map(([key, v]) => `<div><dt>${safe(key)}</dt><dd>${safe(v)}</dd></div>`).join('') + '</dl>';
+    .map(([key, v]) => {
+      const body = v && typeof v === 'object' && '__html' in v ? v.__html : safe(v);
+      return `<div><dt>${safe(key)}</dt><dd>${body}</dd></div>`;
+    }).join('') + '</dl>';
 }
 
-// Use the response keys as column labels when the feed doesn't have a fixed item schema.
-function table(title, rows, columns) {
+// Use readable Title Case labels when the feed doesn't specify explicit columns.
+function humanizeHeader(key) {
+  return String(key || '')
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .replace(/[_-]+/g, ' ')
+    .replace(/\b(id|cve|url|dns|api|ip|lei|ofac|kev|epss|cvss)\b/gi, s => s.toUpperCase())
+    .replace(/^\w/, c => c.toUpperCase());
+}
+
+function table(title, rows, columns, { totalCount = null } = {}) {
   if (!Array.isArray(rows)) return '';
   if (!rows.length) return `<p class="note">${safe(title)} · No entries returned.</p>`;
   const sample = rows.slice(0, 50);
   if (!columns) {
     const keys = [...new Set(sample.flatMap(row => row && typeof row === 'object' ? Object.keys(row) : []))];
-    columns = keys.length ? Object.fromEntries(keys.map(k => [k, k])) : { Entry: row => row };
+    columns = keys.length ? Object.fromEntries(keys.map(k => [humanizeHeader(k), k])) : { Entry: row => row };
   }
   const heading = Object.keys(columns).map(k => `<th scope="col">${safe(k)}</th>`).join('');
   const body = sample.map(row => '<tr>' + Object.values(columns)
-    .map(col => `<td>${safe(typeof col === 'function' ? col(row ?? {}) : row?.[col])}</td>`)
+    .map(col => {
+      const rawVal = typeof col === 'function' ? col(row ?? {}) : row?.[col];
+      const cell = rawVal && typeof rawVal === 'object' && '__html' in rawVal ? rawVal.__html : safe(rawVal);
+      return `<td>${cell}</td>`;
+    })
     .join('') + '</tr>').join('');
-  return `<h3>${safe(title)} <small>${sample.length < rows.length ? 'First 50 of ' : ''}${rows.length}</small></h3>
+
+  const totalNum = Number(totalCount);
+  let countNote;
+  if (Number.isFinite(totalNum) && totalNum > sample.length) {
+    countNote = `Showing ${sample.length} of ${totalNum} (preview)`;
+  } else if (sample.length < rows.length) {
+    countNote = `Showing ${sample.length} of ${rows.length}`;
+  } else {
+    countNote = String(rows.length);
+  }
+  return `<h3>${safe(title)} <small>${safe(countNote)}</small></h3>
     <div class="table-scroll" tabindex="0" role="region" aria-label="${safe(title)}">
       <table><thead><tr>${heading}</tr></thead><tbody>${body}</tbody></table>
     </div>`;
@@ -84,8 +180,13 @@ function table(title, rows, columns) {
 
 function vendors(d) {
   return table('Vendor status', d.vendors, {
-    Vendor: 'name', Status: 'statusVerdict', Incidents: 'activeIncidentCount',
-    Degraded: 'degradedComponentCount', Category: 'category', Slug: 'slug', Details: 'description',
+    Vendor: 'name',
+    Status: r => htmlCell(renderStatusBadge(r.statusVerdict)),
+    Incidents: 'activeIncidentCount',
+    Degraded: 'degradedComponentCount',
+    Category: r => formatCategory(r.category),
+    Slug: 'slug',
+    Details: 'description',
   });
 }
 
@@ -112,44 +213,86 @@ const render = {
     return metrics({ Technologies: d.techCount, 'SaaS signals': d.saasSignalCount,
       Signatures: d.signatureCatalogSize, 'Site HTTP': d.httpStatus })
       + table('Detected technologies', d.technologies, {
-        Name: 'name', Category: 'category', Confidence: 'confidence', Evidence: 'evidence',
-      })
-      + table('SaaS signals', d.saasSignals, { Vendor: 'vendor', Category: 'category', Signal: 'signalType' })
+        Name: 'name', Category: r => formatCategory(r.category), Confidence: 'confidence', Evidence: 'evidence',
+      }, { totalCount: d.techCount })
+      + table('SaaS signals', d.saasSignals, {
+        Vendor: 'vendor', Category: r => formatCategory(r.category), Signal: 'signalType',
+      }, { totalCount: d.saasSignalCount })
       + facts({ Domain: d.domain, 'Final URL': d.finalUrl, 'HTML capped at 200 KB': d.htmlTruncatedAt200Kb,
         Nameservers: dns.nameservers, MX: dns.mxRecords, SPF: dns.hasSpf });
   },
   'security-headers'(d) {
+    const gradeStr = String(d.grade || '').toUpperCase();
+    const tone = /^[DF]/.test(gradeStr) ? 'block' : /^C/.test(gradeStr) ? 'review' : 'ok';
     return metrics({ Grade: d.grade, Score: d.securityScore, Passed: d.passedChecks?.length,
-      Missing: d.missingHeaders?.length })
+      Missing: d.missingHeaders?.length }, { tone })
       + facts({ Passed: d.passedChecks, Missing: d.missingHeaders, Warnings: d.warnings })
-      + table('Remediation', d.remediation, { Priority: 'priority', Header: 'header', Recommendation: 'recommendation' });
+      + table('Remediation', d.remediation, {
+        Priority: r => htmlCell(renderStatusBadge(r.priority)),
+        Header: 'header',
+        Recommendation: 'recommendation',
+      });
   },
   'site-dossier'(d) {
-    return metrics({ Grade: d.postureGrade, Posture: d.postureScore, Risk: d.attackSurfaceRiskTier })
+    const risk = String(d.attackSurfaceRiskTier || '').toUpperCase();
+    const tone = /HIGH|CRITICAL/.test(risk) ? 'block' : /MEDIUM|MODERATE/.test(risk) ? 'review' : 'ok';
+    return metrics({ Grade: d.postureGrade, Posture: d.postureScore, Risk: htmlCell(renderStatusBadge(d.attackSurfaceRiskTier)) }, { tone })
       + facts({ Summary: d.executiveSummary, Technologies: d.techStackSummary,
         Headers: d.securityHeadersSummary, 'AI crawlers': d.aiCrawlerSummary, 'CT summary': d.ctSubdomainSummary });
   },
   'ai-failover'(d) {
+    const tone = d.degradedCount > 0 ? 'review' : 'ok';
     return metrics({ Recommended: d.recommendedLlmProvider, Fallback: d.fallbackLlmProvider,
-      Healthy: d.healthyCount, Degraded: d.degradedCount })
-      + facts({ Verdict: d.routingVerdict, Advice: d.routingAdvice?.summary, Checked: d.totalVendorsChecked }) + vendors(d);
+      Healthy: d.healthyCount, Degraded: d.degradedCount }, { tone })
+      + facts({ Verdict: htmlCell(renderStatusBadge(d.routingVerdict)), Advice: d.routingAdvice?.summary, Checked: d.totalVendorsChecked }) + vendors(d);
   },
   'stack-health'(d) {
-    return metrics({ Availability: d.availabilityScore, Checked: d.totalChecked, Healthy: d.healthyCount, Affected: d.affectedCount })
-      + facts({ Alert: d.alertSummary?.title, 'Blast radius': d.blastRadiusTier,
+    const tone = d.affectedCount > 0 ? 'review' : 'ok';
+    return metrics({ Availability: d.availabilityScore, Checked: d.totalChecked, Healthy: d.healthyCount, Affected: d.affectedCount }, { tone })
+      + facts({ Alert: d.alertSummary?.title, 'Blast radius': htmlCell(renderStatusBadge(d.blastRadiusTier)),
         'Active incidents': d.totalActiveIncidents, 'Degraded components': d.totalDegradedComponents }) + vendors(d);
   },
   'cve-triage'(d) {
     const kev = d.cisaKev ?? {};
-    return metrics({ Priority: d.priorityTier, 'CISA KEV': d.inCisaKev, EPSS: pct(d.epss?.probabilityPct), CVSS: d.cvss?.score })
+    const epssScore = typeof d.epss?.score === 'number'
+      ? d.epss.score
+      : (typeof d.epss?.probabilityPct === 'number' ? d.epss.probabilityPct / 100 : 0);
+    const cvssScore = typeof d.cvss?.score === 'number' ? d.cvss.score : 0;
+    const isCritical = Boolean(d.inCisaKev) || String(d.priorityTier || '').startsWith('P0');
+    const isHighRisk = !isCritical && (epssScore >= 0.5 || cvssScore >= 9.0 || String(d.priorityTier || '').startsWith('P1'));
+    const tone = isCritical ? 'block' : isHighRisk ? 'review' : 'ok';
+    const kevCell = d.inCisaKev
+      ? htmlCell('<span class="sev-pill sev-critical">IN CISA KEV</span>')
+      : isHighRisk
+        ? htmlCell(`<span class="sev-pill sev-high">HIGH RISK · EPSS ${escapeHtml(pct(d.epss?.probabilityPct) || (epssScore * 100).toFixed(1) + '%')}</span>`)
+        : htmlCell('<span class="sev-pill sev-ok">Not in KEV</span>');
+    return metrics({
+      Priority: htmlCell(renderStatusBadge(d.priorityTier)),
+      'Exploit Status': kevCell,
+      EPSS: pct(d.epss?.probabilityPct),
+      CVSS: d.cvss?.score,
+    }, { tone })
       + facts({ [d.cveId || 'Advisory']: d.title, 'Triage score': d.triageScore, Recommendation: d.recommendedAction,
-        'Fixed versions': d.fixedVersions, 'Ransomware use': d.knownRansomwareCampaignUse,
+        'Fixed versions': formatFixedVersions(d.fixedVersions), 'Ransomware use': d.knownRansomwareCampaignUse,
         Vendor: kev.vendorProject, Product: kev.product, 'Due date': kev.dueDate, 'Required action': kev.requiredAction,
         Severity: d.cvss?.severity, 'CVSS version': d.cvss?.version, 'EPSS percentile': pct(d.epss?.percentilePct), 'EPSS date': d.epss?.date });
   },
   'kev-feed'(d) {
+    const items = [d.vulnerabilities, d.items, d.entries].find(Array.isArray) || [];
     return metrics({ Catalog: d.catalogVersion, Entries: d.catalogTotal, Ransomware: d.catalogRansomwareTotal, 'EPSS date': d.epssDate })
-      + table('Catalog entries', [d.vulnerabilities, d.items, d.entries].find(Array.isArray));
+      + table('Catalog entries', items, {
+        'CVE ID': r => r.cveID ?? r.cveId,
+        Vendor: r => r.vendorProject ?? r.vendor,
+        Product: 'product',
+        Vulnerability: r => r.vulnerabilityName ?? r.title,
+        'Date Added': 'dateAdded',
+        'Due Date': 'dueDate',
+        Ransomware: r => htmlCell(
+          String(r.knownRansomwareCampaignUse || '').toLowerCase() === 'known'
+            ? '<span class="sev-pill sev-critical">Known</span>'
+            : '<span class="sev-pill sev-neutral">Unknown</span>'
+        ),
+      }, { totalCount: d.catalogTotal });
   },
   'insider-trades'(d) {
     const s = d.summary ?? {};
@@ -159,7 +302,8 @@ const render = {
         'Open market buys': s.openMarketBuyCount, 'Open market sales': s.openMarketSaleCount, Cluster: s.clusterSignal })
       + edgarLink(d.cik)
       + table('Transactions', d.transactions, { Insider: 'insiderName', Date: 'transactionDate', Code: 'transactionCode', Shares: 'shares',
-        Price: r => money(r.pricePerShare), Value: r => money(r.totalValueUsd), Filed: 'filingDate', Officer: 'isOfficer', Director: 'isDirector' });
+        Price: r => money(r.pricePerShare), Value: r => money(r.totalValueUsd), Filed: 'filingDate', Officer: 'isOfficer', Director: 'isDirector' },
+        { totalCount: d.transactionCount });
   },
   '13f-holdings'(d) {
     const s = d.diffSummary ?? {};
@@ -169,11 +313,13 @@ const render = {
       + edgarLink(d.cik)
       + table('Top holdings', d.holdings, { Issuer: 'issuer', CUSIP: 'cusip', Shares: 'shares', Value: r => money(r.valueUsd),
         Weight: r => pct(r.weightPct ?? r.portfolioWeightPct), Change: r => r.diffStatus ?? r.changeStatus,
-        'Shares Δ': r => pct(r.shareChangePct ?? r.sharesChangePct) });
+        'Shares Δ': r => pct(r.shareChangePct ?? r.sharesChangePct) },
+        { totalCount: d.totalUniquePositions });
   },
   'sanctions-screen'(d) {
     const meta = d.ofacIndexMeta ?? {};
-    return metrics({ Verdict: d.verdict, 'Top score': d.topMatchScore, Matches: d.totalMatches, Scanned: d.candidatesScanned })
+    return metrics({ Verdict: htmlCell(renderStatusBadge(d.verdict)), 'Top score': d.topMatchScore, Matches: d.totalMatches, Scanned: d.candidatesScanned },
+      { tone: d.verdict === 'BLOCK' ? 'block' : d.verdict === 'REVIEW' ? 'review' : 'ok' })
       + facts({ Query: d.query, 'Unique entries': meta.totalUniqueEntries, 'Treasury date': meta.treasuryPublishDate,
         Aliases: meta.totalAliasesIndexed, Wallets: meta.totalSanctionedWallets })
       + table('Matches', d.matches, { Name: 'name', Score: 'matchScore', 'OFAC ID': 'ofacId', Entity: 'entityType',
@@ -183,12 +329,13 @@ const render = {
     const lei = d.leiVerification?.entity ?? {};
     const domain = d.domainVerification ?? {};
     const receipt = d.auditReceipt ?? {};
-    return metrics({ Verdict: d.verdict, Risk: d.riskScore, 'LEI verified': d.leiVerification?.verified, Matches: d.sanctionsScreening?.totalMatches })
+    return metrics({ Verdict: htmlCell(renderStatusBadge(d.verdict)), Risk: d.riskScore, 'LEI verified': d.leiVerification?.verified, Matches: d.sanctionsScreening?.totalMatches },
+      { tone: d.verdict === 'BLOCK' ? 'block' : d.verdict === 'REVIEW' ? 'review' : 'ok' })
       + facts({ 'GLEIF LEI': lei.lei ?? 'Unavailable', 'Legal name': lei.legalName, Status: lei.entityStatus, OFAC: d.sanctionsScreening?.verdict,
         Domain: domain.domain, 'DNS resolves': domain.resolvable, A: domain.hasA, MX: domain.hasMx, 'MX records': domain.mxRecords,
         SPF: domain.hasSpf, DMARC: domain.hasDmarc, 'Email readiness': domain.emailReadiness,
         Algorithm: receipt.algorithm, 'Audit receipt hash': receipt.auditReceiptHash, Screened: receipt.screenedAt })
-      + table('Findings', d.findings, { Code: 'code', Severity: 'severity', Message: 'message' });
+      + table('Findings', d.findings, { Code: 'code', Severity: r => htmlCell(renderStatusBadge(r.severity)), Message: 'message' });
   },
   scorecard(d) {
     const names = items => list(items).map(item => item.name ?? item);
@@ -200,7 +347,7 @@ const render = {
   },
   'package-health'(d) {
     return metrics({ Health: d.healthScore, Provenance: d.hasProvenanceAttestation, Advisories: d.advisoryCount })
-      + facts({ Verdict: d.verdict, Ecosystem: d.ecosystem, Package: d.name, Resolved: d.resolvedVersion, Latest: d.latestVersion, 'Is latest': d.isLatestVersion,
+      + facts({ Verdict: htmlCell(renderStatusBadge(d.verdict)), Ecosystem: d.ecosystem, Package: d.name, Resolved: d.resolvedVersion, Latest: d.latestVersion, 'Is latest': d.isLatestVersion,
         Published: d.publishedAt, Licenses: d.licenses, Classification: d.licenseClassification,
         'Monthly downloads': d.monthlyDownloads, Source: d.sourceRepo, Signals: d.signals });
   },
@@ -321,7 +468,8 @@ function boot() {
   bindShell();
   const [origin, modes] = pages[document.body.dataset.pseoPage];
   let mode = $('[data-mode][aria-selected="true"]').dataset.mode;
-  let apiKey = '';
+  const hydratedTrial = loadStoredTrialKey();
+  let apiKey = hydratedTrial?.apiKey || '';
   let request;
   const result = $('#pseo-results');
   const status = $('#pseo-status');
@@ -332,13 +480,27 @@ function boot() {
   const keyInput = $('#pseo-api-key');
   const formFor = name => $(`form[data-query="${name}"]`);
 
+  function updateKeyModePill(remaining = null) {
+    const pill = $('#pseo-key-mode');
+    if (!pill) return;
+    if (!apiKey) {
+      pill.textContent = 'Zero-Signup Preview';
+    } else if (isTrialApiKey(apiKey)) {
+      const rem = remaining ?? loadStoredTrialKey()?.remaining;
+      pill.textContent = rem != null ? `Trial Key Active (${rem} left)` : 'Trial Key Active';
+    } else {
+      pill.textContent = 'Pro Key Active (In-Memory)';
+    }
+  }
+  updateKeyModePill(hydratedTrial?.remaining ?? null);
+
   function report(message, state, hint = '') {
     status.textContent = message;
     status.dataset.state = state;
     if (hint) result.innerHTML = `<p class="notice">${escapeHtml(hint)}</p>`;
   }
 
-  async function run() {
+  async function run({ allowPreviewRetry = true } = {}) {
     request?.abort();
     const controller = new AbortController();
     request = controller;
@@ -370,8 +532,13 @@ function boot() {
     const prefix = apiKey ? '/v1' : '/v1/preview';
     const url = origin + prefix + '/' + path + '?' + new URLSearchParams(params);
     endpoint.textContent = url;
-    report('Requesting…', 'pending');
+    report(current === 'site-dossier' ? 'Scanning live site…' : 'Requesting…', 'pending');
     result.setAttribute('aria-busy', 'true');
+    result.innerHTML = `<p class="loading-hint">${escapeHtml(
+      current === 'site-dossier'
+        ? 'Fetching live HTML, DNS TXT/MX records, security headers, and CT logs (~2–6s)…'
+        : 'Querying Cloudflare Edge Gateway…'
+    )}</p>`;
     showBadges(origin, current, params);
     const start = performance.now();
     let elapsed;
@@ -386,8 +553,20 @@ function boot() {
       elapsed = performance.now() - start;
       const remaining = response.headers.get('X-Webin-Trial-Remaining');
       if (apiKey && remaining !== null && /^\d+$/.test(remaining)) {
-        window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: Number(remaining) } }));
+        const remNum = Number(remaining);
+        if (isTrialApiKey(apiKey)) updateStoredTrialRemaining(remNum);
+        updateKeyModePill(remNum);
+        window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: remNum } }));
       }
+
+      // If shared trial key expired or hit 0 calls, fall back seamlessly to preview instead of stranding the visitor
+      if (allowPreviewRetry && apiKey && isTrialApiKey(apiKey) && [401, 402, 429].includes(response.status)) {
+        clearStoredTrialKey();
+        apiKey = '';
+        updateKeyModePill(null);
+        return run({ allowPreviewRetry: false });
+      }
+
       const http = 'HTTP ' + response.status;
       let json;
       try {
@@ -414,8 +593,8 @@ function boot() {
         return;
       }
       result.innerHTML = render[current](d);
-      if (d.previewTruncated) result.insertAdjacentHTML('beforeend', '<p class="note">Preview shows a subset. Apply a trial or Pro key for more detail.</p>');
-      if (current === 'scorecard') showBadges(origin, current, params, d);
+      if (d.previewTruncated) result.insertAdjacentHTML('beforeend', '<p class="note">Preview shows a subset. Apply a free 25-call trial key or $19/mo Pro key for full rows.</p>');
+      if (current === 'scorecard' || current === 'cve-triage') showBadges(origin, current, params, d);
       report(http, 'success');
     } catch {
       if (controller !== request) return;
@@ -430,21 +609,33 @@ function boot() {
     }
   }
 
-  function setKey(value) {
+  function setKey(value, { silent = false } = {}) {
     apiKey = value.trim();
     if (keyInput) keyInput.value = '';
-    if (window.__webinTrialApiKey && window.__webinTrialApiKey !== apiKey) {
-      delete window.__webinTrialApiKey;
+    if (isTrialApiKey(apiKey)) {
+      saveStoredTrialKey({ apiKey });
+    } else if (!apiKey && window.__webinTrialApiKey) {
+      // User explicitly clicked Clear -> fall back to preview on this page
+      clearStoredTrialKey();
       const widgetResult = $('[data-wt-result]');
       if (widgetResult) {
         widgetResult.hidden = true;
-        widgetResult.querySelector('[data-wt-key]').textContent = '';
-        $('[data-wt-mint]').textContent = 'Get a new 25-call trial key';
+        const kEl = widgetResult.querySelector('[data-wt-key]');
+        if (kEl) kEl.textContent = '';
+        const mBtn = $('[data-wt-mint]');
+        if (mBtn) mBtn.innerHTML = '&#9889; Get Instant Free 25-Call API Key (No Signup)';
       }
     }
-    const pill = $('#pseo-key-mode');
-    if (pill) pill.textContent = apiKey ? 'Trial/Pro Key Active' : 'Zero-Signup Preview';
-    toast(apiKey ? 'Key applied to this page' : 'Back to preview');
+    updateKeyModePill();
+    if (!silent) {
+      toast(
+        apiKey
+          ? isTrialApiKey(apiKey)
+            ? 'Trial key active & shared across pages'
+            : 'Pro key applied strictly in memory'
+          : 'Back to preview'
+      );
+    }
     run();
   }
   $('#pseo-key-apply')?.addEventListener('click', () => {
@@ -457,7 +648,9 @@ function boot() {
   $('#pseo-key-clear')?.addEventListener('click', () => setKey(''));
   window.addEventListener('webin:trial-key-applied', event => {
     const key = event.detail?.apiKey;
-    if (typeof key === 'string' && key.trim()) setKey(key);
+    if (typeof key === 'string' && key.trim() && key.trim() !== apiKey) {
+      setKey(key, { silent: true });
+    }
   });
   bindTabs('.mode-tabs [data-mode]', tab => {
     const previous = formFor(mode);

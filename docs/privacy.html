@@ -35,7 +35,7 @@
     <div class="container doc-container">
       <h1>Privacy Policy</h1>
       <p class="doc-meta">
-        Effective Date: December 12, 2026 &middot; Publisher: <strong>Webin Studio (웹인스튜디오)</strong> &middot; BRN <code class="mono">145-65-00656</code> &middot; Contact: <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
+        Effective Date: December 15, 2026 &middot; Publisher: <strong>Webin Studio (웹인스튜디오)</strong> &middot; BRN <code class="mono">145-65-00656</code> &middot; Contact: <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
       </p>
 
       <div class="callout">
@@ -75,14 +75,14 @@
       <ul>
         <li><strong>Local-First Processing:</strong> All MCP JSON schema validation, hardcoded API key scanning, <code>.env</code> reference checks, and LLM token cost projections run locally inside the editor host. Source files and secrets are never transmitted to Webin Studio.</li>
         <li><strong>Local State:</strong> Optional Pro license validation metadata is stored locally in VS Code <code>globalState</code> with a 7-day offline grace period.</li>
-        <li><strong>Optional Pro Activation:</strong> Only when you explicitly activate, validate, or deactivate a Pro key does the extension communicate solely with Lemon Squeezy's public License API (<code>https://api.lemonsqueezy.com/v1/licenses/*</code>) sending the license key and a non-personal instance label.</li>
+        <li><strong>Optional Pro Activation:</strong> Only when you explicitly activate, validate, or deactivate a Pro key does the extension or edge gateway communicate with Polar.sh's public Customer Portal License Validation API (<code>https://api.polar.sh/v1/customer-portal/license-keys/validate</code>) sending only the license key and organization ID.</li>
       </ul>
 
       <h3 id="margin-auditor-privacy">2.4 Webin Margin Auditor (Chrome Web Store MV3)</h3>
       <ul>
         <li><strong>Strict Narrow Permissions:</strong> Requests only <code>activeTab</code>, <code>storage</code>, and click-invoked <code>scripting</code>. We request <strong>zero</strong> <code>&lt;all_urls&gt;</code> host permissions, execute <strong>zero</strong> remote code, and run zero background page-content scraping.</li>
         <li><strong>Explicit User Action Only:</strong> Visible DOM prices and HTML pricing tables are read strictly on the active tab when you click <em>Scan Active Page</em>. All margin calculations, marketplace fee presets, and CSV/JSON exports run 100% locally in your browser.</li>
-        <li><strong>Local Storage:</strong> <code>chrome.storage.local</code> stores only your local daily free export counter (5/day free quota) and optional Lemon Squeezy Pro license state.</li>
+        <li><strong>Local Storage:</strong> <code>chrome.storage.local</code> stores only your local daily free export counter (5/day free quota) and optional Polar.sh Pro license state.</li>
         <li><strong>Chrome Web Store Limited Use Certification:</strong> The use of information received from browser APIs strictly adheres to the Chrome Web Store User Data Policy, including Limited Use requirements. No browsing data is collected, sold, or transferred to third parties.</li>
       </ul>
 
@@ -114,9 +114,9 @@
             <td>Individual/organization subscriptions, global VAT, PO invoices, and license entitlements under JetBrains' Privacy Policy.</td>
           </tr>
           <tr>
-            <td><strong>Lemon Squeezy</strong></td>
-            <td>Webin MCP Guard Pro, Webin Margin Auditor Pro</td>
-            <td>Checkout payment processing, global sales tax/VAT, receipt delivery, and public License Key activation under Lemon Squeezy's Privacy Policy.</td>
+            <td><strong>Polar.sh (Merchant of Record)</strong></td>
+            <td>All-Access API &amp; MCP Pro ($19/mo), Webin MCP Guard Pro, AgentRules Guard Pro, AI Ignore Guard Pro, Margin Auditor Pro</td>
+            <td>Checkout payment processing, global VAT/sales-tax business invoices, 1-click subscription portal, and License Key validation under Polar.sh's Privacy Policy.</td>
           </tr>
           <tr>
             <td><strong>Apify Store</strong></td>

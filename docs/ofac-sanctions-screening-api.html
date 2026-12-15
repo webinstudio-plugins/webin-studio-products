@@ -212,13 +212,14 @@
             <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
           </div>
           <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
-            <pre tabindex="0"><code id="code-python"><span class="kw">import</span> json
-<span class="kw">from</span> urllib.request <span class="kw">import</span> urlopen
+            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">import</span> json, os
+<span class="kw">from</span> urllib.request <span class="kw">import</span> Request, urlopen
 
-url = <span class="str">&quot;https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/screen-entity?name=Apple+Inc&amp;country=US&amp;domain=apple.com&quot;</span>
-<span class="kw">with</span> urlopen(url, timeout=20) <span class="kw">as</span> response:
-    payload = json.load(response)
-data = payload.get(<span class="str">&quot;data&quot;</span>) or payload
+url = <span class="str">&quot;https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/screen-entity?name=Apple+Inc&amp;country=US&amp;domain=apple.com&quot;</span>
+req = Request(url, headers={<span class="str">&quot;X-Webin-Api-Key&quot;</span>: os.environ[<span class="str">&quot;WEBIN_API_KEY&quot;</span>]})
+<span class="kw">with</span> urlopen(req, timeout=20) <span class="kw">as</span> response:
+    data = json.load(response)
 receipt = data[<span class="str">&quot;auditReceipt&quot;</span>]
 <span class="kw">if</span> receipt[<span class="str">&quot;algorithm&quot;</span>] != <span class="str">&quot;SHA-256&quot;</span>:
     <span class="kw">raise</span> ValueError(<span class="str">&quot;Unexpected receipt algorithm&quot;</span>)
@@ -229,7 +230,8 @@ print(json.dumps({
 }))</code></pre>
           </div>
           <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
-            <pre tabindex="0"><code id="code-node"><span class="kw">const</span> url = <span class="str">&quot;https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/screen-entity&quot;</span>;
+            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">const</span> url = <span class="str">&quot;https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/screen-entity&quot;</span>;
 
 <span class="kw">export</span> <span class="kw">function</span> screenCompany(queueReview) {
   <span class="kw">return</span> <span class="kw">async</span> (req, res, next) =&gt; {
@@ -237,13 +239,12 @@ print(json.dumps({
       <span class="kw">const</span> { name, country, domain } = req.body;
       <span class="kw">const</span> query = <span class="kw">new</span> URLSearchParams({ name, country, domain });
       <span class="kw">const</span> r = <span class="kw">await</span> fetch(url + <span class="str">&quot;?&quot;</span> + query, {
-        signal: AbortSignal.timeout(20000)
+        headers: { <span class="str">&quot;X-Webin-Api-Key&quot;</span>: process.env.WEBIN_API_KEY },
+        signal: AbortSignal.timeout(20000),
       });
       <span class="kw">if</span> (!r.ok) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="str">&quot;KYB HTTP &quot;</span> + r.status);
-      <span class="kw">const</span> payload = <span class="kw">await</span> r.json();
-      <span class="kw">const</span> screen = payload.data ?? payload;
-      <span class="kw">if</span> (payload.ok === false || screen.ok === false ||
-          !screen.auditReceipt?.auditReceiptHash) {
+      <span class="kw">const</span> screen = <span class="kw">await</span> r.json();
+      <span class="kw">if</span> (screen.ok === false || !screen.auditReceipt?.auditReceiptHash) {
         <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="str">&quot;Incomplete KYB result&quot;</span>);
       }
       <span class="kw">if</span> (screen.verdict === <span class="str">&quot;CLEAR&quot;</span>) {
@@ -259,8 +260,11 @@ print(json.dumps({
 }</code></pre>
           </div>
           <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
-            <pre tabindex="0"><code id="code-curl"><span class="kw">curl</span> -fsS --max-time 20 <span class="str">'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/sanctions-screen?name=Lazarus+Group'</span>
-<span class="kw">curl</span> -fsS --max-time 20 <span class="str">'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/screen-entity?name=Apple+Inc&amp;country=US&amp;domain=apple.com'</span></code></pre>
+            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
+  <span class="str">'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/sanctions-screen?name=Lazarus+Group'</span>
+<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
+  <span class="str">'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/screen-entity?name=Apple+Inc&amp;country=US&amp;domain=apple.com'</span></code></pre>
           </div>
         </div>
       </section>
@@ -307,10 +311,11 @@ print(json.dumps({
 
       <section id="trial" class="upgrade-band">
         <div class="bar">
-          <h2>Run the full response with a trial key</h2>
+          <h2>Unlock cryptographic SHA-256 receipts &amp; full OFAC/LEI screening</h2>
           <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         </div>
-        <p>Use a trial key to inspect the full findings and matching records. Minting a key reruns the current query and spends the first of 25 calls.</p>
+        <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
+        <p>Use a free 25-call trial key or $19/mo Pro key for un-truncated OFAC SDN + crypto wallet screening, GLEIF LEI ownership, and tamper-evident SHA-256 audit receipts.</p>
         <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/sanctions-screen?name=Lazarus+Group"></div>
         <nav class="row" aria-label="Related tools">
           <a href="./kyb-screener.html">KYB screener playground</a>

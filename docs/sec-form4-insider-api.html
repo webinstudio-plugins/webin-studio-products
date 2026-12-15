@@ -191,7 +191,7 @@
         <div>
           <p class="eyebrow">Integration</p>
           <h2>Read trades and quarter-end positions</h2>
-          <p>Run both previews with Python 3, Node.js 18+ in an ES module, or cURL. For Form 4, compare <code>transactionDate</code> with <code>filingDate</code>. For 13F, use <code>reportDate</code> to place a holding in the right quarter.</p>
+          <p>Call production <code>/v1/sec/*</code> endpoints with Python 3, Node.js 18+, or cURL using <code>X-Webin-Api-Key</code> (mint a free 25-call key via <code>POST /v1/trial-key</code>). For Form 4, compare <code>transactionDate</code> with <code>filingDate</code>. For 13F, use <code>reportDate</code> and quarter-over-quarter diffs (<code>NEW_BUY</code> / <code>SOLD_OUT</code>).</p>
           <div class="row"><a href="./sec-radar.html">SEC Radar playground</a></div>
         </div>
         <div class="code-workbench">
@@ -204,52 +204,55 @@
             <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
           </div>
           <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
-            <pre tabindex="0"><code id="code-python"><span class="kw">import</span> json
-<span class="kw">from</span> urllib.request <span class="kw">import</span> urlopen
+            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">import</span> json, os
+<span class="kw">from</span> urllib.request <span class="kw">import</span> Request, urlopen
 
-base = <span class="str">&quot;https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/&quot;</span>
+base = <span class="str">&quot;https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/&quot;</span>
+headers = {<span class="str">&quot;X-Webin-Api-Key&quot;</span>: os.environ[<span class="str">&quot;WEBIN_API_KEY&quot;</span>]}
 <span class="kw">for</span> query, field <span class="kw">in</span> [
-    (<span class="str">&quot;insider-trades?ticker=NVDA&quot;</span>, <span class="str">&quot;transactions&quot;</span>),
-    (<span class="str">&quot;13f-holdings?manager=berkshire&quot;</span>, <span class="str">&quot;holdings&quot;</span>),
+    (<span class="str">&quot;insider-trades?ticker=NVDA&amp;limit=25&quot;</span>, <span class="str">&quot;transactions&quot;</span>),
+    (<span class="str">&quot;13f-holdings?manager=berkshire&amp;limit=50&quot;</span>, <span class="str">&quot;holdings&quot;</span>),
 ]:
-    <span class="kw">with</span> urlopen(base + query, timeout=20) <span class="kw">as</span> response:
-        payload = json.load(response)
-    data = payload.get(<span class="str">&quot;data&quot;</span>) or payload
-    print(field, data[field])</code></pre>
+    <span class="kw">with</span> urlopen(Request(base + query, headers=headers), timeout=20) <span class="kw">as</span> response:
+        data = json.load(response)
+    print(field, len(data[field]), data[field][:2])</code></pre>
           </div>
           <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
-            <pre tabindex="0"><code id="code-node"><span class="kw">const</span> base = <span class="str">&quot;https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/&quot;</span>;
+            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">const</span> base = <span class="str">&quot;https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/&quot;</span>;
+<span class="kw">const</span> headers = { <span class="str">&quot;X-Webin-Api-Key&quot;</span>: process.env.WEBIN_API_KEY };
 <span class="kw">for</span> (<span class="kw">const</span> [query, field] of [
-  [<span class="str">&quot;insider-trades?ticker=NVDA&quot;</span>, <span class="str">&quot;transactions&quot;</span>],
-  [<span class="str">&quot;13f-holdings?manager=berkshire&quot;</span>, <span class="str">&quot;holdings&quot;</span>],
+  [<span class="str">&quot;insider-trades?ticker=NVDA&amp;limit=25&quot;</span>, <span class="str">&quot;transactions&quot;</span>],
+  [<span class="str">&quot;13f-holdings?manager=berkshire&amp;limit=50&quot;</span>, <span class="str">&quot;holdings&quot;</span>],
 ]) {
-  <span class="kw">const</span> res = <span class="kw">await</span> fetch(base + query, {
-    signal: AbortSignal.timeout(20000)
-  });
+  <span class="kw">const</span> res = <span class="kw">await</span> fetch(base + query, { headers, signal: AbortSignal.timeout(20000) });
   <span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="str">&quot;HTTP &quot;</span> + res.status);
-  <span class="kw">const</span> payload = <span class="kw">await</span> res.json();
-  console.log(field, (payload.data ?? payload)[field]);
+  <span class="kw">const</span> data = <span class="kw">await</span> res.json();
+  console.log(field, data[field]?.length);
 }</code></pre>
           </div>
           <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
-            <pre tabindex="0"><code id="code-curl"><span class="kw">curl</span> -fsS --max-time 20 <span class="str">'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/insider-trades?ticker=NVDA'</span>
-<span class="kw">curl</span> -fsS --max-time 20 <span class="str">'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/13f-holdings?manager=berkshire'</span></code></pre>
+            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
+  <span class="str">'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades?ticker=NVDA&amp;limit=25'</span>
+<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
+  <span class="str">'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-holdings?manager=berkshire&amp;limit=50'</span></code></pre>
           </div>
         </div>
       </section>
 
       <section class="section" id="comparison">
         <p class="eyebrow">Feature comparison</p>
-        <h2>Three ways to read EDGAR filings</h2>
-        <p>Direct access makes sense when you need every footnote. For a dashboard, decide who will maintain the parser and reconcile holdings across quarters. Enterprise prices below are budget estimates and vary by license.</p>
-        <div class="table-scroll compare" role="region" aria-label="Three ways to read EDGAR filings" tabindex="0">
+        <h2>Webin Studio vs. FMP, SEC-API.io &amp; DIY EDGAR XML</h2>
+        <p>Financial Modeling Prep (FMP) includes Form 4 on Starter ($29/mo), but locks <strong>13F Institutional Holdings behind Ultimate at $139/mo ($99/mo annual)</strong>. SEC-API.io gives <strong>100 lifetime free calls</strong>, then starts at <strong>$55/mo</strong> ($49/mo annual) for startups and $239/mo for Business. Webin Studio delivers parsed Form 4 XML, CUSIP-deduplicated 13F quarter-over-quarter diffs, and XBRL GAAP financials for $19/mo flat.</p>
+        <div class="table-scroll compare" role="region" aria-label="SEC EDGAR API pricing and feature comparison" tabindex="0">
           <table class="compare-table">
-            <thead><tr><th scope="col">Engineering task</th><th scope="col">Webin Studio SEC Edge API</th><th scope="col">Direct SEC EDGAR XML scraping</th><th scope="col">Enterprise feeds</th></tr></thead>
+            <thead><tr><th scope="col">Dimension</th><th scope="col">Webin Studio SEC Edge API</th><th scope="col">FMP (Financial Modeling Prep)</th><th scope="col">SEC-API.io</th></tr></thead>
             <tbody>
-              <tr><td>Cost</td><td>$0 preview · 25 free calls · <strong>$19/mo Pro</strong></td><td>Free public filings. Budget for processing and storage.</td><td>$300–$1,000+/mo depending on coverage.</td></tr>
-              <tr><td>Retrieval</td><td>Pass a ticker or manager slug to one JSON endpoint.</td><td>Resolve CIKs, find accessions and fetch filing documents.</td><td>Vendor identifiers, bulk files or licensed API access.</td></tr>
-              <tr><td>Parsing</td><td>Transactions, USD totals and quarter-over-quarter changes.</td><td>Parse ownership XML and 13F information tables. Match positions across reports.</td><td>Check how the vendor handles amendments, splits and restatements.</td></tr>
-              <tr><td>Operations</td><td>The gateway paces EDGAR requests. Handle gateway errors and HTTP 429 in your client.</td><td>Maintain caching, rate limits and retries.</td><td>Confirm delivery schedules, history and support in the contract.</td></tr>
+              <tr><td>Monthly cost</td><td><strong>$19/mo</strong> flat (10,000 calls/mo · Form 4 + 13F + GAAP + 12 other gateways).</td><td>Starter $29/mo ($19/mo annual, Form 4 only); <strong>13F locked behind Ultimate at $139/mo ($99/mo annual)</strong>.</td><td><strong>100 lifetime free calls</strong>, then <strong>$55/mo</strong> ($49/mo annual, &lt;5 devs) / $239/mo Business.</td></tr>
+              <tr><td>Form 4 &amp; 13F parsing</td><td>Parsed XML transactions, USD totals, CUSIP-deduplicated 13F QoQ diffs (<code>NEW_BUY</code> / <code>SOLD_OUT</code>).</td><td>Broad market + fundamentals data; 30-day rolling bandwidth caps; personal tiers restrict public display.</td><td>Full EDGAR archive + real-time stream + 10-K/10-Q full-text section extraction.</td></tr>
+              <tr><td>Best fit</td><td>Indie quants, AI agents (<code>uvx webin-mcp</code>), and apps needing clean Form 4 + 13F diffs without paying $55–$139/mo.</td><td>Teams needing global stock prices + analyst estimates alongside filings.</td><td>Teams that specifically need full-text 10-K narrative section (Item 1A) extraction.</td></tr>
             </tbody>
           </table>
         </div>
@@ -268,11 +271,11 @@ base = <span class="str">&quot;https://webinstudio-sec-edgar-api.thenthenthen.wo
             </ul>
           </article>
           <article>
-            <h3>Reporting limits</h3>
+            <h3>Reporting limits &amp; trade-offs</h3>
             <ul>
-              <li>Form 4 covers insiders of US domestic reporting issuers. Since <a href="https://www.sec.gov/files/34-104903-fact-sheet.pdf">March 18, 2026</a>, directors and officers of foreign private issuers with Section 12 registered equity generally report too. Filing a 20-F alone gives no exemption. <a href="https://www.sec.gov/files/rules/exorders/2026/34-104931.pdf">Conditional exemptions</a> apply to some insiders.</li>
-              <li>The <a href="https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f">statutory 13F deadline</a> is generally 45 days after quarter-end. Managers can file earlier. Reports omit short positions, cash and non-13F equity derivatives.</li>
-              <li>This is filing data. It provides neither investment advice nor a real-time exchange tick feed.</li>
+              <li>Webin Studio parses structured Form 4 XML, 13F info tables, and XBRL GAAP facts — it does not yet extract narrative 10-K prose sections (Item 1A / MD&amp;A). Use SEC-API.io if you need full-text 10-K prose extraction.</li>
+              <li>Form 4 covers insiders of US domestic reporting issuers. Since <a href="https://www.sec.gov/files/34-104903-fact-sheet.pdf">March 18, 2026</a>, directors and officers of foreign private issuers with Section 12 registered equity generally report too.</li>
+              <li>The <a href="https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f">statutory 13F deadline</a> is generally 45 days after quarter-end. Filing data is neither investment advice nor a real-time exchange tick feed.</li>
             </ul>
           </article>
         </div>
@@ -280,10 +283,11 @@ base = <span class="str">&quot;https://webinstudio-sec-edgar-api.thenthenthen.wo
 
       <section id="trial" class="upgrade-band">
         <div class="bar">
-          <h2>Run the full response with a trial key</h2>
+          <h2>Run full Form 4 &amp; 13F QoQ diffs with a trial or Pro key</h2>
           <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
         </div>
-        <p>Apply a trial or Pro key to request <code>limit=25</code> for Form 4 or <code>limit=50</code> for 13F. Minting a key reruns the current query and spends the first of 25 calls.</p>
+        <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
+        <p>Apply a free 25-call trial key or $19/mo Pro key to request <code>limit=25</code> for Form 4 or <code>limit=50</code> for 13F institutional holdings.</p>
         <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades?ticker=NVDA"></div>
         <nav class="row" aria-label="Related tools">
           <a href="./sec-radar.html">SEC Radar playground</a>

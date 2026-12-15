@@ -1,8 +1,16 @@
 // Webin Studio — Zero-Signup Instant GitHub Repo Security & Supply-Chain Auditor
 // Fetches public repo manifests directly from raw.githubusercontent.com (CORS-friendly),
-// auto-mints a free 25-call trial key in memory (or uses visitor X-Webin-Api-Key / live preview fallback),
-// scans dependencies via #10 CVE/KEV Edge Gateway + #13 OSS Supply Chain Edge Gateway,
-// and generates a shareable A-F Security Grade Card, Live README SVG Badge, and 4-Line GitHub Action YAML.
+// reuses a shared WEBIN_TRIAL_... key via localStorage (never persisting paid WEBIN_API_... keys),
+// samples polyglot ecosystems proportionally, separates declared floor ranges (>=/^/~) from exact pins,
+// and grades strictly on CISA KEV + FIRST EPSS (>= 50%) with honest partial-scan disclosure.
+
+import {
+  clearStoredTrialKey,
+  isTrialApiKey,
+  loadStoredTrialKey,
+  saveStoredTrialKey,
+  updateStoredTrialRemaining,
+} from './trial-key-widget.js';
 
 export const CVE_API_ORIGIN = 'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev';
 export const OSS_API_ORIGIN = 'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev';
@@ -32,6 +40,11 @@ const KNOWN_MANIFEST_HINTS = {
     { branch: 'master', path: 'libs/core/pyproject.toml' },
     { branch: 'master', path: 'libs/langchain/pyproject.toml' },
   ],
+  'open-webui/open-webui': [
+    { branch: 'main', path: 'package.json' },
+    { branch: 'main', path: 'pyproject.toml' },
+    { branch: 'main', path: 'backend/requirements.txt' },
+  ],
   'modelcontextprotocol/servers': [
     { branch: 'main', path: 'src/filesystem/package.json' },
     { branch: 'main', path: 'package.json' },
@@ -49,8 +62,10 @@ const KNOWN_MANIFEST_HINTS = {
 
 const ROOT_MANIFEST_CANDIDATES = [
   'package.json',
-  'requirements.txt',
   'pyproject.toml',
+  'requirements.txt',
+  'backend/requirements.txt',
+  'backend/pyproject.toml',
   'go.mod',
   'Cargo.lock',
   'Cargo.toml',
@@ -124,6 +139,27 @@ export function extractCleanVersion(rawSpec) {
   return ver;
 }
 
+/**
+ * Classifies a dependency specifier as either an exact pin (`==` / exact semver / lockfile)
+ * or a declared lower-bound floor range (`>=`, `^`, `~`, `~=`, `>`, comma ranges).
+ */
+export function classifyVersionSpec(rawSpec, filename = '') {
+  const lowerFile = String(filename || '').toLowerCase();
+  if (
+    lowerFile.endsWith('cargo.lock') ||
+    lowerFile.endsWith('package-lock.json') ||
+    lowerFile.endsWith('go.mod')
+  ) {
+    return 'exact';
+  }
+  const spec = String(rawSpec ?? '').trim();
+  if (!spec) return 'range-floor';
+  if (/^(?:===|==)\s*\d/.test(spec)) return 'exact';
+  if (/(?:>=|~=|<=|\^|~|>|<|\*|,|\|\||\s-\s)/.test(spec)) return 'range-floor';
+  if (/^v?\d+\.\d+(?:\.\d+)?(?:-[A-Za-z0-9.-]+)?$/.test(spec)) return 'exact';
+  return 'range-floor';
+}
+
 export function parsePackageJsonManifest(text) {
   let obj;
   try {
@@ -155,7 +191,15 @@ export function parsePackageJsonManifest(text) {
       const key = `npm:${name.toLowerCase()}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      pkgs.push({ ecosystem: 'npm', name, version, rawSpec: rawSpec.trim(), isDev });
+      const cleanSpec = rawSpec.trim();
+      pkgs.push({
+        ecosystem: 'npm',
+        name,
+        version,
+        rawSpec: cleanSpec,
+        specKind: classifyVersionSpec(cleanSpec, 'package.json'),
+        isDev,
+      });
     }
   }
   return pkgs;
@@ -167,15 +211,22 @@ export function parseRequirementsTxtManifest(text) {
   for (const rawLine of String(text ?? '').split(/\r?\n/)) {
     const line = rawLine.replace(/#.*$/, '').trim();
     if (!line || line.startsWith('-') || line.startsWith('git+') || line.startsWith('http')) continue;
-    const m = line.match(/^([A-Za-z0-9_.-]+)(?:\[[^\]]+\])?\s*(?:===|==|>=|~=|<=|>|<)?\s*([^\s;,]+)?/);
+    const m = line.match(/^([A-Za-z0-9_.-]+)(?:\[[^\]]+\])?\s*((?:===|==|>=|~=|<=|>|<)[^;]+)?/);
     if (!m) continue;
     const name = m[1];
-    const version = extractCleanVersion(m[2] || '');
+    const specPart = (m[2] || '').trim();
+    const version = extractCleanVersion(specPart);
     if (!version) continue;
     const key = `PyPI:${name.toLowerCase()}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    pkgs.push({ ecosystem: 'PyPI', name, version, rawSpec: line });
+    pkgs.push({
+      ecosystem: 'PyPI',
+      name,
+      version,
+      rawSpec: specPart || line,
+      specKind: classifyVersionSpec(specPart, 'requirements.txt'),
+    });
   }
   return pkgs;
 }
@@ -187,12 +238,19 @@ export function parsePyprojectTomlManifest(text) {
 
   const addPyPkg = (name, specStr) => {
     if (!name || name.toLowerCase() === 'python') return;
-    const version = extractCleanVersion(specStr);
+    const cleanSpec = String(specStr ?? '').trim();
+    const version = extractCleanVersion(cleanSpec);
     if (!version) return;
     const key = `PyPI:${name.toLowerCase()}`;
     if (seen.has(key)) return;
     seen.add(key);
-    pkgs.push({ ecosystem: 'PyPI', name, version, rawSpec: specStr });
+    pkgs.push({
+      ecosystem: 'PyPI',
+      name,
+      version,
+      rawSpec: cleanSpec,
+      specKind: classifyVersionSpec(cleanSpec, 'pyproject.toml'),
+    });
   };
 
   // 1. PEP 621 dependencies = [ "..." ]
@@ -248,7 +306,7 @@ export function parseGoModManifest(text) {
     const key = `Go:${name.toLowerCase()}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    pkgs.push({ ecosystem: 'Go', name, version, rawSpec: m[2] });
+    pkgs.push({ ecosystem: 'Go', name, version, rawSpec: m[2], specKind: 'exact' });
   }
   return pkgs;
 }
@@ -267,7 +325,7 @@ export function parseCargoManifest(text, filename = 'Cargo.lock') {
       const key = `crates.io:${nameM[1].toLowerCase()}`;
       if (seen.has(key)) continue;
       seen.add(key);
-      pkgs.push({ ecosystem: 'crates.io', name: nameM[1], version: verM[1], rawSpec: verM[1] });
+      pkgs.push({ ecosystem: 'crates.io', name: nameM[1], version: verM[1], rawSpec: verM[1], specKind: 'exact' });
     }
     return pkgs;
   }
@@ -283,7 +341,13 @@ export function parseCargoManifest(text, filename = 'Cargo.lock') {
         const ver = extractCleanVersion(simple[2]);
         if (ver && !seen.has(`crates.io:${simple[1]}`)) {
           seen.add(`crates.io:${simple[1]}`);
-          pkgs.push({ ecosystem: 'crates.io', name: simple[1], version: ver, rawSpec: simple[2] });
+          pkgs.push({
+            ecosystem: 'crates.io',
+            name: simple[1],
+            version: ver,
+            rawSpec: simple[2],
+            specKind: classifyVersionSpec(simple[2], 'Cargo.toml'),
+          });
         }
         continue;
       }
@@ -292,7 +356,13 @@ export function parseCargoManifest(text, filename = 'Cargo.lock') {
         const ver = extractCleanVersion(tbl[2]);
         if (ver && !seen.has(`crates.io:${tbl[1]}`)) {
           seen.add(`crates.io:${tbl[1]}`);
-          pkgs.push({ ecosystem: 'crates.io', name: tbl[1], version: ver, rawSpec: tbl[2] });
+          pkgs.push({
+            ecosystem: 'crates.io',
+            name: tbl[1],
+            version: ver,
+            rawSpec: tbl[2],
+            specKind: classifyVersionSpec(tbl[2], 'Cargo.toml'),
+          });
         }
       }
     }
@@ -310,8 +380,125 @@ export function parseManifestByFilename(filename, text) {
   return [];
 }
 
+function mergeManifestHits(hits) {
+  const pkgMap = new Map();
+  const manifestPaths = [];
+  const ecosystemTotals = {};
+
+  for (const hit of hits) {
+    if (!hit || !Array.isArray(hit.packages) || hit.packages.length === 0) continue;
+    if (!manifestPaths.includes(hit.path)) manifestPaths.push(hit.path);
+    for (const pkg of hit.packages) {
+      const key = `${pkg.ecosystem}:${String(pkg.name || '').toLowerCase()}`;
+      const existing = pkgMap.get(key);
+      // Prefer exact pins over range-floor specs when the same dependency appears in both pyproject.toml & requirements.txt
+      if (!existing || (existing.specKind === 'range-floor' && pkg.specKind === 'exact')) {
+        pkgMap.set(key, pkg);
+      }
+    }
+  }
+
+  const packages = [...pkgMap.values()];
+  for (const pkg of packages) {
+    ecosystemTotals[pkg.ecosystem] = (ecosystemTotals[pkg.ecosystem] || 0) + 1;
+  }
+
+  return {
+    branch: hits[0]?.branch || 'main',
+    path: manifestPaths.join(' + '),
+    manifestPaths,
+    rawUrl: hits[0]?.rawUrl || '',
+    packages,
+    ecosystemTotals,
+  };
+}
+
+function pickEvenlyAcrossList(items, count) {
+  if (count <= 0 || !Array.isArray(items) || items.length === 0) return [];
+  if (items.length <= count) return items.slice();
+  const out = [];
+  const step = items.length / count;
+  for (let i = 0; i < count; i += 1) {
+    const idx = Math.min(items.length - 1, Math.floor(i * step));
+    out.push(items[idx]);
+  }
+  return out;
+}
+
 /**
- * Fetches manifest directly from raw.githubusercontent.com (zero GitHub API auth needed).
+ * Samples up to `cap` packages proportionally across ALL detected ecosystems
+ * (preventing polyglot repos like open-webui from scanning 0% Python / 100% @-scoped npm!).
+ * Within each ecosystem, balances unscoped core packages and @-scoped packages evenly across A-Z.
+ */
+export function sampleBalancedPackages(allPackages = [], cap = 25) {
+  const list = Array.isArray(allPackages) ? allPackages : [];
+  if (list.length <= cap) return list.slice();
+
+  const byEco = new Map();
+  for (const pkg of list) {
+    const eco = pkg.ecosystem || 'npm';
+    if (!byEco.has(eco)) byEco.set(eco, []);
+    byEco.get(eco).push(pkg);
+  }
+
+  const ecosystems = [...byEco.entries()];
+  const total = list.length;
+
+  // Allocate proportional quotas using largest-remainder method, guaranteeing >=1 slot per ecosystem
+  const quotas = ecosystems.map(([eco, pkgs]) => {
+    const exact = (pkgs.length / total) * cap;
+    const base = Math.min(pkgs.length, Math.max(1, Math.floor(exact)));
+    return { eco, pkgs, exact, quota: base, remainder: exact - Math.floor(exact) };
+  });
+
+  let allocated = quotas.reduce((sum, q) => sum + q.quota, 0);
+  // Trim if many ecosystems caused base sum > cap
+  while (allocated > cap) {
+    const shrinkable = quotas.filter((q) => q.quota > 1).sort((a, b) => a.remainder - b.remainder);
+    if (shrinkable.length === 0) break;
+    shrinkable[0].quota -= 1;
+    allocated -= 1;
+  }
+  // Distribute leftover slots to largest remainders
+  while (allocated < cap) {
+    const growable = quotas
+      .filter((q) => q.quota < q.pkgs.length)
+      .sort((a, b) => b.remainder - a.remainder || b.pkgs.length - a.pkgs.length);
+    if (growable.length === 0) break;
+    growable[0].quota += 1;
+    growable[0].remainder -= 1;
+    allocated += 1;
+  }
+
+  const sampled = [];
+  for (const { pkgs, quota } of quotas) {
+    if (pkgs.length <= quota) {
+      sampled.push(...pkgs);
+      continue;
+    }
+    // Split unscoped vs @-scoped packages so core runtime deps aren't drowned out by @types/@tiptap prefixes
+    const unscoped = pkgs.filter((p) => !String(p.name || '').startsWith('@'));
+    const scoped = pkgs.filter((p) => String(p.name || '').startsWith('@'));
+    if (unscoped.length > 0 && scoped.length > 0) {
+      const unscopedTarget = Math.min(
+        unscoped.length,
+        Math.max(1, Math.round((unscoped.length / pkgs.length) * quota))
+      );
+      const scopedTarget = Math.min(scoped.length, quota - unscopedTarget);
+      const extraUnscoped = quota - unscopedTarget - scopedTarget;
+      sampled.push(...pickEvenlyAcrossList(unscoped, unscopedTarget + extraUnscoped));
+      sampled.push(...pickEvenlyAcrossList(scoped, scopedTarget));
+    } else {
+      sampled.push(...pickEvenlyAcrossList(pkgs, quota));
+    }
+  }
+
+  return sampled.slice(0, cap);
+}
+
+/**
+ * Fetches manifests directly from raw.githubusercontent.com (zero GitHub API auth needed).
+ * Detects polyglot repos (e.g., package.json + pyproject.toml + backend/requirements.txt) in one branch wave.
  */
 export async function fetchPublicRepoManifest(repoInput, fetchImpl = fetch) {
   const parsed = typeof repoInput === 'string' ? parseGitHubRepoInput(repoInput) : repoInput;
@@ -320,46 +507,15 @@ export async function fetchPublicRepoManifest(repoInput, fetchImpl = fetch) {
   }
 
   const keyLower = parsed.slug.toLowerCase();
-  const candidates = [];
-  const pushUnique = (branch, filePath) => {
-    if (!branch || !filePath) return;
-    if (!candidates.some((c) => c.branch === branch && c.path === filePath)) {
-      candidates.push({ branch, path: filePath });
-    }
-  };
-
-  if (parsed.branchHint && parsed.pathHint) {
-    pushUnique(parsed.branchHint, parsed.pathHint);
-  }
-  for (const hint of KNOWN_MANIFEST_HINTS[keyLower] || []) {
-    pushUnique(hint.branch, hint.path);
-  }
-
-  const branches = parsed.branchHint
-    ? [parsed.branchHint, 'main', 'master']
-    : ['main', 'master'];
-  for (const br of branches) {
-    for (const file of ROOT_MANIFEST_CANDIDATES) {
-      pushUnique(br, file);
-    }
-  }
-
-  // Probe known monorepo/preset hints FIRST (exact 1-2 file wave = zero wasted 404 probes!)
-  const hintList = [];
-  if (parsed.branchHint && parsed.pathHint) {
-    hintList.push({ branch: parsed.branchHint, path: parsed.pathHint });
-  }
-  for (const hint of KNOWN_MANIFEST_HINTS[keyLower] || []) {
-    if (!hintList.some((h) => h.branch === hint.branch && h.path === hint.path)) {
-      hintList.push(hint);
-    }
-  }
 
   const probeWave = async (wave) => {
     const settled = await Promise.allSettled(
       wave.map(async (c) => {
         const rawUrl = `https://raw.githubusercontent.com/${parsed.owner}/${parsed.repo}/${c.branch}/${c.path}`;
-        const resp = await fetchImpl(rawUrl);
+        const opts = typeof AbortSignal !== 'undefined' && AbortSignal.timeout
+          ? { signal: AbortSignal.timeout(8000) }
+          : {};
+        const resp = await fetchImpl(rawUrl, opts);
         if (!resp.ok) return null;
         const text = await resp.text();
         const packages = parseManifestByFilename(c.path, text);
@@ -377,31 +533,42 @@ export async function fetchPublicRepoManifest(repoInput, fetchImpl = fetch) {
   };
 
   let bestFallback = null;
+
+  // 1. Probe explicit path hint or known monorepo/polyglot hints FIRST
+  const hintList = [];
+  if (parsed.branchHint && parsed.pathHint) {
+    hintList.push({ branch: parsed.branchHint, path: parsed.pathHint });
+  }
+  for (const hint of KNOWN_MANIFEST_HINTS[keyLower] || []) {
+    if (!hintList.some((h) => h.branch === hint.branch && h.path === hint.path)) {
+      hintList.push(hint);
+    }
+  }
+
   if (hintList.length > 0) {
     const hintHits = await probeWave(hintList);
     const withPackages = hintHits.filter((h) => h.packages.length > 0);
     if (withPackages.length > 0) {
-      withPackages.sort((a, b) => b.packages.length - a.packages.length);
-      return { repo: parsed, ...withPackages[0] };
+      // Group by branch, pick the branch with the richest combined polyglot coverage
+      const firstBranch = withPackages[0].branch;
+      const sameBranchHits = withPackages.filter((h) => h.branch === firstBranch);
+      return { repo: parsed, ...mergeManifestHits(sameBranchHits) };
     }
     if (hintHits.length > 0) bestFallback = { repo: parsed, ...hintHits[0] };
   }
 
-  const remaining = candidates.filter(
-    (c) => !hintList.some((h) => h.branch === c.branch && h.path === c.path)
-  );
-  const waveSize = 6;
-  for (let i = 0; i < remaining.length; i += waveSize) {
-    const hits = await probeWave(remaining.slice(i, i + waveSize));
+  // 2. Probe one branch at a time across ALL root + backend polyglot manifests (stops immediately on first hit branch!)
+  const branches = [...new Set([parsed.branchHint, 'main', 'master'].filter(Boolean))];
+  for (const br of branches) {
+    const wave = ROOT_MANIFEST_CANDIDATES
+      .filter((file) => !hintList.some((h) => h.branch === br && h.path === file))
+      .map((file) => ({ branch: br, path: file }));
+    if (wave.length === 0) continue;
 
-    // Pick richest manifest with actual versioned packages
+    const hits = await probeWave(wave);
     const withPackages = hits.filter((h) => h.packages.length > 0);
     if (withPackages.length > 0) {
-      withPackages.sort((a, b) => b.packages.length - a.packages.length);
-      return {
-        repo: parsed,
-        ...withPackages[0],
-      };
+      return { repo: parsed, ...mergeManifestHits(withPackages) };
     }
     if (!bestFallback && hits.length > 0) {
       bestFallback = { repo: parsed, ...hits[0] };
@@ -410,42 +577,135 @@ export async function fetchPublicRepoManifest(repoInput, fetchImpl = fetch) {
 
   if (bestFallback) {
     throw new Error(
-      `Found ${bestFallback.path} on ${parsed.slug} (${bestFallback.branch}), but it had zero pinned registry dependencies to audit.`
+      `Found ${bestFallback.path} on ${parsed.slug} (${bestFallback.branch}), but it had zero versioned registry dependencies to audit.`
     );
   }
 
   throw new Error(
-    `Could not locate package.json, requirements.txt, pyproject.toml, go.mod, or Cargo.lock on public repo "${parsed.slug}". Private repos require the GitHub Action + $19/mo Pro key.`
+    `Could not locate package.json, requirements.txt, pyproject.toml, go.mod, or Cargo.lock on public repo "${parsed.slug}". For private repos or full lockfile scans, run our zero-dependency MIT GitHub Action.`
   );
 }
 
 /**
- * Computes institutional A-F Security Grade (0-100) from SBOM scan + OSS supply-chain enrichment.
+ * Aligns a gateway-scanned package report strictly with Webin Studio's KEV + EPSS (>=50%) thesis
+ * and tags declared lower-bound floor ranges (>=, ^, ~) separately from exact pins (== / lockfile).
  */
-export function computeRepoSecurityGrade({ sbomSummary = {}, supplyChain = [], scorecard = null } = {}) {
-  const kevHits = Number(sbomSummary.totalKevHits || 0);
-  const immediateCount = Number(sbomSummary.upgradeImmediatelyCount || 0);
-  const patchSoonCount = Number(sbomSummary.patchSoonCount || 0);
-  const monitorCount = Number(sbomSummary.monitorCount || 0);
-  const highestEpss = Number(sbomSummary.highestEpss || 0);
+export function alignPackageWithThesis(pkg = {}, parsedMeta = null) {
+  const specKind = parsedMeta?.specKind || pkg.specKind || 'exact';
+  const rawSpec = parsedMeta?.rawSpec || pkg.rawSpec || `@${pkg.version || 'latest'}`;
+  const vulnCount = Number(pkg.vulnerabilitiesCount || 0);
+  const kevCount = Number(pkg.kevCount || 0);
+  const maxEpss = Number(pkg.maxEpss || 0);
+
+  let thesisVerdict;
+  let thesisVerdictLabel;
+  let thesisPillClass;
+
+  if (kevCount > 0) {
+    thesisVerdict = 'BLOCK_CISA_KEV';
+    thesisVerdictLabel = 'CISA KEV · UPGRADE';
+    thesisPillClass = 'pill-red';
+  } else if (maxEpss >= 0.5) {
+    thesisVerdict = 'HIGH_EPSS';
+    thesisVerdictLabel = 'EPSS >= 50% · UPGRADE';
+    thesisPillClass = 'pill-red';
+  } else if (vulnCount > 0 && specKind === 'range-floor') {
+    thesisVerdict = 'FLOOR_ADVISORY';
+    thesisVerdictLabel = 'FLOOR RANGE ADVISORY';
+    thesisPillClass = 'pill-sky';
+  } else if (vulnCount > 0) {
+    thesisVerdict = 'LOW_EPSS_ADVISORY';
+    thesisVerdictLabel = 'LOW-EPSS ADVISORY';
+    thesisPillClass = 'pill-amber';
+  } else {
+    thesisVerdict = 'CLEAN';
+    thesisVerdictLabel = 'NO KNOWN CVE';
+    thesisPillClass = 'pill-green';
+  }
+
+  return {
+    ...pkg,
+    specKind,
+    rawSpec,
+    thesisVerdict,
+    thesisVerdictLabel,
+    thesisPillClass,
+  };
+}
+
+/**
+ * Computes institutional A-F Security Grade (0-100) aligned strictly with the CISA KEV + EPSS (>=50%) thesis.
+ * Separates declared lower-bound floor ranges (>=/^/~) from exact pins so non-KEV, low-EPSS minimum floor CVEs
+ * (e.g. PyYAML>=5.3.0 at 6.2% EPSS) never falsely tank a repo to Grade C.
+ * Flags partial scans honestly whenever totalDiscovered > scannedCount.
+ */
+export function computeRepoSecurityGrade({
+  sbomSummary = {},
+  packages = null,
+  supplyChain = [],
+  scorecard = null,
+  totalDiscovered = null,
+  scannedCount = null,
+} = {}) {
+  const hasPackages = Array.isArray(packages);
+  const discNum = Number(totalDiscovered);
+  const scanNum = Number(scannedCount);
+  const isPartialScan =
+    Number.isFinite(discNum) && Number.isFinite(scanNum) && discNum > 0 && scanNum > 0 && discNum > scanNum;
+
+  const kevHits = hasPackages
+    ? packages.reduce((acc, p) => acc + Number(p.kevCount || 0), 0)
+    : Number(sbomSummary.totalKevHits || 0);
+  const highestEpss = hasPackages
+    ? packages.reduce((mx, p) => Math.max(mx, Number(p.maxEpss || 0)), Number(sbomSummary.highestEpss || 0))
+    : Number(sbomSummary.highestEpss || 0);
   const totalVulns = Number(sbomSummary.totalUniqueVulnerabilities || 0);
 
+  let highEpssCount = 0;
+  let exactLowEpssCount = 0;
+  let floorAdvisoryCount = 0;
   let score = 100;
-  score -= kevHits * 45;
-  score -= immediateCount * 18;
-  score -= patchSoonCount * 8;
-  score -= monitorCount * 3;
-  if (highestEpss >= 0.5) score -= 14;
-  else if (highestEpss >= 0.1) score -= 6;
+
+  if (hasPackages) {
+    for (const p of packages) {
+      const k = Number(p.kevCount || 0);
+      const epss = Number(p.maxEpss || 0);
+      const v = Number(p.vulnerabilitiesCount || 0);
+      if (k > 0) continue;
+      if (epss >= 0.5) {
+        highEpssCount += 1;
+      } else if (v > 0) {
+        if (p.specKind === 'range-floor') floorAdvisoryCount += 1;
+        else exactLowEpssCount += 1;
+      }
+    }
+    score -= kevHits * 45;
+    score -= highEpssCount * 20;
+    if (highestEpss >= 0.5) score -= 14;
+    else if (highestEpss >= 0.25) score -= 5;
+    score -= Math.min(9, exactLowEpssCount * 3);
+    score -= Math.min(4, floorAdvisoryCount * 2);
+  } else {
+    const immediateCount = Number(sbomSummary.upgradeImmediatelyCount || 0);
+    const patchSoonCount = Number(sbomSummary.patchSoonCount || 0);
+    const monitorCount = Number(sbomSummary.monitorCount || 0);
+    if (kevHits === 0 && highestEpss >= 0.5) highEpssCount = Math.max(1, immediateCount);
+    score -= kevHits * 45;
+    score -= immediateCount * 18;
+    score -= patchSoonCount * 8;
+    score -= monitorCount * 3;
+    if (highestEpss >= 0.5) score -= 14;
+    else if (highestEpss >= 0.1) score -= 6;
+  }
 
   for (const pkg of Array.isArray(supplyChain) ? supplyChain : []) {
-    if (pkg?.isDeprecated) score -= 10;
-    else if (typeof pkg?.healthScore === 'number' && pkg.healthScore < 60) score -= 6;
+    if (pkg?.isDeprecated) score -= 8;
+    else if (typeof pkg?.healthScore === 'number' && pkg.healthScore < 55) score -= 5;
   }
 
   if (typeof scorecard?.score === 'number' && Number.isFinite(scorecard.score)) {
-    if (scorecard.score < 4) score -= 6;
-    else if (scorecard.score >= 8 && kevHits === 0 && immediateCount === 0) score = Math.min(100, score + 2);
+    if (scorecard.score < 4) score -= 5;
+    else if (scorecard.score >= 8 && kevHits === 0 && highEpssCount === 0) score = Math.min(100, score + 2);
   }
 
   if (kevHits > 0) {
@@ -460,14 +720,26 @@ export function computeRepoSecurityGrade({ sbomSummary = {}, supplyChain = [], s
     grade = 'F';
     gateStatus = 'blocked';
     verdictLabel = kevHits > 0 ? `BLOCKED · ${kevHits} ACTIVE CISA KEV` : 'CRITICAL RISK · IMMEDIATE UPGRADE';
-  } else if (score >= 90 && immediateCount === 0) {
+  } else if (highEpssCount > 0) {
+    grade = score >= 68 ? 'C' : 'D';
+    gateStatus = 'warn';
+    verdictLabel = `HIGH EPSS (>=50%) · ${highEpssCount} PKG(S) TO UPGRADE`;
+  } else if (score >= 90) {
     grade = 'A';
-    gateStatus = 'pass';
-    verdictLabel = totalVulns === 0 ? 'PASS · ZERO KNOWN CVES' : 'PASS · ZERO CISA KEV';
-  } else if (score >= 80 && immediateCount === 0) {
+    gateStatus = isPartialScan ? 'partial' : 'pass';
+    verdictLabel = isPartialScan
+      ? `PARTIAL SAMPLE · 0 KEV (${scanNum}/${discNum} DEPS)`
+      : floorAdvisoryCount > 0 && exactLowEpssCount === 0
+        ? `PASS · 0 KEV (${floorAdvisoryCount} FLOOR ADVISORY)`
+        : totalVulns === 0
+          ? 'PASS · ZERO KNOWN CVES'
+          : 'PASS · ZERO CISA KEV';
+  } else if (score >= 80) {
     grade = 'B';
-    gateStatus = 'pass';
-    verdictLabel = 'PASS · LOW RESIDUAL RISK';
+    gateStatus = isPartialScan ? 'partial' : 'pass';
+    verdictLabel = isPartialScan
+      ? `PARTIAL SAMPLE · 0 KEV (${scanNum}/${discNum} DEPS)`
+      : 'PASS · LOW RESIDUAL RISK';
   } else if (score >= 68) {
     grade = 'C';
     gateStatus = 'warn';
@@ -483,6 +755,11 @@ export function computeRepoSecurityGrade({ sbomSummary = {}, supplyChain = [], s
     score,
     gateStatus,
     verdictLabel,
+    isPartialScan,
+    scannedCount: Number.isFinite(scanNum) ? scanNum : null,
+    totalDiscovered: Number.isFinite(discNum) ? discNum : null,
+    floorAdvisoryCount,
+    highEpssCount,
   };
 }
 
@@ -558,7 +835,11 @@ export function normalizeOssEcosystem(eco) {
   return 'npm';
 }
 
-export function renderPackagesTableRows(packages = [], filter = 'all') {
+export function renderPackagesTableRows(packages = [], filter = 'all', { isReadyState = false } = {}) {
+  if (isReadyState) {
+    return '<tr><td colspan="6" class="ra-empty-cell">Enter any public GitHub repo above to run a live scan.</td></tr>';
+  }
+
   const rows = (Array.isArray(packages) ? packages : []).filter((p) => {
     if (filter === 'vuln') return (p.vulnerabilitiesCount || 0) > 0;
     if (filter === 'clean') return (p.vulnerabilitiesCount || 0) === 0;
@@ -575,37 +856,42 @@ export function renderPackagesTableRows(packages = [], filter = 'all') {
 
   return rows
     .map((p) => {
-      const verdict = String(p.actionVerdict || 'CLEAN').toUpperCase();
-      const verdictClass =
-        verdict === 'UPGRADE_IMMEDIATELY'
-          ? 'pill-red'
-          : verdict === 'PATCH_SOON'
-            ? 'pill-amber'
-            : verdict === 'MONITOR'
-              ? 'pill-sky'
-              : 'pill-green';
-      const verdictText = verdict.replace(/_/g, ' ');
-      const vulnCount = Number(p.vulnerabilitiesCount || 0);
-      const kevCount = Number(p.kevCount || 0);
+      const aligned = p.thesisVerdict ? p : alignPackageWithThesis(p);
+      const verdictClass = aligned.thesisPillClass || 'pill-green';
+      const verdictText = aligned.thesisVerdictLabel || 'NO KNOWN CVE';
+      const vulnCount = Number(aligned.vulnerabilitiesCount || 0);
+      const kevCount = Number(aligned.kevCount || 0);
+      const maxEpss = Number(aligned.maxEpss || 0);
+      const isFloor = aligned.specKind === 'range-floor';
       const cveCell =
         kevCount > 0
           ? `<span class="pill pill-red">${vulnCount} CVE · ${kevCount} KEV</span>`
-          : vulnCount > 0
-            ? `<span class="pill pill-amber">${vulnCount} CVE</span>`
-            : `<span class="pill pill-green">0 CVE</span>`;
-      const fixVer = p.recommendedUpgradeVersion
-        ? `<code>${escapeHtml(p.recommendedUpgradeVersion)}</code>`
+          : vulnCount > 0 && maxEpss >= 0.5
+            ? `<span class="pill pill-red">${vulnCount} CVE · High EPSS</span>`
+            : vulnCount > 0 && isFloor
+              ? `<span class="pill pill-sky">${vulnCount} CVE (Floor)</span>`
+              : vulnCount > 0
+                ? `<span class="pill pill-amber">${vulnCount} CVE</span>`
+                : `<span class="pill pill-green">0 CVE</span>`;
+      const fixVer = aligned.recommendedUpgradeVersion
+        ? `<code>${escapeHtml(aligned.recommendedUpgradeVersion)}</code>`
         : vulnCount > 0
-          ? `<span class="muted">Check advisory</span>`
-          : `<span class="muted">Up to date</span>`;
+          ? `<span class="muted">${isFloor ? 'Verify lockfile' : 'Check advisory'}</span>`
+          : `<span class="muted">No known CVE</span>`;
+      const verLabel = isFloor && aligned.rawSpec && !aligned.rawSpec.startsWith('@')
+        ? aligned.rawSpec
+        : `@${aligned.version || 'latest'}`;
+      const specBadge = isFloor
+        ? '<span class="spec-tag spec-floor" title="Declared minimum lower bound in manifest">floor range</span>'
+        : '<span class="spec-tag spec-exact" title="Exact pinned version">pinned</span>';
 
       return [
         '<tr>',
-        `<td><span class="eco-tag">${escapeHtml(p.ecosystem || 'npm')}</span></td>`,
-        `<td><strong>${escapeHtml(p.name)}</strong> <code class="ver-tag">@${escapeHtml(p.version || 'latest')}</code></td>`,
+        `<td><span class="eco-tag">${escapeHtml(aligned.ecosystem || 'npm')}</span></td>`,
+        `<td><strong>${escapeHtml(aligned.name)}</strong> <code class="ver-tag">${escapeHtml(verLabel)}</code> ${specBadge}</td>`,
         `<td><span class="pill ${verdictClass}">${escapeHtml(verdictText)}</span></td>`,
         `<td>${cveCell}</td>`,
-        `<td class="td-num">${escapeHtml(formatEpssPct(p.maxEpss || 0))}</td>`,
+        `<td class="td-num">${escapeHtml(formatEpssPct(maxEpss))}</td>`,
         `<td>${fixVer}</td>`,
         '</tr>',
       ].join('');
@@ -613,12 +899,23 @@ export function renderPackagesTableRows(packages = [], filter = 'all') {
     .join('');
 }
 
-export function renderVulnerabilityCards(packages = []) {
+export function renderVulnerabilityCards(packages = [], { isReadyState = false } = {}) {
+  if (isReadyState) {
+    return [
+      '<div class="ra-ready-callout">',
+      '<strong>Ready for a Live CISA KEV + FIRST EPSS Audit</strong>',
+      '<p>Enter any public GitHub repository above or click a popular preset to fetch manifests live, sample polyglot ecosystems proportionally, and separate active KEV / High-EPSS blockers from low-risk declared floor ranges.</p>',
+      '</div>',
+    ].join('');
+  }
+
   const findings = [];
   for (const pkg of Array.isArray(packages) ? packages : []) {
     for (const v of Array.isArray(pkg.topVulnerabilities) ? pkg.topVulnerabilities : []) {
       findings.push({
         pkgName: `${pkg.ecosystem}:${pkg.name}@${pkg.version}`,
+        rawSpec: pkg.rawSpec || `@${pkg.version}`,
+        specKind: pkg.specKind || 'exact',
         id: v.id || 'ADVISORY',
         severity: String(v.severity || 'UNKNOWN').toUpperCase(),
         cvssScore: v.cvssScore,
@@ -638,8 +935,8 @@ export function renderVulnerabilityCards(packages = []) {
   if (findings.length === 0) {
     return [
       '<div class="ra-clean-callout">',
-      '<strong>Zero Active CVEs &amp; Zero CISA KEV Exploits</strong>',
-      '<p>Every scanned dependency passed Google OSV.dev, CISA KEV active exploit catalog, and FIRST.org EPSS screening. Embed the verified badge below in your README or enforce it automatically on every PR.</p>',
+      '<strong>Zero Active CVEs &amp; Zero CISA KEV Exploits in Sample</strong>',
+      '<p>Every scanned dependency passed Google OSV.dev, CISA KEV active exploit catalog, and FIRST.org EPSS screening. Run the MIT GitHub Action on pull requests for full lockfile coverage.</p>',
       '</div>',
     ].join('');
   }
@@ -650,34 +947,48 @@ export function renderVulnerabilityCards(packages = []) {
       const link = /^CVE-\d{4}-\d{4,}$/i.test(f.id)
         ? `https://nvd.nist.gov/vuln/detail/${encodeURIComponent(f.id)}`
         : `https://osv.dev/vulnerability/${encodeURIComponent(f.id)}`;
+      const isBlocking = f.inCisaKev || (Number(f.epssScore) || 0) >= 0.5;
+      const isFloor = f.specKind === 'range-floor';
       const sevClass =
-        f.inCisaKev || f.severity === 'CRITICAL'
+        f.inCisaKev || (Number(f.epssScore) || 0) >= 0.5
           ? 'pill-red'
-          : f.severity === 'HIGH'
-            ? 'pill-amber'
-            : 'pill-sky';
-      const fixStr = f.fixedVersions.length > 0 ? f.fixedVersions[f.fixedVersions.length - 1] : 'See advisory';
+          : isFloor
+            ? 'pill-sky'
+            : f.severity === 'CRITICAL' || f.severity === 'HIGH'
+              ? 'pill-amber'
+              : 'pill-sky';
+      const cleanFixes = f.fixedVersions.filter((v) => !/^[a-f0-9]{40}$/i.test(String(v || '')));
+      const fixStr = cleanFixes.length > 0
+        ? cleanFixes[cleanFixes.length - 1]
+        : f.fixedVersions.length > 0
+          ? String(f.fixedVersions[f.fixedVersions.length - 1]).slice(0, 10)
+          : 'See advisory';
+      const floorNote = isFloor && !isBlocking
+        ? ' Declared minimum floor range in manifest (non-KEV, EPSS < 50%) — verify your resolved lockfile with the MIT GitHub Action.'
+        : '';
       return [
         '<article class="ra-vuln-card">',
         '<div class="ra-vuln-head">',
         `<a class="ra-vuln-id mono" href="${link}" target="_blank" rel="noopener">${escapeHtml(f.id)} ↗</a>`,
         `<div class="ra-vuln-badges">`,
         f.inCisaKev ? '<span class="pill pill-red">CISA KEV EXPLOITED</span>' : '',
+        !f.inCisaKev && (Number(f.epssScore) || 0) >= 0.5 ? '<span class="pill pill-red">EPSS >= 50%</span>' : '',
+        isFloor ? `<span class="pill pill-sky">Declared Floor (${escapeHtml(f.rawSpec)})</span>` : '<span class="pill pill-neutral">Pinned</span>',
         `<span class="pill ${sevClass}">${escapeHtml(f.severity)}${typeof f.cvssScore === 'number' ? ` · ${f.cvssScore.toFixed(1)}` : ''}</span>`,
         `<span class="pill pill-neutral">EPSS ${escapeHtml(formatEpssPct(f.epssScore || 0))}</span>`,
         '</div>',
         '</div>',
         `<div class="ra-vuln-pkg">Package: <code>${escapeHtml(f.pkgName)}</code> · Fix: <code>${escapeHtml(fixStr)}</code></div>`,
-        `<p class="ra-vuln-summary">${escapeHtml(f.summary)}</p>`,
+        `<p class="ra-vuln-summary">${escapeHtml(f.summary)}${escapeHtml(floorNote)}</p>`,
         '</article>',
       ].join('');
     })
     .join('');
 }
 
-export function renderSupplyChainRows(supplyItems = []) {
-  if (!Array.isArray(supplyItems) || supplyItems.length === 0) {
-    return '<tr><td colspan="6" class="ra-empty-cell">Supply-chain health enrichment appears here after running a repo scan.</td></tr>';
+export function renderSupplyChainRows(supplyItems = [], { isReadyState = false } = {}) {
+  if (isReadyState || !Array.isArray(supplyItems) || supplyItems.length === 0) {
+    return '<tr><td colspan="6" class="ra-empty-cell">Enter any public GitHub repo above to load live supply-chain health and OpenSSF Scorecard checks.</td></tr>';
   }
   return supplyItems
     .map((item) => {
@@ -687,8 +998,9 @@ export function renderSupplyChainRows(supplyItems = []) {
         score >= 80 ? 'pill-green' : score >= 60 ? 'pill-amber' : 'pill-red';
       const licenses = Array.isArray(item.licenses) && item.licenses.length > 0
         ? item.licenses.join(', ')
-        : 'Unknown';
-      const licClass = String(item.licenseClassification || 'UNKNOWN');
+        : 'Not reported';
+      const licClass = String(item.licenseClassification || 'UNKNOWN').toUpperCase();
+      const licPill = licClass === 'UNKNOWN' ? '' : ` <span class="pill pill-neutral">${escapeHtml(licClass)}</span>`;
       const dl =
         Number.isFinite(Number(item.monthlyDownloads)) && Number(item.monthlyDownloads) > 0
           ? `${formatCompactNumber(item.monthlyDownloads)}/mo`
@@ -701,7 +1013,7 @@ export function renderSupplyChainRows(supplyItems = []) {
         '<tr>',
         `<td><strong>${escapeHtml(item.name)}</strong> <span class="eco-tag">${escapeHtml(item.ecosystem || 'npm')}</span></td>`,
         `<td class="mono">${escapeHtml(item.resolvedVersion || '—')} <span class="muted">/ latest ${escapeHtml(item.latestVersion || '—')}</span></td>`,
-        `<td>${escapeHtml(licenses)} <span class="pill pill-neutral">${escapeHtml(licClass)}</span></td>`,
+        `<td>${escapeHtml(licenses)}${licPill}</td>`,
         `<td class="td-num">${escapeHtml(dl)}</td>`,
         `<td class="td-num"><strong>${score}/100</strong></td>`,
         `<td><span class="pill ${pillClass}">${escapeHtml(verdict)}</span></td>`,
@@ -711,26 +1023,30 @@ export function renderSupplyChainRows(supplyItems = []) {
     .join('');
 }
 
-export const INITIAL_SNAPSHOT_REPORT = {
+export const INITIAL_READY_STATE = {
+  isReadyState: true,
   isSnapshot: true,
-  repoSlug: 'expressjs/express',
-  branch: 'master',
-  manifestPath: 'package.json',
-  totalDiscovered: 31,
-  scannedCount: 25,
-  authMode: 'snapshot',
-  latencyMs: 1420,
-  epssDate: '2026-12-14',
+  repoSlug: '',
+  branch: '',
+  manifestPath: '',
+  ecosystemTotals: {},
+  sampledEcosystems: {},
+  totalDiscovered: 0,
+  scannedCount: 0,
+  authMode: 'ready',
+  latencyMs: 0,
+  epssDate: null,
   gradeInfo: {
-    grade: 'A',
-    score: 100,
-    gateStatus: 'pass',
-    verdictLabel: 'PASS · ZERO KNOWN CVES',
+    grade: '—',
+    score: null,
+    gateStatus: 'ready',
+    verdictLabel: 'READY · ENTER PUBLIC GITHUB REPO ABOVE',
+    isPartialScan: false,
   },
   sbomSummary: {
-    totalPackages: 25,
+    totalPackages: 0,
     vulnerablePackagesCount: 0,
-    cleanPackagesCount: 25,
+    cleanPackagesCount: 0,
     upgradeImmediatelyCount: 0,
     patchSoonCount: 0,
     monitorCount: 0,
@@ -738,35 +1054,21 @@ export const INITIAL_SNAPSHOT_REPORT = {
     totalKevHits: 0,
     highestEpss: 0,
     highestCvss: 0,
-    overallRiskVerdict: 'CLEAN',
+    overallRiskVerdict: 'READY',
   },
-  packages: [
-    { ecosystem: 'npm', name: 'accepts', version: '2.0.0', vulnerabilitiesCount: 0, kevCount: 0, maxEpss: 0, maxCvss: 0, recommendedUpgradeVersion: null, actionVerdict: 'CLEAN', topVulnerabilities: [] },
-    { ecosystem: 'npm', name: 'body-parser', version: '2.2.1', vulnerabilitiesCount: 0, kevCount: 0, maxEpss: 0, maxCvss: 0, recommendedUpgradeVersion: null, actionVerdict: 'CLEAN', topVulnerabilities: [] },
-    { ecosystem: 'npm', name: 'cookie', version: '0.7.2', vulnerabilitiesCount: 0, kevCount: 0, maxEpss: 0, maxCvss: 0, recommendedUpgradeVersion: null, actionVerdict: 'CLEAN', topVulnerabilities: [] },
-    { ecosystem: 'npm', name: 'debug', version: '4.4.0', vulnerabilitiesCount: 0, kevCount: 0, maxEpss: 0, maxCvss: 0, recommendedUpgradeVersion: null, actionVerdict: 'CLEAN', topVulnerabilities: [] },
-    { ecosystem: 'npm', name: 'finalhandler', version: '2.1.0', vulnerabilitiesCount: 0, kevCount: 0, maxEpss: 0, maxCvss: 0, recommendedUpgradeVersion: null, actionVerdict: 'CLEAN', topVulnerabilities: [] },
-    { ecosystem: 'npm', name: 'qs', version: '6.14.0', vulnerabilitiesCount: 0, kevCount: 0, maxEpss: 0, maxCvss: 0, recommendedUpgradeVersion: null, actionVerdict: 'CLEAN', topVulnerabilities: [] },
-  ],
-  supplyChain: [
-    { ecosystem: 'npm', name: 'express', resolvedVersion: '5.3.0', latestVersion: '5.3.0', licenses: ['MIT'], licenseClassification: 'PERMISSIVE', monthlyDownloads: 158000000, healthScore: 100, verdict: 'INSTALL_SAFE' },
-    { ecosystem: 'npm', name: 'body-parser', resolvedVersion: '2.2.1', latestVersion: '2.2.1', licenses: ['MIT'], licenseClassification: 'PERMISSIVE', monthlyDownloads: 142000000, healthScore: 98, verdict: 'INSTALL_SAFE' },
-    { ecosystem: 'npm', name: 'qs', resolvedVersion: '6.14.0', latestVersion: '6.14.0', licenses: ['BSD-3-Clause'], licenseClassification: 'PERMISSIVE', monthlyDownloads: 210000000, healthScore: 98, verdict: 'INSTALL_SAFE' },
-  ],
-  scorecard: {
-    score: 8.9,
-    postureGrade: 'A',
-    scorecardVersion: 'v5.6.0',
-    strengths: ['Branch-Protection (9/10)', 'Dependency-Update-Tool (10/10)', 'Security-Policy (10/10)'],
-    criticalWeaknesses: [],
-  },
+  packages: [],
+  supplyChain: [],
+  scorecard: null,
 };
+
+export const INITIAL_SNAPSHOT_REPORT = INITIAL_READY_STATE;
 
 /**
  * Full live audit pipeline:
- * 1) Fetches manifest directly from raw.githubusercontent.com
- * 2) Mints free in-memory trial key (or uses provided apiKey; falls back to /v1/preview/vuln/sbom-batch if 429)
- * 3) Runs CVE/KEV/EPSS SBOM batch scan + #13 OSS Supply Chain package-health & OpenSSF Scorecard in parallel
+ * 1) Fetches public manifests across detected ecosystems from raw.githubusercontent.com
+ * 2) Samples up to 25 packages proportionally across ALL detected ecosystems
+ * 3) Reuses shared WEBIN_TRIAL_... key (persisted only for trial keys, never paid WEBIN_API_... keys)
+ * 4) Runs CVE/KEV/EPSS SBOM batch scan + OSS Supply Chain package-health & OpenSSF Scorecard in parallel
  */
 export async function executeLiveRepoAudit(
   repoInput,
@@ -781,14 +1083,26 @@ export async function executeLiveRepoAudit(
     throw new Error('Enter a valid public GitHub repo (e.g. "expressjs/express" or "https://github.com/vercel/next.js").');
   }
 
-  onProgress(`Fetching public manifest for ${parsed.slug} from raw.githubusercontent.com...`);
+  onProgress(`Fetching public manifests for ${parsed.slug} from raw.githubusercontent.com...`);
   const manifest = await fetchPublicRepoManifest(parsed, fetchImpl);
   const allPackages = manifest.packages;
-  const batchPackages = allPackages.slice(0, 25);
+  const batchPackages = sampleBalancedPackages(allPackages, 25);
 
-  let activeKey = (apiKey || '').trim() || trialKeyState.key || null;
+  // Build metadata lookup for specKind / rawSpec joining after gateway scan
+  const parsedMetaByKey = new Map();
+  const sampledEcosystems = {};
+  for (const pkg of batchPackages) {
+    parsedMetaByKey.set(`${String(pkg.ecosystem || '').toLowerCase()}:${String(pkg.name || '').toLowerCase()}`, pkg);
+    sampledEcosystems[pkg.ecosystem] = (sampledEcosystems[pkg.ecosystem] || 0) + 1;
+  }
+
+  const storedTrial = !apiKey ? loadStoredTrialKey() : null;
+  let activeKey = (apiKey || '').trim() || trialKeyState.key || storedTrial?.apiKey || null;
+  if (storedTrial?.apiKey && !trialKeyState.key) {
+    trialKeyState.key = storedTrial.apiKey;
+  }
   let authMode = apiKey ? 'pro-key' : activeKey ? 'free-trial' : 'preview-fallback';
-  let trialRemaining = null;
+  let trialRemaining = storedTrial?.remaining ?? null;
 
   if (!activeKey && !trialKeyState.exhausted) {
     let capRemembered = false;
@@ -803,7 +1117,7 @@ export async function executeLiveRepoAudit(
   }
 
   if (!activeKey && !trialKeyState.exhausted) {
-    onProgress(`Provisioning zero-signup 25-call edge key & scanning ${batchPackages.length} packages...`);
+    onProgress(`Provisioning zero-signup 25-call trial key & scanning ${batchPackages.length} packages...`);
     try {
       const tkResp = await fetchImpl(`${CVE_API_ORIGIN}/v1/trial-key`, {
         method: 'POST',
@@ -815,6 +1129,26 @@ export async function executeLiveRepoAudit(
           activeKey = tkData.apiKey;
           trialKeyState.key = activeKey;
           authMode = 'free-trial';
+          trialRemaining = tkData.remaining ?? tkData.callsIncluded ?? 25;
+          saveStoredTrialKey({
+            apiKey: activeKey,
+            expiresAt: tkData.expiresAt || null,
+            remaining: trialRemaining,
+            callsIncluded: tkData.callsIncluded || 25,
+          });
+          if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+            window.dispatchEvent(
+              new CustomEvent('webin:trial-key-applied', {
+                detail: {
+                  apiKey: activeKey,
+                  callsIncluded: tkData.callsIncluded || 25,
+                  remaining: trialRemaining,
+                  expiresAt: tkData.expiresAt || null,
+                  appliedLabel: 'Repo Auditor',
+                },
+              })
+            );
+          }
         }
       } else if (tkResp.status === 429) {
         trialKeyState.exhausted = true;
@@ -850,7 +1184,15 @@ export async function executeLiveRepoAudit(
         }),
       });
       const remHeader = paidResp.headers.get('X-Webin-Trial-Remaining');
-      if (remHeader !== null && remHeader !== '') trialRemaining = Number(remHeader);
+      if (remHeader !== null && remHeader !== '' && /^\d+$/.test(remHeader)) {
+        trialRemaining = Number(remHeader);
+        if (isTrialApiKey(activeKey)) {
+          updateStoredTrialRemaining(trialRemaining);
+          if (typeof window !== 'undefined' && typeof CustomEvent !== 'undefined') {
+            window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: trialRemaining } }));
+          }
+        }
+      }
       const modeHeader = paidResp.headers.get('X-Webin-Auth-Mode');
       if (modeHeader) authMode = modeHeader;
 
@@ -861,10 +1203,11 @@ export async function executeLiveRepoAudit(
       // If trial expired or exhausted (402/429), clear cached trial key and fall back to live preview
       if (!apiKey && (paidResp.status === 402 || paidResp.status === 429)) {
         trialKeyState.key = null;
+        clearStoredTrialKey();
       }
     }
 
-    // Live zero-auth preview fallback (up to 25 packages — full scan for typical repos)
+    // Live zero-auth preview fallback
     authMode = 'preview-fallback';
     const previewSpecs = batchPackages
       .slice(0, 25)
@@ -881,7 +1224,20 @@ export async function executeLiveRepoAudit(
     return { data: prevJson.data || prevJson, usedPreview: true };
   })();
 
-  const topSupplyTargets = batchPackages.slice(0, 3);
+  // Pick up to 3 supply-chain targets spanning all detected ecosystems
+  const topSupplyTargets = [];
+  const ecoPicked = new Set();
+  for (const p of batchPackages) {
+    if (!ecoPicked.has(p.ecosystem) && topSupplyTargets.length < 3) {
+      ecoPicked.add(p.ecosystem);
+      topSupplyTargets.push(p);
+    }
+  }
+  for (const p of batchPackages) {
+    if (topSupplyTargets.length >= 3) break;
+    if (!topSupplyTargets.includes(p)) topSupplyTargets.push(p);
+  }
+
   const supplyPromises = topSupplyTargets.map(async (p) => {
     try {
       const eco = normalizeOssEcosystem(p.ecosystem);
@@ -916,10 +1272,17 @@ export async function executeLiveRepoAudit(
   ]);
 
   const sbomData = sbomOutcome.data || {};
+  const rawPackages = Array.isArray(sbomData.packages) ? sbomData.packages : [];
+  const alignedPackages = rawPackages.map((pkg) => {
+    const key = `${String(pkg.ecosystem || '').toLowerCase()}:${String(pkg.name || '').toLowerCase()}`;
+    return alignPackageWithThesis(pkg, parsedMetaByKey.get(key) || null);
+  });
+
+  const scannedCount = alignedPackages.length || sbomData.summary?.totalPackages || batchPackages.length;
   const sbomSummary = sbomData.summary || {
-    totalPackages: batchPackages.length,
+    totalPackages: scannedCount,
     vulnerablePackagesCount: 0,
-    cleanPackagesCount: batchPackages.length,
+    cleanPackagesCount: scannedCount,
     upgradeImmediatelyCount: 0,
     patchSoonCount: 0,
     monitorCount: 0,
@@ -930,24 +1293,34 @@ export async function executeLiveRepoAudit(
     overallRiskVerdict: 'CLEAN',
   };
   const supplyChain = supplyRaw.filter(Boolean);
-  const gradeInfo = computeRepoSecurityGrade({ sbomSummary, supplyChain, scorecard });
+  const gradeInfo = computeRepoSecurityGrade({
+    sbomSummary,
+    packages: alignedPackages,
+    supplyChain,
+    scorecard,
+    totalDiscovered: allPackages.length,
+    scannedCount,
+  });
 
   return {
+    isReadyState: false,
     isSnapshot: false,
     usedPreviewFallback: sbomOutcome.usedPreview,
     repoSlug: parsed.slug,
     branch: manifest.branch,
     manifestPath: manifest.path,
     rawManifestUrl: manifest.rawUrl,
+    ecosystemTotals: manifest.ecosystemTotals || {},
+    sampledEcosystems,
     totalDiscovered: allPackages.length,
-    scannedCount: sbomSummary.totalPackages || (sbomData.packages || []).length,
+    scannedCount,
     authMode,
     trialRemaining,
     latencyMs: Date.now() - startedAt,
     epssDate: sbomData.epssDate || null,
     gradeInfo,
     sbomSummary,
-    packages: Array.isArray(sbomData.packages) ? sbomData.packages : [],
+    packages: alignedPackages,
     supplyChain,
     scorecard,
   };
@@ -964,12 +1337,13 @@ function getEl(id) {
 export function initRepoAuditApp() {
   if (typeof document === 'undefined') return;
 
+  const initialTrial = loadStoredTrialKey();
   const state = {
-    report: INITIAL_SNAPSHOT_REPORT,
+    report: INITIAL_READY_STATE,
     filter: 'all',
     yamlMode: 'short',
     apiKey: '',
-    trialKeyState: { key: null },
+    trialKeyState: { key: initialTrial?.apiKey || null, exhausted: false },
     busy: false,
   };
 
@@ -1019,7 +1393,11 @@ export function initRepoAuditApp() {
       }
     }
     const tbody = getEl('ra-packages-tbody');
-    if (tbody) tbody.innerHTML = renderPackagesTableRows(state.report.packages, state.filter);
+    if (tbody) {
+      tbody.innerHTML = renderPackagesTableRows(state.report.packages, state.filter, {
+        isReadyState: Boolean(state.report.isReadyState),
+      });
+    }
   }
 
   function setYamlMode(mode) {
@@ -1041,18 +1419,18 @@ export function initRepoAuditApp() {
   function updateAuthPill(report) {
     const el = getEl('ra-auth-pill');
     if (!el) return;
+    const stored = loadStoredTrialKey();
     if (state.apiKey) {
       el.textContent = 'Pro / Custom Key Active (In-Memory)';
       el.className = 'pill pill-green';
-    } else if (report?.authMode === 'free-trial') {
-      const rem = report.trialRemaining !== null && report.trialRemaining !== undefined
-        ? ` · ${report.trialRemaining} calls left`
-        : '';
-      el.textContent = `Zero-Signup Auto-Trial Active${rem}`;
+    } else if (report?.authMode === 'free-trial' || stored?.apiKey) {
+      const remVal = report?.trialRemaining ?? stored?.remaining;
+      const rem = remVal !== null && remVal !== undefined ? ` · ${remVal} calls left` : '';
+      el.textContent = `Shared Trial Key Active${rem}`;
       el.className = 'pill pill-sky';
     } else if (report?.authMode === 'preview-fallback') {
-      el.textContent = 'Live Edge Scan (Up to 25 Pkgs)';
-      el.className = 'pill pill-green';
+      el.textContent = 'Preview Fallback Mode (Capped)';
+      el.className = 'pill pill-amber';
     } else {
       el.textContent = 'Zero-Signup Ready · 25 Free Calls';
       el.className = 'pill pill-green';
@@ -1061,100 +1439,177 @@ export function initRepoAuditApp() {
 
   function renderReport(report) {
     state.report = report;
+    const isReady = Boolean(report.isReadyState);
     const g = report.gradeInfo;
     const s = report.sbomSummary;
+    const isPartial = !isReady && report.totalDiscovered > report.scannedCount;
 
     const ring = getEl('ra-grade-ring');
-    if (ring) ring.setAttribute('data-grade', g.grade);
+    if (ring) ring.setAttribute('data-grade', isReady ? 'ready' : g.grade);
 
     const gaugeArc = document.querySelector('#ra-grade-ring .gauge-value');
-    if (gaugeArc) gaugeArc.style.strokeDashoffset = String(Math.max(0, Math.min(100, 100 - g.score)));
+    if (gaugeArc) {
+      gaugeArc.style.strokeDashoffset = isReady
+        ? '100'
+        : String(Math.max(0, Math.min(100, 100 - (g.score ?? 0))));
+    }
 
     const sourcePill = getEl('source');
     if (sourcePill) {
-      sourcePill.textContent = report.isSnapshot ? 'Instant Snapshot' : 'Live Edge Audit';
-      sourcePill.className = report.isSnapshot ? 'pill pill-sky' : 'pill pill-green';
+      if (isReady) {
+        sourcePill.textContent = 'Ready to Scan';
+        sourcePill.className = 'pill pill-sky';
+      } else if (isPartial) {
+        sourcePill.textContent = 'Live Partial Scan';
+        sourcePill.className = 'pill pill-amber';
+      } else {
+        sourcePill.textContent = 'Live Full Scan';
+        sourcePill.className = 'pill pill-green';
+      }
+    }
+
+    const partialPill = getEl('ra-partial-pill');
+    if (partialPill) {
+      if (isPartial) {
+        partialPill.textContent = `Partial Scan: ${report.scannedCount} / ${report.totalDiscovered} deps`;
+        partialPill.className = 'pill pill-amber';
+        partialPill.hidden = false;
+      } else {
+        partialPill.hidden = true;
+      }
+    }
+
+    const partialNote = getEl('ra-partial-note');
+    if (partialNote) {
+      if (isPartial) {
+        const ecoEntries = Object.entries(report.ecosystemTotals || {});
+        const ecoDetail =
+          ecoEntries.length > 1
+            ? ` Balanced across ${ecoEntries
+                .map(([eco, tot]) => `${report.sampledEcosystems?.[eco] || 0}/${tot} ${eco}`)
+                .join(' + ')}.`
+            : '';
+        partialNote.textContent = `Browser scan caps at 25 deps; run the MIT GitHub Action for full lockfile coverage.${ecoDetail}`;
+        partialNote.hidden = false;
+      } else {
+        partialNote.hidden = true;
+      }
     }
 
     const badgeCaption = getEl('badge-caption');
     if (badgeCaption) {
-      badgeCaption.textContent = report.isSnapshot ? 'Sample' : 'Live SVG';
+      badgeCaption.textContent = isReady ? 'Sample' : 'Snapshot SVG';
     }
 
     const gradeLetter = getEl('ra-grade-letter');
-    if (gradeLetter) gradeLetter.textContent = g.grade;
+    if (gradeLetter) gradeLetter.textContent = isReady ? '—' : g.grade;
 
     const gradeScore = getEl('ra-grade-score');
-    if (gradeScore) gradeScore.textContent = `${g.score} / 100`;
+    if (gradeScore) gradeScore.textContent = isReady ? 'Ready' : `${g.score} / 100`;
 
     const gradeVerdict = getEl('ra-grade-verdict');
     if (gradeVerdict) {
       gradeVerdict.textContent = g.verdictLabel;
+      gradeVerdict.dataset.status = g.gateStatus || 'ready';
       gradeVerdict.style.color =
-        g.gateStatus === 'pass' ? 'var(--mint)' : g.gateStatus === 'warn' ? 'var(--amber)' : '#ff8585';
+        g.gateStatus === 'pass'
+          ? 'var(--mint)'
+          : g.gateStatus === 'ready'
+            ? 'var(--sky)'
+            : g.gateStatus === 'partial' || g.gateStatus === 'warn'
+              ? '#ffc155'
+              : '#ff8086';
     }
 
     const repoTitle = getEl('ra-repo-title');
-    if (repoTitle) repoTitle.textContent = report.repoSlug;
+    if (repoTitle) repoTitle.textContent = isReady ? 'Ready to audit a repository' : report.repoSlug;
 
     const repoLink = getEl('ra-repo-link');
-    if (repoLink) repoLink.href = `https://github.com/${report.repoSlug}`;
+    if (repoLink) {
+      repoLink.hidden = isReady;
+      if (!isReady) repoLink.href = `https://github.com/${report.repoSlug}`;
+    }
 
     const metaEl = getEl('ra-manifest-meta');
     if (metaEl) {
-      const parts = [
-        `${report.manifestPath} (${report.branch})`,
-        `${report.scannedCount}/${report.totalDiscovered} packages scanned`,
-      ];
-      if (report.epssDate) parts.push(`EPSS ${report.epssDate}`);
-      if (report.isSnapshot) parts.push('Instant Snapshot · Click Audit for live fetch');
-      else parts.push(`Live Edge · ${(report.latencyMs / 1000).toFixed(2)}s`);
-      metaEl.textContent = parts.join(' · ');
+      if (isReady) {
+        metaEl.textContent = 'Enter any public GitHub repo above to run a live scan';
+      } else {
+        const parts = [
+          `${report.manifestPath} (${report.branch})`,
+          `${report.scannedCount}/${report.totalDiscovered} deps scanned`,
+        ];
+        if (report.epssDate) parts.push(`EPSS ${report.epssDate}`);
+        parts.push(`Live Edge · ${(report.latencyMs / 1000).toFixed(2)}s`);
+        metaEl.textContent = parts.join(' · ');
+      }
     }
 
     const statKev = getEl('ra-stat-kev');
-    if (statKev) statKev.textContent = String(s.totalKevHits ?? 0);
+    if (statKev) {
+      statKev.textContent = isReady ? '—' : String(s.totalKevHits ?? 0);
+      statKev.style.color = isReady ? 'var(--muted)' : (s.totalKevHits || 0) > 0 ? '#ff8086' : 'var(--mint)';
+    }
 
     const statEpss = getEl('ra-stat-epss');
-    if (statEpss) statEpss.textContent = formatEpssPct(s.highestEpss ?? 0);
+    if (statEpss) statEpss.textContent = isReady ? '—' : formatEpssPct(s.highestEpss ?? 0);
 
     const statVulns = getEl('ra-stat-vulns');
-    if (statVulns) statVulns.textContent = String(s.totalUniqueVulnerabilities ?? 0);
+    if (statVulns) statVulns.textContent = isReady ? '—' : String(s.totalUniqueVulnerabilities ?? 0);
 
     const statPkgs = getEl('ra-stat-pkgs');
-    if (statPkgs) statPkgs.textContent = `${report.scannedCount} / ${report.totalDiscovered}`;
+    if (statPkgs) {
+      statPkgs.textContent = isReady ? '—' : `${report.scannedCount} / ${report.totalDiscovered}`;
+      statPkgs.style.color = isPartial ? '#ffc155' : 'var(--text)';
+    }
 
     const statScorecard = getEl('ra-stat-scorecard');
     if (statScorecard) {
-      statScorecard.textContent =
-        report.scorecard && typeof report.scorecard.score === 'number'
+      const hasScore = !isReady && report.scorecard && typeof report.scorecard.score === 'number';
+      statScorecard.textContent = isReady
+        ? '—'
+        : hasScore
           ? `${report.scorecard.score.toFixed(1)}/10 (${report.scorecard.postureGrade || '—'})`
           : 'Not Indexed';
+      statScorecard.style.color = hasScore
+        ? report.scorecard.score >= 7
+          ? 'var(--mint)'
+          : report.scorecard.score >= 5
+            ? '#ffc155'
+            : '#ff8086'
+        : 'var(--muted)';
     }
 
     // Shareable Deep-Link
-    const shareUrl = buildShareableAuditUrl(report.repoSlug);
+    const shareSlug = report.repoSlug || 'expressjs/express';
+    const shareUrl = buildShareableAuditUrl(shareSlug);
     const shareCode = getEl('ra-share-url-code');
-    if (shareCode) shareCode.textContent = shareUrl;
+    if (shareCode) shareCode.textContent = isReady ? REPO_AUDIT_PAGE_URL : shareUrl;
 
-    // Live SVG Badge Preview + Copyable Markdown
+    // Snapshot SVG Badge Preview + Copyable Markdown
+    const badgeStatus = isReady ? 'pass' : g.gateStatus === 'partial' ? 'warn' : g.gateStatus;
+    const badgeGrade = isReady ? 'A' : g.grade;
+    const badgePkgs = isReady ? 25 : report.scannedCount ?? 0;
+    const badgeKev = isReady ? 0 : s.totalKevHits ?? 0;
     const badgeUrl = buildGateBadgeUrl({
-      status: g.gateStatus,
-      grade: g.grade,
-      kev: s.totalKevHits ?? 0,
-      pkgs: report.scannedCount ?? 0,
+      status: badgeStatus,
+      grade: badgeGrade,
+      kev: badgeKev,
+      pkgs: badgePkgs,
     });
     const badgeImg = getEl('ra-badge-preview-img');
     if (badgeImg) {
       badgeImg.src = badgeUrl;
-      badgeImg.alt = `CISA KEV Security Gate badge for ${report.repoSlug}`;
+      badgeImg.alt = isReady
+        ? 'Sample CISA KEV Security Gate badge'
+        : `CISA KEV Security Gate badge for ${report.repoSlug}`;
     }
     const badgeMd = buildReadmeBadgeMarkdown({
-      repoSlug: report.repoSlug,
-      status: g.gateStatus,
-      grade: g.grade,
-      kev: s.totalKevHits ?? 0,
-      pkgs: report.scannedCount ?? 0,
+      repoSlug: shareSlug,
+      status: badgeStatus,
+      grade: badgeGrade,
+      kev: badgeKev,
+      pkgs: badgePkgs,
     });
     const badgeMdEl = getEl('ra-badge-md-code');
     if (badgeMdEl) badgeMdEl.textContent = badgeMd;
@@ -1162,16 +1617,18 @@ export function initRepoAuditApp() {
     // Packages & Vulnerabilities
     setActiveFilter(state.filter);
     const vulnsEl = getEl('ra-vulns-list');
-    if (vulnsEl) vulnsEl.innerHTML = renderVulnerabilityCards(report.packages);
+    if (vulnsEl) vulnsEl.innerHTML = renderVulnerabilityCards(report.packages, { isReadyState: isReady });
 
     // Supply-Chain Health Table
     const supplyTbody = getEl('ra-supply-tbody');
-    if (supplyTbody) supplyTbody.innerHTML = renderSupplyChainRows(report.supplyChain);
+    if (supplyTbody) supplyTbody.innerHTML = renderSupplyChainRows(report.supplyChain, { isReadyState: isReady });
 
     // OpenSSF Scorecard summary pills
     const scEl = getEl('ra-scorecard-checks');
     if (scEl) {
-      if (report.scorecard && typeof report.scorecard.score === 'number') {
+      if (isReady) {
+        scEl.innerHTML = '';
+      } else if (report.scorecard && typeof report.scorecard.score === 'number') {
         const strengths = (report.scorecard.strengths || []).slice(0, 4).map((x) => {
           const label = typeof x === 'string' ? x : `${x.name} (${x.score}/10)`;
           return `<span class="pill pill-green">${escapeHtml(label)}</span>`;
@@ -1193,20 +1650,29 @@ export function initRepoAuditApp() {
     // Raw JSON
     const rawEl = getEl('ra-raw-json');
     if (rawEl) {
-      rawEl.textContent = JSON.stringify(
-        {
-          repo: report.repoSlug,
-          branch: report.branch,
-          manifest: report.manifestPath,
-          grade: g,
-          sbomSummary: s,
-          packages: report.packages,
-          supplyChainHealth: report.supplyChain,
-          openssfScorecard: report.scorecard,
-        },
-        null,
-        2
-      );
+      rawEl.textContent = isReady
+        ? '// Run a live audit above to inspect the full JSON response.'
+        : JSON.stringify(
+            {
+              repo: report.repoSlug,
+              branch: report.branch,
+              manifest: report.manifestPath,
+              coverage: {
+                scannedCount: report.scannedCount,
+                totalDiscovered: report.totalDiscovered,
+                isPartialScan: isPartial,
+                ecosystemTotals: report.ecosystemTotals,
+                sampledEcosystems: report.sampledEcosystems,
+              },
+              grade: g,
+              sbomSummary: s,
+              packages: report.packages,
+              supplyChainHealth: report.supplyChain,
+              openssfScorecard: report.scorecard,
+            },
+            null,
+            2
+          );
     }
 
     updateAuthPill(report);
@@ -1255,13 +1721,18 @@ export function initRepoAuditApp() {
       });
       renderReport(report);
       if (statusEl) {
-        statusEl.textContent = `Live audit complete · ${report.repoSlug} · Grade ${report.gradeInfo.grade} (${report.gradeInfo.score}/100) · ${report.scannedCount} packages in ${(report.latencyMs / 1000).toFixed(2)}s`;
+        const partialTag =
+          report.totalDiscovered > report.scannedCount
+            ? ` (Partial Scan: ${report.scannedCount}/${report.totalDiscovered} deps)`
+            : ` (${report.scannedCount} deps)`;
+        statusEl.textContent = `Live audit complete · ${report.repoSlug} · Grade ${report.gradeInfo.grade} (${report.gradeInfo.score}/100)${partialTag} in ${(report.latencyMs / 1000).toFixed(2)}s`;
       }
       if (pushQuery && typeof window !== 'undefined' && window.history?.replaceState) {
         const nextUrl = `${window.location.pathname}?repo=${encodeURIComponent(report.repoSlug)}`;
         window.history.replaceState(null, '', nextUrl);
       }
     } catch (err) {
+      renderReport(INITIAL_READY_STATE);
       if (errEl) {
         errEl.textContent = err?.message || 'Audit failed. Verify the repository is public and contains a supported manifest.';
         errEl.hidden = false;
@@ -1304,11 +1775,12 @@ export function initRepoAuditApp() {
 
   // Wire 1-click copy buttons
   getEl('ra-copy-share-btn')?.addEventListener('click', () => {
-    copyText(buildShareableAuditUrl(state.report.repoSlug), 'Shareable audit URL copied!');
+    const slug = state.report.repoSlug || 'expressjs/express';
+    copyText(buildShareableAuditUrl(slug), 'Shareable audit URL copied!');
   });
   getEl('ra-copy-badge-btn')?.addEventListener('click', () => {
     const md = getEl('ra-badge-md-code')?.textContent || '';
-    copyText(md, 'Live README badge Markdown copied!');
+    copyText(md, 'README badge Markdown copied!');
   });
   getEl('ra-copy-yaml-btn')?.addEventListener('click', () => {
     const yaml = getEl('ra-action-yaml-code')?.textContent || '';
@@ -1323,17 +1795,24 @@ export function initRepoAuditApp() {
   document.querySelectorAll('#ra-bonus-badges-grid [data-copy-text]').forEach((btn) => {
     btn.addEventListener('click', () => {
       const txt = btn.getAttribute('data-copy-text') || '';
-      if (txt) copyText(txt, 'Live badge Markdown copied!');
+      if (txt) copyText(txt, 'Badge Markdown copied!');
     });
   });
 
-  // In-memory Pro/Trial API key apply/clear
+  // In-memory Pro/Trial API key apply/clear (paid keys NEVER persisted to localStorage!)
   getEl('ra-api-key-apply')?.addEventListener('click', () => {
     const keyVal = (getEl('ra-api-key-input')?.value || '').trim();
     if (!keyVal) return;
     state.apiKey = keyVal;
+    if (isTrialApiKey(keyVal)) {
+      saveStoredTrialKey({ apiKey: keyVal });
+    }
     updateAuthPill(state.report);
-    showToast('API key applied in memory (never stored on disk).');
+    showToast(
+      isTrialApiKey(keyVal)
+        ? 'Trial key applied & shared across pages.'
+        : 'Pro key applied strictly in memory (never stored on disk).'
+    );
   });
   getEl('ra-api-key-clear')?.addEventListener('click', () => {
     state.apiKey = '';
@@ -1343,9 +1822,17 @@ export function initRepoAuditApp() {
     showToast('Custom API key cleared.');
   });
 
-  // Render instant initial state + YAML
+  window.addEventListener('webin:trial-key-applied', (ev) => {
+    const k = ev?.detail?.apiKey;
+    if (isTrialApiKey(k)) {
+      state.trialKeyState.key = k;
+      updateAuthPill(state.report);
+    }
+  });
+
+  // Render clean empty ready state + YAML
   setYamlMode('short');
-  renderReport(INITIAL_SNAPSHOT_REPORT);
+  renderReport(INITIAL_READY_STATE);
 
   // Deep-link auto-run (`?repo=owner/name`)
   const qsRepo = new URLSearchParams(window.location.search).get('repo');

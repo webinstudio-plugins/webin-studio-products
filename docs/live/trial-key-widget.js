@@ -1,11 +1,13 @@
-// Webin Studio — 1-Click Self-Serve PLG Instant Free Trial Key Widget
+// Webin Studio — 1-Click Instant Free Trial Key Widget
 // Calls POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key ONLY on user click
 // (zero network calls on page load), displays the WEBIN_TRIAL_... key with remaining-calls badge,
-// auto-applies it in memory to the active playground's X-Webin-Api-Key input (never localStorage/cookies),
-// and surfaces crisp Polar $19/mo All-Access / RapidAPI / MCPize upgrade CTAs.
+// persists ONLY temporary WEBIN_TRIAL_... keys in localStorage (NEVER paid WEBIN_API_... keys!) so
+// multi-page browsing shares 1 trial key without hitting HTTP 429, and surfaces Polar $19/mo Pro CTAs.
 
 export const TRIAL_KEY_ENDPOINT =
   'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key';
+
+export const TRIAL_STORAGE_KEY = 'webin_trial_key_v1';
 
 export const POLAR_ALL_ACCESS_URL =
   'https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K';
@@ -17,6 +19,103 @@ export const MCPIZE_URL = 'https://mcpize.com/marketplace';
 
 export const DEFAULT_QUICK_ENDPOINT =
   'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cve-triage?cve=CVE-2021-44228';
+
+export function isTrialApiKey(value) {
+  return typeof value === 'string' && value.trim().startsWith('WEBIN_TRIAL_');
+}
+
+export function loadStoredTrialKey() {
+  try {
+    if (typeof localStorage === 'undefined') return null;
+    const raw = localStorage.getItem(TRIAL_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    const apiKey = typeof parsed?.apiKey === 'string' ? parsed.apiKey.trim() : '';
+    if (!isTrialApiKey(apiKey)) {
+      localStorage.removeItem(TRIAL_STORAGE_KEY);
+      return null;
+    }
+    const expiresAtMs = parsed?.expiresAt ? Date.parse(parsed.expiresAt) : NaN;
+    if (Number.isFinite(expiresAtMs) && Date.now() >= expiresAtMs) {
+      localStorage.removeItem(TRIAL_STORAGE_KEY);
+      return null;
+    }
+    const callsIncluded =
+      Number.isFinite(Number(parsed?.callsIncluded)) && Number(parsed.callsIncluded) > 0
+        ? Number(parsed.callsIncluded)
+        : 25;
+    const remaining =
+      parsed?.remaining !== null && parsed?.remaining !== undefined && Number.isFinite(Number(parsed.remaining))
+        ? Math.max(0, Number(parsed.remaining))
+        : callsIncluded;
+    if (remaining <= 0) {
+      localStorage.removeItem(TRIAL_STORAGE_KEY);
+      return null;
+    }
+    return {
+      apiKey,
+      expiresAt: parsed?.expiresAt || null,
+      remaining,
+      callsIncluded,
+    };
+  } catch {
+    return null;
+  }
+}
+
+export function saveStoredTrialKey({ apiKey, expiresAt = null, remaining = null, callsIncluded = 25 } = {}) {
+  const cleanKey = typeof apiKey === 'string' ? apiKey.trim() : '';
+  // STRICT INVARIANT: Persist ONLY temporary WEBIN_TRIAL_... keys; NEVER persist paid WEBIN_API_... keys.
+  if (!isTrialApiKey(cleanKey)) return null;
+  const total = Number.isFinite(Number(callsIncluded)) && Number(callsIncluded) > 0 ? Number(callsIncluded) : 25;
+  const rem =
+    remaining !== null && remaining !== undefined && Number.isFinite(Number(remaining))
+      ? Math.max(0, Number(remaining))
+      : total;
+  const exp = expiresAt || new Date(Date.now() + 24 * 60 * 60 * 1000).toISOString();
+  const record = { apiKey: cleanKey, expiresAt: exp, remaining: rem, callsIncluded: total };
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem(TRIAL_STORAGE_KEY, JSON.stringify(record));
+    }
+  } catch {
+    // ignore storage quota/privacy-mode errors
+  }
+  if (typeof window !== 'undefined') {
+    window.__webinTrialApiKey = cleanKey;
+  }
+  return record;
+}
+
+export function updateStoredTrialRemaining(remaining) {
+  const rem = Number(remaining);
+  if (!Number.isFinite(rem)) return null;
+  const existing = loadStoredTrialKey();
+  if (!existing) return null;
+  if (rem <= 0) {
+    clearStoredTrialKey();
+    return null;
+  }
+  return saveStoredTrialKey({
+    apiKey: existing.apiKey,
+    expiresAt: existing.expiresAt,
+    remaining: Math.max(0, rem),
+    callsIncluded: existing.callsIncluded,
+  });
+}
+
+export function clearStoredTrialKey() {
+  try {
+    if (typeof localStorage !== 'undefined') {
+      localStorage.removeItem(TRIAL_STORAGE_KEY);
+    }
+  } catch {
+    // ignore storage errors
+  }
+  if (typeof window !== 'undefined' && isTrialApiKey(window.__webinTrialApiKey)) {
+    delete window.__webinTrialApiKey;
+  }
+}
 
 export const PLAYGROUND_KEY_BINDINGS = [
   { inputId: 'input-sec-api-key', applyBtnId: 'btn-apply-sec-key', label: 'SEC EDGAR /v1/sec/*' },
@@ -61,7 +160,7 @@ export async function requestInstantTrialKey(fetchImpl = fetch) {
     const message =
       data?.message ||
       (resp.status === 429
-        ? 'Daily free trial limit (3 keys / 24h per IP) reached. Upgrade to Polar $19/mo All-Access for unlimited calls.'
+        ? 'Daily free trial limit reached for this IP. Upgrade to Polar $19/mo All-Access (10,000 calls/mo · Business VAT invoice).'
         : `Trial key server returned HTTP ${resp.status}.`);
     const err = new Error(message);
     err.status = resp.status;
@@ -336,15 +435,15 @@ function mountTrialWidget(container) {
   const isOfflineScanner = variant === 'scanner';
 
   const subtitle = isOfflineScanner
-    ? 'Scanner above stays 100% browser-local. Click to mint an optional 25-call / 24h key for Webin Studio\'s 118 live REST & MCP APIs across 13 gateways (zero credit card, never uploads scanned files).'
-    : 'Zero credit card · Instant 25 full-power paid calls / 24h across all 13 gateways (118 paid APIs + MCP). Auto-fills this playground in memory to switch from trimmed preview to full live data.';
+    ? 'Scanner above stays 100% browser-local. Click to mint an optional 25-call / 24h key for Webin Studio\'s live REST & MCP APIs (zero credit card, never uploads scanned files).'
+    : 'Zero credit card · Instant 25 live calls / 24h shared across all pages on this browser. Switches from trimmed preview to full live JSON.';
 
   container.innerHTML = `
     <div class="wt-banner" role="region" aria-label="Instant Free 25-Call API Key">
       <div class="wt-top">
         <div class="wt-copy">
-          <span class="wt-eyebrow"><span class="wt-dot" aria-hidden="true"></span>Self-Serve PLG · Zero Credit Card · 25 Free Paid Calls / 24h</span>
-          <p class="wt-title">Try All 118 Paid APIs &amp; 13 Live Gateways Instantly</p>
+          <span class="wt-eyebrow"><span class="wt-dot" aria-hidden="true"></span>Instant Free Trial · Zero Credit Card · 25 Live Calls / 24h</span>
+          <p class="wt-title">Try Webin Studio Edge APIs &amp; MCP Instantly</p>
           <p class="wt-sub">${escapeHtml(subtitle)}</p>
         </div>
         <div class="wt-actions">
@@ -352,7 +451,7 @@ function mountTrialWidget(container) {
             &#9889; Get Instant Free 25-Call API Key (No Signup)
           </button>
           <a class="wt-btn-upgrade" href="${POLAR_ALL_ACCESS_URL}" target="_blank" rel="noopener">
-            Polar $19/mo All-Access &mdash; Unlocks 118 APIs
+            All-Access Pro &mdash; $19/mo (10,000 calls/mo)
           </a>
         </div>
       </div>
@@ -369,19 +468,15 @@ function mountTrialWidget(container) {
             <span class="wt-pill wt-pill-applied" data-wt-applied hidden>Auto-Applied to Live Playground</span>
           </div>
           <div class="wt-links">
-            <span>Need unlimited calls?</span>
-            <a href="${POLAR_ALL_ACCESS_URL}" target="_blank" rel="noopener">Polar $19/mo All-Access (118 APIs)</a>
-            <span>&middot;</span>
-            <a href="${RAPIDAPI_HUB_URL}" target="_blank" rel="noopener">RapidAPI</a>
-            <span>&middot;</span>
-            <a href="${MCPIZE_URL}" target="_blank" rel="noopener">MCPize</a>
+            <span>Need 10,000 calls/mo &amp; VAT invoice?</span>
+            <a href="${POLAR_ALL_ACCESS_URL}" target="_blank" rel="noopener">All-Access Pro · $19/mo (Polar MoR)</a>
           </div>
         </div>
       </div>
 
       <div class="wt-error" data-wt-error hidden role="alert">
         <span data-wt-error-text></span>
-        <a class="wt-btn-upgrade" href="${POLAR_ALL_ACCESS_URL}" target="_blank" rel="noopener">Upgrade to Polar $19/mo All-Access &rarr;</a>
+        <a class="wt-btn-upgrade" href="${POLAR_ALL_ACCESS_URL}" target="_blank" rel="noopener">Upgrade to All-Access Pro ($19/mo) &rarr;</a>
       </div>
     </div>
   `;
@@ -396,18 +491,88 @@ function mountTrialWidget(container) {
   const errorBox = container.querySelector('[data-wt-error]');
   const errorTextEl = container.querySelector('[data-wt-error-text]');
 
+  const DEFAULT_MINT_HTML = '&#9889; Get Instant Free 25-Call API Key (No Signup)';
   let currentKey = '';
   let currentCallsIncluded = 25;
 
+  function showActiveKeyUI(apiKey, { callsIncluded = 25, remaining = callsIncluded, appliedLabel = null } = {}) {
+    currentKey = apiKey;
+    currentCallsIncluded = callsIncluded || 25;
+    if (keyCodeEl) keyCodeEl.textContent = currentKey;
+    if (remainingEl) {
+      remainingEl.textContent = formatRemainingBadge(remaining ?? currentCallsIncluded, currentCallsIncluded);
+    }
+    if (resultBox) resultBox.hidden = false;
+    if (errorBox) errorBox.hidden = true;
+    if (appliedEl) {
+      if (appliedLabel) {
+        appliedEl.textContent = `Auto-Applied -> Full Paid ${appliedLabel}`;
+        appliedEl.hidden = false;
+      } else if (variant === 'guardrail' || variant === 'arbitrage') {
+        appliedEl.textContent = 'Auto-Applied -> Full Paid Gateway Mode Active';
+        appliedEl.hidden = false;
+      }
+    }
+    if (mintBtn) mintBtn.textContent = 'Copy Active Trial Key';
+  }
+
+  // Hydrate existing active WEBIN_TRIAL_ key across pages (avoids multi-page 429 death spiral!)
+  const stored = loadStoredTrialKey();
+  if (stored?.apiKey) {
+    if (typeof window !== 'undefined') {
+      window.__webinTrialApiKey = stored.apiKey;
+    }
+    showActiveKeyUI(stored.apiKey, {
+      callsIncluded: stored.callsIncluded,
+      remaining: stored.remaining,
+    });
+  }
+
+  window.addEventListener('webin:trial-key-applied', (ev) => {
+    const key = ev?.detail?.apiKey;
+    if (!isTrialApiKey(key)) return;
+    const saved = loadStoredTrialKey();
+    showActiveKeyUI(key, {
+      callsIncluded: ev?.detail?.callsIncluded || saved?.callsIncluded || 25,
+      remaining: ev?.detail?.remaining ?? saved?.remaining ?? 25,
+      appliedLabel: ev?.detail?.appliedLabel || null,
+    });
+  });
+
   window.addEventListener('webin:trial-remaining', (ev) => {
     const rem = ev?.detail?.remaining;
-    if (remainingEl && rem !== undefined && rem !== null) {
-      remainingEl.textContent = formatRemainingBadge(rem, currentCallsIncluded);
+    if (rem !== undefined && rem !== null && Number.isFinite(Number(rem))) {
+      updateStoredTrialRemaining(Number(rem));
+      if (remainingEl) {
+        remainingEl.textContent = formatRemainingBadge(rem, currentCallsIncluded);
+      }
+      if (Number(rem) <= 0) {
+        currentKey = '';
+        if (mintBtn) mintBtn.innerHTML = DEFAULT_MINT_HTML;
+      }
     }
   });
 
   mintBtn?.addEventListener('click', async () => {
     if (mintBtn.disabled) return;
+
+    // If a trial key is already active, copy it instead of minting another & burning IP quota!
+    const activeStored = loadStoredTrialKey();
+    const activeKey = currentKey || activeStored?.apiKey || '';
+    if (isTrialApiKey(activeKey)) {
+      currentKey = activeKey;
+      try {
+        await navigator.clipboard.writeText(activeKey);
+        mintBtn.textContent = 'Copied Active Trial Key!';
+        setTimeout(() => {
+          if (currentKey) mintBtn.textContent = 'Copy Active Trial Key';
+        }, 1600);
+      } catch {
+        mintBtn.textContent = 'Copy Active Trial Key';
+      }
+      return;
+    }
+
     mintBtn.disabled = true;
     const origText = mintBtn.innerHTML;
     mintBtn.textContent = 'Minting WEBIN_TRIAL_ key...';
@@ -415,29 +580,21 @@ function mountTrialWidget(container) {
 
     try {
       const data = await requestInstantTrialKey();
-      currentKey = data.apiKey;
-      currentCallsIncluded = data.callsIncluded || 25;
+      const totalCalls = data.callsIncluded || 25;
+      const remCalls = data.remaining ?? totalCalls;
+      saveStoredTrialKey({
+        apiKey: data.apiKey,
+        expiresAt: data.expiresAt || null,
+        remaining: remCalls,
+        callsIncluded: totalCalls,
+      });
 
-      if (keyCodeEl) keyCodeEl.textContent = currentKey;
-      if (remainingEl) {
-        remainingEl.textContent = formatRemainingBadge(currentCallsIncluded, currentCallsIncluded);
-      }
-      if (resultBox) resultBox.hidden = false;
-
-      const appliedLabel = autoApplyToPlayground(currentKey);
-      if (appliedEl) {
-        if (appliedLabel) {
-          appliedEl.textContent = `Auto-Applied -> Full Paid ${appliedLabel}`;
-          appliedEl.hidden = false;
-        } else if (variant === 'guardrail' || variant === 'arbitrage') {
-          appliedEl.textContent = 'Auto-Applied -> Full Paid Gateway Mode Active';
-          appliedEl.hidden = false;
-        } else {
-          appliedEl.hidden = true;
-        }
-      }
-
-      mintBtn.textContent = 'Trial Key Active (Mint Another)';
+      const appliedLabel = autoApplyToPlayground(data.apiKey);
+      showActiveKeyUI(data.apiKey, {
+        callsIncluded: totalCalls,
+        remaining: remCalls,
+        appliedLabel,
+      });
     } catch (err) {
       if (errorBox && errorTextEl) {
         errorTextEl.textContent = err?.message || 'Unable to mint trial key right now. Please try again.';
