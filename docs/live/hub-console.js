@@ -16,7 +16,7 @@ function press(buttons, selected) {
 // The static reference is also the directory's search index and config source.
 const gateways = new Map();
 const selector = $('#gateway');
-selector.add(new Option('All-Access (112 APIs · uvx webin-mcp)', 'all'));
+selector.add(new Option('All-Access (118 APIs · uvx webin-mcp)', 'all'));
 for (const row of $$('[data-gateway]')) {
   const { gateway: id, sample, category } = row.dataset;
   const link = row.querySelector('h3 a');
@@ -48,6 +48,7 @@ const samples = {
   asm: { domain: 'stripe.com', https: true, postureScore: 89, headers: { hsts: true, csp: true }, aiCrawlerPolicy: 'MIXED' },
   sci: { doi: '10.1038/nature14539', title: 'Deep learning', journal: 'Nature', year: 2015, verified: true, retracted: false, source: 'Crossref' },
   geo: { city: 'Busan', radius_km: 500, disruptionScore: 21, disruptionTier: 'LOW', weather: { waveHeightM: 0.8, windKmh: 14 }, alerts: 0 },
+  status: { routingVerdict: 'FAILOVER_RECOMMENDED', recommendedLlmProvider: 'anthropic', fallbackLlmProvider: 'openai', healthyCount: 5, totalVendorsChecked: 6 },
   macro: { currency: 'USD', unit: 'billions', soma: 6320, tga: 659, onRrp: 102, netLiquidity: 5559, change5d: 12.4 },
   fda: { phase: 'PHASE3', monthsAhead: 6, trialCount: 42, nextReadout: { condition: 'Obesity', daysUntil: 12, enrollment: 640 } },
 };
@@ -109,9 +110,9 @@ function renderConfig() {
       Cursor: '~/.cursor/mcp.json · 1-cmd: uvx webin-mcp --install cursor',
       Windsurf: '~/.codeium/windsurf/mcp_config.json · 1-cmd: uvx webin-mcp --install windsurf',
       'VS Code': '.vscode/mcp.json · 1-cmd: uvx webin-mcp --install vscode',
-      'Claude Code': 'Terminal · PyPI webin-mcp v1.1.0 (12 gateways · 112 APIs)',
+      'Claude Code': 'Terminal · PyPI webin-mcp v1.2.0 (13 gateways · 118 APIs)',
       cURL: 'Terminal · 3s Live Edge Demo & REST Quickstart',
-      Python: 'Python 3 · PyPI webin-mcp v1.1.0 & requests',
+      Python: 'Python 3 · PyPI webin-mcp v1.2.0 & requests',
     };
     const keyNotice = mintedKey && client !== 'VS Code' ? ' · Includes your key. Keep private.' : '';
     $('#destination').textContent = allDestinations[client] + keyNotice;
@@ -119,7 +120,7 @@ function renderConfig() {
     if (client === 'Claude Code') {
       const envFlag = mintedKey ? ` -e WEBIN_API_KEY=${mintedKey}` : '';
       configCopyText = [
-        '# 1-command All-Access MCP bridge (12 gateways · 112 APIs · auto 25-call free trial)',
+        '# 1-command All-Access MCP bridge (13 gateways · 118 APIs · auto 25-call free trial)',
         `claude mcp add${envFlag} webin-studio -- uvx webin-mcp`,
         '',
         '# Or auto-install into Claude Desktop / Cursor / Windsurf / VS Code & run 3s live demo:',
@@ -130,17 +131,17 @@ function renderConfig() {
     } else if (client === 'cURL') {
       const sampleUrl = gateways.get('sec').paidUrl;
       configCopyText = [
-        '# Instant 3-gateway live demo (SEC EDGAR, Web ASM, GeoRisk) via PyPI webin-mcp v1.1.0:',
+        '# Instant multi-gateway live demo (Cloud Status, SEC EDGAR, Web ASM, GeoRisk) via PyPI webin-mcp v1.2.0:',
         'uvx webin-mcp --demo',
         '',
-        '# Or call any of the 112 REST endpoints directly:',
+        '# Or call any of the 118 REST endpoints directly:',
         buildQuickStartCurl(key, sampleUrl),
       ].join('\n');
       config.textContent = configCopyText;
     } else if (client === 'Python') {
       const sampleUrl = gateways.get('sec').paidUrl;
       configCopyText = [
-        '# PyPI v1.1.0 1-command IDE install: uvx webin-mcp --install claude | 3s demo: uvx webin-mcp --demo',
+        '# PyPI v1.2.0 1-command IDE install: uvx webin-mcp --install claude | 3s demo: uvx webin-mcp --demo',
         'import requests',
         '',
         'headers = ' + JSON.stringify(headers),

@@ -341,6 +341,41 @@ import {
 } from '../docs/live/georisk-radar-app.js';
 
 import {
+  blastBannerClass,
+  buildStatusEndpointUrl,
+  FALLBACK_AI_FAILOVER,
+  FALLBACK_ENDPOINT_PROBE,
+  FALLBACK_INCIDENTS_FEED,
+  FALLBACK_INTERNET_OUTAGES,
+  FALLBACK_STACK_HEALTH,
+  FALLBACK_VENDOR_STATUS,
+  FAILOVER_PRESETS,
+  failoverBannerClass,
+  formatFloat as formatStatusFloat,
+  formatInt as formatStatusInt,
+  getStatusCodeSnippets,
+  INCIDENT_CATEGORY_PRESETS,
+  OUTAGES_PRESETS,
+  PROBE_PRESETS,
+  probeBannerClass,
+  renderEndpointProbeRows,
+  renderFailoverVendorsRows,
+  renderIncidentsFeedRows,
+  renderInternetOutagesRows,
+  renderStackHealthRows,
+  renderVendorDetailsRows,
+  STACK_PRESETS,
+  stabilityBannerClass,
+  STATUS_API_ORIGIN,
+  STATUS_CTAS,
+  statusPillClass as cloudStatusPillClass,
+  SUPPORTED_VENDORS,
+  unwrapStatusPayload,
+  VENDOR_PRESETS as STATUS_VENDOR_PRESETS,
+  vendorBannerClass,
+} from '../docs/live/cloud-status-radar-app.js';
+
+import {
   buildQuickStartCurl,
   formatRemainingBadge,
   PLAYGROUND_KEY_BINDINGS,
@@ -490,8 +525,9 @@ test('DOM Integrity (guardrail.html): every element ID referenced by guardrail-a
 // 3. v2.9.0 PORTAL PARITY & TAX FIREWALL ZERO-LEAK AUDIT
 // =========================================================================
 
-test('v2.9.0 Portal Parity: index.html links GeoRisk Weather (#16 · 112 APIs), Web ASM & Tech Stack (#15), AI Citation Verifier, OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 13 starter bots, 13/13 Official MCP Registry, 14 playgrounds & 112 paid APIs', () => {
+test('v2.9.0 Portal Parity: index.html links Cloud Status Radar (#17 · 118 APIs), GeoRisk Weather (#16), Web ASM & Tech Stack (#15), AI Citation Verifier, OSS Supply Chain, Domain/BGP, Fed Liquidity & Macro, CVE/KEV/OSV, GovCon Recompete, Global KYB/OFAC, SEC EDGAR & US FDA flagships, 14 starter bots, 15/15 Official MCP Registry, 15 playgrounds & 118 paid APIs', () => {
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
+  assert.ok(indexHtml.includes('href="./cloud-status-radar.html"'), 'index.html must link to cloud-status-radar.html');
   assert.ok(indexHtml.includes('href="./georisk-radar.html"'), 'index.html must link to georisk-radar.html');
   assert.ok(indexHtml.includes('href="./web-asm-scanner.html"'), 'index.html must link to web-asm-scanner.html');
   assert.ok(indexHtml.includes('href="./citation-verifier.html"'), 'index.html must link to citation-verifier.html');
@@ -540,7 +576,8 @@ test('v2.9.0 Portal Parity: index.html links GeoRisk Weather (#16 · 112 APIs), 
   assert.ok(indexHtml.includes('sci-citation-verifier'), 'index.html must link starter bot #11');
   assert.ok(indexHtml.includes('web-asm-techstack-scanner'), 'index.html must link starter bot #12');
   assert.ok(indexHtml.includes('georisk-supplychain-radar'), 'index.html must link starter bot #13');
-  assert.ok(indexHtml.includes('112 Paid Edge APIs') || indexHtml.includes('112 Paid APIs'), 'index.html must reflect 112 paid APIs');
+  assert.ok(indexHtml.includes('cloud-status-outage-radar'), 'index.html must link starter bot #14');
+  assert.ok(indexHtml.includes('118 Paid Edge APIs') || indexHtml.includes('118 Paid APIs'), 'index.html must reflect 118 paid APIs');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -567,6 +604,7 @@ test('v2.9.0 Portal Parity: index.html links GeoRisk Weather (#16 · 112 APIs), 
   assert.equal(agentCard.storefronts.mcpize.url, 'https://mcpize.com/mcp/webin-intelligence-security-suite');
   assert.equal(agentCard.storefronts.mcpizeServers.length, 11);
   assert.equal(agentCard.storefronts.polarProCheckout, ARBITRAGE_CTAS.polarProApiUrl);
+  assert.ok(agentCard.playgrounds.cloudStatusRadar.endsWith('/cloud-status-radar.html'));
   assert.ok(agentCard.playgrounds.georiskRadar.endsWith('/georisk-radar.html'));
   assert.ok(agentCard.playgrounds.webAsmScanner.endsWith('/web-asm-scanner.html'));
   assert.ok(agentCard.playgrounds.citationVerifier.endsWith('/citation-verifier.html'));
@@ -581,14 +619,15 @@ test('v2.9.0 Portal Parity: index.html links GeoRisk Weather (#16 · 112 APIs), 
   assert.ok(agentCard.playgrounds.scanner.endsWith('/scanner.html'));
   assert.ok(agentCard.playgrounds.secRadar.endsWith('/sec-radar.html'));
   assert.ok(agentCard.playgrounds.fdaCatalysts.endsWith('/fda-catalysts.html'));
-  assert.equal(agentCard.skills.length, 16);
-  assert.equal(agentCard.starterRepos.length, 13);
-  assert.equal(agentCard.mcpRegistryIds.length, 13);
+  assert.equal(agentCard.skills.length, 17);
+  assert.equal(agentCard.starterRepos.length, 14);
+  assert.equal(agentCard.mcpRegistryIds.length, 15);
 
   // All live playgrounds linked across index.html, sitemap.xml, and llms.txt
   assert.ok(indexHtml.includes('href="./sec-radar.html"'), 'index.html must link to sec-radar.html');
   assert.ok(indexHtml.includes('href="./fda-catalysts.html"'), 'index.html must link to fda-catalysts.html');
   const sitemapXml = fs.readFileSync(path.join(DOCS_DIR, 'sitemap.xml'), 'utf8');
+  assert.ok(sitemapXml.includes('/cloud-status-radar.html'), 'sitemap.xml must include cloud-status-radar.html');
   assert.ok(sitemapXml.includes('/georisk-radar.html'), 'sitemap.xml must include georisk-radar.html');
   assert.ok(sitemapXml.includes('/web-asm-scanner.html'), 'sitemap.xml must include web-asm-scanner.html');
   assert.ok(sitemapXml.includes('/citation-verifier.html'), 'sitemap.xml must include citation-verifier.html');
@@ -601,6 +640,7 @@ test('v2.9.0 Portal Parity: index.html links GeoRisk Weather (#16 · 112 APIs), 
   assert.ok(sitemapXml.includes('/sec-radar.html'), 'sitemap.xml must include sec-radar.html');
   assert.ok(sitemapXml.includes('/fda-catalysts.html'), 'sitemap.xml must include fda-catalysts.html');
   const llmsTxt = fs.readFileSync(path.join(DOCS_DIR, 'llms.txt'), 'utf8');
+  assert.ok(llmsTxt.includes('/cloud-status-radar.html'), 'llms.txt must include cloud-status-radar.html');
   assert.ok(llmsTxt.includes('/georisk-radar.html'), 'llms.txt must include georisk-radar.html');
   assert.ok(llmsTxt.includes('/web-asm-scanner.html'), 'llms.txt must include web-asm-scanner.html');
   assert.ok(llmsTxt.includes('/citation-verifier.html'), 'llms.txt must include citation-verifier.html');
@@ -621,6 +661,8 @@ test('v2.9.0 Portal Parity: index.html links GeoRisk Weather (#16 · 112 APIs), 
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0'), 'llms.txt must list Sci Citation Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0'), 'llms.txt must list Web ASM Tech Stack Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/georisk-weather-mcp@1.0.0'), 'llms.txt must list GeoRisk Weather Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/cloud-status-outage-mcp@1.0.0'), 'llms.txt must list Cloud Status Outage Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/webin-all-access-mcp@1.2.0'), 'llms.txt must list All-Access Official MCP Registry ID v1.2.0');
 });
 
 // =========================================================================
@@ -1858,6 +1900,129 @@ test('DOM Integrity (georisk-radar.html): every element ID referenced by georisk
 });
 
 // =========================================================================
+// 9G. CLOUD, AI & SAAS OUTAGE RADAR & LLM FAILOVER HEALTH (#15)
+// =========================================================================
+
+test('cloud-status-radar.html: live endpoints, CTAs, presets, URL builder, 6 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
+  assert.equal(STATUS_API_ORIGIN, 'https://webinstudio-cloud-status-api.thenthenthen.workers.dev');
+  assert.equal(SUPPORTED_VENDORS.length, 20);
+  assert.deepEqual(FAILOVER_PRESETS, ['anthropic', 'openai']);
+  assert.ok(STATUS_VENDOR_PRESETS.includes('openai') && STATUS_VENDOR_PRESETS.includes('anthropic'));
+  assert.equal(STACK_PRESETS.length, 4);
+  assert.equal(INCIDENT_CATEGORY_PRESETS.length, 6);
+  assert.equal(OUTAGES_PRESETS.length, 4);
+  assert.equal(PROBE_PRESETS.length, 4);
+
+  // Preview vs paid/trial URL builder
+  assert.equal(
+    buildStatusEndpointUrl('ai-failover', { preferred_llm: 'anthropic' }, ''),
+    'https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/ai-failover?preferred_llm=anthropic'
+  );
+  assert.equal(
+    buildStatusEndpointUrl('endpoint-probe', { url: 'https://stripe.com' }, 'WEBIN_TRIAL_DEMO'),
+    'https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/endpoint-probe?url=https%3A%2F%2Fstripe.com'
+  );
+
+  // Unwrap, formatting & badge helpers
+  const unwrapped = unwrapStatusPayload(FALLBACK_AI_FAILOVER);
+  assert.equal(unwrapped.isTruncated, true);
+  assert.equal(unwrapped.data.recommendedLlmProvider, 'anthropic');
+  assert.equal(formatStatusInt(12345), '12,345');
+  assert.equal(formatStatusInt(null), '—');
+  assert.equal(formatStatusFloat(91.74, 1, '%'), '91.7%');
+  assert.equal(failoverBannerClass('ALL_PRIMARY_HEALTHY'), 'verdict-CLEAR');
+  assert.equal(failoverBannerClass('MULTI_VENDOR_DEGRADED'), 'verdict-BLOCK');
+  assert.equal(vendorBannerClass('HEALTHY'), 'verdict-CLEAR');
+  assert.equal(vendorBannerClass('MAJOR_OUTAGE'), 'verdict-BLOCK');
+  assert.equal(blastBannerClass('GREEN'), 'verdict-CLEAR');
+  assert.equal(blastBannerClass('RED'), 'verdict-BLOCK');
+  assert.equal(stabilityBannerClass('STABLE'), 'verdict-CLEAR');
+  assert.equal(stabilityBannerClass('MAJOR_DISRUPTION'), 'verdict-BLOCK');
+  assert.equal(probeBannerClass('UP'), 'verdict-CLEAR');
+  assert.equal(probeBannerClass('DOWN'), 'verdict-BLOCK');
+  assert.equal(cloudStatusPillClass('HEALTHY'), 'signal-buy');
+  assert.equal(cloudStatusPillClass('CRITICAL'), 'signal-sell');
+
+  // All 6 HTML table renderers: ZERO undefined or NaN cells!
+  const failoverHtml = renderFailoverVendorsRows(FALLBACK_AI_FAILOVER.data.vendors);
+  const vendorHtml = renderVendorDetailsRows(FALLBACK_VENDOR_STATUS.data);
+  const stackHtml = renderStackHealthRows(FALLBACK_STACK_HEALTH.data.vendors);
+  const incHtml = renderIncidentsFeedRows(FALLBACK_INCIDENTS_FEED.data.incidents);
+  const outagesHtml = renderInternetOutagesRows(FALLBACK_INTERNET_OUTAGES.data.alerts);
+  const probeHtml = renderEndpointProbeRows(FALLBACK_ENDPOINT_PROBE.data.hops);
+  for (const [label, rendered] of [
+    ['failover', failoverHtml],
+    ['vendor', vendorHtml],
+    ['stack', stackHtml],
+    ['incidents', incHtml],
+    ['outages', outagesHtml],
+    ['probe', probeHtml],
+  ]) {
+    assert.ok(rendered.length > 60, `${label} rendered output must be non-empty`);
+    assert.equal(/\bundefined\b/i.test(rendered), false, `${label} rendered HTML must contain ZERO "undefined"`);
+    assert.equal(/\bNaN\b/.test(rendered), false, `${label} rendered HTML must contain ZERO "NaN"`);
+  }
+  assert.ok(failoverHtml.includes('Anthropic') && failoverHtml.includes('OpenAI'));
+  assert.ok(vendorHtml.includes('INCIDENT') && vendorHtml.includes('Conversations'));
+  assert.ok(stackHtml.includes('Stripe') && stackHtml.includes('Cloudflare'));
+  assert.ok(incHtml.includes('OpenAI'));
+  assert.ok(outagesHtml.includes('CRITICAL') || outagesHtml.includes('MAJOR'));
+  assert.ok(probeHtml.includes('HTTP 200') && probeHtml.includes('stripe.com'));
+
+  // Synced copy-paste snippets
+  const snippets = getStatusCodeSnippets({
+    preferredLlm: 'openai',
+    vendorSlug: 'cloudflare',
+    stackVendors: 'openai,anthropic,stripe',
+    incidentsCategory: 'ai',
+    outagesHours: '48',
+    outagesEntity: 'asn',
+    probeUrl: 'https://stripe.com',
+    apiKey: 'WEBIN_TRIAL_118',
+  });
+  assert.ok(snippets.curl.includes('preferred_llm=openai') && snippets.curl.includes('/v1/trial-key'));
+  assert.ok(snippets.python.includes('openai,anthropic,stripe') && snippets.python.includes('stripe.com'));
+  assert.ok(
+    snippets.mcp.includes('uvx') &&
+      snippets.mcp.includes('webin-mcp') &&
+      snippets.mcp.includes('webinstudio-cloud-status-api.thenthenthen.workers.dev/mcp') &&
+      snippets.mcp.includes('cloud-status-outage-mcp@1.0.0')
+  );
+
+  // HTML existence, valid conversion links, zero dead placeholders & JSON-LD
+  const htmlPath = path.join(DOCS_DIR, 'cloud-status-radar.html');
+  assert.ok(fs.existsSync(htmlPath), 'docs/cloud-status-radar.html must exist');
+  const html = fs.readFileSync(htmlPath, 'utf8');
+  assert.ok(html.includes(STATUS_CTAS.polarProApiUrl), 'cloud-status-radar.html missing Polar $19/mo CTA');
+  assert.ok(html.includes(STATUS_CTAS.starterBotUrl), 'cloud-status-radar.html missing Python Starter Bot #14 CTA');
+  assert.ok(html.includes(STATUS_CTAS.pypiUrl), 'cloud-status-radar.html missing PyPI webin-mcp CTA');
+  assert.ok(html.includes('support@webinstudio.co.kr'), 'cloud-status-radar.html missing support email');
+  assert.ok(html.includes('145-65-00656'), 'cloud-status-radar.html missing Webin Studio BRN');
+  assert.equal(/href=["'](#|)["']/i.test(html), false, 'cloud-status-radar.html must not contain empty/dead href placeholders');
+  assert.equal(/\b(TODO|FIXME|TBD|lorem ipsum)\b/i.test(html), false, 'cloud-status-radar.html must not contain placeholder text');
+
+  const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  assert.ok(ldMatch, 'cloud-status-radar.html missing JSON-LD');
+  const ld = JSON.parse(ldMatch[1]);
+  const types = (ld['@graph'] || [ld]).map((n) => n['@type']);
+  assert.ok(types.includes('SoftwareApplication') && types.includes('FAQPage'));
+});
+
+test('DOM Integrity (cloud-status-radar.html): every element ID referenced by cloud-status-radar-app.js exists in cloud-status-radar.html', () => {
+  const html = fs.readFileSync(path.join(DOCS_DIR, 'cloud-status-radar.html'), 'utf8');
+  const js = fs.readFileSync(path.join(DOCS_DIR, 'live', 'cloud-status-radar-app.js'), 'utf8');
+
+  const ids = new Set();
+  for (const m of js.matchAll(/getEl\(\s*['"]([a-zA-Z0-9_-]+)['"]\s*\)/g)) {
+    ids.add(m[1]);
+  }
+  assert.ok(ids.size >= 100, `Expected >= 100 DOM IDs in cloud-status-radar-app.js, got ${ids.size}`);
+  for (const id of ids) {
+    assert.ok(html.includes(`id="${id}"`), `DOM ID "${id}" referenced by cloud-status-radar-app.js is missing from cloud-status-radar.html`);
+  }
+});
+
+// =========================================================================
 // 10. JS SYNTAX VERIFICATION (node --check on modules & extracted <script> blocks)
 // =========================================================================
 
@@ -1876,6 +2041,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'citation-verifier-app.js'),
     path.join(DOCS_DIR, 'live', 'web-asm-scanner-app.js'),
     path.join(DOCS_DIR, 'live', 'georisk-radar-app.js'),
+    path.join(DOCS_DIR, 'live', 'cloud-status-radar-app.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
     path.join(DOCS_DIR, 'live', 'hub-console.js'),
   ];
@@ -1887,7 +2053,7 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
   // Also extract and syntax-check every non-JSON inline <script> block across all portal live HTML pages
   const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'webin-script-check-'));
   try {
-    const htmlPages = ['index.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
+    const htmlPages = ['index.html', 'cloud-status-radar.html', 'georisk-radar.html', 'web-asm-scanner.html', 'citation-verifier.html', 'oss-supplychain.html', 'domain-audit.html', 'macro-liquidity.html', 'cve-triage.html', 'govcon-radar.html', 'kyb-screener.html', 'sec-radar.html', 'fda-catalysts.html', 'arbitrage.html', 'guardrail.html'];
     let idx = 0;
     for (const page of htmlPages) {
       const html = fs.readFileSync(path.join(DOCS_DIR, page), 'utf8');
@@ -1933,10 +2099,10 @@ test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs a
 });
 
 // =========================================================================
-// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 14 PAGES)
+// 11. 1-CLICK SELF-SERVE PLG INSTANT FREE TRIAL KEY WIDGET (ALL 15 PAGES)
 // =========================================================================
 
-test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 14 playgrounds', async () => {
+test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 15 playgrounds', async () => {
   assert.equal(
     TRIAL_KEY_ENDPOINT,
     'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key'
@@ -1945,14 +2111,14 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     POLAR_ALL_ACCESS_URL,
     'https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K'
   );
-  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 11);
+  assert.equal(PLAYGROUND_KEY_BINDINGS.length, 12);
 
   const curlCmd = buildQuickStartCurl('WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef', 'https://example.workers.dev/v1/test');
   assert.ok(curlCmd.includes('X-Webin-Api-Key: WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef'));
   assert.ok(curlCmd.includes('https://example.workers.dev/v1/test'));
 
-  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 12 Gateways (112 APIs)');
-  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 12 Gateways (112 APIs)');
+  assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 13 Gateways (118 APIs)');
+  assert.equal(formatRemainingBadge(0, 25), '0 / 25 calls left · 24h · 13 Gateways (118 APIs)');
 
   // Mock 200 issuance
   const minted = await requestInstantTrialKey(async (url, opts) => {
@@ -1983,9 +2149,10 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
     (err) => err.status === 429 && err.code === 'trial_ip_limit_reached' && err.upgradeUrl === POLAR_ALL_ACCESS_URL
   );
 
-  // Verify index.html + all 14 live playgrounds mount the widget & load ./live/trial-key-widget.js
+  // Verify index.html + all 15 live playgrounds mount the widget & load ./live/trial-key-widget.js
   const wiredPages = [
     'index.html',
+    'cloud-status-radar.html',
     'georisk-radar.html',
     'web-asm-scanner.html',
     'citation-verifier.html',
@@ -2008,9 +2175,9 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
   }
 });
 
-test('Hub Console (hub-console.js): wires default All-Access (112 APIs · uvx webin-mcp) PyPI v1.1.0 config & 1-command IDE installer', () => {
+test('Hub Console (hub-console.js): wires default All-Access (118 APIs · uvx webin-mcp) PyPI v1.2.0 config & 1-command IDE installer', () => {
   const hubJs = fs.readFileSync(path.join(DOCS_DIR, 'live', 'hub-console.js'), 'utf8');
-  assert.ok(hubJs.includes('All-Access (112 APIs · uvx webin-mcp)'), 'hub-console.js missing All-Access uvx webin-mcp option');
+  assert.ok(hubJs.includes('All-Access (118 APIs · uvx webin-mcp)'), 'hub-console.js missing All-Access uvx webin-mcp option');
   assert.ok(hubJs.includes('uvx webin-mcp --install claude'), 'hub-console.js missing 1-command --install claude hint');
   assert.ok(hubJs.includes('uvx webin-mcp --demo'), 'hub-console.js missing --demo command');
   assert.ok(hubJs.includes("'webin-studio'"), 'hub-console.js missing webin-studio server key');
@@ -2019,5 +2186,6 @@ test('Hub Console (hub-console.js): wires default All-Access (112 APIs · uvx we
 
   const indexHtml = fs.readFileSync(path.join(DOCS_DIR, 'index.html'), 'utf8');
   assert.ok(indexHtml.includes('io.github.webinstudio-plugins/webin-all-access-mcp'), 'index.html missing #14 Official MCP Registry link');
+  assert.ok(indexHtml.includes('io.github.webinstudio-plugins/cloud-status-outage-mcp'), 'index.html missing #15 Official MCP Registry link');
   assert.ok(indexHtml.includes('https://pypi.org/project/webin-mcp/'), 'index.html missing PyPI webin-mcp link');
 });

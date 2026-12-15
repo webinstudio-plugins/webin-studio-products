@@ -1,0 +1,1036 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cloud &amp; AI Outage Radar | Webin Studio</title>
+  <meta name="description" content="Compare OpenAI and Anthropic for failover, track 20 vendors, score your stack, review active incidents and Georgia Tech IODA outages, and test endpoint latency." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Webin Studio" />
+  <meta property="og:title" content="Cloud &amp; AI Outage Radar | Webin Studio" />
+  <meta property="og:description" content="Compare OpenAI and Anthropic for failover, track 20 vendors, score your stack, review active incidents and Georgia Tech IODA outages, and test endpoint latency." />
+  <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html" />
+  <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Cloud &amp; AI Outage Radar | Webin Studio" />
+  <meta name="twitter:description" content="Compare OpenAI and Anthropic for failover, track 20 vendors, score your stack, review active incidents and Georgia Tech IODA outages, and test endpoint latency." />
+  <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
+  <link rel="stylesheet" href="./live/playground-astra.css" />
+  <style>
+    .live-status-card .orbit { right: 0; max-height: 100% }
+    .truncation-banner[hidden] + .raw-details .preview-path { display: none }
+    .upgrade-band .raw-details p { padding: 0 var(--pad) 15px }
+    @media (max-width: 650px) {
+      .live-status-card .orbit { width: 34% }
+    }
+    /* Pair the four resource links beside the CTA until Astra expands the trial result. */
+    .plan-actions { display: grid; grid-template-columns: 1fr auto auto; row-gap: 6px }
+    .plan-actions .btn { grid-row: span 2 }
+    @media (max-width: 1140px) {
+      .plan-actions { grid-template-columns: 1fr auto }
+      .plan-actions .btn { grid-row: auto; grid-column: 1 / -1 }
+    }
+    @media (min-width: 901px) {
+      .access:has(.wt-result:not([hidden])) .plan-actions { grid-template-columns: 1fr }
+      .access:has(.wt-result:not([hidden])) .plan-actions .btn { grid-row: auto }
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Webin Studio Cloud & AI Outage Radar",
+        "applicationCategory": "DeveloperApplication",
+        "operatingSystem": "Web",
+        "url": "https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html",
+        "image": "https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png",
+        "description": "Compare OpenAI and Anthropic for failover, track 20 vendors, score your stack, review active incidents and Georgia Tech IODA outages, and test endpoint latency.",
+        "publisher": {
+          "@type": "Organization",
+          "name": "Webin Studio",
+          "identifier": "145-65-00656",
+          "address": "602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea",
+          "url": "https://webinstudio-plugins.github.io/webin-studio-products/",
+          "email": "support@webinstudio.co.kr"
+        },
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free preview and 25-call trial",
+            "price": "0",
+            "priceCurrency": "USD",
+            "url": "https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html"
+          },
+          {
+            "@type": "Offer",
+            "name": "Polar Pro · $19/mo · 118 Paid Edge APIs · 13 Edge Gateways",
+            "price": "19",
+            "priceCurrency": "USD",
+            "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
+          }
+        ]
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "How does the radar recommend a primary LLM?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Choose your preferred provider. The radar checks OpenAI, Anthropic and four supporting services, then recommends a primary provider, a fallback and whether to delay retries. Your application controls traffic routing."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What does a Webin Studio key cover?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "A trial gives you 25 calls for 24 hours. Polar Pro includes 10,000 calls per month across 118 Paid Edge APIs and 13 Edge Gateways. You can also connect through 15 Official MCP Servers or install the unified client from PyPI (webin-mcp v1.2.0)."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip" href="#cs-failover">Skip to workbench</a>
+  <header>
+    <div class="container navbar">
+      <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
+      <nav id="navigation" aria-label="Main">
+        <a href="./index.html">Hub</a>
+        <a href="./index.html#pricing">Pricing</a>
+        <a href="./index.html#playgrounds">All 15 Playgrounds</a>
+        <a href="./cloud-status-radar.html" aria-current="page">Cloud Status Radar</a>
+        <a href="./georisk-radar.html">GeoRisk Radar</a>
+        <a href="./macro-liquidity.html">Macro Liquidity</a>
+        <a href="./fda-catalysts.html">FDA Catalysts</a>
+      </nav>
+      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">$19/mo Pro Key <span aria-hidden="true">↗</span></a>
+      <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="page-title">
+      <div class="container">
+        <div class="overview">
+          <div class="intro">
+            <div class="eyebrow"><i class="pulse-dot is-pulsing" aria-hidden="true"></i><span>13 Edge Gateways · 118 Paid APIs · Cloudflare Workers</span></div>
+            <h1 id="page-title">Cloud &amp; AI <em>Outage Radar</em></h1>
+            <p>Use live status data to plan LLM failover between OpenAI and Anthropic. Track 20 vendors, score your stack’s health and review active incidents. Check global internet disruptions with Georgia Tech IODA and test public endpoints with an SSRF-guarded synthetic probe.</p>
+          </div>
+          <div class="live-status-card">
+            <svg class="orbit" viewBox="0 0 220 180" aria-hidden="true" fill="none">
+              <defs>
+                <radialGradient id="signal-halo">
+                  <stop stop-color="#21dcb2" stop-opacity=".28"/>
+                  <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="route" x1="0" y1="1" x2="1" y2="0">
+                  <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#43e5b2"/>
+                </linearGradient>
+              </defs>
+              <g stroke-linecap="round" stroke-linejoin="round">
+                <g transform="translate(106 90)" stroke="#59cffa">
+                  <circle r="82" fill="url(#signal-halo)" stroke-opacity=".35" stroke-dasharray="1 5"/>
+                  <circle r="66" stroke-opacity=".22"/>
+                  <circle r="48" stroke-opacity=".4" stroke-dasharray="3 4"/>
+                  <path d="M-66 0A66 66 0 0 1 0-66M66 0A66 66 0 0 1 0 66" stroke="url(#route)" stroke-width="2"/>
+                  <path d="M-95 0H95M0-88V88" stroke-opacity=".22"/>
+                </g>
+                <g stroke="url(#route)" stroke-width="1.6">
+                  <path d="M14 109H46L65 90H96L149 37H188"/>
+                  <path d="M96 90L149 143H188M60 43L106 90L59 137" stroke-dasharray="4 5"/>
+                  <path d="M86 108a14 14 0 0 1-2-28 22 22 0 0 1 43 4 12 12 0 0 1-1 24Z" fill="#0c2433" stroke-width="2.5"/>
+                </g>
+                <path d="M86 94h10l6-13 8 20 5-10h11" stroke="#82ffda" stroke-width="2.5"/>
+                <g fill="#cefff3" stroke="#43e5b2" stroke-opacity=".32" stroke-width="7">
+                  <circle cx="46" cy="109" r="4"/><circle cx="149" cy="37" r="4"/><circle cx="188" cy="37" r="5"/>
+                </g>
+                <g fill="#c4efff" stroke="#38bdf8" stroke-opacity=".32" stroke-width="6">
+                  <circle cx="60" cy="43" r="3"/><circle cx="59" cy="137" r="3"/>
+                  <circle cx="149" cy="143" r="3"/><circle cx="188" cy="143" r="5"/>
+                </g>
+                <circle cx="188" cy="37" r="13" stroke="#43e5b2" stroke-opacity=".65"/>
+                <circle cx="188" cy="143" r="13" stroke="#38bdf8" stroke-dasharray="2 4"/>
+              </g>
+            </svg>
+            <div role="status" aria-live="polite">
+              <span class="status-pill status-pill-loading" id="cs-status-pill"><span class="pulse-dot" aria-hidden="true"></span>Connecting…</span>
+              <p id="cs-status-detail">Checking six cloud and network feeds…</p>
+            </div>
+            <button class="btn btn-sm" id="btn-cs-refresh-all" type="button">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
+              Refresh All Feeds
+            </button>
+          </div>
+        </div>
+
+        <div class="access">
+          <section class="trial">
+            <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
+            <h2>25 free API calls for 24 hours</h2>
+            <p>No sign-up or credit card required. Your key applies automatically and refreshes all six feeds, using six calls.</p>
+            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/ai-failover?preferred_llm=anthropic"></div>
+          </section>
+          <section class="pro">
+            <div class="plan-label">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              Polar Pro <a href="./index.html#pricing" title="See the Hub’s example budget comparison">Save 94%</a>
+            </div>
+            <h2>Unlock All 118 APIs + 13 Gateways</h2>
+            <p>One key covers 10,000 calls per month across REST and MCP. <a href="./index.html#pricing">Compare plans</a></p>
+            <div class="plan-actions">
+              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener" aria-label="Unlock All 118 APIs + 13 Gateways — $19/mo Pro Key (Save 94%)">$19/mo Pro Key <span aria-hidden="true">→</span></a>
+              <a href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI <span aria-hidden="true">↗</span></a>
+              <a href="https://pypi.org/project/webin-mcp/" target="_blank" rel="noopener">PyPI · <code>uvx webin-mcp</code> <span aria-hidden="true">↗</span></a>
+              <a href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize <span aria-hidden="true">↗</span></a>
+              <a href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot #14 <span aria-hidden="true">↗</span></a>
+            </div>
+          </section>
+        </div>
+
+        <details class="api-key-drawer">
+          <summary>
+            <span>Use your own <code>X-Webin-Api-Key</code></span>
+            <span class="badge badge-x402" id="cs-key-mode-badge" role="status">Free Preview Mode (Trimmed Records)</span>
+          </summary>
+          <div class="api-key-drawer-body">
+            <div class="api-key-row">
+              <input class="field-input" id="input-cs-api-key" type="password" autocomplete="off" spellcheck="false" placeholder="Paste your trial or Pro key" aria-describedby="cs-key-note" aria-label="X-Webin-Api-Key for full Cloud Status data" />
+              <button class="btn btn-primary btn-sm" id="btn-apply-cs-key" type="button">Unlock Full Data</button>
+              <button class="btn btn-ghost btn-sm" id="btn-clear-cs-key" type="button">Clear Key</button>
+            </div>
+            <p class="api-key-note" id="cs-key-note">
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-cloud-status-api.thenthenthen.workers.dev</code>. The curl and MCP snippets include your active key. Clear it before sharing them.
+            </p>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <nav class="jump-bar" aria-label="Workbench panels">
+      <div class="container">
+        <a href="#cs-failover"><span aria-hidden="true">01</span>AI Failover</a>
+        <a href="#cs-vendor"><span aria-hidden="true">02</span>Vendor Status</a>
+        <a href="#cs-stack"><span aria-hidden="true">03</span>Stack Health</a>
+        <a href="#cs-incidents"><span aria-hidden="true">04</span>Incidents</a>
+        <a href="#cs-outages"><span aria-hidden="true">05</span>IODA Outages</a>
+        <a href="#cs-probe"><span aria-hidden="true">06</span>Endpoint Probe</a>
+        <a href="#cs-code"><span aria-hidden="true">07</span>Code &amp; MCP</a>
+      </div>
+    </nav>
+
+    <section class="tool-main" aria-label="Cloud Status Radar workbench">
+      <div class="container tool-stack">
+        <div class="notice-box notice-box-warn" id="cs-error-banner" hidden role="alert">
+          <span id="cs-error-msg">Unable to reach the Cloud Status gateway.</span>
+          <button class="btn btn-secondary btn-sm" id="btn-cs-retry" type="button">Retry Live Edge</button>
+        </div>
+
+        <section class="panel" id="cs-failover" aria-labelledby="heading-cs-failover">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-cs-failover">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20v-4a4 4 0 0 1 4-4h6a4 4 0 0 0 4-4V3m-4 4 4-4 4 4M4 4v4m10 4a4 4 0 0 1 4 4v5m-4-4 4 4 4-4"/></svg>
+              <span>AI failover routing</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="cs-failover-badge" role="status">Loading…</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="search-bar-row">
+              <select class="field-select" id="select-failover-llm" aria-label="Preferred LLM provider">
+                <option value="anthropic" selected>Prefer Anthropic</option>
+                <option value="openai">Prefer OpenAI</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-failover-load" type="button">Check AI Failover</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Preferred LLM">
+              <span class="preset-chips-label">Preferred LLM</span>
+              <button class="chip-btn is-active" type="button" data-failover-preset="anthropic">Anthropic</button>
+              <button class="chip-btn" type="button" data-failover-preset="openai">OpenAI</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner status-pill-loading" id="cs-failover-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="cs-failover-verdict-badge">PENDING</span>
+              <div class="verdict-meta">
+                <h3 id="cs-failover-title">Checking OpenAI and Anthropic…</h3>
+                <p id="cs-failover-sub">Comparing vendor health to recommend a primary provider and a fallback.</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Primary LLM</span>
+                <span class="verdict-stat-val" id="cs-failover-rec-val">—</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Healthy vendors</span>
+                <span class="verdict-stat-val" id="cs-failover-health-val">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Recommended route</span>
+              <span class="telemetry-val" id="kpi-f-rec">—</span>
+              <span class="telemetry-sub" id="kpi-f-rec-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">OpenAI</span>
+              <span class="telemetry-val" id="kpi-f-openai">—</span>
+              <span class="telemetry-sub" id="kpi-f-openai-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Anthropic</span>
+              <span class="telemetry-val" id="kpi-f-anthropic">—</span>
+              <span class="telemetry-sub" id="kpi-f-anthropic-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Retry backoff</span>
+              <span class="telemetry-val" id="kpi-f-backoff">—</span>
+              <span class="telemetry-sub" id="kpi-f-backoff-sub"></span>
+            </div>
+          </div>
+
+          <div class="table-scroll" role="region" tabindex="0" aria-label="AI stack routing signals by vendor">
+            <table class="radar-table" aria-label="AI stack routing signals by vendor">
+              <thead>
+                <tr>
+                  <th scope="col">Vendor</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Incidents / Degraded</th>
+                  <th scope="col">Edge Latency</th>
+                  <th scope="col">Live Status / Top Incident</th>
+                </tr>
+              </thead>
+              <tbody id="cs-failover-body">
+                <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="cs-failover-truncation" hidden>
+            <div>Use a trial or Pro key for the full routing recommendation and vendor checks.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo →</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary><span>Raw JSON <code>/v1/<span class="preview-path">preview/</span>status/ai-failover</code></span></summary>
+            <pre id="raw-cs-failover-json" tabindex="0" aria-label="AI failover routing JSON response">Waiting for the response…</pre>
+          </details>
+        </section>
+
+        <section class="panel" id="cs-vendor" aria-labelledby="heading-cs-vendor">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-cs-vendor">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="7" rx="2"/><rect x="3" y="14" width="18" height="7" rx="2"/><path d="M7 6.5h.01M7 17.5h.01M12 6.5h5M12 17.5h5"/></svg>
+              <span>Vendor status</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="cs-vendor-badge" role="status">Loading…</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="search-bar-row">
+              <select class="field-select" id="select-vendor-slug" aria-label="Vendor status page">
+                <option value="openai" selected>OpenAI</option>
+                <option value="anthropic">Anthropic</option>
+                <option value="cloudflare">Cloudflare</option>
+                <option value="vercel">Vercel</option>
+                <option value="netlify">Netlify</option>
+                <option value="digitalocean">DigitalOcean</option>
+                <option value="render">Render</option>
+                <option value="hashicorp">HashiCorp</option>
+                <option value="github">GitHub</option>
+                <option value="sentry">Sentry</option>
+                <option value="npm">npm</option>
+                <option value="pypi">PyPI</option>
+                <option value="linear">Linear</option>
+                <option value="atlassian">Atlassian</option>
+                <option value="discord">Discord</option>
+                <option value="stripe">Stripe</option>
+                <option value="twilio">Twilio</option>
+                <option value="supabase">Supabase</option>
+                <option value="mongodb">MongoDB</option>
+                <option value="snowflake">Snowflake</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-vendor-load" type="button">Check Vendor</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Quick picks">
+              <span class="preset-chips-label">Quick picks</span>
+              <button class="chip-btn is-active" type="button" data-vendor-preset="openai">OpenAI</button>
+              <button class="chip-btn" type="button" data-vendor-preset="anthropic">Anthropic</button>
+              <button class="chip-btn" type="button" data-vendor-preset="cloudflare">Cloudflare</button>
+              <button class="chip-btn" type="button" data-vendor-preset="github">GitHub</button>
+              <button class="chip-btn" type="button" data-vendor-preset="stripe">Stripe</button>
+              <button class="chip-btn" type="button" data-vendor-preset="vercel">Vercel</button>
+              <button class="chip-btn" type="button" data-vendor-preset="supabase">Supabase</button>
+              <button class="chip-btn" type="button" data-vendor-preset="hashicorp">HashiCorp</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner status-pill-loading" id="cs-vendor-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="cs-vendor-verdict-badge">PENDING</span>
+              <div class="verdict-meta">
+                <h3 id="cs-vendor-title">Reading the vendor’s status page…</h3>
+                <p id="cs-vendor-sub">Checking for service disruptions and scheduled maintenance.</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Health</span>
+                <span class="verdict-stat-val" id="cs-vendor-health-val">—</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Incidents</span>
+                <span class="verdict-stat-val" id="cs-vendor-inc-val">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Operational</span>
+              <span class="telemetry-val" id="kpi-v-ops">—</span>
+              <span class="telemetry-sub" id="kpi-v-ops-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Degraded</span>
+              <span class="telemetry-val" id="kpi-v-deg">—</span>
+              <span class="telemetry-sub" id="kpi-v-deg-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Active incidents</span>
+              <span class="telemetry-val" id="kpi-v-inc">—</span>
+              <span class="telemetry-sub" id="kpi-v-inc-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Maintenance</span>
+              <span class="telemetry-val" id="kpi-v-maint">—</span>
+              <span class="telemetry-sub" id="kpi-v-maint-sub"></span>
+            </div>
+          </div>
+
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Active incidents and degraded components">
+            <table class="radar-table" aria-label="Active incidents and degraded components">
+              <thead>
+                <tr>
+                  <th scope="col">Type</th>
+                  <th scope="col">Incident / Component</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Details</th>
+                  <th scope="col">Updated UTC</th>
+                </tr>
+              </thead>
+              <tbody id="cs-vendor-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="cs-vendor-truncation" hidden>
+            <div>Use a trial or Pro key for the full list of incidents, affected components and maintenance windows.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo →</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary><span>Raw JSON <code>/v1/<span class="preview-path">preview/</span>status/vendor</code></span></summary>
+            <pre id="raw-cs-vendor-json" tabindex="0" aria-label="Vendor status JSON response">Waiting for the response…</pre>
+          </details>
+        </section>
+
+        <section class="panel" id="cs-stack" aria-labelledby="heading-cs-stack">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-cs-stack">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
+              <span>Multi-vendor stack health</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="cs-stack-badge" role="status">Loading…</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-stack-vendors" type="text" value="openai,anthropic,stripe,github,cloudflare,vercel" aria-label="Vendor slugs, separated by commas" spellcheck="false" autocomplete="off" autocapitalize="none" />
+              <button class="btn btn-primary btn-sm" id="btn-stack-load" type="button">Score Stack Health</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Stack presets">
+              <span class="preset-chips-label">Stack presets</span>
+              <button class="chip-btn is-active" type="button" data-stack-preset="openai,anthropic,stripe,github,cloudflare,vercel">AI SaaS Core</button>
+              <button class="chip-btn" type="button" data-stack-preset="github,npm,pypi,sentry,linear,atlassian">DevOps CI/CD</button>
+              <button class="chip-btn" type="button" data-stack-preset="stripe,twilio,supabase,mongodb,snowflake">Payments &amp; Data</button>
+              <button class="chip-btn" type="button" data-stack-preset="cloudflare,vercel,netlify,digitalocean,render,hashicorp">Cloud Edge</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner status-pill-loading" id="cs-stack-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="cs-stack-tier-badge">PENDING</span>
+              <div class="verdict-meta">
+                <h3 id="cs-stack-title">Scoring your stack…</h3>
+                <p id="cs-stack-sub">Checking how many providers are affected and which components are degraded.</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Availability</span>
+                <span class="verdict-stat-val" id="cs-stack-score-val">—</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Affected</span>
+                <span class="verdict-stat-val" id="cs-stack-affected-val">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Health score</span>
+              <span class="telemetry-val" id="kpi-st-score">—</span>
+              <span class="telemetry-sub" id="kpi-st-score-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Healthy vendors</span>
+              <span class="telemetry-val" id="kpi-st-healthy">—</span>
+              <span class="telemetry-sub" id="kpi-st-healthy-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Active incidents</span>
+              <span class="telemetry-val" id="kpi-st-inc">—</span>
+              <span class="telemetry-sub" id="kpi-st-inc-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Degraded components</span>
+              <span class="telemetry-val" id="kpi-st-deg">—</span>
+              <span class="telemetry-sub" id="kpi-st-deg-sub"></span>
+            </div>
+          </div>
+
+          <div class="panel-body" id="cs-stack-summary">Preparing your stack alert summary…</div>
+
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Availability and incidents across your stack">
+            <table class="radar-table" aria-label="Availability and incidents across your stack">
+              <thead>
+                <tr>
+                  <th scope="col">Vendor</th>
+                  <th scope="col">Category</th>
+                  <th scope="col">Verdict</th>
+                  <th scope="col">Incidents / Degraded</th>
+                  <th scope="col">Top Signal</th>
+                </tr>
+              </thead>
+              <tbody id="cs-stack-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="cs-stack-truncation" hidden>
+            <div>Use a trial or Pro key for the full vendor breakdown and alert summary.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo →</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary><span>Raw JSON <code>/v1/<span class="preview-path">preview/</span>status/stack-health</code></span></summary>
+            <pre id="raw-cs-stack-json" tabindex="0" aria-label="Multi-vendor stack health JSON response">Waiting for the response…</pre>
+          </details>
+        </section>
+
+        <section class="panel" id="cs-incidents" aria-labelledby="heading-cs-incidents">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-cs-incidents">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 4.5a2 2 0 0 1 3.4 0L22 18a2 2 0 0 1-1.7 3H3.7A2 2 0 0 1 2 18zM12 9v4m0 4h.01"/></svg>
+              <span>Active incidents</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="cs-inc-badge" role="status">Loading…</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="search-bar-row">
+              <select class="field-select" id="select-inc-category" aria-label="Incident category">
+                <option value="all" selected>All categories</option>
+                <option value="ai">AI</option>
+                <option value="cloud">Cloud</option>
+                <option value="devtools">Developer tools</option>
+                <option value="payments">Payments</option>
+                <option value="databases">Databases</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-inc-load" type="button">Scan Incidents</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Category">
+              <span class="preset-chips-label">Category</span>
+              <button class="chip-btn is-active" type="button" data-inc-preset="all">All</button>
+              <button class="chip-btn" type="button" data-inc-preset="ai">AI</button>
+              <button class="chip-btn" type="button" data-inc-preset="cloud">Cloud</button>
+              <button class="chip-btn" type="button" data-inc-preset="devtools">DevTools</button>
+              <button class="chip-btn" type="button" data-inc-preset="payments">Payments</button>
+              <button class="chip-btn" type="button" data-inc-preset="databases">Databases</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner status-pill-loading" id="cs-inc-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="cs-inc-sev-badge">PENDING</span>
+              <div class="verdict-meta">
+                <h3 id="cs-inc-title">Checking the incident feed…</h3>
+                <p id="cs-inc-sub">Sorting active vendor reports by severity.</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Active</span>
+                <span class="verdict-stat-val" id="cs-inc-total-val">—</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Critical + major</span>
+                <span class="verdict-stat-val" id="cs-inc-crit-val">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Critical</span>
+              <span class="telemetry-val" id="kpi-i-crit">—</span>
+              <span class="telemetry-sub" id="kpi-i-crit-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Major</span>
+              <span class="telemetry-val" id="kpi-i-maj">—</span>
+              <span class="telemetry-sub" id="kpi-i-maj-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Minor</span>
+              <span class="telemetry-val" id="kpi-i-min">—</span>
+              <span class="telemetry-sub" id="kpi-i-min-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Vendors reached</span>
+              <span class="telemetry-val" id="kpi-i-scan">—</span>
+              <span class="telemetry-sub" id="kpi-i-scan-sub"></span>
+            </div>
+          </div>
+
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Active incidents by severity and vendor">
+            <table class="radar-table" aria-label="Active incidents by severity and vendor">
+              <thead>
+                <tr>
+                  <th scope="col">Severity</th>
+                  <th scope="col">Vendor</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Incident Title</th>
+                  <th scope="col">Updated UTC</th>
+                </tr>
+              </thead>
+              <tbody id="cs-inc-body">
+                <tr><td colspan="5"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="cs-inc-truncation" hidden>
+            <div>Use a trial or Pro key for all incident reports in this category.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo →</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary><span>Raw JSON <code>/v1/<span class="preview-path">preview/</span>status/incidents-feed</code></span></summary>
+            <pre id="raw-cs-inc-json" tabindex="0" aria-label="Active incidents JSON response">Waiting for the response…</pre>
+          </details>
+        </section>
+
+        <section class="panel" id="cs-outages" aria-labelledby="heading-cs-outages">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-cs-outages">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M2.5 12h5l2-4 4 8 2-4h6M8 6q4-7 8 0M8 18q4 7 8 0"/></svg>
+              <span>Global internet outages · Georgia Tech IODA</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="cs-outages-badge" role="status">Loading…</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="search-bar-row">
+              <select class="field-select" id="select-outages-hours" aria-label="Outage lookback window">
+                <option value="6">Last 6 hours</option>
+                <option value="24" selected>Last 24 hours</option>
+                <option value="48">Last 48 hours</option>
+                <option value="72">Last 72 hours</option>
+              </select>
+              <select class="field-select" id="select-outages-entity" aria-label="Network or geographic entity">
+                <option value="all" selected>All entities</option>
+                <option value="asn">Autonomous system (ASN)</option>
+                <option value="country">Country</option>
+                <option value="region">Region</option>
+              </select>
+              <button class="btn btn-primary btn-sm" id="btn-outages-load" type="button">Query IODA v2</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="IODA filters">
+              <span class="preset-chips-label">IODA filters</span>
+              <button class="chip-btn is-active" type="button" data-outages-preset="24-all" data-outages-hours="24" data-outages-entity="all">24h All</button>
+              <button class="chip-btn" type="button" data-outages-preset="24-asn" data-outages-hours="24" data-outages-entity="asn">24h ASN</button>
+              <button class="chip-btn" type="button" data-outages-preset="24-country" data-outages-hours="24" data-outages-entity="country">24h Country</button>
+              <button class="chip-btn" type="button" data-outages-preset="72-all" data-outages-hours="72" data-outages-entity="all">72h Global</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner status-pill-loading" id="cs-outages-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="cs-outages-tier-badge">PENDING</span>
+              <div class="verdict-meta">
+                <h3 id="cs-outages-title">Reading global connectivity signals…</h3>
+                <p id="cs-outages-sub">Checking for drops in network activity across countries, regions and autonomous systems.</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Critical</span>
+                <span class="verdict-stat-val" id="cs-outages-crit-val">—</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Affected ASNs</span>
+                <span class="verdict-stat-val" id="cs-outages-asn-val">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Critical alerts</span>
+              <span class="telemetry-val" id="kpi-o-crit">—</span>
+              <span class="telemetry-sub" id="kpi-o-crit-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Countries</span>
+              <span class="telemetry-val" id="kpi-o-countries">—</span>
+              <span class="telemetry-sub" id="kpi-o-countries-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Affected ASNs</span>
+              <span class="telemetry-val" id="kpi-o-asns">—</span>
+              <span class="telemetry-sub" id="kpi-o-asns-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Total alerts</span>
+              <span class="telemetry-val" id="kpi-o-total">—</span>
+              <span class="telemetry-sub" id="kpi-o-total-sub"></span>
+            </div>
+          </div>
+
+          <div class="table-scroll" role="region" tabindex="0" aria-label="Internet disruptions detected by Georgia Tech IODA">
+            <table class="radar-table" aria-label="Internet disruptions detected by Georgia Tech IODA">
+              <thead>
+                <tr>
+                  <th scope="col">Severity</th>
+                  <th scope="col">Entity Type</th>
+                  <th scope="col">Network / Region</th>
+                  <th scope="col">IODA Signal</th>
+                  <th scope="col">Drop %</th>
+                  <th scope="col">Detected UTC</th>
+                </tr>
+              </thead>
+              <tbody id="cs-outages-body">
+                <tr><td colspan="6"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="cs-outages-truncation" hidden>
+            <div>Use a trial or Pro key for the full list of IODA alerts for this time window.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo →</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary><span>Raw JSON <code>/v1/<span class="preview-path">preview/</span>status/internet-outages</code></span></summary>
+            <pre id="raw-cs-outages-json" tabindex="0" aria-label="Global internet outages · Georgia Tech IODA JSON response">Waiting for the response…</pre>
+          </details>
+        </section>
+
+        <section class="panel" id="cs-probe" aria-labelledby="heading-cs-probe">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-cs-probe">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4m0 12v4M2 12h4m12 0h4"/></svg>
+              <span>Synthetic endpoint probe</span>
+            </h2>
+            <span class="badge badge-x402 mono" id="cs-probe-badge" role="status">Loading…</span>
+          </div>
+
+          <div class="panel-body">
+            <div class="search-bar-row">
+              <input class="field-input" id="input-probe-url" type="url" value="https://stripe.com" aria-label="Public HTTPS endpoint" spellcheck="false" autocomplete="off" autocapitalize="none" />
+              <button class="btn btn-primary btn-sm" id="btn-probe-load" type="button">Run Edge Probe</button>
+            </div>
+            <div class="preset-chips" role="group" aria-label="Public endpoints">
+              <span class="preset-chips-label">Public endpoints</span>
+              <button class="chip-btn is-active" type="button" data-probe-preset="https://stripe.com">Stripe</button>
+              <button class="chip-btn" type="button" data-probe-preset="https://status.claude.com">Claude Status</button>
+              <button class="chip-btn" type="button" data-probe-preset="https://www.cloudflare.com">Cloudflare</button>
+              <button class="chip-btn" type="button" data-probe-preset="https://api.github.com">GitHub API</button>
+            </div>
+          </div>
+
+          <div class="verdict-banner status-pill-loading" id="cs-probe-banner">
+            <div class="verdict-left">
+              <span class="verdict-badge" id="cs-probe-verdict-badge">PENDING</span>
+              <div class="verdict-meta">
+                <h3 id="cs-probe-title">Measuring endpoint response time…</h3>
+                <p id="cs-probe-sub">Checking HTTP status, time to first byte and redirects from the edge.</p>
+              </div>
+            </div>
+            <div class="verdict-metrics">
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">First byte</span>
+                <span class="verdict-stat-val" id="cs-probe-ttfb-val">—</span>
+              </div>
+              <div class="verdict-stat">
+                <span class="verdict-stat-label">Response</span>
+                <span class="verdict-stat-val" id="cs-probe-http-val">—</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="telemetry-strip">
+            <div class="telemetry-cell">
+              <span class="telemetry-label">HTTP status</span>
+              <span class="telemetry-val" id="kpi-p-http">—</span>
+              <span class="telemetry-sub" id="kpi-p-http-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Time to first byte</span>
+              <span class="telemetry-val" id="kpi-p-ttfb">—</span>
+              <span class="telemetry-sub" id="kpi-p-ttfb-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">CDN / Edge</span>
+              <span class="telemetry-val" id="kpi-p-cdn">—</span>
+              <span class="telemetry-sub" id="kpi-p-cdn-sub"></span>
+            </div>
+            <div class="telemetry-cell">
+              <span class="telemetry-label">Redirect hops</span>
+              <span class="telemetry-val" id="kpi-p-hops">—</span>
+              <span class="telemetry-sub" id="kpi-p-hops-sub"></span>
+            </div>
+          </div>
+
+          <div class="table-scroll" role="region" tabindex="0" aria-label="HTTP response and timing for each hop">
+            <table class="radar-table" aria-label="HTTP response and timing for each hop">
+              <thead>
+                <tr>
+                  <th scope="col">Hop</th>
+                  <th scope="col">HTTP Status</th>
+                  <th scope="col">TTFB</th>
+                  <th scope="col">Resolved URL</th>
+                </tr>
+              </thead>
+              <tbody id="cs-probe-body">
+                <tr><td colspan="4"><div class="skeleton-line"></div></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="truncation-banner" id="cs-probe-truncation" hidden>
+            <div>Use a trial or Pro key for the full redirect trace and timing details.</div>
+            <div class="truncation-actions">
+              <a class="btn btn-amber btn-sm" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · $19/mo →</a>
+            </div>
+          </div>
+
+          <details class="raw-details">
+            <summary><span>Raw JSON <code>/v1/<span class="preview-path">preview/</span>status/endpoint-probe</code></span></summary>
+            <pre id="raw-cs-probe-json" tabindex="0" aria-label="Synthetic endpoint probe JSON response">Waiting for the response…</pre>
+          </details>
+        </section>
+
+        <section class="panel" id="cs-code" aria-labelledby="heading-cs-code">
+          <div class="panel-header">
+            <h2 class="panel-title" id="heading-cs-code">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="16 18 22 12 16 6"/>
+                <polyline points="8 6 2 12 8 18"/>
+              </svg>
+              <span>Code &amp; MCP</span>
+            </h2>
+            <div class="control-group">
+              <div class="code-tabs" role="tablist" aria-label="Cloud Status API code snippet language">
+                <button class="code-tab cs-code-tab" type="button" role="tab" aria-selected="true" data-lang="curl" id="tab-curl" aria-controls="snippet">curl</button>
+                <button class="code-tab cs-code-tab" type="button" role="tab" aria-selected="false" data-lang="python" id="tab-python" aria-controls="snippet">Python</button>
+                <button class="code-tab cs-code-tab" type="button" role="tab" aria-selected="false" data-lang="mcp" id="tab-mcp" aria-controls="snippet">MCP</button>
+              </div>
+              <button class="btn btn-ghost btn-sm" id="btn-copy-cs-code" type="button">Copy Snippet</button>
+            </div>
+          </div>
+          <div class="code-panel" id="snippet" role="tabpanel" aria-labelledby="tab-curl">
+            <pre tabindex="0"><code id="cs-code-pre"></code></pre>
+          </div>
+        </section>
+
+        <section class="upgrade-band" aria-labelledby="heading-cs-upgrade">
+          <div>
+            <span class="plan-label">Preview vs. full access</span>
+            <h2 id="heading-cs-upgrade">Compare all six Cloud Status endpoints</h2>
+            <p>Explore trimmed results without a key at <code>/v1/preview/status/*</code>. Use a trial or Polar Pro key for the full responses below.</p>
+            <div class="table-scroll" role="region" tabindex="0" aria-label="Compare preview and Pro responses">
+              <table class="radar-table" aria-label="Cloud Status API access by plan">
+                <thead>
+                  <tr>
+                    <th scope="col">Endpoint</th>
+                    <th scope="col">Free Preview</th>
+                    <th scope="col">Polar Pro · $19/mo</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><code>/v1/status/ai-failover</code></td>
+                    <td>Routing verdict and provider health</td>
+                    <td class="pos-num">Full vendor checks and retry guidance</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/status/vendor</code></td>
+                    <td>Component health and recent issues</td>
+                    <td class="pos-num">Incident updates, component details and maintenance windows</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/status/stack-health</code></td>
+                    <td>Availability score and impact tier</td>
+                    <td class="pos-num">Vendor breakdown and PagerDuty or Slack alert summary</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/status/incidents-feed</code></td>
+                    <td>Severity counts and top incidents</td>
+                    <td class="pos-num">Full incident list for the selected category</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/status/internet-outages</code></td>
+                    <td>Stability tier and top alerts</td>
+                    <td class="pos-num">IODA alerts by network, country and region for the selected window</td>
+                  </tr>
+                  <tr>
+                    <td><code>/v1/status/endpoint-probe</code></td>
+                    <td>Reachability and time to first byte</td>
+                    <td class="pos-num">Redirect trace with response timing and CDN details</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <details class="raw-details">
+              <summary>How does the radar recommend a primary LLM?</summary>
+              <p>Choose your preferred provider. The radar checks OpenAI, Anthropic and four supporting services, then recommends a primary provider, a fallback and whether to delay retries. Your application controls traffic routing.</p>
+            </details>
+            <details class="raw-details">
+              <summary>What does a Webin Studio key cover?</summary>
+              <p>A trial gives you 25 calls for 24 hours. Polar Pro includes 10,000 calls per month across 118 Paid Edge APIs and 13 Edge Gateways. You can also connect through 15 Official MCP Servers or install the unified client from PyPI (webin-mcp v1.2.0).</p>
+            </details>
+          </div>
+          <div class="upgrade-actions">
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · 118 APIs <span>$19/mo →</span></a>
+            <a class="btn" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI <span>Hub ↗</span></a>
+            <a class="btn" href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize <span>Marketplace ↗</span></a>
+            <a class="btn" href="https://pypi.org/project/webin-mcp/" target="_blank" rel="noopener">PyPI webin-mcp <span>v1.2.0 ↗</span></a>
+            <a class="btn" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot #14 <span>GitHub ↗</span></a>
+            <a class="related" href="./georisk-radar.html">Try GeoRisk Radar →</a>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
+          <p>118 Paid Edge APIs · 13 Edge Gateways · 15 Official MCP Servers · <a href="./index.html#playgrounds">15 Live Playgrounds</a></p>
+          <address>Webin Studio (145-65-00656)<br>602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</address>
+        </div>
+        <div class="footer-links">
+          <strong>Developer resources</strong>
+          <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">Cloud Status OpenAPI 3.1</a>
+          <a href="./.well-known/agent-card.json">A2A Agent Card</a>
+          <a href="https://rapidapi.com/organization/webinstudio-plugins">RapidAPI Hub</a>
+          <a href="https://mcpize.com/marketplace">MCPize Marketplace</a>
+        </div>
+        <div class="footer-links">
+          <strong>Support &amp; legal</strong>
+          <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
+          <a href="./support.html">Support</a>
+          <a href="./privacy.html">Privacy Policy</a>
+          <a href="./terms.html">Terms of Service</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Webin Studio. All rights reserved.</span>
+        <span>Confirm vendor reports against your own telemetry before rerouting traffic.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="./live/cloud-status-radar-app.js"></script>
+  <script type="module" src="./live/trial-key-widget.js"></script>
+  <script type="module" src="./live/playground-motion.js"></script>
+  <script type="module">
+    import { PLAYGROUND_KEY_BINDINGS } from './live/trial-key-widget.js';
+
+    // Register this drawer locally until the shared widget includes Cloud Status.
+    if (!PLAYGROUND_KEY_BINDINGS.some(binding => binding.inputId === 'input-cs-api-key')) {
+      PLAYGROUND_KEY_BINDINGS.push({
+        inputId: 'input-cs-api-key',
+        applyBtnId: 'btn-apply-cs-key',
+        label: 'Cloud Status /v1/status/*'
+      });
+    }
+
+    // The widget recreates its quota label after each response.
+    const trial = document.querySelector('[data-webin-trial-widget]');
+    function syncTrialCatalog() {
+      const quota = trial.querySelector('[data-wt-remaining]');
+      if (quota) quota.textContent = quota.textContent.replace(/\d+ Gateways \(\d+ APIs\)/, '13 Gateways (118 APIs)');
+    }
+    window.addEventListener('webin:trial-key-applied', () => {
+      syncTrialCatalog();
+      const upgrade = trial.querySelector('.wt-links a');
+      if (upgrade) upgrade.textContent = 'Polar Pro · $19/mo · 118 APIs';
+    });
+    window.addEventListener('webin:trial-remaining', syncTrialCatalog);
+
+    // Remove the widget's copy of the displayed trial key when switching keys or clearing the drawer.
+    function resetTrialDisplay() {
+      const key = trial.querySelector('[data-wt-key]');
+      if (!key?.textContent || key.textContent === document.getElementById('input-cs-api-key').value.trim()) return;
+      key.textContent = '';
+      trial.querySelector('[data-wt-result]').hidden = true;
+      trial.querySelector('[data-wt-mint]').textContent = 'Get Instant Free 25-Call API Key (No Signup)';
+      delete window.__webinTrialApiKey;
+    }
+    document.getElementById('btn-clear-cs-key').addEventListener('click', resetTrialDisplay);
+    document.getElementById('btn-apply-cs-key').addEventListener('click', resetTrialDisplay);
+  </script>
+</body>
+</html>
