@@ -2050,6 +2050,8 @@ test('JS Syntax Check: node --check passes on all live modules and extracted inl
     path.join(DOCS_DIR, 'live', 'repo-audit-app.js'),
     path.join(DOCS_DIR, 'live', 'activate-app.js'),
     path.join(DOCS_DIR, 'live', 'pseo-runner.js'),
+    path.join(DOCS_DIR, 'live', 'securityheaders-flagship.js'),
+    path.join(DOCS_DIR, 'live', 'sec-13f-flagship.js'),
     path.join(DOCS_DIR, 'live', 'trial-key-widget.js'),
     path.join(DOCS_DIR, 'live', 'hub-console.js'),
   ];

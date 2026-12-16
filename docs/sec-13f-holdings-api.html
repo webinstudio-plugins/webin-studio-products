@@ -5,51 +5,242 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060911">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
-  <title>SEC 13F Institutional Holdings &amp; QoQ Diff API Alternative · Webin Studio</title>
-  <meta name="description" content="SEC 13F institutional holdings API alternative for $19/mo. Query CUSIP-deduplicated Form 13F hedge fund portfolios and XBRL GAAP financials. The SEC EDGAR 13F QoQ diff API flags NEW_BUY, ADDED, TRIMMED and SOLD_OUT. Compare this FMP 13F API alternative with FMP Ultimate ($139/mo) and SEC-API.io ($55/mo).">
+  <title>SEC 13F QoQ Diff &amp; Form 4 C-Suite Insider Buys API · Webin Studio</title>
+  <meta name="description" content="Compare CUSIP-deduplicated 13F positions, find $250k+ Form 4 insider buys and query XBRL financials. Try the live SEC EDGAR API for free or go Pro for $19/mo.">
   <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/sec-13f-holdings-api.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Webin Studio">
-  <meta property="og:title" content="SEC 13F Institutional Holdings &amp; QoQ Diff API Alternative · Webin Studio">
-  <meta property="og:description" content="SEC 13F institutional holdings API alternative for $19/mo. Query CUSIP-deduplicated Form 13F hedge fund portfolios and XBRL GAAP financials. The SEC EDGAR 13F QoQ diff API flags NEW_BUY, ADDED, TRIMMED and SOLD_OUT. Compare this FMP 13F API alternative with FMP Ultimate ($139/mo) and SEC-API.io ($55/mo).">
+  <meta property="og:title" content="SEC 13F QoQ Diff &amp; Form 4 C-Suite Insider Buys API · Webin Studio">
+  <meta property="og:description" content="Compare CUSIP-deduplicated 13F positions, find $250k+ Form 4 insider buys and query XBRL financials. Try the live SEC EDGAR API for free or go Pro for $19/mo.">
   <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/sec-13f-holdings-api.html">
   <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SEC 13F Institutional Holdings &amp; QoQ Diff API Alternative · Webin Studio">
-  <meta name="twitter:description" content="SEC 13F institutional holdings API alternative for $19/mo. Query CUSIP-deduplicated Form 13F hedge fund portfolios and XBRL GAAP financials. The SEC EDGAR 13F QoQ diff API flags NEW_BUY, ADDED, TRIMMED and SOLD_OUT. Compare this FMP 13F API alternative with FMP Ultimate ($139/mo) and SEC-API.io ($55/mo).">
+  <meta name="twitter:title" content="SEC 13F QoQ Diff &amp; Form 4 C-Suite Insider Buys API · Webin Studio">
+  <meta name="twitter:description" content="Compare CUSIP-deduplicated 13F positions, find $250k+ Form 4 insider buys and query XBRL financials. Try the live SEC EDGAR API for free or go Pro for $19/mo.">
   <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="./live/pseo-guide.css">
   <style>
-    .hero-copy { container-type: inline-size }
-    .hero-copy h1 { font-size: min(11.6cqi, 58px); overflow-wrap: normal }
-    pre, code, #pseo-endpoint, .facts dd, .compare-table :is(td, th) { overflow-wrap: normal; word-break: keep-all }
-    .compare-table { table-layout: auto }
-    .compare-table th:first-child { width: 17% }
-    .kpi-grid dd { font-size: clamp(15px, 2.9cqi, 18px) }
-    .sev-pill { white-space: normal; text-align: center }
-    .lab-card .table-scroll table { width: 100% }
-    .lab-card > .note { margin-inline: var(--pad) }
-    .lab-card td { min-width: 0; overflow-wrap: normal }
-    pre code, .facts dd, .kpi-grid dd { overflow-wrap: anywhere }
-    .lab-card :is(th, td) { padding-inline: 6px }
-    .lab-card th { min-width: 0; white-space: normal }
-    @container (width < 510px) {
-      .lab-card :is(tbody, tr, td) { display: block }
-      .lab-card thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-      .lab-card td { max-width: none; padding: 7px 10px }
-      .lab-card td::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 600 }
+    body[data-pseo-page="sec-13f"] {
+      --gutter: clamp(15px, 1.8vw, 26px);
+      --positive: #43e5b2;
+      --negative: #ff858c;
     }
-    @media (max-width: 900px) {
-      .compare-table { min-width: 0 }
-      .compare-table :is(tbody, tr, td) { display: block }
-      .compare-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-      .compare-table td { padding: 12px 16px }
-      .compare-table td:first-child { background: var(--raised) }
-      .compare-table td[data-label]:not(:first-child)::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 700 }
+    .navbar { min-height: 68px }
+    .navbar .primary { min-height: 37px; padding: 8px 14px }
+    .external, .atom :is(a, button), #preview button, .controls button, .identity h3 {
+      display: inline-flex; align-items: center; gap: 7px; text-decoration: none;
+    }
+    .links .external { color: var(--text) }
+    .pseo-hero { padding: clamp(28px, 3.1vw, 48px) 0 32px }
+    .pseo-hero::before { mask-image: linear-gradient(90deg, #0005, transparent 65%) }
+    .mast { display: grid; grid-template-columns: 1.16fr 1fr; gap: 3%; align-items: center }
+    .mast .eyebrow { font-size: clamp(10px,.8vw,11px); letter-spacing: .085em; margin-bottom: 12px }
+    .mast .eyebrow::before, #access-label::before {
+      content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; flex: none;
+      background: var(--mint); box-shadow: 0 0 11px #10b98199;
+    }
+    .mast h1 { font-size: clamp(42px,4.45vw,61px); letter-spacing: -.042em; line-height: 1.08 }
+    .intro { max-width: 66ch; font-size: clamp(14px,1.15vw,16px); line-height: 1.65; margin: 17px 0 22px }
+    .pitch .row { gap: 11px }
+    .pitch :is(.primary,.btn) { min-height: 44px }
+    .approved { font-size: 12px; color: var(--sub); font-weight: 600 }
+    .approved .ic, .positive, .identity .ic { color: var(--positive) }
+    .negative { color: var(--negative) }
+    .visual { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; gap: 12px }
+    .chart {
+      margin: auto 0 auto -5%; width: 108%; font-family: var(--mono);
+      mask-image: linear-gradient(to right,transparent,#000 20%,#000 91%,transparent);
+    }
+    .atom {
+      display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 4px 16px;
+      border: 1px solid #28384d; border-radius: 10px; padding: 12px 16px;
+      background: linear-gradient(100deg, #101b2a, var(--panel)); font-size: 12px;
+    }
+    .atom div { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 13px }
+    .atom div .ic { color: var(--amber) }
+    .atom small { color: #ffc775; font: 500 10px var(--mono); background: #f59e0b15; padding: 2px 6px; border-radius: 4px }
+    .atom code { grid-row: 2; grid-column: 1/-1; color: var(--muted); font-size: 11px; word-break: break-all; user-select: all }
+    .atom .ic { width: 15px }
+    .atom a { font-weight: 700 }
+    .atom button:hover, .approved:hover { color: var(--mint) }
+    #workbench .atom { margin: 14px var(--gutter) }
+    .terminal {
+      overflow: clip; border: 1px solid #2b4055; border-radius: 16px; background: var(--panel);
+      box-shadow: 0 24px 64px #0004, 0 0 38px #10b98108; margin-bottom: 56px;
+    }
+    .controls { padding: 0 var(--gutter); background: var(--raised); border-bottom: 1px solid #26364b }
+    .terminal .mode-tabs { gap: clamp(14px,2.4vw,36px); border: 0; margin: 0 }
+    .mode-tabs button { padding: 18px 0; font-size: 14px; justify-content: center }
+    .mode-tabs button[aria-selected="true"] { text-shadow: 0 0 17px #10b98145 }
+    .mode-tabs .ic { width: 18px; height: 18px }
+    .access, #drawer, .telemetry, .raw { font-size: 12px; color: var(--muted) }
+    #access-label { color: var(--mint); display: flex; align-items: center; gap: 8px; font: 500 11px var(--mono) }
+    #drawer-toggle { font: 500 11px var(--mono); border-left: 1px solid #36465c; padding-left: 14px; color: var(--sub) }
+    #drawer-toggle[aria-expanded="true"] span { transform: rotate(180deg) }
+    #drawer { padding: 4px var(--gutter) 14px; border-bottom: 1px solid var(--line) }
+    #lookup { padding: 18px var(--gutter); border-bottom: 1px solid var(--edge) }
+    .terminal .field { white-space: nowrap; font-size: 12px; flex-basis: auto }
+    .terminal .field span { flex: none }
+    .terminal .field :is(input, select) { flex: 1; width: auto }
+    .terminal button:disabled, [data-mint]:disabled { opacity: .65; cursor: wait }
+    .terminal .field input { border-left: 1px solid #2a384d; padding-left: 14px; height: 22px; margin: 10px 0; font-size: 14px }
+    .terminal .query .primary { padding-inline: 25px; font-size: 14px }
+    .query .ic { width: 16px }
+    .query .primary .ic { fill: currentColor }
+    .preset-row { gap: 8px }
+    .preset-row button { font: 600 12px/1.5 var(--sans); padding: 5px 10px; border-radius: 6px }
+    .preset-row span { font: 400 11px var(--mono); color: var(--muted) }
+    .preset-row [aria-pressed="true"], .buckets [aria-pressed="true"], .switch [aria-pressed="true"] {
+      color: var(--mint); border-color: #21876d; background: #10b98118;
+    }
+    .preset-row [aria-pressed="true"] span { color: inherit }
+    #results { overflow-wrap: anywhere }
+    #results[aria-busy="true"] { min-height: 220px }
+    .identity, .buckets, #preview, .telemetry, .raw, .message, .loading-hint { padding: 15px var(--gutter) }
+    .identity { gap: 8px 15px }
+    .identity h3 { font-size: 16px; gap: 10px; text-wrap: wrap }
+    .identity small, .identity a { font-size: 12px; color: var(--muted) }
+    .identity a { margin-left: auto; color: var(--sky); text-decoration: none }
+    .identity a:hover { text-decoration: underline }
+    .identity .sev-pill { margin-left: 2px }
+    .stats { margin: 0 var(--gutter); background: #101a2c; border: 1px solid #223149; border-radius: 10px; display: grid; grid-template-columns: repeat(4,1fr); padding-block: 14px }
+    .stats div { padding: 0 18px }
+    .stats div + div { border-left: 1px solid #28354a }
+    .stats dt, .data th { font-size: 11px; letter-spacing: .06em; text-transform: uppercase; font-weight: 700 }
+    .stats dd { font: 600 clamp(16px,1.55vw,22px)/1.4 var(--mono); letter-spacing: -.035em; margin-top: 4px }
+    .stats dd small { font-size: .72em; font-weight: 500; letter-spacing: normal }
+    .stats .dates { font-size: clamp(12px,1.08vw,15px); line-height: 2 }
+    .dates small { color: var(--muted) }
+    .buckets { display: flex; flex-wrap: wrap; align-items: center; gap: 8px }
+    #row-count { font: 500 11px var(--mono); color: var(--muted); margin-left: auto }
+    .buckets button, .switch button { font-size: 12px; color: var(--sub); padding: 6px 12px; border: 1px solid #29384d; border-radius: 20px }
+    .buckets button:hover, .switch button:hover { border-color: var(--mint) }
+    .buckets button:not(:first-child)::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 7px; background: var(--mint) }
+    .buckets button:nth-child(3)::before { background: var(--green) }
+    .buckets button:nth-child(4)::before { background: var(--amber) }
+    .buckets button:nth-child(5)::before { background: var(--red) }
+    .data { text-align: right; font: 500 13px/1.55 var(--mono); table-layout: fixed }
+    .data th, .data td { min-width: 0; vertical-align: middle; padding: 11px 12px; overflow-wrap: anywhere }
+    .data th { font-family: var(--sans); padding-block: 9px }
+    .data td { color: var(--text) }
+    .data :is(td,th):first-child { padding-left: var(--gutter); text-align: left }
+    .data :is(td,th):last-child { padding-right: var(--gutter) }
+    .data tr:hover td { background: #111f32 }
+    .data small { color: var(--muted); font-size: 11px }
+    .data strong { font: 700 13px var(--sans) }
+    .data .sev-pill { font-size: 10px; padding: 3px 7px }
+    :is(.diff,.signal) :is(td,th):nth-child(2) { text-align: left }
+    .diff th:first-child { width: 13% }
+    .diff th:nth-child(2) { width: 25% }
+    .diff th:nth-child(4), .diff th:last-child { width: 10% }
+    .diff th:nth-child(5) { width: 22% }
+    .stats + .data { margin-top: 16px }
+    .signal th:nth-child(2) { width: 21% }
+    .message, #preview p, #preview button { font-size: 13px }
+    #preview { background: #10b98109; border-top: 1px solid var(--line) }
+    #preview button, #latency { color: var(--mint) }
+    .telemetry { font-size: 11px; gap: 12px }
+    #json { display: block; white-space: pre-wrap; max-height: 350px; overflow-y: auto; color: var(--sub); background: var(--bg); padding: 12px }
+    .pricing { display: grid; grid-template-columns: 1.7fr 1fr; gap: 32px; margin-top: 28px }
+    .prices { display: grid; align-content: space-between; gap: 20px }
+    .price { display: grid; grid-template-columns: 1fr auto; gap: 8px 16px }
+    .price span { text-align: right; font: 600 15px var(--mono) }
+    .price small, .price p, .savings p { color: var(--muted); font-size: 13px }
+    .price p, .price div { grid-column: 1/-1 }
+    .price div { border-radius: 6px; background: var(--raised) }
+    .price i { display: block; border-radius: inherit; height: 12px; background: var(--green) }
+    .price:nth-child(2) i { background: linear-gradient(90deg,#64748b,var(--amber)) }
+    .price:last-child i { background: linear-gradient(90deg,#64748b,var(--red)) }
+    .savings { border: 1px solid #22514a; background: linear-gradient(145deg,#0b2b29,var(--panel)); border-radius: 14px; padding: 24px }
+    .savings label { display: block; font-size: 13px; color: var(--sub); margin-bottom: 14px }
+    .savings :is(input,select) { width: 100%; display: block; margin: 8px 0; accent-color: var(--mint) }
+    .savings select { background: var(--panel); border: 1px solid #385364; padding: 8px; border-radius: 7px }
+    .savings output { float: right; font-family: var(--mono) }
+    .savings strong { font: 600 clamp(22px,2vw,30px) var(--mono); display: block; color: var(--mint) }
+    .compare { overflow: clip }
+    .compare-table { min-width: 0 }
+    .compare-table :is(td,th) { padding: 15px; min-width: 0 }
+    #code { grid-template-columns: 2fr 3fr }
+    .code-workbench pre { max-height: none; overflow-wrap: anywhere }
+    .webin-trial-mount .wt-btn-upgrade { white-space: normal }
+    @media (max-width: 1100px) {
+      .atom small { display: none }
+      .navbar { gap: 15px }
+      .links { gap: 15px }
+      .terminal .mode-tabs { gap: 15px }
+      .mode-tabs button { font-size: 12px }
+      .data :is(th,td) { padding-inline: 6px; font-size: 11px }
+      .preset-row button { font-size: 11px; padding-inline: 6px }
+      .stats div { padding-inline: 12px }
+    }
+    @media (max-width: 960px) {
+      .controls { gap: 0 }
+      .access { padding-block: 10px }
+      .mast { grid-template-columns: 1fr; gap: 18px }
+      .chart { display: none }
+      .mast h1 { font-size: clamp(32px,8.65vw,54px) }
+      .intro { max-width: none }
+      .pricing, #code { grid-template-columns: 1fr }
+      .terminal { margin-bottom: 32px }
+      .terminal .mode-tabs { width: 100%; justify-content: space-between; border-bottom: 1px solid #26364b }
+      .access { justify-content: space-between; width: 100% }
+      .terminal .preset-row[data-for="13f-holdings"] { display: grid; grid-template-columns: 1fr 1fr }
+      .stats { grid-template-columns: 1fr 1fr; gap: 16px 0 }
+      .stats div:nth-child(3) { border: 0 }
+      .data, .compare-table, :is(.data,.compare-table) tbody { display: block }
+      :is(.data,.compare-table) thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
+      :is(.data,.compare-table) tr { display: grid; grid-template-columns: 1fr 1fr; padding: 12px var(--gutter); gap: 12px; border-top: 1px solid #26364b }
+      :is(.data,.compare-table) tr :is(td:first-child,td:last-child,td) { padding: 0; border: 0; font-size: 12px; text-align: left }
+      :is(.data,.compare-table) td::before { content: attr(data-label); display: block; color: var(--muted); font: 600 11px/1.8 var(--sans) }
+      .compare-table td:first-child, .financial td:first-child { grid-column: 1/-1 }
       .compare-table td:nth-child(2)::before { color: var(--mint) }
+      .diff tr { grid-template-columns: 1.5fr 1fr }
+      .diff td:nth-child(2) { grid-area: 1/1 }
+      .diff td:nth-child(-n+2)::before { display: none }
+      .diff td:first-child { justify-self: end }
+    }
+    @media (max-width: 620px) {
+      .mast .eyebrow { font-size: 9px; letter-spacing: .045em; gap: 6px }
+      .navbar { gap: 6px; min-height: 60px }
+      .intro { line-height: 1.55; margin: 13px 0 16px }
+      .pitch .row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px }
+      .pitch :is(.btn,.primary) { font-size: 11px; gap: 4px; padding: 8px 4px }
+      .pitch .ic { width: 14px }
+      .approved { grid-column: 1/-1; justify-self: center; font-size: 11px }
+      .pseo-hero { padding: 24px 0 18px }
+      .atom { gap: 6px; padding: 10px; font-size: 11px }
+      .atom div { font-size: 11px; gap: 5px }
+      .atom small { display: none }
+      .atom code { font-size: 10px }
+      .atom :is(a,button) { gap: 3px }
+      .terminal .mode-tabs { gap: 8px }
+      .mode-tabs button { font-size: 11px; padding: 12px 0 }
+      .mode-tabs .ic { display: none }
+      .terminal .field { width: 100%; font-size: 11px }
+      .terminal .query:not(:has(.field:not([hidden]) + .field:not([hidden]))) { flex-direction: row; align-items: center }
+      .terminal .field input { font-size: 16px; padding-left: 8px }
+      .terminal .query .primary { padding-inline: 14px }
+      .preset-row span { display: block; margin-top: 2px }
+      .preset-row button { font-size: 11px; padding: 6px 8px }
+      .access, #access-label, #drawer-toggle { font-size: 10px; gap: 5px }
+      #drawer-toggle { padding-left: 6px }
+      .identity { gap: 6px }
+      .identity h3 { font-size: 14px; width: 100% }
+      .identity small { width: 100% }
+      .stats dd { font-size: 15px }
+      .stats dd small { display: block; font-size: 12px }
+      .stats dt { font-size: 10px; letter-spacing: .02em }
+      .stats .dates { line-height: 1.65 }
+      .buckets { gap: 6px }
+      #row-count { margin: 4px 0 0; width: 100% }
+      .data .sev-info { white-space: normal; text-align: left }
+      .buckets button { font-size: 11px; padding: 6px 8px }
+      .price { grid-template-columns: 1fr }
+      .price span { text-align: left }
+      .webin-trial-mount .wt-pill { font-size: 10px }
     }
   </style>
   <script type="application/ld+json">
@@ -58,9 +249,9 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "SEC 13F Institutional Holdings & QoQ Diff API Alternative",
+        "name": "SEC 13F QoQ Diff & Form 4 C-Suite Insider Buys API",
         "url": "https://webinstudio-plugins.github.io/webin-studio-products/sec-13f-holdings-api.html",
-        "description": "SEC 13F institutional holdings API alternative for $19/mo. Query CUSIP-deduplicated Form 13F hedge fund portfolios and XBRL GAAP financials. The SEC EDGAR 13F QoQ diff API flags NEW_BUY, ADDED, TRIMMED and SOLD_OUT. Compare this FMP 13F API alternative with FMP Ultimate ($139/mo) and SEC-API.io ($55/mo).",
+        "description": "Compare CUSIP-deduplicated 13F positions, find $250k+ Form 4 insider buys and query XBRL financials. Try the live SEC EDGAR API for free or go Pro for $19/mo.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web",
         "publisher": {
@@ -90,34 +281,42 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "How do I look up a manager without a slug?",
+            "name": "Can I use a CIK instead of a manager name?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pass the manager’s 10-digit SEC CIK as a string. For Berkshire Hathaway, manager=0001067983 and manager=berkshire select the same filer. Keep the leading zeros."
+              "text": "Yes. Send cik=0001067983 or cik=berkshire to the diff endpoint. Keep leading zeros when storing a CIK. The other quick picks also accept scion, bridgewater and pershing."
             }
           },
           {
             "@type": "Question",
-            "name": "Why does the preview show fewer rows than totalUniquePositions?",
+            "name": "Why are there fewer rows than the bucket counts?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The preview shows the top 10 holdings and a sold-out summary. Send a free 25-call trial key or Pro key in X-Webin-Api-Key with limit=50 to request up to 50 holdings."
+              "text": "Counts cover the whole filing comparison. The public preview shows the top three rows per bucket. A trial or Pro key removes that cap. The explorer requests limit=50 for diffs."
             }
           },
           {
             "@type": "Question",
-            "name": "How should I interpret SOLD_OUT?",
+            "name": "How are the four buckets calculated?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The position appeared in the prior report and is absent from the current one. Check soldOutPositions and both report dates before drawing conclusions about a trade."
+              "text": "The API combines sub-manager entries by CUSIP. A position appearing for the first time is a new buy. A missing position is an exit. Higher or lower share counts mark increases or trims. A price move alone won’t change the bucket."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I look up GAAP financials for a holding?",
+            "name": "Can I subscribe to Form 4 buys without a key?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Switch to XBRL GAAP Financials and enter the issuer’s ticker. For example, /v1/sec/financials?ticker=NVDA returns reported figures including revenue, net income and diluted EPS."
+              "text": "Yes. Paste the public Atom XML URL into a feed reader. Use the JSON endpoint to set a minimum purchase value or filter by ticker."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I switch from a trial to Pro?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Open the key drawer in the explorer, paste your Pro key and select Apply. The explorer stores temporary trial keys in this browser and keeps Pro keys in memory only."
             }
           }
         ]
@@ -136,251 +335,336 @@
       </a>
       <nav id="site-nav" class="links" aria-label="Main">
         <a href="./index.html">API Hub</a>
-        <a href="#code">Code samples</a>
-        <a href="#comparison">Compare plans</a>
-        <a href="#trial">Free trial</a>
+        <a href="#explorer">Live Explorer</a>
+        <a href="#comparison">Price Savings</a>
+        <a href="#code">Code Samples</a>
         <a href="#faq">FAQ</a>
+        <a class="external" href="https://api.market/store/webinstudio">API.market <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       </nav>
-      <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
-      <button type="button" id="nav-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+      <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+      <button type="button" id="nav-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
     </div>
   </header>
   <main id="main">
     <div class="pseo-hero">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow">SEC EDGAR / Institutional portfolios</p>
-          <h1>SEC 13F holdings <span>&amp; QoQ diff API</span></h1>
-          <p class="intro">Track quarter-over-quarter changes in a manager’s portfolio. The API combines duplicate rows by CUSIP and flags new buys, additions, trims and exits. Switch to a ticker for the company’s XBRL GAAP financials.</p>
-          <p class="intro">Preview the live top 10 holdings and a sold-out summary without signing up. Choose from 30 built-in hedge fund slugs or enter any 10-digit SEC CIK.</p>
-          <div class="trust">
-            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0m-13 0 3 3 5-6"/></svg>CUSIP aggregation</span>
-            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg>Quarterly filings</span>
-            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.01"/></svg>Pro $19/mo · 10k calls</span>
+      <div class="wrap mast">
+        <div class="pitch">
+          <p class="eyebrow">SEC EDGAR D1 CACHE · CUSIP-DEDUPED 13F DIFF + FORM 4</p>
+          <h1>SEC 13F QoQ diff <span>&amp; Form 4 C-Suite API</span></h1>
+          <p class="intro">Pull CUSIP-deduplicated quarterly hedge fund diffs (New, Increased, Trimmed, Exited) from Cloudflare D1 in milliseconds. Track noise-filtered <strong>$250k+</strong> C-Suite Form 4 open-market buys for <strong>$19/mo</strong> instead of FMP Ultimate’s $139/mo.</p>
+          <div class="row">
+            <button class="primary" data-mint><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4L3 17v4h4v-3h3v-3zM16 8h.01"/></svg> <span>Mint Free 25-Call Key</span></button>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            <a class="external approved" href="https://api.market/store/webinstudio"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="m8 12 3 3 5-6M9 4l3-2 3 2 4 1 1 4 2 3-2 3-1 4-4 1-3 2-3-2-4-1-1-4-2-3 2-3 1-4z"/></svg> Approved on API.market</a>
           </div>
-          <div class="row"><a class="jump" href="#code">View code <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="jump" href="#comparison">Compare plans <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+          <div id="mint-error" class="notice" role="alert" hidden></div>
         </div>
-
-        <section class="lab-card" aria-labelledby="tester">
-          <div class="bar">
-            <h2 id="tester"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Live API tester</h2>
-            <span class="method">GET / JSON</span>
-          </div>
-          <div class="mode-tabs" role="tablist" aria-label="API mode">
-            <button type="button" role="tab" id="tab-13f-holdings" data-mode="13f-holdings" aria-controls="panel-13f-holdings" aria-selected="true" tabindex="0">13F Holdings &amp; QoQ Diff</button>
-            <button type="button" role="tab" id="tab-sec-financials" data-mode="sec-financials" aria-controls="panel-sec-financials" aria-selected="false" tabindex="-1">XBRL GAAP Financials</button>
-          </div>
-          <div role="tabpanel" id="panel-13f-holdings" aria-labelledby="tab-13f-holdings">
-            <form data-query="13f-holdings">
-              <div class="query">
-                <label class="field"><input type="text" name="manager" required aria-label="Manager slug or 10-digit CIK (e.g. berkshire, 0001067983)" placeholder="Manager slug or 10-digit CIK (e.g. berkshire, 0001067983)" value="berkshire" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
-                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-              </div>
-              <div class="preset-row" role="group" aria-label="Try an example">
-                <button type="button" data-preset="berkshire">Berkshire · 0001067983</button>
-                <button type="button" data-preset="scion">Scion · Burry</button>
-                <button type="button" data-preset="pershing">Pershing Square</button>
-                <button type="button" data-preset="bridgewater">Bridgewater</button>
-                <button type="button" data-preset="0001364742">BlackRock CIK</button>
-              </div>
-            </form>
-          </div>
-          <div role="tabpanel" id="panel-sec-financials" aria-labelledby="tab-sec-financials" hidden>
-            <form data-query="sec-financials">
-              <div class="query">
-                <label class="field"><input type="text" name="ticker" required aria-label="Company ticker (e.g. NVDA)" placeholder="Company ticker (e.g. NVDA)" value="NVDA" spellcheck="false" autocomplete="off" autocapitalize="off"></label>
-                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-              </div>
-              <div class="preset-row" role="group" aria-label="Try an example">
-                <button type="button" data-preset="NVDA">NVDA</button>
-                <button type="button" data-preset="AAPL">AAPL</button>
-                <button type="button" data-preset="MSFT">MSFT</button>
-                <button type="button" data-preset="AMZN">AMZN</button>
-                <button type="button" data-preset="META">META</button>
-              </div>
-            </form>
-          </div>
-          <p class="note">A <a href="#trial">free 25-call trial key</a> or $19/mo Pro key unlocks full portfolios (<code>limit=50+</code>) and removes preview caps on arbitrary CIK and ticker queries. Plan call limits still apply.</p>
-          <details class="key-drawer">
-            <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a5.5 5.5 0 1 0-3-3L3 18v3h4v-3h3v-2zM16 7h.01"/></svg>X-Webin-Api-Key <span id="pseo-key-mode">Zero-Signup Preview</span></summary>
-            <div class="row key-row">
-              <input type="password" id="pseo-api-key" aria-label="Trial or Pro API key" placeholder="Trial or Pro key" autocomplete="off" spellcheck="false">
-              <button type="button" class="btn" id="pseo-key-apply">Apply</button>
-              <button type="button" class="btn" id="pseo-key-clear">Clear</button>
-            </div>
-            <p>Trial keys are shared across guides in this browser. Pro keys stay in page memory. Applying a key uses one call. <a href="#trial">Get 25 trial calls</a></p>
-          </details>
-          <div class="telemetry" role="status" aria-atomic="true">
-            <span id="pseo-status">Ready</span>
-            <span id="pseo-latency"></span>
-            <span id="pseo-endpoint"></span>
-          </div>
-          <noscript>Enable JavaScript for live results or use the code samples below.</noscript>
-          <div id="pseo-results" role="region" aria-label="Structured response" tabindex="0"></div>
-          <details class="raw" hidden>
-            <summary>Raw JSON</summary>
-            <button type="button" class="copy" data-copy-target="pseo-json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy JSON</button>
-            <pre tabindex="0"><code id="pseo-json"></code></pre>
-          </details>
-        </section>
+        <div class="visual">
+          <svg class="chart" viewBox="0 0 610 234" aria-hidden="true">
+          <defs>
+            <pattern id="lattice" width="52" height="38" patternUnits="userSpaceOnUse">
+              <path d="M52 0H0V38" fill="none" stroke="#65d8c5" opacity=".18"/>
+              <path d="M0 3V0h3" fill="none" stroke="#8feada" opacity=".45"/>
+            </pattern>
+            <linearGradient id="wash" x2="0" y2="1">
+              <stop stop-color="#10b981" stop-opacity=".23"/><stop offset="1" stop-color="#10b981" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <rect width="610" height="228" fill="url(#lattice)"/>
+          <path fill="url(#wash)" d="M0 184C62 154 81 122 131 152S209 118 256 102 309 140 350 132 400 96 436 82 470 92 503 66 558 34 610 45V224H0Z"/>
+          <g fill="none">
+            <g stroke="#36e6ad">
+              <path d="M13 158V190M39 139V181M78 138V174M91 116V152M143 141V165M169 137V177M195 109V156M208 94V122M234 80V127M260 67V105M299 86V113M338 118V144M364 99V148M377 87V111M403 84V118M416 69V108M442 49V90M481 59V99M494 50V83M507 32V73M533 20V58M559 27V50M572 16V38"/>
+              <path stroke-width="7" d="M13 169V180M39 151V172M78 145V161M91 130V145M143 157V160M169 141V162M195 114V142M208 106V114M234 93V120M260 81V99M299 95V103M338 122V130M364 104V135M377 99V104M403 97V112M416 76V97M442 57V80M481 75V85M494 60V75M507 36V60M533 25V46M559 33V39M572 29V33"/>
+              <path opacity=".32" stroke-width="7" d="M13 226v-22M39 226v-31M78 226v-32M91 226v-23M143 226v-10M169 226v-26M195 226v-32M208 226v-20M234 226v-37M260 226v-27M299 226v-24M338 226v-15M364 226v-35M377 226v-18M403 226v-26M416 226v-39M442 226v-40M481 226v-19M494 226v-30M507 226v-31M533 226v-27M559 226v-12M572 226v-17"/>
+            </g>
+            <g stroke="#fb7379">
+              <path d="M26 164V187M52 145V168M65 141V169M104 122V150M117 123V154M130 139V171M156 147V172M182 130V151M221 100V133M247 86V111M273 73V97M286 71V108M312 79V134M325 109V139M351 111V143M390 93V124M429 62V85M455 42V86M468 62V94M520 25V53M546 13V45M585 22V54M598 30V65"/>
+              <path stroke-width="7" d="M26 169V172M52 151V154M65 154V161M104 130V138M117 138V148M130 148V160M156 157V162M182 141V142M221 106V120M247 93V99M273 81V86M286 86V103M312 95V119M325 119V130M351 122V135M390 99V112M429 76V80M455 57V71M468 71V85M520 36V46M546 25V39M585 29V44M598 44V50"/>
+              <path opacity=".32" stroke-width="7" d="M26 226v-22M52 226v-21M65 226v-17M104 226v-24M117 226v-18M130 226v-26M156 226v-19M182 226v-14M221 226v-32M247 226v-24M273 226v-22M286 226v-25M312 226v-31M325 226v-25M351 226v-26M390 226v-17M429 226v-15M455 226v-23M468 226v-30M520 226v-25M546 226v-27M585 226v-19M598 226v-18"/>
+            </g>
+            <path stroke="#57eabe" stroke-width="1.8" d="M0 184C62 154 81 122 131 152S209 118 256 102 309 140 350 132 400 96 436 82 470 92 503 66 558 34 610 45"/>
+            <path stroke="#38bdf8" opacity=".65" stroke-width="1.4" d="M0 180C82 159 87 153 145 164S228 111 284 125 339 150 414 114 468 118 534 82 587 84 610 76"/>
+            <path stroke="#43e5b2" stroke-dasharray="3 4" opacity=".44" d="M0 38H610M195 94V223M351 151V228M533 44V228"/>
+          </g>
+          <g fill="#43e5b2" stroke="#08453d" stroke-width="4">
+            <circle cx="195" cy="99" r="5"/><circle cx="351" cy="151" r="5" fill="#fbbf24" stroke="#523515"/>
+            <circle cx="533" cy="38" r="6"/>
+          </g>
+          <g font-size="11" font-weight="600" text-anchor="middle">
+            <rect x="148" y="61" width="94" height="25" rx="5" fill="#07342e" stroke="#198360"/>
+            <text x="195" y="78" fill="#65ffd0">↗ NEW BUY</text>
+            <rect x="303" y="164" width="96" height="25" rx="5" fill="#2a2115" stroke="#86612a"/>
+            <text x="351" y="181" fill="#ffc36b">↘ TRIMMED</text>
+          </g>
+        </svg>
+          <div class="atom">
+          <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M6 18a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg> Free Atom XML Feed <small>FORM 4</small></div>
+          <code title="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/form4-insider-buys.xml">https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/form4-insider-buys.xml</code>
+          <button type="button" data-copy="atom"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg> Copy URL</button>
+          <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/form4-insider-buys.xml" target="_blank" rel="noopener">Open XML <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div>
+        </div>
       </div>
     </div>
 
+    <section id="explorer" class="wrap terminal" aria-label="Live Explorer">
+      <div class="bar controls">
+        <div class="mode-tabs" role="tablist" aria-label="Live Explorer">
+          <button id="tab-13f-holdings" data-mode="13f-holdings" role="tab" aria-controls="workbench" aria-selected="true" tabindex="0"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4v16m-2-5h4V8H3zm9-13v20m-2-5h4V5h-4zm9-12v16m-2-4h4v-6h-4z"/></svg> 13F QoQ Diff</button>
+          <button id="tab-form4-buys" data-mode="form4-buys" role="tab" aria-controls="workbench" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12h5l3-9 4 18 3-9h5"/></svg> Form 4 C-Suite Buys</button>
+          <button id="tab-sec-financials" data-mode="sec-financials" role="tab" aria-controls="workbench" aria-selected="false" tabindex="-1"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 21V10h4v11zm6 0V3h4v18zm6 0V7h4v14z"/></svg> XBRL GAAP Financials</button>
+        </div>
+        <div class="row access">
+          <span id="access-label">Free preview</span>
+          <button id="drawer-toggle" aria-expanded="false" aria-controls="drawer"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4L3 17v4h4v-3h3v-3zM16 8h.01"/></svg> X-Webin-Api-Key <span aria-hidden="true">⌄</span></button>
+        </div>
+      </div>
+      <form id="drawer" hidden>
+        <div class="row key-row">
+          <input type="password" id="key" placeholder="Trial or Pro key" aria-label="X-Webin-Api-Key" autocomplete="off" required>
+          <button class="primary">Apply</button>
+          <button type="button" class="btn" id="clear">Clear</button>
+        </div>
+        <p>Trial keys stay in this browser for up to 24 hours. Pro keys stay in memory until you leave.</p>
+      </form>
+      <div role="tabpanel" aria-labelledby="tab-13f-holdings" id="workbench">
+        <form id="lookup">
+          <div class="query">
+            <label class="field" data-for="13f-holdings"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0"/></svg> <span>CIK / Slug</span>
+              <input name="cik" value="0001067983" required placeholder="Enter 10-digit CIK or slug (e.g. 0001067983, berkshire)" pattern="[0-9]{10}|[a-zA-Z][a-zA-Z0-9\-]*" title="Enter a ten-digit CIK or manager slug" autocomplete="off">
+            </label>
+            <label class="field" data-for="form4-buys" hidden>Min USD
+              <select name="minUsd" disabled><option value="250000">$250,000+</option><option value="500000">$500,000+</option><option value="1000000">$1,000,000+</option></select>
+            </label>
+            <label class="field" data-for="form4-buys" hidden>Ticker
+              <input name="filter" placeholder="Optional" maxlength="12" autocomplete="off" disabled>
+            </label>
+            <label class="field" data-for="sec-financials" hidden><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M17 17l4 4M18 10.5a7.5 7.5 0 1 1-15 0 7.5 7.5 0 0 1 15 0"/></svg> Ticker
+              <input name="ticker" value="NVDA" maxlength="12" required autocomplete="off" disabled>
+            </label>
+            <button class="primary"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 4v16l13-8z"/></svg> Run</button>
+          </div>
+          <div class="preset-row" data-for="13f-holdings">
+            <button type="button" data-preset="0001067983" aria-pressed="true">Berkshire Hathaway <span>· 0001067983</span></button>
+            <button type="button" data-preset="0001649339" aria-pressed="false">Scion <span>· 0001649339</span></button>
+            <button type="button" data-preset="0001350694" aria-pressed="false">Bridgewater <span>· 0001350694</span></button>
+            <button type="button" data-preset="0001336528" aria-pressed="false">Pershing Square <span>· 0001336528</span></button>
+          </div>
+          <div class="preset-row" data-for="sec-financials" hidden>
+            <button type="button" data-preset="NVDA" aria-pressed="true">NVDA</button>
+            <button type="button" data-preset="AAPL" aria-pressed="false">AAPL</button>
+            <button type="button" data-preset="MSFT" aria-pressed="false">MSFT</button>
+            <button type="button" data-preset="AMZN" aria-pressed="false">AMZN</button>
+            <button type="button" data-preset="META" aria-pressed="false">META</button>
+          </div>
+        </form>
+        <div id="results" aria-busy="true"><p class="loading-hint">Loading Berkshire Hathaway filings…</p></div>
+        <div id="preview" class="bar">
+          <p>Preview shows the top 3 per bucket. A free key removes the preview cap and requests limit=50.</p>
+          <button data-mint><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M14 14a6 6 0 1 0-4-4L3 17v4h4v-3h3v-3zM16 8h.01"/></svg> <span>Mint Free 25-Call Key</span></button>
+        </div>
+        <div data-for="form4-buys" hidden><div class="atom">
+          <div><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 4a16 16 0 0 1 16 16M4 10a10 10 0 0 1 10 10M6 18a1 1 0 1 1-2 0 1 1 0 1 1 2 0"/></svg> Free Atom XML Feed <small>FORM 4</small></div>
+          <code title="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/form4-insider-buys.xml">https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/form4-insider-buys.xml</code>
+          <button type="button" data-copy="atom"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg> Copy URL</button>
+          <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/form4-insider-buys.xml" target="_blank" rel="noopener">Open XML <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+        </div></div>
+        <div class="telemetry" role="status">
+          <span id="pseo-status">Loading</span><span id="latency"></span>
+          <span class="method">GET</span><span id="pseo-endpoint"></span>
+        </div>
+        <details class="raw">
+          <summary>Raw JSON</summary>
+          <button class="copy" data-copy="json"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg> Copy JSON</button>
+          <code id="json"></code>
+        </details>
+      </div>
+    </section>
+
     <div class="wrap">
-      <section class="section split" id="code">
-        <div>
-          <p class="eyebrow">Integration</p>
-          <h2>Compare Berkshire’s last two filings</h2>
-          <p>Set <code>WEBIN_API_KEY</code> to your trial or Pro key. The examples request up to 50 positions. Replace <code>manager=berkshire</code> with <code>manager=0001067983</code> for the same filer or <code>manager=scion</code> for another portfolio.</p>
-          <p class="note">Read <code>diffSummary</code> for the counts. Check <code>soldOutPositions</code> separately. An exit has no row in the current holdings.</p>
-          <p class="note">Use Python 3, Node.js 18+ with an <code>.mjs</code> file, or cURL.</p>
-          <div class="row">
-            <a href="./sec-radar.html">Full SEC Radar playground</a>
-            <a href="./sec-form4-insider-api.html">Form 4 Insider Trades guide</a>
+      <section id="comparison" class="section">
+        <p class="eyebrow">Price savings</p>
+        <div class="bar">
+          <h2>What does 13F access cost?</h2>
+          <div class="switch" role="group" aria-label="Cost period">
+            <button aria-pressed="false" data-months="1">1 month</button>
+            <button aria-pressed="true" data-months="12">12 months</button>
           </div>
         </div>
-        <div class="code-workbench">
-          <div class="bar">
-            <div class="code-tabs" role="tablist" aria-label="Code language">
-              <button type="button" role="tab" id="tab-python" data-code-tab="python" aria-controls="panel-python" aria-selected="true" tabindex="0">Python</button>
-              <button type="button" role="tab" id="tab-node" data-code-tab="node" aria-controls="panel-node" aria-selected="false" tabindex="-1">Node.js</button>
-              <button type="button" role="tab" id="tab-curl" data-code-tab="curl" aria-controls="panel-curl" aria-selected="false" tabindex="-1">cURL</button>
+        <div class="pricing">
+          <div class="prices">
+            <div class="price">
+              <strong>Webin Studio All-Access Pro</strong>
+              <span>$19/mo <small>$228/yr</small></span>
+              <div><i style="width:13.7%"></i></div>
+              <p>13F diffs, Form 4 buys and XBRL financials</p>
             </div>
-            <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
+            <div class="price">
+              <strong>SEC-API.io · Personal → Business</strong>
+              <span>$55–$239/mo <small>$660–$2,868/yr</small></span>
+              <div><i style="width:39.57%"></i></div>
+              <p>Raw 13F rows, DIY CUSIP dedup</p>
+            </div>
+            <div class="price">
+              <strong>FMP Ultimate</strong>
+              <span>$139/mo <small>$1,668/yr</small></span>
+              <div><i style="width:100%"></i></div>
+              <p>13F gated behind Ultimate tier</p>
+            </div>
           </div>
-          <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
-            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="comment"># Also try manager=0001067983 or manager=scion</span>
-<span class="kw">import</span> json, os
-<span class="kw">from</span> urllib.request <span class="kw">import</span> Request, urlopen
-
-url = <span class="str">"https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-holdings?manager=berkshire&amp;limit=50"</span>
-req = Request(url, headers={<span class="str">"X-Webin-Api-Key"</span>: os.environ[<span class="str">"WEBIN_API_KEY"</span>]})
-<span class="kw">with</span> urlopen(req, timeout=20) <span class="kw">as</span> response:
-    payload = json.load(response)
-report = payload.get(<span class="str">"data"</span>, payload)
-print(report[<span class="str">"reportDate"</span>], report[<span class="str">"diffSummary"</span>])
-<span class="kw">for</span> row <span class="kw">in</span> report[<span class="str">"holdings"</span>]:
-    print(row[<span class="str">"cusip"</span>], row[<span class="str">"issuer"</span>], row[<span class="str">"shares"</span>], row.get(<span class="str">"diffStatus"</span>))
-print(report.get(<span class="str">"soldOutPositions"</span>, []))</code></pre>
-          </div>
-          <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
-            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="comment">// Also try manager=0001067983 or manager=scion</span>
-<span class="kw">const</span> url = <span class="str">"https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-holdings?manager=berkshire&amp;limit=50"</span>;
-<span class="kw">const</span> res = <span class="kw">await</span> fetch(url, {
-  headers: { <span class="str">"X-Webin-Api-Key"</span>: process.env.WEBIN_API_KEY },
-  signal: AbortSignal.timeout(20000)
-});
-<span class="kw">if</span> (!res.ok) <span class="kw">throw new</span> Error(<span class="str">"HTTP "</span> + res.status);
-<span class="kw">const</span> payload = <span class="kw">await</span> res.json();
-<span class="kw">const</span> report = payload.data ?? payload;
-console.log(report.reportDate, report.diffSummary);
-console.table(report.holdings, [<span class="str">"cusip"</span>, <span class="str">"issuer"</span>, <span class="str">"shares"</span>, <span class="str">"diffStatus"</span>]);
-console.table(report.soldOutPositions ?? []);</code></pre>
-          </div>
-          <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
-            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="comment"># Also try manager=0001067983 or manager=scion</span>
-<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
-  <span class="str">'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-holdings?manager=berkshire&amp;limit=50'</span></code></pre>
+          <div class="savings">
+            <label>Compare Pro with
+              <select id="competitor">
+                <option value="139">FMP Ultimate</option>
+                <option value="55">SEC-API.io Personal</option>
+                <option value="239">SEC-API.io Business</option>
+              </select>
+            </label>
+            <label>Monthly API calls <output id="volume">5,000</output>
+              <input id="calls" type="range" min="100" max="10000" step="100" value="5000">
+            </label>
+            <div aria-live="polite">
+              <strong id="saved">Save $1,440/yr</strong>
+              <span id="percent">86% cheaper than FMP Ultimate</span>
+              <p id="unit">Pro costs $3.80 per 1,000 calls at this volume.</p>
+            </div>
           </div>
         </div>
-      </section>
-
-      <section class="section" id="comparison">
-        <p class="eyebrow">Feature comparison</p>
-        <h2>What does it cost to track 13F holdings?</h2>
-        <div class="table-scroll compare" role="region" aria-label="13F API pricing and feature comparison" tabindex="0">
-          <table class="compare-table">
-            <thead><tr><th scope="col">Feature</th><th scope="col">Webin Studio Pro</th><th scope="col">FMP Ultimate</th><th scope="col">SEC-API.io</th><th scope="col">DIY SEC EDGAR XML</th></tr></thead>
+        <p class="note">Bars compare monthly starting prices against FMP Ultimate. Yearly totals assume 12 monthly payments. Annual discounts, licensing and usage limits differ. Check <a href="https://site.financialmodelingprep.com/pricing-plans">FMP pricing</a> and <a href="https://sec-api.io/pricing">SEC-API.io pricing</a>.</p>
+        <div class="compare">
+          <table class="compare-table" aria-label="Feature comparison">
+            <thead><tr><th>Feature</th><th>Webin Studio Pro</th><th>FMP Ultimate</th><th>SEC-API.io</th><th>DIY SEC EDGAR XML</th></tr></thead>
             <tbody>
-              <tr>
-                <td data-label="Feature">Price</td>
-                <td data-label="Webin Studio Pro"><strong>$19/mo</strong> for All-Access Pro.</td>
-                <td data-label="FMP Ultimate"><a href="https://site.financialmodelingprep.com/pricing-plans">$139/mo</a> or $99/mo billed annually. FMP reserves 13F holdings for Ultimate.</td>
-                <td data-label="SEC-API.io"><a href="https://sec-api.io/pricing">$55/mo</a> for startups or $239/mo for Business.</td>
-                <td data-label="DIY SEC EDGAR XML">Free public filings. You cover hosting and maintenance.</td>
-              </tr>
-              <tr>
-                <td data-label="Feature">Access</td>
-                <td data-label="Webin Studio Pro">10,000 calls/mo across all 13 gateways / 122 APIs. Free 25-call trial.</td>
-                <td data-label="FMP Ultimate">Includes market prices, financial statements and analyst estimates.</td>
-                <td data-label="SEC-API.io">100 lifetime free calls. Paid plans include filing search and streaming.</td>
-                <td data-label="DIY SEC EDGAR XML">Identify your client, respect SEC rate limits and handle retries.</td>
-              </tr>
-              <tr>
-                <td data-label="Feature">Quarterly changes</td>
-                <td data-label="Webin Studio Pro">Get CUSIP-level changes, portfolio weights and a separate list of exits in one request.</td>
-                <td data-label="FMP Ultimate">Query institutional ownership alongside market data.</td>
-                <td data-label="SEC-API.io">Search 13F holdings and retrieve filing details for your own comparisons.</td>
-                <td data-label="DIY SEC EDGAR XML">Parse each <code>infoTable.xml</code>, aggregate multi-manager entries by CUSIP and compare quarters.</td>
-              </tr>
+              <tr><td>13F data</td><td data-label="Webin Studio Pro">Quarterly diffs + snapshots</td><td data-label="FMP Ultimate">Institutional holdings</td><td data-label="SEC-API.io">Parsed 13F rows</td><td data-label="DIY SEC EDGAR XML">Filing XML</td></tr>
+              <tr><td>Change tracking</td><td data-label="Webin Studio Pro">Four buckets by CUSIP</td><td data-label="FMP Ultimate">Compare portfolio data</td><td data-label="SEC-API.io">Group and join rows</td><td data-label="DIY SEC EDGAR XML">Parse, deduplicate and join</td></tr>
+              <tr><td>Form 4 buys</td><td data-label="Webin Studio Pro">Minimum USD + ticker filters</td><td data-label="FMP Ultimate">Insider trading data</td><td data-label="SEC-API.io">Form 4 records</td><td data-label="DIY SEC EDGAR XML">Parse transactions</td></tr>
+              <tr><td>Monthly cost</td><td data-label="Webin Studio Pro">$19</td><td data-label="FMP Ultimate">$139</td><td data-label="SEC-API.io">$55–$239</td><td data-label="DIY SEC EDGAR XML">No API fee + engineering</td></tr>
             </tbody>
           </table>
         </div>
       </section>
+      <section class="section split" id="code">
+        <div>
+          <p class="eyebrow">Code samples</p>
+          <h2>Query the SEC API</h2>
+          <p>Use <code>POST /v1/trial-key</code> on the gateway below, or mint a key above. Set <code>WEBIN_API_KEY</code> in your environment. Send it as <code>X-Webin-Api-Key</code> on production JSON requests.</p>
+          <p class="note"><code>https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</code></p>
+          <p class="note">For a full portfolio snapshot alongside the quarterly diff, use <code>/v1/sec/13f-holdings?manager=berkshire&amp;limit=50</code>.</p>
+          <p class="note">The public Atom feed works without a key.</p>
+        </div>
+        <div class="code-workbench">
+          <div class="bar">
+            <div class="code-tabs" role="tablist" aria-label="Language">
+              <button id="lang-0" role="tab" aria-selected="true" aria-controls="sample-0" tabindex="0">Python</button>
+              <button id="lang-1" role="tab" aria-selected="false" aria-controls="sample-1" tabindex="-1">Node.js</button>
+              <button id="lang-2" role="tab" aria-selected="false" aria-controls="sample-2" tabindex="-1">cURL</button>
+            </div>
+            <button class="copy" data-copy="code"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h12v12H9zM5 15H3V3h12v2"/></svg> Copy code</button>
+          </div>
+          <pre id="sample-0" role="tabpanel" aria-labelledby="lang-0"><code><span class="comment"># POST /v1/trial-key on the gateway for a free key</span>
+<span class="kw">import</span> os, requests
+
+base = <span class="str">"https://webinstudio-sec-edgar-api.thenthenthen.workers.dev"</span>
+headers = {"X-Webin-Api-Key": os.environ["WEBIN_API_KEY"]}
+<span class="kw">for</span> path in (
+    <span class="str">"/v1/sec/13f-qoq-diff?cik=0001067983&amp;limit=25"</span>,
+    <span class="str">"/v1/sec/form4-insider-buys-feed?minUsd=250000"</span>,
+):
+    res = requests.get(base + path, headers=headers, timeout=30)
+    res.raise_for_status()
+    print(res.json())
+
+<span class="comment"># Public Atom XML</span>
+print(requests.get(base + "/v1/sec/form4-insider-buys.xml", timeout=30).text)</code></pre>
+          <pre id="sample-1" role="tabpanel" aria-labelledby="lang-1" hidden><code><span class="comment">// POST /v1/trial-key on the gateway for a free key</span>
+<span class="kw">const</span> base = <span class="str">"https://webinstudio-sec-edgar-api.thenthenthen.workers.dev"</span>
+<span class="kw">const</span> headers = { "X-Webin-Api-Key": process.env.WEBIN_API_KEY }
+
+<span class="kw">for</span> (const path of [
+  <span class="str">"/v1/sec/13f-qoq-diff?cik=0001067983&amp;limit=25"</span>,
+  <span class="str">"/v1/sec/form4-insider-buys-feed?minUsd=250000"</span>
+]) {
+  const res = await fetch(base + path, { headers })
+  if (!res.ok) throw new Error(String(res.status))
+  console.log(await res.json())
+}
+
+<span class="comment">// Public Atom XML</span>
+const feed = await fetch(base + "/v1/sec/form4-insider-buys.xml")
+console.log(await feed.text())</code></pre>
+          <pre id="sample-2" role="tabpanel" aria-labelledby="lang-2" hidden><code><span class="comment"># POST /v1/trial-key on the gateway for a free key
+# curl -fsS -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+base=<span class="str">"https://webinstudio-sec-edgar-api.thenthenthen.workers.dev"</span>
+
+curl -fsS -H "X-Webin-Api-Key: $WEBIN_API_KEY" \
+  <span class="str">"$base/v1/sec/13f-qoq-diff?cik=0001067983&amp;limit=25"</span>
+
+curl -fsS -H "X-Webin-Api-Key: $WEBIN_API_KEY" \
+  <span class="str">"$base/v1/sec/form4-insider-buys-feed?minUsd=250000"</span>
+
+<span class="comment"># Public Atom XML</span>
+curl -fsS <span class="str">"https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/form4-insider-buys.xml"</span></code></pre>
+        </div>
+      </section>
 
       <section class="section" id="limits">
-        <p class="eyebrow">Field notes</p>
-        <h2>Honest Trade-Offs &amp; Limitations</h2>
+        <p class="eyebrow">Trade-offs &amp; limitations</p>
+        <h2>What the filings can tell you</h2>
         <div class="tradeoffs-grid">
           <article>
-            <h3>What it does well</h3>
+            <h3>13F shows quarter-end positions</h3>
             <ul>
-              <li>Combines multiple managers’ <code>infoTable.xml</code> entries by CUSIP within a filing, so repeated rows count as one position.</li>
-              <li>Compares reported positions using deterministic rules. <code>NEW_BUY</code> marks a new position, <code>ADDED</code> and <code>TRIMMED</code> flag share count changes, and <code>SOLD_OUT</code> marks an exit.</li>
-              <li>Accepts 30 built-in manager slugs and any 10-digit SEC CIK for a 13F filer.</li>
-              <li>Pairs holdings with XBRL GAAP financials from an issuer’s <code>10-K</code> and <code>10-Q</code> filings.</li>
-              <li>Works with MCP clients through <code>uvx webin-mcp --suite fintech</code>.</li>
+              <li>Managers generally have <a href="https://www.sec.gov/divisions/investment/13ffaq">45 days after quarter-end</a> to file. The latest report can lag the current portfolio.</li>
+              <li>Use this view for reportable long equities and options only. It omits short exposure and intra-quarter execution dates.</li>
+              <li>Share counts determine the buckets. Price moves also affect portfolio value, so a value increase alone doesn’t prove buying.</li>
             </ul>
           </article>
           <article>
-            <h3>Where it falls short</h3>
+            <h3>Form 4 coverage follows filings</h3>
             <ul>
-              <li>The <a href="https://www.sec.gov/rules-regulations/staff-guidance/frequently-asked-questions-about-form-13f">Form 13F filing deadline</a> generally allows a lag of up to 45 days after quarter-end.</li>
-              <li>Section 13(f) primarily covers US-listed long equities and eligible listed put/call options. It excludes short sales, cash, most bonds and holdings traded only outside the US.</li>
-              <li>Quarterly snapshots reveal neither intra-quarter trade dates nor execution prices. A round trip between reports can go unseen.</li>
-              <li>The preview stops at the top 10 rows. Use a trial or Pro key for <code>limit=50+</code>.</li>
-              <li>This data is for research and is not investment advice.</li>
+              <li>Buys appear after disclosure and the next D1 indexing pass. Coverage depends on ingestion cadence and can be incomplete.</li>
+              <li>The feed covers officers and directors, including C-Suite executives. Check the title, plan flag and original XML for each trade.</li>
+              <li>Use these data for research. Webin Studio provides no investment advice.</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <section id="trial" class="upgrade-band">
+      <section class="upgrade-band" id="trial">
         <div class="bar">
-          <h2>Get the full 13F portfolio</h2>
-          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <h2>Start with 25 free API calls</h2>
+          <div class="row">
+            <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+            <a class="external" href="https://api.market/store/webinstudio">API.market <svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
         </div>
-        <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
-        <p>Try 25 production calls for free. Apply your key in the tester to request 50 holdings and compare them with the prior quarter.</p>
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-holdings?manager=berkshire&amp;limit=50"></div>
-        <nav class="row" aria-label="Related tools">
-          <a href="./sec-radar.html">Full SEC Radar playground</a>
-          <a href="./sec-form4-insider-api.html">Form 4 Insider Trades guide</a>
-          <a href="./activate.html">Activate Pro</a>
-        </nav>
+        <p class="expense-trust-strip">10,000 calls/mo · Business VAT invoice via Polar · Company cards accepted · Cancel in one click</p>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-qoq-diff?cik=0001067983&amp;limit=25"></div>
       </section>
 
-      <section class="section split faq" id="faq">
+      <section id="faq" class="section split faq">
         <h2>Developer FAQ</h2>
         <div>
           <details>
-            <summary>How do I look up a manager without a slug?</summary>
-            <p>Pass the manager’s 10-digit SEC CIK as a string. For Berkshire Hathaway, manager=0001067983 and manager=berkshire select the same filer. Keep the leading zeros.</p>
+            <summary>Can I use a CIK instead of a manager name?</summary>
+            <p>Yes. Send cik=0001067983 or cik=berkshire to the diff endpoint. Keep leading zeros when storing a CIK. The other quick picks also accept scion, bridgewater and pershing.</p>
           </details>
           <details>
-            <summary>Why does the preview show fewer rows than totalUniquePositions?</summary>
-            <p>The preview shows the top 10 holdings and a sold-out summary. Send a free 25-call trial key or Pro key in X-Webin-Api-Key with limit=50 to request up to 50 holdings.</p>
+            <summary>Why are there fewer rows than the bucket counts?</summary>
+            <p>Counts cover the whole filing comparison. The public preview shows the top three rows per bucket. A trial or Pro key removes that cap. The explorer requests limit=50 for diffs.</p>
           </details>
           <details>
-            <summary>How should I interpret SOLD_OUT?</summary>
-            <p>The position appeared in the prior report and is absent from the current one. Check soldOutPositions and both report dates before drawing conclusions about a trade.</p>
+            <summary>How are the four buckets calculated?</summary>
+            <p>The API combines sub-manager entries by CUSIP. A position appearing for the first time is a new buy. A missing position is an exit. Higher or lower share counts mark increases or trims. A price move alone won’t change the bucket.</p>
           </details>
           <details>
-            <summary>Can I look up GAAP financials for a holding?</summary>
-            <p>Switch to XBRL GAAP Financials and enter the issuer’s ticker. For example, /v1/sec/financials?ticker=NVDA returns reported figures including revenue, net income and diluted EPS.</p>
+            <summary>Can I subscribe to Form 4 buys without a key?</summary>
+            <p>Yes. Paste the public Atom XML URL into a feed reader. Use the JSON endpoint to set a minimum purchase value or filter by ticker.</p>
+          </details>
+          <details>
+            <summary>How do I switch from a trial to Pro?</summary>
+            <p>Open the key drawer in the explorer, paste your Pro key and select Apply. The explorer stores temporary trial keys in this browser and keeps Pro keys in memory only.</p>
           </details>
         </div>
       </section>
@@ -415,7 +699,7 @@ console.table(report.soldOutPositions ?? []);</code></pre>
     </div>
   </footer>
   <div class="pseo-toast" role="status" hidden></div>
-  <script type="module" src="./live/pseo-runner.js"></script>
+  <script type="module" src="./live/sec-13f-flagship.js"></script>
   <script type="module" src="./live/trial-key-widget.js"></script>
 </body>
 </html>

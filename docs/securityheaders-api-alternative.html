@@ -5,47 +5,232 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#060911">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
-  <title>SecurityHeaders API Alternative for CI/CD | HTTP Headers &amp; Cookies · Webin Studio</title>
-  <meta name="description" content="Replace the discontinued SecurityHeaders.com API in CI/CD. Get an A+ to F grade, a 0–100 score, Set-Cookie checks and remediation JSON for your HTTPS deployment.">
+  <title>SecurityHeaders API Alternative for CI/CD · Webin Studio</title>
+  <meta name="description" content="Replace the discontinued SecurityHeaders.com API in CI/CD. Get an A+ to F grade, a 0–100 score, six header checks and deployment fixes. Gate up to 20 URLs in one request.">
   <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/securityheaders-api-alternative.html">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Webin Studio">
-  <meta property="og:title" content="SecurityHeaders API Alternative for CI/CD | HTTP Headers &amp; Cookies · Webin Studio">
-  <meta property="og:description" content="Replace the discontinued SecurityHeaders.com API in CI/CD. Get an A+ to F grade, a 0–100 score, Set-Cookie checks and remediation JSON for your HTTPS deployment.">
+  <meta property="og:title" content="SecurityHeaders API Alternative for CI/CD · Webin Studio">
+  <meta property="og:description" content="Replace the discontinued SecurityHeaders.com API in CI/CD. Get an A+ to F grade, a 0–100 score, six header checks and deployment fixes. Gate up to 20 URLs in one request.">
   <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/securityheaders-api-alternative.html">
   <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="SecurityHeaders API Alternative for CI/CD | HTTP Headers &amp; Cookies · Webin Studio">
-  <meta name="twitter:description" content="Replace the discontinued SecurityHeaders.com API in CI/CD. Get an A+ to F grade, a 0–100 score, Set-Cookie checks and remediation JSON for your HTTPS deployment.">
+  <meta name="twitter:title" content="SecurityHeaders API Alternative for CI/CD · Webin Studio">
+  <meta name="twitter:description" content="Replace the discontinued SecurityHeaders.com API in CI/CD. Get an A+ to F grade, a 0–100 score, six header checks and deployment fixes. Gate up to 20 URLs in one request.">
   <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap">
   <link rel="stylesheet" href="./live/pseo-guide.css">
   <style>
-    .hero-copy { container-type: inline-size }
-    .hero-copy h1 { font-size: min(11.6cqi, 58px); overflow-wrap: normal }
-    pre, code, #pseo-endpoint, .facts dd, .compare-table :is(td, th) { overflow-wrap: normal; word-break: keep-all }
-    .compare-table { table-layout: auto }
-    .compare-table th:first-child { width: 17% }
-    .kpi-grid dd { font-size: clamp(15px, 2.9cqi, 18px) }
-    .sev-pill { white-space: normal; text-align: center }
-    .lab-card .table-scroll table { width: 100% }
-    .lab-card td { min-width: 0; overflow-wrap: normal }
-    @container (width < 510px) {
-      .lab-card :is(tbody, tr, td) { display: block }
-      .lab-card thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-      .lab-card td { max-width: none; padding: 7px 10px }
-      .lab-card td::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 600 }
+    .navbar { min-height: 68px; gap: 24px }
+    .links { gap: clamp(14px,1.7vw,28px); margin-inline: auto 0; flex-wrap: nowrap }
+    .links a { white-space: nowrap }
+    .market { display: inline-flex; align-items: center; gap: 5px; text-decoration: none; font-size: 13px; color: var(--sub) }
+    .market .ic { width: 14px }
+    .links .market { padding-left: 22px; border-left: 1px solid #293448 }
+    .primary { background: linear-gradient(115deg,#4ae8b8,#24d8a1); border-color: #50ebbd; color: #021e19 }
+    button:disabled { opacity: .65; cursor: wait }
+    .pseo-hero {
+      padding: clamp(42px,4vw,64px) 0; background: radial-gradient(ellipse at 75% 36%,#06534366,transparent 50%);
+    }
+    .pseo-hero::before { mask-image: radial-gradient(ellipse at 74% 20%,black 16%,transparent 78%); background-size: 40px 40px }
+    .traces { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none }
+    .hero-grid { grid-template-columns: 46fr 54fr; gap: clamp(28px,4vw,64px); align-items: center }
+    .hero-copy { padding: 0; container-type: inline-size; align-self: start }
+    .sunset {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 11px; border-radius: 6px;
+      font: 600 min(2.2cqi,11px)/1.45 var(--mono); letter-spacing: .055em; color: var(--mint);
+      border: 1px solid #10b98142; background: #10b9810d; margin-bottom: 20px;
+    }
+    .sunset .ic { height: 15px; width: 15px }
+    h1 { font-size: min(11.65cqi,65px); line-height: 1.08; letter-spacing: -.055em; text-wrap: initial }
+    h1 span { display: block; color: var(--mint) }
+    .intro { font-size: clamp(15px,3.05cqi,17px); line-height: 1.72; color: #b4c3d8; max-width: 54ch; margin: 20px 0 24px }
+    .intro a { text-decoration-color: #476576; color: #d6e5f4 }
+    .hero-copy .row { margin: 0; gap: 10px }
+    .hero-copy .btn, .hero-copy .primary { min-height: 46px; font-size: 14px; padding-inline: 19px }
+    .hero-copy .market { margin: 14px 0 22px; font-weight: 700 }
+    .free-note { font-size: 12px; color: var(--muted); margin-right: 16px }
+    .market:hover { color: var(--mint) }
+    .trust { display: grid; grid-template-columns: auto 1fr; gap: 9px 24px; font-size: 12px; color: #b4c3d8 }
+    .trust span { gap: 8px }
+    .trust .ic { width: 16px; height: 16px }
+    @container (width < 440px) {
+      .hero-copy .row > * { padding-inline: 8px; font-size: 12px; flex: 1; min-height: 42px }
+      .hero-copy .row .ic { display: none }
+      .trust { gap: 6px 10px; font-size: 11px }
+    }
+
+    #scanner {
+      position: relative; --pad: clamp(18px,1.85vw,28px); border: 1px solid #324554;
+      background: linear-gradient(145deg,#121f2c,#0c1423 36%,#0b1120 70%); border-radius: 19px;
+      box-shadow: 0 26px 72px #0006, 0 0 52px #10b9810a, inset 0 1px #ffffff0a;
+    }
+    #scanner::before {
+      content: ""; position: absolute; inset: -1px 9% auto; height: 1px;
+      background: linear-gradient(90deg,transparent,#43e5b2aa,transparent);
+    }
+    #scanner h2 { font-size: 19px; gap: 10px }
+    #scanner h2 .ic { width: 25px; height: 25px }
+    #scanner .scanner-top { padding: 21px var(--pad) 0 }
+    .key-drawer { margin: 0 }
+    .key-drawer summary { justify-content: flex-end; color: #b2c3d4; font-size: 11px; gap: 6px }
+    .key-drawer summary::after { content: none }
+    .key-drawer[open] .chevron, .telemetry[open] .chevron { transform: rotate(180deg) }
+    .chevron { width: 14px; height: 14px }
+    #pseo-key-mode { font-size: 11px; color: var(--mint); background: #10b98111; border-color: #10b98142; display: inline-flex; gap: 7px; align-items: center }
+    #pseo-key-mode::before, #pseo-status::before { content: ""; display: inline-block; width: 6px; height: 6px; background: currentColor; border-radius: 50%; box-shadow: 0 0 8px currentColor }
+    #scanner form { padding: 0 }
+    #scanner .key-row { padding: 0 var(--pad); margin: 14px 0 0; font: 500 12px var(--mono); color: var(--sub) }
+    #scanner .key-row input { font-size: 13px }
+    #scanner .query { padding: 19px var(--pad) 0; gap: 10px }
+    .query .field { background: #060c16; border-color: #36465a; border-radius: 9px }
+    .query input { height: 48px; font-size: 15px }
+    .query .ic { width: 19px; height: 19px }
+    .query > .primary { min-height: 50px; font-size: 14px; padding-inline: 22px }
+    .preset-row { margin: 12px var(--pad) 20px; gap: 7px }
+    .preset-row button { padding: 4px 9px; border-radius: 6px; background: #151f30; font-size: 11px }
+    .preset-row [aria-pressed="true"] { color: var(--mint); border-color: #28594f; background: #10b98110 }
+    .telemetry { display: block; font-size: 12px; padding-block: 11px }
+    .telemetry summary { display: flex; align-items: center; gap: 13px; font-weight: 500; list-style: none }
+    #pseo-status, #latency, #resolved { display: inline-flex; align-items: center; gap: 7px }
+    #pseo-status, #latency { flex: none }
+    #latency { color: var(--sky) }
+    #latency .ic { width: 15px }
+    #resolved { border-left: 1px solid #273449; padding-left: 13px; flex: 1; overflow-wrap: anywhere }
+    #pseo-endpoint { display: block; font-size: 11px; padding: 12px 0 2px; color: var(--sky) }
+    .notice { font-weight: 600; overflow-wrap: anywhere }
+    #scan-notice { margin: 0 var(--pad) }
+    .summary { display: grid; grid-template-columns: 32% 1fr; gap: 5%; align-items: center; padding: 28px var(--pad); container-type: inline-size }
+    .dial { color: var(--grade,var(--muted)); position: relative; display: grid; place-items: center; aspect-ratio: 1 }
+    .dial svg { width: 100%; transform: rotate(-90deg); overflow: visible }
+    .dial::before { content: ""; position: absolute; inset: 0; background: radial-gradient(closest-side,currentColor,transparent); opacity: .105 }
+    #arc { transition: stroke-dashoffset .95s cubic-bezier(.22,.7,.2,1); filter: drop-shadow(0 0 5px color-mix(in srgb,currentColor 30%,transparent)) }
+    .letter { position: absolute; text-align: center; font: 600 1.9cqi var(--mono); letter-spacing: .16em; color: var(--muted) }
+    #grade { display: block; color: var(--grade,var(--muted)); font: 800 11.5cqi/1.15 var(--sans); margin-bottom: 4px; letter-spacing: -.05em }
+    .metrics { display: grid; grid-template-columns: repeat(6,1fr); gap: 1.5cqi; text-align: center }
+    .metrics > div { grid-column: span 2; display: grid; align-content: center; padding: 2cqi 0; background: #111b2b; border: 1px solid #223045; border-radius: 10px }
+    .metrics > div:nth-child(-n+2) { grid-column: span 3 }
+    .metrics dt { color: #b4c3d8; font-size: clamp(10px,2cqi,12px); font-weight: 600 }
+    .metrics dd { font: 600 4.2cqi/1.3 var(--mono); margin-top: 4px }
+    .metrics > div:nth-child(-n+2) dd { font-size: 5cqi }
+    .metrics small { font-size: 60%; color: var(--muted) }
+    .pass { color: var(--mint) }
+    .warn { color: var(--amber) }
+    .fail { color: #ff7077 }
+    .scan-links { border-top: 1px solid var(--edge); padding: 16px var(--pad); font-size: 13px; gap: 10px }
+    .scan-links > * { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; text-decoration: none }
+    .scan-links > :last-child { color: var(--sub); margin-left: auto }
+    .scan-links > :hover { color: white }
+    #raw { padding: 0 var(--pad) 16px }
+    .output { display: block; background: #070d18; padding: 20px; font: 13px/1.75 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 400px; overflow: auto; border-radius: 0 0 14px 14px; color: #cdddf2; scrollbar-color: #364863 transparent }
+    #json { margin-top: 12px; border-radius: 8px; font-size: 12px }
+    #report { padding-bottom: 48px }
+    .report-heading { gap: 10px; margin-bottom: 18px }
+    .report-heading h2 { display: flex; gap: 11px; align-items: center; font-size: 23px; letter-spacing: -.035em }
+    .report-heading .ic { color: var(--mint); width: 23px; height: 23px }
+    .report-heading span { font: 12px var(--mono); color: var(--muted) }
+    .checks { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-bottom: 38px }
+    .checks article { border: 1px solid #233044; background: linear-gradient(120deg,#101929,#0b1120); border-radius: 13px; padding: 19px }
+    .checks h3 { font: 600 14px/1.45 var(--mono); overflow-wrap: anywhere; letter-spacing: -.03em }
+    .checks p { font-size: 13px; color: #adbed3; margin-top: 12px; line-height: 1.6; overflow-wrap: anywhere }
+    .checks .bar { gap: 8px }
+    .checks .mono { font-size: 13px; color: var(--sub) }
+    .checks article > h3 { margin-top: 14px }
+    .checks code { padding: 9px 11px; margin-top: 10px; display: block; border-radius: 6px; font-size: 12px; background: #070d18; color: #b4d9f4; white-space: pre-wrap }
+    .checks details summary { font: 500 12px var(--mono); color: var(--sky); list-style: none }
+    .checks details:not([open]) code { white-space: nowrap; text-overflow: ellipsis; overflow: hidden }
+    .checks details[open] code { max-height: 210px; overflow: auto }
+    .checks summary::after { content: "Show full value +"; display: block; margin-top: 7px }
+    .checks details[open] summary::after { content: "Collapse value −" }
+    .sev-pill { font-size: 10px; text-transform: uppercase; gap: 5px; border-radius: 5px; padding: 3px 7px }
+    .sev-pill .ic { width: 13px; height: 13px; stroke-width: 2.4 }
+    .code-workbench .bar { padding: 9px 20px 0 }
+    .code-workbench .note { margin: 0; padding: 12px 20px; border-top: 1px solid var(--edge) }
+    .diff { margin: 26px 0 18px; display: grid; grid-template-columns: 1fr 1fr; gap: 14px }
+    .diff > div { border-radius: 12px; padding: 18px; background: var(--panel); border: 1px solid var(--edge) }
+    .diff > div + div { border-color: #285349; background: #10b98109 }
+    .diff code { display: block; font-size: 13px; margin-top: 5px }
+    .diff strong { display: block; font-size: 14px; color: inherit }
+    .compare { overflow: hidden }
+    .compare-table th:first-child { width: 16% }
+    .compare-table :is(th,td) { padding: 16px }
+    .compare-table td:nth-child(2) { color: #b3f6de; background: #10b98109 }
+    #trial .row { margin-top: 0 }
+    .faq details[open] summary::after { content: "−" }
+    @media (max-width: 1140px) {
+      .links { gap: 14px; font-size: 12px }
+      .navbar { gap: 14px }
+      .links .market { padding-left: 12px; font-size: 12px }
+      .preset-row { gap: 5px }
+      .preset-row button { padding-inline: 6px; font-size: 10px }
+      .checks { grid-template-columns: 1fr 1fr }
+    }
+    @media (max-width: 1040px) {
+      .navbar .primary { margin-left: auto }
+      #nav-menu-btn { display: grid; place-items: center; width: 36px; height: 40px }
+      #site-nav { display: none; position: absolute; top: 100%; left: 0; right: 0; padding: 12px; background: var(--panel); border: 1px solid var(--edge); border-radius: 12px; box-shadow: 0 20px 40px #0008 }
+      #site-nav.open { display: grid; gap: 0 }
+      #site-nav a { padding: 10px; border: none; font-size: 14px }
     }
     @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; gap: 24px }
+      .wrap { max-width: 680px }
+      .traces { display: none }
+      .intro { margin: 14px 0 18px; max-width: none }
+      .sunset { margin-bottom: 14px }
+      .hero-copy .market { margin: 12px 0 }
       .compare-table { min-width: 0 }
-      .compare-table :is(tbody, tr, td) { display: block }
+      .compare-table :is(tbody,tr,td) { display: block }
       .compare-table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden }
-      .compare-table td { padding: 12px 16px }
+      .compare-table td { padding: 10px 16px }
       .compare-table td:first-child { background: var(--raised) }
       .compare-table td[data-label]::before { content: attr(data-label); display: block; color: var(--muted); font-weight: 700 }
       .compare-table td:nth-child(2)::before { color: var(--mint) }
+    }
+    @media (max-width: 680px) {
+      .navbar { gap: 6px; min-height: 60px }
+      .pseo-hero { padding: 26px 0 32px }
+      .intro { font-size: 14px; line-height: 1.6 }
+      .trust .ic { width: 13px }
+      .trust span { gap: 5px }
+      #scanner { --pad: 14px }
+      #scanner h2 { font-size: 16px; gap: 6px }
+      #scanner h2 .ic { width: 20px }
+      #scanner .scanner-top { padding-top: 13px; gap: 6px }
+      #scanner .key-row label { flex-basis: 100% }
+      .free-note, .hero-copy .market { font-size: 11px }
+      #pseo-key-mode { font-size: 10px; padding: 3px 6px }
+      #scanner .query { padding-top: 12px; gap: 7px }
+      .query > .primary { min-height: 44px; padding-inline: 12px; font-size: 13px }
+      .query input { font-size: 16px; height: 42px }
+      .preset-row { margin-block: 10px 13px }
+      .preset-row button { padding: 5px 8px }
+      .telemetry { font-size: 10px }
+      .telemetry summary { gap: 7px }
+      #pseo-status { font-size: 10px; padding: 3px 6px }
+      #resolved { padding-left: 7px }
+      .summary { grid-template-columns: 30% 1fr; gap: 3%; padding-block: 16px }
+      .letter { font-size: 9px }
+      .metrics dt { font-size: 10px; line-height: 1.2 }
+      .metrics dd { font-size: 17px }
+      .metrics > div:nth-child(-n+2) dd { font-size: 20px }
+      .metrics > div { padding: 8px 2px; border-radius: 7px }
+      .scan-links { font-size: 12px; padding-block: 13px }
+      .report-heading h2 { font-size: 19px }
+      .report-heading span { font-size: 11px }
+      .checks, .diff { grid-template-columns: 1fr; gap: 10px }
+      .checks article { padding: 15px }
+      .code-workbench .bar { padding: 8px 12px 0 }
+      .code-tabs { gap: 0 13px }
+      .output { font-size: 12px; padding: 13px }
+    }
+    @media (max-width: 410px) {
+      .query .primary .ic, #pseo-key-mode::before { display: none }
+      .trust { font-size: 10px }
+      .hero-copy .row > * { font-size: 11.5px }
+      .sunset { padding: 6px 8px; gap: 6px; font-size: 2.35cqi }
     }
   </style>
   <script type="application/ld+json">
@@ -54,9 +239,9 @@
     "@graph": [
       {
         "@type": "SoftwareApplication",
-        "name": "SecurityHeaders API Alternative for CI/CD | HTTP Headers & Cookies",
+        "name": "Webin Studio SecurityHeaders API for CI/CD",
         "url": "https://webinstudio-plugins.github.io/webin-studio-products/securityheaders-api-alternative.html",
-        "description": "Replace the discontinued SecurityHeaders.com API in CI/CD. Get an A+ to F grade, a 0–100 score, Set-Cookie checks and remediation JSON for your HTTPS deployment.",
+        "description": "Grade public HTTPS response headers, get platform-specific fixes and check up to 20 URLs per CI build.",
         "applicationCategory": "DeveloperApplication",
         "operatingSystem": "Web",
         "publisher": {
@@ -102,18 +287,26 @@
           },
           {
             "@type": "Question",
-            "name": "What does a cookie count of zero mean?",
+            "name": "What do I get without a key?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The public response sent no Set-Cookie headers. Sign-in or checkout may set additional cookies. Test those flows separately in your own application."
+              "text": "The preview includes the grade, all six header checks, leak checks and two raw patches. The browser builds Vercel and Next.js examples from the recommended values. A trial or Pro key returns all four patches in JSON."
             }
           },
           {
             "@type": "Question",
-            "name": "What makes the GitHub Actions step fail?",
+            "name": "When does the GitHub Actions step fail?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The step rejects D and F grades, including D+ and D−, and requires both HSTS and CSP. An HTTP error or an incomplete response also stops the step."
+              "text": "The step requires a successful API request and a JSON response with ciPassed set to true. The example sets the minimum grade to B. Change minGrade to match your release policy."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How does this page handle my API key?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The scanner keeps a Pro key in memory until you clear it or leave the page. This browser stores a trial key for up to 24 hours so you can reuse the remaining calls. Clear removes the saved trial key."
             }
           }
         ]
@@ -132,10 +325,12 @@
       </a>
       <nav id="site-nav" class="links" aria-label="Main">
         <a href="./index.html">API Hub</a>
-        <a href="#code">Code samples</a>
-        <a href="#comparison">Compare plans</a>
-        <a href="#trial">Free trial</a>
+        <a href="#scanner">Live Scanner</a>
+        <a href="#code">April 2026 Migration</a>
+        <a href="#batch">CI Batch Gate</a>
+        <a href="#comparison">Compare</a>
         <a href="#faq">FAQ</a>
+        <a class="market" href="https://api.market/store/webinstudio">API.market <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       </nav>
       <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
       <button type="button" id="nav-menu-btn" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
@@ -143,202 +338,291 @@
   </header>
   <main id="main">
     <div class="pseo-hero">
+      <svg class="traces" viewBox="0 0 1440 600" preserveAspectRatio="none" fill="none" aria-hidden="true">
+        <g stroke="#10b981" opacity=".23">
+          <path d="M780 220V72l52-52h176l20-20M770 205V64l40-40M1180 86l46-46h134l30-30h50M1280 237h92l45-45h23M1290 254h90l46-46h14M1305 410h70l28 28h37M1290 424h74l36 36M902 510v50l-26 26H748l-42-42h-94"/>
+          <path d="M610 530h107l42 42h110l19-19v-41M1260 530l50 50h66"/>
+        </g>
+        <path stroke="#43e5b2" stroke-width="4" stroke-linecap="round" opacity=".5" d="M810 24h.1M1400 460h.1M612 544h.1M1376 580h.1M709 530h.1M1372 237h.1"/>
+      </svg>
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <p class="eyebrow">DevSecOps / HTTP response checks</p>
-          <h1>SecurityHeaders API alternative <span>for CI/CD</span></h1>
-          <p class="intro">Snyk <a href="https://securityheaders.com/api">discontinued the SecurityHeaders.com API</a> after acquiring Probely. Check your HTTPS deployment from CI with one REST call. Get an A+–F grade, a <code>Set-Cookie</code> audit and a prioritized list of fixes in JSON.</p>
-          <div class="trust">
-            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0m-13 0 3 3 5-6"/></svg>A+–F · 0–100 score</span>
-            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M12 7v5l3 2"/></svg>Live edge fetch</span>
-            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h9l9 9-9 9-9-9zM8 8h.01"/></svg>Pro $19/mo · 10k calls</span>
+          <div class="sunset"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 16h20M5 20h14M7 16a5 5 0 0 1 10 0M12 3v5m-2-2 2 2 2-2M4 9l1.5 1.5M20 9l-1.5 1.5"/></svg> APRIL 2026 API.SECURITYHEADERS.COM SUNSET DROP-IN</div>
+          <h1>SecurityHeaders API alternative <span>for CI/CD pipelines</span></h1>
+          <p class="intro">Snyk/Probely <a href="https://securityheaders.com/api">discontinued api.securityheaders.com</a>. Grade any public HTTPS URL from Cloudflare Edge in ~250ms. Check all 6 canonical headers, COOP and leaks in Server or X-Powered-By. Get copy-paste fixes for Nginx, Cloudflare Workers, Vercel and Next.js.</p>
+          <div class="row">
+            <button class="primary" id="mint"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 14a6 6 0 1 0-4-4L2.5 17.5V22H7v-3h3v-2zM16 7h.01"/></svg> <span>Mint Free 25-Call Key</span></button>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
           </div>
-          <div class="row"><a class="jump" href="#code">View code <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a><a class="jump" href="#comparison">Compare plans <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16m-6-6 6 6 6-6"/></svg></a></div>
+          <p id="mint-notice" class="notice" role="status" hidden><span></span> <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo</a></p>
+          <span class="free-note">No signup or card required</span>
+          <a class="market" href="https://api.market/store/webinstudio">Browse on API.market <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <div class="trust">
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0m-13 0 3 3 5-6"/></svg> A+–F · 0–100 score</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5v6c0 5 4 8.5 8.5 10.5 4.5-2 8.5-5.5 8.5-10.5v-6ZM8.5 12l2.4 2.5 5-5.3"/></svg> Strict SSRF-protected edge</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> 20-URL CI batch gate</span>
+            <span><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 10h18M6 15h3"/></svg> 10,000 calls/mo for $19</span>
+          </div>
         </div>
 
-        <section class="lab-card" aria-labelledby="tester">
-          <div class="bar">
-            <h2 id="tester"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 5 7 7-7 7m9 0h7"/></svg>Live API tester</h2>
-            <span class="method">GET / JSON</span>
+        <section id="scanner" class="lab-card" aria-labelledby="scanner-title">
+          <div class="scanner-top bar">
+            <h2 id="scanner-title"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5.5v6c0 5 4 8.5 8.5 10.5 4.5-2 8.5-5.5 8.5-10.5v-6ZM8.5 12l2.4 2.5 5-5.3"/></svg> Live Scanner</h2>
+            <details class="key-drawer">
+              <summary aria-controls="keys" title="Configure X-Webin-Api-Key"><span id="pseo-key-mode">Zero-Signup Preview</span> <svg class="ic chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+            </details>
           </div>
-          <div class="mode-tabs" role="tablist" aria-label="API mode">
-            <button type="button" role="tab" id="tab-security-headers" data-mode="security-headers" aria-controls="panel-security-headers" aria-selected="true" tabindex="0">Security Headers + Cookies</button>
-            <button type="button" role="tab" id="tab-site-dossier" data-mode="site-dossier" aria-controls="panel-site-dossier" aria-selected="false" tabindex="-1">Full ASM Dossier</button>
-          </div>
-          <div role="tabpanel" id="panel-security-headers" aria-labelledby="tab-security-headers">
-            <form data-query="security-headers">
-              <div class="query">
-                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>
-                  <input type="text" name="domain" required aria-label="Domain name" value="stripe.com" spellcheck="false" autocomplete="off" autocapitalize="off" pattern="[a-zA-Z0-9.\-]+[.][a-zA-Z]{2,}" title="Enter a domain such as stripe.com">
-                </label>
-                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-              </div>
-              <div class="preset-row" role="group" aria-label="Try an example">
-                <button type="button" data-preset="stripe.com">stripe.com</button>
-                <button type="button" data-preset="github.com">github.com</button>
-                <button type="button" data-preset="linear.app">linear.app</button>
-                <button type="button" data-preset="cloudflare.com">cloudflare.com</button>
-                <button type="button" data-preset="vercel.com">vercel.com</button>
-              </div>
-            </form>
-          </div>
-          <div role="tabpanel" id="panel-site-dossier" aria-labelledby="tab-site-dossier" hidden>
-            <form data-query="site-dossier">
-              <div class="query">
-                <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0M3 12h18M12 3q-8 9 0 18 8-9 0-18"/></svg>
-                  <input type="text" name="domain" required aria-label="Domain name" value="stripe.com" spellcheck="false" autocomplete="off" autocapitalize="off" pattern="[a-zA-Z0-9.\-]+[.][a-zA-Z]{2,}" title="Enter a domain such as stripe.com">
-                </label>
-                <button class="primary" type="submit">Run <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></button>
-              </div>
-              <div class="preset-row" role="group" aria-label="Try an example">
-                <button type="button" data-preset="stripe.com">stripe.com</button>
-                <button type="button" data-preset="github.com">github.com</button>
-                <button type="button" data-preset="linear.app">linear.app</button>
-                <button type="button" data-preset="cloudflare.com">cloudflare.com</button>
-                <button type="button" data-preset="vercel.com">vercel.com</button>
-              </div>
-            </form>
-          </div>
-          <details class="key-drawer">
-            <summary><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 13a5.5 5.5 0 1 0-3-3L3 18v3h4v-3h3v-2zM16 7h.01"/></svg>X-Webin-Api-Key <span id="pseo-key-mode">Zero-Signup Preview</span></summary>
-            <div class="row key-row">
-              <input type="password" id="pseo-api-key" aria-label="Trial or Pro API key" placeholder="Trial or Pro key" autocomplete="off" spellcheck="false">
-              <button type="button" class="btn" id="pseo-key-apply">Apply</button>
-              <button type="button" class="btn" id="pseo-key-clear">Clear</button>
+          <form class="key-row row" id="keys" hidden>
+            <label for="key">X-Webin-Api-Key</label>
+            <input id="key" type="password" placeholder="Trial or Pro key" autocomplete="off" spellcheck="false">
+            <button class="btn">Apply</button>
+            <button type="button" class="btn" id="clear">Clear</button>
+          </form>
+          <form id="scan">
+            <div class="query">
+              <label class="field"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2c5 5 5 15 0 20-5-5-5-15 0-20"/></svg><input id="target" aria-label="Public HTTPS URL or domain" inputmode="url" autocomplete="off" spellcheck="false" value="https://stripe.com" placeholder="example.com"></label>
+              <button class="primary" id="run"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3M3 12h18"/></svg> Scan Live</button>
             </div>
-            <p>Trial keys are shared across guides in this browser. Pro keys stay in page memory. Applying a key uses one call. <a href="#trial">Get 25 trial calls</a></p>
+            <div class="preset-row" aria-label="Example sites">
+              <button type="button">stripe.com</button>
+              <button type="button">github.com</button>
+              <button type="button">linear.app</button>
+              <button type="button">cloudflare.com</button>
+              <button type="button">vercel.com</button>
+            </div>
+          </form>
+          <details class="telemetry">
+            <summary title="Show request URL">
+              <span id="pseo-status" role="status">Ready</span>
+              <span id="latency"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8L20 9h-7z"/></svg> <span>— ms</span></span>
+              <span id="resolved">Request details</span> <svg class="ic chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <code id="pseo-endpoint"></code>
           </details>
-          <div class="telemetry" role="status" aria-atomic="true">
-            <span id="pseo-status">Ready</span>
-            <span id="pseo-latency"></span>
-            <span id="pseo-endpoint"></span>
+          <p id="scan-notice" class="notice" role="alert" hidden></p>
+          <noscript>Enable JavaScript to run the live scanner.</noscript>
+          <div class="summary" aria-live="polite">
+            <div class="dial">
+              <svg viewBox="0 0 180 180" aria-hidden="true" fill="none">
+                <circle cx="90" cy="90" r="86" stroke="#43566b" stroke-width="5" pathLength="100" stroke-dasharray=".21 1.79"/>
+                <circle cx="90" cy="90" r="74" stroke="#213045" stroke-width="10"/>
+                <circle id="arc" cx="90" cy="90" r="74" stroke="currentColor" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="100" stroke-dashoffset="100"/>
+              </svg>
+              <div class="letter"><strong id="grade">—</strong>GRADE</div>
+            </div>
+            <dl class="metrics">
+              <div><dt>Score</dt><dd><span id="score">—</span><small>/100</small></dd></div>
+              <div><dt>Canonical</dt><dd><span id="present">—</span><small id="total">/6</small></dd></div>
+              <div><dt>Passed</dt><dd class="pass" id="passed">—</dd></div>
+              <div><dt>Warnings</dt><dd class="warn" id="warnings">—</dd></div>
+              <div><dt>Missing / Failed</dt><dd class="fail" id="failed">—</dd></div>
+            </dl>
           </div>
-          <noscript>Enable JavaScript for live results or use the code samples below.</noscript>
-          <div id="pseo-results" role="region" aria-label="Structured response" tabindex="0"></div>
-          <details class="raw" hidden>
-            <summary>Raw JSON</summary>
-            <button type="button" class="copy" data-copy-target="pseo-json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy JSON</button>
-            <pre tabindex="0"><code id="pseo-json"></code></pre>
-          </details>
+          <div class="scan-links bar">
+            <a href="#report">View header checks <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18m-6-6 6 6 6-6"/></svg></a>
+            <button id="raw-toggle" aria-controls="raw" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Raw JSON <svg class="ic chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+          </div>
+          <div id="raw" hidden>
+            <button class="copy" data-copy="json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg> Copy JSON</button>
+            <code id="json" class="output"></code>
+          </div>
         </section>
       </div>
     </div>
 
     <div class="wrap">
-      <section class="section split" id="code">
-        <div>
-          <p class="eyebrow">Integration</p>
-          <h2>Catch a missing header before release</h2>
-          <p>Get a free 25-call key with <code>POST /v1/trial-key</code>. Set <code>WEBIN_API_KEY</code> and replace <code>stripe.com</code> with your deployment domain. Use Python 3, Node.js 18+ or cURL to read the report.</p>
-          <p class="note">For GitHub Actions, add the key as a repository secret and paste the six lines under <code>steps</code> on an Ubuntu runner with jq. The gate requires HSTS and CSP and rejects grades D and F.</p>
-          <div class="row"><a href="./web-asm-scanner.html">Web ASM playground</a></div>
+      <section id="report" hidden>
+        <div class="bar report-heading">
+          <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 2 10 5-10 5L2 7zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg> Canonical header checks</h2>
+          <span id="coverage"></span>
+        </div>
+        <div class="checks" id="canonical"></div>
+        <div class="bar report-heading">
+          <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12h5l3-8 4 16 3-8h5"/></svg> Leak &amp; isolation checks</h2>
+          <span>COOP · Server · X-Powered-By</span>
+        </div>
+        <div class="checks" id="bonus"></div>
+        <div class="bar report-heading">
+          <h2><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 7-5 5 5 5m10-10 5 5-5 5M14 4l-4 16"/></svg> Copy-paste fixes</h2>
+          <span id="filename"></span>
         </div>
         <div class="code-workbench">
           <div class="bar">
-            <div class="code-tabs" role="tablist" aria-label="Code language">
-              <button type="button" role="tab" id="tab-python" data-code-tab="python" aria-controls="panel-python" aria-selected="true" tabindex="0">Python</button>
-              <button type="button" role="tab" id="tab-node" data-code-tab="node" aria-controls="panel-node" aria-selected="false" tabindex="-1">Node.js</button>
-              <button type="button" role="tab" id="tab-curl" data-code-tab="curl" aria-controls="panel-curl" aria-selected="false" tabindex="-1">cURL</button>
-              <button type="button" role="tab" id="tab-gha" data-code-tab="gha" aria-controls="panel-gha" aria-selected="false" tabindex="-1">GitHub Actions</button>
+            <div class="code-tabs" role="tablist" aria-label="Deployment platform">
+              <button role="tab" aria-selected="true" aria-controls="patch" data-fix="nginx">Nginx</button>
+              <button role="tab" aria-selected="false" aria-controls="patch" data-fix="cloudflareWorkers">Cloudflare Workers</button>
+              <button role="tab" aria-selected="false" aria-controls="patch" data-fix="vercel">Vercel</button>
+              <button role="tab" aria-selected="false" aria-controls="patch" data-fix="nextjs">Next.js</button>
             </div>
-            <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
+            <button class="copy" data-copy="patch"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg> Copy</button>
           </div>
-          <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
-            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">import</span> json, os
-<span class="kw">from</span> urllib.request <span class="kw">import</span> Request, urlopen
-
-url = <span class="str">"https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/security-headers?domain=stripe.com"</span>
-req = Request(url, headers={<span class="str">"X-Webin-Api-Key"</span>: os.environ[<span class="str">"WEBIN_API_KEY"</span>]})
-<span class="kw">with</span> urlopen(req, timeout=20) <span class="kw">as</span> response:
-    payload = json.load(response)
-report = payload.get(<span class="str">"data"</span>, payload)
-print(report[<span class="str">"grade"</span>], report[<span class="str">"missingHeaders"</span>])
-print(report[<span class="str">"cookieAudit"</span>])
-<span class="kw">if</span> report[<span class="str">"grade"</span>].startswith((<span class="str">"D"</span>, <span class="str">"F"</span>)):
-    <span class="kw">raise</span> SystemExit(<span class="str">"Header grade below C-"</span>)</code></pre>
-          </div>
-          <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
-            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">const</span> url = <span class="str">"https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/security-headers?domain=stripe.com"</span>;
-<span class="kw">const</span> res = <span class="kw">await</span> fetch(url, {
-  headers: { <span class="str">"X-Webin-Api-Key"</span>: process.env.WEBIN_API_KEY },
-  signal: AbortSignal.timeout(20000)
-});
-<span class="kw">if</span> (!res.ok) <span class="kw">throw</span> <span class="kw">new</span> Error(<span class="str">"HTTP "</span> + res.status);
-<span class="kw">const</span> payload = <span class="kw">await</span> res.json();
-<span class="kw">const</span> report = payload.data ?? payload;
-console.log(report.grade, report.missingHeaders, report.cookieAudit);</code></pre>
-          </div>
-          <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
-            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> <span class="str">'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/security-headers?domain=stripe.com'</span></code></pre>
-          </div>
-          <div data-code-panel="gha" id="panel-gha" role="tabpanel" aria-labelledby="tab-gha" hidden>
-            <pre tabindex="0"><code id="code-gha"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-- name: Require HSTS, CSP and grade C- or better
-  env: { WEBIN_API_KEY: <span class="str">"${{ secrets.WEBIN_API_KEY }}"</span> }
-  run: |
-    report=$(<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> <span class="str">"https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/security-headers?domain=stripe.com"</span>)
-    jq -e <span class="str">'(.data // .) | (.grade | test("^[ABC][+-]?$")) and .parsedHeaders.hsts.present and .parsedHeaders.csp.present'</span> &lt;&lt;&lt; <span class="str">"$report"</span></code></pre>
-          </div>
+          <code id="patch" class="output" role="tabpanel" tabindex="0"></code>
+          <p class="note" id="generated" hidden>Generated client-side from live scan · Apply free 25-call key to receive raw <code>vercel</code>/<code>nextjs</code> patches directly in API JSON.</p>
         </div>
+        <p class="note">Merge the changes into your existing configuration and test on staging before deployment.</p>
+      </section>
+
+      <section class="section" id="code">
+        <p class="eyebrow">April 2026 migration</p>
+        <h2>Replace the retired API call</h2>
+        <p>Set <code>WEBIN_API_KEY</code> in your CI environment. Switch the endpoint and auth header, then check your JSON field mappings against the scanner’s raw response.</p>
+        <div class="diff">
+          <div class="fail"><strong>Before · Discontinued</strong><code>− api.securityheaders.com</code></div>
+          <div class="pass"><strong>After · Webin Studio 1-Line Drop-In</strong><code>+ GET /v1/security-headers-compat?url=https://stripe.com</code></div>
+        </div>
+        <div class="code-workbench" id="batch">
+          <div class="bar">
+            <div class="code-tabs" role="tablist" aria-label="Integration examples">
+              <button role="tab" data-code-tab="curl" id="tab-curl" aria-selected="true" aria-controls="code-curl">cURL</button>
+              <button role="tab" data-code-tab="batch" id="tab-batch" aria-selected="false" aria-controls="code-batch">20-URL CI Batch</button>
+              <button role="tab" data-code-tab="gha" id="tab-gha" aria-selected="false" aria-controls="code-gha">GitHub Actions</button>
+              <button role="tab" data-code-tab="python" id="tab-python" aria-selected="false" aria-controls="code-python">Python</button>
+              <button role="tab" data-code-tab="node" id="tab-node" aria-selected="false" aria-controls="code-node">Node.js</button>
+            </div>
+            <button class="copy" data-copy="example"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg> Copy</button>
+          </div>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-curl" id="code-curl"><code><span class="comment"># Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+curl -fsS -H "X-Webin-Api-Key: $WEBIN_API_KEY" "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-compat?url=https://stripe.com"</code></pre>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-batch" id="code-batch" hidden><code><span class="comment"># Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+set -o pipefail
+curl -fsS -X POST "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-batch" \
+  -H "X-Webin-Api-Key: $WEBIN_API_KEY" -H "Content-Type: application/json" \
+  -d '{"urls":["https://stripe.com","https://github.com","https://cloudflare.com"],"minGrade":"B"}' | jq -e '.ciPassed == true'</code></pre>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-gha" id="code-gha" hidden><code><span class="comment"># Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+- name: Check deployment headers
+  shell: bash
+  env:
+    WEBIN_API_KEY: ${{ secrets.WEBIN_API_KEY }}
+  run: |
+    set -eo pipefail
+    curl -fsS -X POST "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-batch" \
+      -H "X-Webin-Api-Key: $WEBIN_API_KEY" -H "Content-Type: application/json" \
+      -d '{"urls":["https://stripe.com","https://github.com","https://cloudflare.com"],"minGrade":"B"}' | jq -e '.ciPassed == true'</code></pre>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-python" id="code-python" hidden><code><span class="comment"># Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+import json
+import os
+from urllib.request import Request, urlopen
+
+gate = {"urls":["https://stripe.com","https://github.com","https://cloudflare.com"],"minGrade":"B"}
+request = Request(
+    "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-batch",
+    data=json.dumps(gate).encode(),
+    headers={"X-Webin-Api-Key": os.environ["WEBIN_API_KEY"],
+             "Content-Type": "application/json"},
+)
+with urlopen(request, timeout=60) as response:
+    result = json.load(response)
+print(result.get("averageScore"))
+if result.get("ciPassed") is not True:
+    raise SystemExit("Header gate failed")</code></pre>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-node" id="code-node" hidden><code><span class="comment">// Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="comment">// Node 18+ · save as headers.mjs</span>
+const key = process.env.WEBIN_API_KEY;
+if (!key) throw new Error("Set WEBIN_API_KEY");
+const response = await fetch("https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-batch", {
+  method: "POST",
+  headers: { "X-Webin-Api-Key": key, "Content-Type": "application/json" },
+  body: JSON.stringify({"urls":["https://stripe.com","https://github.com","https://cloudflare.com"],"minGrade":"B"})
+});
+if (!response.ok) throw new Error("HTTP " + response.status);
+const result = await response.json();
+console.log(result.averageScore);
+if (result.ciPassed !== true) process.exitCode = 1;</code></pre>
+        </div>
+        <p class="note"><strong>20-URL CI/CD batch gate</strong> · Replace the sample URLs with your public deployments. Set <code>minGrade</code> to B to require B or better. Check <code>ciPassed</code> for the build decision and <code>results</code> for individual scores.</p>
       </section>
 
       <section class="section" id="comparison">
-        <p class="eyebrow">Feature comparison</p>
-        <h2>Which header checks fit your pipeline?</h2>
-        <div class="table-scroll compare" role="region" aria-label="Which header checks fit your pipeline?" tabindex="0">
+        <p class="eyebrow">Compare options</p>
+        <h2>What comes with each header check?</h2>
+        <div class="compare">
           <table class="compare-table">
-            <thead><tr><th scope="col">Capability</th><th scope="col">Webin Studio Pro</th><th scope="col">SecurityHeaders.com API</th><th scope="col">Mozilla Observatory / custom curl -I scripts</th></tr></thead>
+            <thead><tr><th scope="col">Feature</th><th scope="col">Webin Studio Pro</th><th scope="col">api.securityheaders.com</th><th scope="col">Mozilla Observatory</th><th scope="col">DIY curl -I</th></tr></thead>
             <tbody>
-              <tr><td>Access</td><td data-label="Webin Studio Pro"><strong>$19/mo · 10,000 calls/mo</strong></td><td data-label="SecurityHeaders.com API"><strong>Discontinued by Snyk</strong> after the Probely acquisition. Manual web UI only for new users.</td><td data-label="Mozilla Observatory / custom curl -I scripts">Free Observatory checks. Your team maintains the scripts.</td></tr>
-              <tr><td>Grading</td><td data-label="Webin Studio Pro">A+–F grade and 0–100 score in JSON.</td><td data-label="SecurityHeaders.com API">Check a domain by hand in the browser.</td><td data-label="Mozilla Observatory / custom curl -I scripts"><a href="https://developer.mozilla.org/en-US/observatory/docs/tests_and_scoring">Observatory scoring</a> has its own weights. A HEAD request gives you raw headers.</td></tr>
-              <tr><td>Release checks</td><td data-label="Webin Studio Pro">Read cookie flag counts and remediation priorities in the same response.</td><td data-label="SecurityHeaders.com API">Review results manually after a release.</td><td data-label="Mozilla Observatory / custom curl -I scripts">Use Observatory results or write rules to parse headers and cookies. A HEAD response can differ from GET.</td></tr>
+              <tr>
+                <td>Access</td>
+                <td data-label="Webin Studio Pro">$19/mo · 10,000 calls/mo</td>
+                <td data-label="api.securityheaders.com">Discontinued April 2026</td>
+                <td data-label="Mozilla Observatory">Free public service</td>
+                <td data-label="DIY curl -I">Free CLI, team maintenance</td>
+              </tr>
+              <tr>
+                <td>Grading</td>
+                <td data-label="Webin Studio Pro">A+–F and 0–100 with six canonical headers</td>
+                <td data-label="api.securityheaders.com">Legacy grades</td>
+                <td data-label="Mozilla Observatory">Own scoring model</td>
+                <td data-label="DIY curl -I">Define your own rules</td>
+              </tr>
+              <tr>
+                <td>CI/CD</td>
+                <td data-label="Webin Studio Pro">20-URL batch gate with minGrade and ciPassed</td>
+                <td data-label="api.securityheaders.com">Migrate existing jobs</td>
+                <td data-label="Mozilla Observatory">Build a gate around its API</td>
+                <td data-label="DIY curl -I">Script the checks and exit codes</td>
+              </tr>
+              <tr>
+                <td>Fixes</td>
+                <td data-label="Webin Studio Pro">4-platform patches in JSON</td>
+                <td data-label="api.securityheaders.com">No new subscriptions</td>
+                <td data-label="Mozilla Observatory">Test results and guidance</td>
+                <td data-label="DIY curl -I">Write your own templates</td>
+              </tr>
+              <tr>
+                <td>Fetch policy</td>
+                <td data-label="Webin Studio Pro">SSRF-hardened public HTTPS requests</td>
+                <td data-label="api.securityheaders.com">Legacy service</td>
+                <td data-label="Mozilla Observatory">Public site checks</td>
+                <td data-label="DIY curl -I">Your runner sets network access</td>
+              </tr>
             </tbody>
           </table>
         </div>
+        <p class="note">Grades can differ across services. Review <a href="https://developer.mozilla.org/en-US/observatory/docs/faq/">Mozilla’s Observatory FAQ</a> and the <a href="https://securityheaders.com/api">SecurityHeaders API notice</a> before migrating.</p>
       </section>
 
       <section class="section" id="limits">
-        <p class="eyebrow">Field notes</p>
-        <h2>Honest Trade-Offs &amp; Limitations</h2>
+        <p class="eyebrow">Trade-offs &amp; limitations</p>
+        <h2>What a grade tells you</h2>
         <div class="tradeoffs-grid">
           <article>
-            <h3>What it does well</h3>
+            <h3>Where it works well</h3>
             <ul>
-              <li>Fetches your public HTTPS response from the edge in real time. Checks include HSTS, CSP, XFO, nosniff, Referrer Policy, Permissions Policy, COOP, CORP and COEP.</li>
-              <li>Audits Secure, HttpOnly and SameSite flags on <code>Set-Cookie</code> headers. Remediation JSON pairs each recommendation with a priority.</li>
+              <li>Catch missing or weakened response headers after a CDN or framework change.</li>
+              <li>Check COOP isolation and look for version disclosures in Server and X-Powered-By.</li>
+              <li>Apply the same grade threshold to up to 20 public deployment URLs per build.</li>
             </ul>
           </article>
           <article>
-            <h3>Where it falls short</h3>
+            <h3>Where you need other tests</h3>
             <ul>
-              <li>The header report covers the public HTTPS response only. It cannot inspect pages or cookies behind a login.</li>
-              <li>A grade describes configuration. The service does not run active DAST or attempt XSS exploitation. Review application behavior separately.</li>
+              <li>Only public HTTPS URLs work. Private networks and pages behind login need separate tests.</li>
+              <li>Configuration grading covers the response at the final URL. Use active DAST separately for application behavior.</li>
+              <li>Redirects, caching and regional responses can change both the grade and latency. Check the resolved URL.</li>
             </ul>
           </article>
         </div>
       </section>
 
-      <section id="trial" class="upgrade-band">
+      <section class="upgrade-band" id="trial">
         <div class="bar">
-          <h2>Add header checks to your next deploy</h2>
-          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          <h2>Take the check into CI/CD</h2>
+          <div class="row">
+            <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+            <a class="market" href="https://api.market/store/webinstudio">Browse on API.market <svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a>
+          </div>
         </div>
         <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
-        <p>Try 25 production calls for free. A key returns the complete checks and remediation list. Pro includes 10,000 monthly calls across Webin APIs.</p>
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/security-headers?domain=stripe.com"></div>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-compat?url=https://stripe.com"></div>
         <nav class="row" aria-label="Related tools">
-          <a href="./web-asm-scanner.html">Web ASM playground</a>
-          <a href="./builtwith-alternative-api.html">BuiltWith alternative</a>
+          <a href="./web-asm-scanner.html">Web ASM scanner</a>
+          <a href="./builtwith-alternative-api.html">BuiltWith API alternative</a>
           <a href="./activate.html">Activate Pro</a>
         </nav>
       </section>
 
-      <section class="section split faq" id="faq">
-        <h2>Developer FAQ</h2>
-        <div>
+      <section class="section split" id="faq">
+        <div><p class="eyebrow">Integration notes</p><h2>Developer FAQ</h2></div>
+        <div class="faq">
           <details>
             <summary>Can I reuse my SecurityHeaders.com API key?</summary>
             <p>Use a Webin key in X-Webin-Api-Key. POST /v1/trial-key gives you 25 free calls. Update the endpoint and map the JSON fields before enabling your build gate.</p>
@@ -348,44 +632,36 @@ console.log(report.grade, report.missingHeaders, report.cookieAudit);</code></pr
             <p>Services weight policies differently. Compare the final URL and HTTP status first. Then compare individual checks and set a baseline for your own releases.</p>
           </details>
           <details>
-            <summary>What does a cookie count of zero mean?</summary>
-            <p>The public response sent no Set-Cookie headers. Sign-in or checkout may set additional cookies. Test those flows separately in your own application.</p>
+            <summary>What do I get without a key?</summary>
+            <p>The preview includes the grade, all six header checks, leak checks and two raw patches. The browser builds Vercel and Next.js examples from the recommended values. A trial or Pro key returns all four patches in JSON.</p>
           </details>
           <details>
-            <summary>What makes the GitHub Actions step fail?</summary>
-            <p>The step rejects D and F grades, including D+ and D−, and requires both HSTS and CSP. An HTTP error or an incomplete response also stops the step.</p>
+            <summary>When does the GitHub Actions step fail?</summary>
+            <p>The step requires a successful API request and a JSON response with ciPassed set to true. The example sets the minimum grade to B. Change minGrade to match your release policy.</p>
+          </details>
+          <details>
+            <summary>How does this page handle my API key?</summary>
+            <p>The scanner keeps a Pro key in memory until you clear it or leave the page. This browser stores a trial key for up to 24 hours so you can reuse the remaining calls. Clear removes the saved trial key.</p>
           </details>
         </div>
       </section>
     </div>
   </main>
   <footer>
-    <div class="wrap">
-      <nav class="row" aria-label="Developer guides and playgrounds">
-        <a href="./securityheaders-api-alternative.html" aria-current="page">SecurityHeaders alternative</a>
-        <a href="./korea-krx-dart-api.html">Korea KRX &amp; DART</a>
-        <a href="./builtwith-alternative-api.html">BuiltWith alternative</a>
-        <a href="./openai-outage-failover-api.html">OpenAI failover</a>
-        <a href="./cisa-kev-epss-github-action.html">KEV + EPSS</a>
-        <a href="./sec-form4-insider-api.html">SEC Form 4</a>
-        <a href="./ofac-sanctions-screening-api.html">OFAC &amp; KYB</a>
-        <a href="./openssf-scorecard-checker.html">OpenSSF Scorecard</a>
-        <a href="./activate.html">Activate Pro</a>
+    <div class="wrap bar">
+      <span>Webin Studio (145-65-00656) · <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></span>
+      <nav class="row" aria-label="Footer">
+        <a href="./index.html">API Hub</a>
+        <a href="./repo-audit.html">Repo Audit</a>
+        <a href="./activate.html">Activate</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./support.html">Support</a>
       </nav>
-      <div class="foot">
-        <span>Webin Studio (145-65-00656) · <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a></span>
-        <nav class="row" aria-label="Footer">
-          <a href="./index.html">Hub</a>
-          <a href="./repo-audit.html">Repo Audit</a>
-          <a href="./privacy.html">Privacy</a>
-          <a href="./terms.html">Terms</a>
-          <a href="./support.html">Support</a>
-        </nav>
-      </div>
     </div>
   </footer>
   <div class="pseo-toast" role="status" hidden></div>
-  <script type="module" src="./live/pseo-runner.js"></script>
+  <script type="module" src="./live/securityheaders-flagship.js"></script>
   <script type="module" src="./live/trial-key-widget.js"></script>
 </body>
 </html>
