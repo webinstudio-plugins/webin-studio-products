@@ -126,6 +126,18 @@
     #raw { padding: 0 var(--pad) 16px }
     .output { display: block; background: #070d18; padding: 20px; font: 13px/1.75 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; max-height: 400px; overflow: auto; border-radius: 0 0 14px 14px; color: #cdddf2; scrollbar-color: #364863 transparent }
     #json { margin-top: 12px; border-radius: 8px; font-size: 12px }
+    #readme-badge { padding-block: 16px var(--pad); border-color: var(--edge) }
+    #readme-badge h3 { margin: 0 }
+    #badge-preview-img { height: 20px; width: auto; font-size: 12px; color: var(--sub) }
+    #readme-badge .code-workbench { margin-top: 12px; border-radius: 10px; background: #111b2b }
+    #readme-badge .bar { gap: 8px }
+    #readme-badge .code-workbench .bar { padding: 6px 12px 0; align-items: flex-end }
+    #readme-badge [role="tab"] { font-size: 12px; padding-block: 9px 11px }
+    #readme-badge .copy { min-width: 88px }
+    #readme-badge .output {
+      background: var(--bg); border-radius: 0 0 10px 10px; padding: 11px 12px;
+      font-size: 12px; white-space: pre; scrollbar-width: thin;
+    }
     #report { padding-bottom: 48px }
     .report-heading { gap: 10px; margin-bottom: 18px }
     .report-heading h2 { display: flex; gap: 11px; align-items: center; font-size: 23px; letter-spacing: -.035em }
@@ -426,6 +438,23 @@
             <button class="copy" data-copy="json"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg> Copy JSON</button>
             <code id="json" class="output"></code>
           </div>
+          <div id="readme-badge" class="badge-studio" hidden>
+            <div class="bar">
+              <h3>Live README Badge</h3>
+              <img id="badge-preview-img" alt="">
+            </div>
+            <div class="code-workbench">
+              <div class="bar">
+                <div class="code-tabs" role="tablist" aria-label="Badge format">
+                  <button type="button" role="tab" id="tab-markdown" data-code-tab="markdown" aria-selected="true" aria-controls="badge-markdown">Markdown</button>
+                  <button type="button" role="tab" id="tab-html" data-code-tab="html" aria-selected="false" aria-controls="badge-html">HTML</button>
+                </div>
+                <button type="button" class="copy" id="badge-copy"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg> <span aria-live="polite">Copy</span></button>
+              </div>
+              <code class="output" role="tabpanel" tabindex="0" aria-labelledby="tab-markdown" id="badge-markdown"></code>
+              <code class="output" role="tabpanel" tabindex="0" aria-labelledby="tab-html" id="badge-html" hidden></code>
+            </div>
+          </div>
         </section>
       </div>
     </div>
@@ -662,6 +691,53 @@ if (result.ciPassed !== true) process.exitCode = 1;</code></pre>
   </footer>
   <div class="pseo-toast" role="status" hidden></div>
   <script type="module" src="./live/securityheaders-flagship.js"></script>
+  <script type="module">
+    const panel = document.getElementById('readme-badge');
+    const preview = document.getElementById('badge-preview-img');
+    const endpoint = document.getElementById('pseo-endpoint');
+    const page = document.querySelector('link[rel="canonical"]').href;
+    const copy = document.getElementById('badge-copy');
+    const label = copy.querySelector('span');
+    const activeSnippet = () => panel.querySelector('.output:not([hidden])');
+    let timer;
+
+    function resetSnippet() {
+      activeSnippet().scrollLeft = 0;
+      clearTimeout(timer);
+      label.textContent = 'Copy';
+    }
+
+    function updateBadge() {
+      // The scanner publishes its normalized request URL here for every scan.
+      const request = endpoint.textContent;
+      const target = request.startsWith('https://') && new URL(request).searchParams.get('url');
+      panel.hidden = !target;
+      if (!target) return;
+
+      const src = `https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/badge/security-headers.svg?url=${encodeURIComponent(target)}`;
+      preview.alt = `Security Headers grade badge for ${new URL(target).host}`;
+      preview.src = src;
+      document.getElementById('badge-markdown').textContent = `[![Security Headers](${src})](${page})`;
+      document.getElementById('badge-html').textContent = `<a href="${page}"><img src="${src}" alt="Security Headers Grade"></a>`;
+      resetSnippet();
+    }
+
+    new MutationObserver(updateBadge).observe(endpoint, { childList: true });
+    updateBadge();
+    panel.querySelector('.code-tabs').addEventListener('click', resetSnippet);
+    copy.addEventListener('click', async () => {
+      const snippet = activeSnippet();
+      try {
+        await navigator.clipboard.writeText(snippet.textContent);
+        label.textContent = 'Copied';
+      } catch {
+        window.getSelection().selectAllChildren(snippet);
+        label.textContent = 'Copy manually';
+      }
+      clearTimeout(timer);
+      timer = setTimeout(() => { label.textContent = 'Copy'; }, 1800);
+    });
+  </script>
   <script type="module" src="./live/trial-key-widget.js"></script>
 </body>
 </html>
