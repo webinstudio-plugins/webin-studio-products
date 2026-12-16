@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Privacy Policy — Webin Studio Products &amp; Extensions</title>
-  <meta name="description" content="Official privacy policy covering all 7 Webin Studio apps, IDE plugins, Chrome extensions, Shopify apps, Apify Actors, and x402 MCP services." />
+  <title>Privacy Policy — Webin Studio Edge APIs, MCP Tools &amp; IDE Plugins</title>
+  <meta name="description" content="Official privacy policy covering Webin Studio's 13 Cloudflare Workers edge API gateways (118 endpoints), webin-mcp, GitHub Actions CI gates, JetBrains AgentShield, VS Code extensions, Shopify apps, and Apify Actors." />
+  <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/privacy.html" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -35,26 +36,35 @@
     <div class="container doc-container">
       <h1>Privacy Policy</h1>
       <p class="doc-meta">
-        Effective Date: December 15, 2026 &middot; Publisher: <strong>Webin Studio (웹인스튜디오)</strong> &middot; BRN <code class="mono">145-65-00656</code> &middot; Contact: <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
+        Effective Date: December 16, 2026 &middot; Publisher: <strong>Webin Studio (웹인스튜디오)</strong> &middot; BRN <code class="mono">145-65-00656</code> &middot; Contact: <a href="mailto:support@webinstudio.co.kr">support@webinstudio.co.kr</a>
       </p>
 
       <div class="callout">
-        <strong>Zero-Data-Sale &amp; Local-First Guarantee:</strong> Webin Studio never sells, rents, or brokers personal data, source code, browsing history, merchant customer lists, or confidential configuration files to third parties or data brokers. We do not embed third-party ad trackers or behavioral analytics SDKs inside any IDE plugin, browser extension, or Shopify checkout function.
+        <strong>Zero-Data-Sale, Stateless Edge &amp; Local-First Guarantee:</strong> Webin Studio never sells, rents, or brokers personal data, source code, private repository contents, SBOM lockfiles, browsing history, merchant customer lists, or confidential configuration files. Our 13 Cloudflare Workers edge gateways process API payloads ephemerally in memory with zero database persistence of customer request payloads, and our IDE plugins execute 100% locally with zero telemetry.
       </div>
 
-      <h2>1. Scope of Products Covered</h2>
-      <p>This Privacy Policy governs all seven commercial software applications, extensions, and data endpoints operated by Webin Studio (<a href="https://apps.webinstudio.co.kr/">https://apps.webinstudio.co.kr/</a>):</p>
+      <h2>1. Scope of Products &amp; Services Covered</h2>
+      <p>This Privacy Policy governs all commercial developer APIs, MCP bridges, GitHub Actions, IDE plugins, and software applications operated by Webin Studio (<a href="https://webinstudio-plugins.github.io/webin-studio-products/">Webin Studio Developer Catalog</a>):</p>
       <ol>
-        <li><strong>MarginShield B2B</strong> (<code>MarginShield: B2B Order Limits</code>) — Shopify App Store</li>
-        <li><strong>AgentShield</strong> (<code>kr.co.webinstudio.agentshield</code>) — JetBrains Marketplace</li>
-        <li><strong>Webin MCP Guard</strong> (<code>webin-studio.webin-mcp-guard</code>) — VS Code Marketplace &amp; Open VSX Registry</li>
-        <li><strong>Webin Margin Auditor</strong> (<code>E-Com Margin, Fee &amp; Pricing Table Auditor</code>) — Chrome Web Store (Manifest V3)</li>
-        <li><strong>SaaS Pricing &amp; Changelog Monitor</strong> (<code>saas-pricing-changelog-monitor</code>) — Apify Store &amp; x402 MCP</li>
-        <li><strong>KR Corporate Public Signals</strong> (<code>kr-corporate-public-signals</code>) — Apify Store &amp; x402 MCP</li>
-        <li><strong>AI Model &amp; MCP Security Intel</strong> (<code>ai-model-mcp-security-intel</code>) — Apify Store &amp; x402 MCP</li>
+        <li><strong>13 Stateless Cloudflare Workers Edge API Gateways (118 REST &amp; Streamable HTTP MCP Endpoints)</strong> — covering SEC EDGAR filings, Web ASM &amp; Security Headers, Cloud/AI Outage Radar, CISA KEV/EPSS CVE &amp; SBOM Triage, KYB/GLEIF LEI &amp; OFAC Sanctions, US GovCon Awards, US FDA Clinical Trials, Fed Macro Liquidity, Domain/BGP/Email Security, OSS Supply Chain, AI Citation Verification, GeoRisk Weather, and the core x402 MCP Intelligence Gateway.</li>
+        <li><strong><code>webin-mcp</code> CLI &amp; MCP Bridge</strong> (PyPI <code>webin-mcp</code>) — local stdio-to-HTTP bridge connecting Claude, Cursor, Windsurf, Cline, Codex, and VS Code Copilot to Webin Studio edge gateways.</li>
+        <li><strong>GitHub Actions Marketplace CI Security &amp; Reliability Gates</strong> (<code>cve-kev-sbom-gate-action</code>, <code>ai-stack-health-gate-action</code>, and companion config guard actions).</li>
+        <li><strong>AgentShield</strong> (<code>kr.co.webinstudio.agentshield</code>, <a href="https://apps.webinstudio.co.kr/agentshield">apps.webinstudio.co.kr/agentshield</a>) — JetBrains Marketplace.</li>
+        <li><strong>VS Code &amp; Open VSX Security Extensions</strong> (<code>webin-studio.webin-mcp-guard</code>, <code>webin-agent-rules-guard</code>, <code>webin-ai-ignore-guard</code>).</li>
+        <li><strong>MarginShield B2B</strong> (Shopify Functions checkout validation) &amp; <strong>Webin Margin Auditor</strong> (Chrome MV3).</li>
+        <li><strong>Apify Store Actors &amp; API Marketplace Storefronts</strong> (RapidAPI Hub, API.market, Zyla API Hub, MCPize).</li>
       </ol>
 
       <h2>2. Per-Product Data Practices &amp; Permissions</h2>
+
+      <h3 id="edge-apis-privacy">2.1 Edge REST &amp; MCP APIs, GitHub Actions CI Gates &amp; <code>webin-mcp</code></h3>
+      <ul>
+        <li><strong>Stateless In-Memory Processing (Zero Payload Retention):</strong> All 13 Cloudflare Workers edge gateways operate without persistent customer payload databases. Caller inputs (such as ticker symbols, public domain names, entity names, or <code>package@version</code> tuples sent from CI lockfile scanners) are processed strictly in volatile isolate memory to query authoritative public registries (SEC EDGAR, CISA KEV, FIRST EPSS, Google OSV, GLEIF, US Treasury OFAC, vendor status feeds) and return JSON/SVG responses. Request payloads and SBOM dependency lists are never written to disk, logged into training corpora, or shared with third parties.</li>
+        <li><strong>Private-Repo CI Security Boundary:</strong> When using our GitHub Actions (<code>cve-kev-sbom-gate-action</code>) or browser-side repo auditor on private repositories, only extracted package ecosystem/name/version tuples (never source code, git history, or environment secrets) are transmitted over HTTPS TLS to the Cloudflare Edge gateway.</li>
+        <li><strong>Local Credentials in <code>webin-mcp</code>:</strong> API keys and free trial tokens configured via <code>uvx webin-mcp</code> are stored strictly on your local machine (<code>~/.webin-mcp/credentials.json</code> or your IDE config file) and transmitted solely via HTTPS headers to authenticate requests.</li>
+        <li><strong>Rate-Limiting &amp; Abuse Prevention:</strong> Ephemeral per-IP sliding counters and stateless HMAC-SHA256 trial tokens are used inside Cloudflare edge cache memory solely to enforce free preview/trial quotas and block SSRF/abuse.</li>
+        <li><strong>On-Chain x402 Settlements:</strong> For callers paying per-request via x402 Base Mainnet USDC (<code>eip155:8453</code>), EIP-3009 settlement metadata (payer wallet address, transaction hash, timestamp, amount) is public on-chain data retained as required for statutory accounting and tax compliance.</li>
+      </ul>
 
       <h3 id="marginshield-privacy">2.1 MarginShield B2B (Shopify App Store)</h3>
       <ul>
@@ -122,6 +132,11 @@
             <td><strong>Apify Store</strong></td>
             <td>All 3 Intelligence Actors</td>
             <td>Pay-Per-Event metering, Apify user billing, and platform execution logs under Apify's Privacy Policy.</td>
+          </tr>
+          <tr>
+            <td><strong>RapidAPI Hub &amp; API.market</strong></td>
+            <td>Hosted Marketplace API Subscriptions</td>
+            <td>Marketplace developer authentication, proxy billing, usage metering, and invoices under each marketplace's Privacy Policy.</td>
           </tr>
           <tr>
             <td><strong>x402 Protocol (Base Mainnet USDC)</strong></td>

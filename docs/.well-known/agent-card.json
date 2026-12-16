@@ -273,31 +273,31 @@
       {
         "slug": "prediction-market-arbitrage-perp-funding",
         "name": "Prediction Market Arbitrage & Perp Funding",
-        "url": "https://rapidapi.com/webinstudioplugins/api/prediction-market-arbitrage-perp-funding",
+        "url": "https://rapidapi.com/webinstudio-plugins/api/prediction-market-arbitrage-perp-funding",
         "pricing": "$0 (100/mo) · $19/mo (10k) · $79/mo (100k) · $199/mo (500k)"
       },
       {
         "slug": "korea-krx-koscom-asia-financial-intel",
         "name": "Korea KRX KOSCOM & Asia Financial Intel",
-        "url": "https://rapidapi.com/webinstudioplugins/api/korea-krx-koscom-asia-financial-intel",
+        "url": "https://rapidapi.com/webinstudio-plugins/api/korea-krx-koscom-asia-financial-intel",
         "pricing": "$0 (50/mo) · $29/mo (5k) · $99/mo (50k) · $249/mo (250k)"
       },
       {
         "slug": "ai-agent-security-prompt-firewall",
         "name": "AI Agent Security & Prompt Firewall",
-        "url": "https://rapidapi.com/webinstudioplugins/api/ai-agent-security-prompt-firewall",
+        "url": "https://rapidapi.com/webinstudio-plugins/api/ai-agent-security-prompt-firewall",
         "pricing": "$0 (250/mo) · $15/mo (25k) · $49/mo (250k) · $149/mo (1M)"
       },
       {
         "slug": "defi-token-risk-multi-chain-rpc-intel",
         "name": "DeFi Token Risk & Multi-Chain RPC Intel",
-        "url": "https://rapidapi.com/webinstudioplugins/api/defi-token-risk-multi-chain-rpc-intel",
+        "url": "https://rapidapi.com/webinstudio-plugins/api/defi-token-risk-multi-chain-rpc-intel",
         "pricing": "$0 (150/mo) · $19/mo (20k) · $59/mo (150k) · $149/mo (500k)"
       },
       {
         "slug": "agent-web-extractor-email-domain-intel",
         "name": "Agent Web Extractor, Email & Domain Intel",
-        "url": "https://rapidapi.com/webinstudioplugins/api/agent-web-extractor-email-domain-intel",
+        "url": "https://rapidapi.com/webinstudio-plugins/api/agent-web-extractor-email-domain-intel",
         "pricing": "$0 (100/mo) · $9/mo (5k) · $29/mo (50k) · $79/mo (250k)"
       }
     ],

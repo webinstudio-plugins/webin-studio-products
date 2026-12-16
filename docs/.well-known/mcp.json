@@ -14,11 +14,11 @@
   ],
   "storefronts": {
     "rapidapi": [
-      "https://rapidapi.com/webinstudioplugins/api/prediction-market-arbitrage-perp-funding",
-      "https://rapidapi.com/webinstudioplugins/api/korea-krx-koscom-asia-financial-intel",
-      "https://rapidapi.com/webinstudioplugins/api/ai-agent-security-prompt-firewall",
-      "https://rapidapi.com/webinstudioplugins/api/defi-token-risk-multi-chain-rpc-intel",
-      "https://rapidapi.com/webinstudioplugins/api/agent-web-extractor-email-domain-intel"
+      "https://rapidapi.com/webinstudio-plugins/api/prediction-market-arbitrage-perp-funding",
+      "https://rapidapi.com/webinstudio-plugins/api/korea-krx-koscom-asia-financial-intel",
+      "https://rapidapi.com/webinstudio-plugins/api/ai-agent-security-prompt-firewall",
+      "https://rapidapi.com/webinstudio-plugins/api/defi-token-risk-multi-chain-rpc-intel",
+      "https://rapidapi.com/webinstudio-plugins/api/agent-web-extractor-email-domain-intel"
     ],
     "apimarket": "https://api.market/store/webinstudio",
     "mcpize": "https://mcpize.com/mcp/webin-intelligence-security-suite",
