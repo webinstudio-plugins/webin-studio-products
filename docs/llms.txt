@@ -1,11 +1,11 @@
-# Webin Studio — 118 Paid Edge APIs Across 13 Gateways: Cloud, AI & SaaS Outage Radar & LLM Failover, Global Supply-Chain Weather & GeoRisk, Website Tech Stack & ASM, AI Citation Verifier & OpenAlex/PubMed/arXiv, OSS Supply Chain & OpenSSF/deps.dev, Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR Form 4/13F/GAAP, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security + 16/16 Official MCP Registry + PyPI webin-mcp v1.3.1
+# Webin Studio — 122 Paid Edge APIs Across 13 Gateways: Cloud, AI & SaaS Outage Radar & LLM Failover, Global Supply-Chain Weather & GeoRisk, Website Tech Stack & SecurityHeaders Drop-In ASM, AI Citation Verifier & OpenAlex/PubMed/arXiv, OSS Supply Chain & OpenSSF/deps.dev, Domain Security & Email Auth/RDAP/BGP, US Fed Liquidity & Global Macro, Real-Time CVE Triage & CISA KEV/EPSS/OSV SBOM, US Federal Contracts & GovCon Recompete Radar, Global KYB & OFAC Sanctions, SEC EDGAR Form 4/13F QoQ Diff/GAAP, US FDA Biotech Catalysts, KRX Foreign Flow, Orderbook Arb & AI Security + 16/16 Official MCP Registry + PyPI webin-mcp v1.3.2
 
-> Official catalog of production APIs, Model Context Protocol (MCP) servers (`16/16` Official MCP Registry + PyPI `webin-mcp` v1.3.1 `uvx webin-mcp`), 14 zero-dependency open-source Python starter bots, 15 interactive browser playgrounds, 1-Click 25-Call Instant Free Trial Key (`POST /v1/trial-key`), and IDE security extensions built and operated by Webin Studio (`support@webinstudio.co.kr`). All **118 paid edge APIs** across our **13 live Cloudflare Workers gateways** support instant zero-card free trial keys (**25 calls / 24h across all 13 gateways**), credit-card subscriptions (**RapidAPI Hub**, **Polar.sh `$19/mo` All-Access Pro Key unlocking ALL 13 gateways / 118 APIs**, **MCPize**, **Zyla API Hub**, **API.market**, **MCP Marketplace Approved 8.0**) AND autonomous pay-per-call **Base Mainnet USDC (`x402 v2`, Zero.xyz & x402scan)**.
+> Official catalog of production APIs, Model Context Protocol (MCP) servers (`16/16` Official MCP Registry + PyPI `webin-mcp` v1.3.2 `uvx webin-mcp`, 20 tools), 14 zero-dependency open-source Python starter bots, 15 interactive browser playgrounds, 1-Click 25-Call Instant Free Trial Key (`POST /v1/trial-key`), and IDE security extensions built and operated by Webin Studio (`support@webinstudio.co.kr`). All **122 paid edge APIs** across our **13 live Cloudflare Workers gateways** support instant zero-card free trial keys (**25 calls / 24h across all 13 gateways**), credit-card subscriptions (**RapidAPI Hub**, **Polar.sh `$19/mo` All-Access Pro Key unlocking ALL 13 gateways / 122 APIs**, **MCPize `v2.10.0` (28 tools)**, **Zyla API Hub**, **API.market**, **MCP Marketplace Approved 8.0**) AND autonomous pay-per-call **Base Mainnet USDC (`x402 v2`, Zero.xyz & x402scan)**.
 
-## #0 Flagship Standalone API (#17 · 13th Edge Gateway · 118 Paid APIs): Cloud, AI & SaaS Outage Radar, LLM Failover Health & Global Internet Disruption (`v1.0.0`)
+## #0 Flagship Standalone API (#17 · 13th Edge Gateway · 122 Paid APIs): Cloud, AI & SaaS Outage Radar, LLM Failover Health & Global Internet Disruption (`v1.0.0`)
 - **Live Edge Origin:** `https://webinstudio-cloud-status-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/status/*` routes + `POST /v1/trial-key` + `POST /mcp`)
 - **Live Zero-Signup Playground #15:** [Cloud, AI & SaaS Outage Radar, LLM Failover Health & Global Internet Disruption Workbench](https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html)
-- **Official MCP Registry (#15 & #14):** `io.github.webinstudio-plugins/cloud-status-outage-mcp@1.0.0` · Unified Bridge `io.github.webinstudio-plugins/webin-all-access-mcp@1.2.0` (`uvx webin-mcp`)
+- **Official MCP Registry (#15 & #14):** `io.github.webinstudio-plugins/cloud-status-outage-mcp@1.0.0` · Unified Bridge `io.github.webinstudio-plugins/webin-all-access-mcp@1.3.2` (`uvx webin-mcp`)
 - **Zero-Dep Starter Bot #14:** [`cloud-status-outage-radar`](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar)
 - **Endpoints:**
   - `GET /v1/status/ai-failover` (`/v1/preview/status/ai-failover?preferred_llm=anthropic`) — Live 6-LLM AI stack failover radar comparing OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq & Cohere in parallel to output deterministic `routingVerdict` (`ALL_PRIMARY_HEALTHY`/`FAILOVER_RECOMMENDED`/`MULTI_VENDOR_DEGRADED`), `recommendedLlmProvider`, `fallbackLlmProvider`, `rankedLlmProviders` & retry backoff advice
@@ -28,14 +28,16 @@
   - `GET /v1/geo/space-weather` (`/v1/preview/geo/space-weather`) — Official NOAA Space Weather Prediction Center (SWPC) live planetary Kp index, 24h peak Kp, NOAA Geomagnetic Storm Scale (`G0`–`G5`), GNSS/RTK & LEO satellite drag risk tier (`NOMINAL`/`ELEVATED_GPS_DRIFT`/`STORM_WARNING`) & official SWPC alerts
   - `GET /v1/geo/supply-chain-risk` (`/v1/preview/geo/supply-chain-risk?city=Busan&radius_km=500`) — Unified 6-source Supply-Chain Geo-Risk synthesis fusing Weather Ops + Air Quality + Marine Sea-State + USGS Earthquakes + NASA EONET v3 active natural hazards (wildfires/storms/volcanoes/floods) + NOAA SWPC Kp into `0-100` `disruptionScore` & `disruptionTier`
 
-## #1 Flagship Standalone API (#15 · 11th Edge Gateway): Website Tech Stack (BuiltWith/Wappalyzer Alt), HTTP Security Headers Grader, TLS CT Subdomains & AI Crawler Policy (`v1.0.0`)
-- **Live Edge Origin:** `https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/asm/*` routes + `POST /v1/trial-key` + `POST /mcp`)
+## #1 Flagship Standalone API (#15 · 11th Edge Gateway): Website Tech Stack (BuiltWith/Wappalyzer Alt), SecurityHeaders.com Drop-In Replacement, TLS CT Subdomains & AI Crawler Policy (`v1.1.0`)
+- **Live Edge Origin:** `https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev` (`8` commercial endpoints + `8` zero-signup `/v1/preview/*` routes + `POST /v1/trial-key` + `POST /mcp`)
 - **Live Zero-Signup Playground #13:** [Website Tech Stack, HTTP Security Headers Grader, TLS CT Subdomains & AI Crawler Policy Workbench](https://webinstudio-plugins.github.io/webin-studio-products/web-asm-scanner.html)
 - **Subscribe via RapidAPI Hub (#15):** [Website Tech Stack, Security Headers & CT Subdomains API](https://rapidapi.com/webinstudio-plugins/api/website-tech-stack-security-headers-ct-subdomains-api) (`$0` Basic · `$29/mo` Pro · `$79/mo` Ultra · `$199/mo` Mega)
-- **Subscribe via MCPize (#11):** [Web ASM, Tech Stack & Security Headers MCP](https://mcpize.com/mcp/web-asm-techstack-security-mcp) (`6` live MCP tools)
-- **Official MCP Registry (#12):** `io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0`
+- **Subscribe via MCPize (#11):** [Web ASM, Tech Stack & Security Headers MCP](https://mcpize.com/mcp/web-asm-techstack-security-mcp) (`8` live MCP tools)
+- **Official MCP Registry (#12):** `io.github.webinstudio-plugins/web-asm-techstack-mcp@1.1.0`
 - **Zero-Dep Starter Bot #12:** [`web-asm-techstack-scanner`](https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/web-asm-techstack-scanner)
 - **Endpoints:**
+  - `GET /v1/security-headers-compat` (`/v1/preview/security-headers-compat?url=https://stripe.com`) — **New v1.1.0:** Drop-in replacement for SecurityHeaders.com (sunsetting April 2026) auditing all 6 canonical headers + info-leak checks (`Server`, `X-Powered-By`, `COOP`) into `A+..F` grade, `0-100` score & copy-paste Nginx, Cloudflare Workers, Vercel & Next.js remediation snippets
+  - `POST / GET /v1/security-headers-batch` (`/v1/preview/security-headers-batch?urls=https://stripe.com,https://github.com&minGrade=B`) — **New v1.1.0:** 20-URL CI/CD batch HTTP security headers grader with configurable `minGrade` pass/fail gate (`ciPassed`) & per-URL grades
   - `GET /v1/asm/tech-stack` (`/v1/preview/asm/tech-stack?domain=stripe.com`) — BuiltWith & Wappalyzer alternative combining live SSRF-guarded HTTPS HTML, HTTP headers & Cloudflare DoH (TXT/NS/MX/CNAME) to fingerprint 101+ enterprise technologies across 8 categories + 36 SaaS DNS TXT verification signals
   - `GET /v1/asm/security-headers` (`/v1/preview/asm/security-headers?domain=stripe.com`) — Live HTTPS security headers & Set-Cookie auditor evaluating HSTS, CSP, X-Frame-Options, nosniff, Referrer-Policy, Permissions-Policy, COOP/CORP/COEP, Server/X-Powered-By leaks & cookies into `0-100` `securityScore`, `A+..F` grade & prioritized remediation
   - `GET /v1/asm/ct-subdomains` (`/v1/preview/asm/ct-subdomains?domain=stripe.com`) — TLS Certificate Transparency subdomain discovery (CertSpotter CT + HackerTarget fallback) returning up to 200 deduplicated subdomains, wildcard certs, CA issuers, 30-day expiring certs & high-value attack surfaces (`admin`, `staging`, `vpn`, `auth`, `internal`)
@@ -142,13 +144,15 @@
   - `GET /v1/kyb/lei-lookup` (`/v1/preview/kyb/lei-lookup?query=Apple+Inc&country=US`) — Official GLEIF Global LEI search by 20-char LEI, legal name, country, or SWIFT/BIC
   - `GET /v1/kyb/batch-screen` (`/v1/preview/kyb/batch-screen?names=Apple+Inc,Lazarus+Group,Sberbank`) — Batch OFAC entity and crypto wallet screening for up to 25 items per request
 
-## #5 Flagship Standalone API: SEC EDGAR Insider Trading, 13F & GAAP Financials (`v1.0.0`)
-- **Live Edge Origin:** `https://webinstudio-sec-edgar-api.thenthenthen.workers.dev` (`6` commercial endpoints + `6` zero-signup `/v1/preview/sec/*` routes + `POST /mcp`, registered on Zero.xyz `8` URLs)
+## #5 Flagship Standalone API: SEC EDGAR Insider Trading, 13F QoQ Diff & GAAP Financials (`v1.1.0`)
+- **Live Edge Origin:** `https://webinstudio-sec-edgar-api.thenthenthen.workers.dev` (`8` commercial endpoints + `8` zero-signup `/v1/preview/sec/*` routes + public Atom feed `/v1/sec/form4-insider-buys.xml` + `POST /mcp`, registered on Zero.xyz & x402scan)
 - **Subscribe via RapidAPI Hub (#6):** [SEC EDGAR Insider Trading, 13F & GAAP Financials](https://rapidapi.com/webinstudio-plugins-webinstudio-plugins-default/api/sec-edgar-insider-trading-13f-gaap-financials) (`$0` Basic · `$29/mo` Pro · `$79/mo` Ultra · `$199/mo` Mega)
-- **Subscribe via MCPize (#2):** [SEC EDGAR Insider Trading, 13F & GAAP MCP](https://mcpize.com/mcp/sec-edgar-insider-13f-gaap) (`$0 / $19 / $49 / $149` · 6 tools)
+- **Subscribe via MCPize (#2):** [SEC EDGAR Insider Trading, 13F & GAAP MCP](https://mcpize.com/mcp/sec-edgar-insider-13f-gaap) (`$0 / $19 / $49 / $149` · 8 tools)
 - **MCP Marketplace (#3, Approved 8.0):** [Webin SEC EDGAR MCP](https://mcp-marketplace.io/server/webin-sec-edgar-form-4-insider-trading-13f-gaap-mcp)
-- **Official MCP Registry (#3):** `io.github.webinstudio-plugins/sec-edgar-mcp@1.0.0`
+- **Official MCP Registry (#3):** `io.github.webinstudio-plugins/sec-edgar-mcp@1.1.0`
 - **Endpoints:**
+  - `GET /v1/sec/13f-qoq-diff` (`/v1/preview/sec/13f-qoq-diff?cik=0001067983`) — **New v1.1.0:** CUSIP-deduplicated Form 13F-HR QoQ institutional portfolio diff (D1-cached) returning `newPositions`, `exitedPositions`, `increasedPositions`, `decreasedPositions`, `sharesDelta`, `pctChange` & `valueDeltaUsd` for Berkshire Hathaway or any 10-digit CIK
+  - `GET /v1/sec/form4-insider-buys-feed` (`/v1/preview/sec/form4-insider-buys-feed?minUsd=250000`) — **New v1.1.0:** Zero-noise high-signal C-suite & Director Form 4 open-market purchase feed (Code `P` >= `$250k`, excluding RSU/option/tax noise, D1-cached; public Atom 1.0 XML at `GET /v1/sec/form4-insider-buys.xml`)
   - `GET /v1/sec/company-resolve` (`/v1/preview/sec/company-resolve?query=AAPL`) — Ticker/name/CIK resolver + SIC + latest filing dates
   - `GET /v1/sec/insider-trades` (`/v1/preview/sec/insider-trades?ticker=TSLA`) — Real-time Form 4 XML parser with executive/director buys/sales, USD notional, 10b5-1 flags & `CLUSTER_BUY`/`NET_SELLING` signals
   - `GET /v1/sec/13f-holdings` (`/v1/preview/sec/13f-holdings?manager=berkshire`) — 30 built-in legendary hedge funds (Berkshire, Bridgewater, Citadel, Renaissance, Pershing, Scion, ARK, Point72) + any CIK with CUSIP dedup & QoQ diffs (`NEW_BUY`, `ADDED`, `TRIMMED`, `SOLD_OUT`)
@@ -190,7 +194,7 @@
 - [Activate & Verify Your Pro Key (Post-Checkout Setup)](https://webinstudio-plugins.github.io/webin-studio-products/activate.html): Zero-friction post-checkout key verifier (`WEBIN_API_...` kept strictly in RAM) with Polar.sh checkout confirmation and 1-click setup snippets for Claude/Cursor/Cline MCP (`uvx webin-mcp`), GitHub Actions secrets, cURL & Python.
 - [SEC 13F Institutional Holdings & QoQ Diff API Alternative](https://webinstudio-plugins.github.io/webin-studio-products/sec-13f-holdings-api.html): Live CUSIP-deduplicated SEC EDGAR Form 13F institutional holdings & quarter-over-quarter diffs (`NEW_BUY`, `ADDED`, `TRIMMED`, `SOLD_OUT`) across 30 built-in hedge fund slugs + arbitrary 10-digit CIKs (`$19/mo` vs FMP Ultimate `$139/mo` / SEC-API.io `$55/mo`), paired with XBRL GAAP financials.
 - [llms.txt Validator & AI Crawler robots.txt Checker API](https://webinstudio-plugins.github.io/webin-studio-products/llms-txt-checker-api.html): Live edge validator for `/llms.txt` presence/structure, 12 AI crawler rules in `/robots.txt` (`GPTBot`, `ClaudeBot`, `PerplexityBot`, `Google-Extended`, `CCBot`, `Bytespider`), RFC 9116 `security.txt`, and HTTP security grade with GitHub Actions CI gate snippets.
-- [DevSecOps MCP Server for Claude Code, Cursor, Windsurf, Cline & Codex CLI](https://webinstudio-plugins.github.io/webin-studio-products/mcp-devsecops-server.html): Role-scoped `uvx webin-mcp --suite devsecops` (`v1.3.1`, 6 focused tools with 55–65% fewer schema tokens vs 16-tool `--suite all`) + zero-JSON-editing `uvx webin-mcp --set-key` (`0600` credentials) for CISA KEV/EPSS, OpenSSF Scorecard, 28-vendor Cloud/LLM outages, and Web ASM.
+- [DevSecOps MCP Server for Claude Code, Cursor, Windsurf, Cline & Codex CLI](https://webinstudio-plugins.github.io/webin-studio-products/mcp-devsecops-server.html): Role-scoped `uvx webin-mcp --suite devsecops` (`v1.3.2`, 8 focused tools including `webin_security_headers_compat` & `webin_security_headers_batch`, with 55–65% fewer schema tokens vs 20-tool `--suite all`) + zero-JSON-editing `uvx webin-mcp --set-key` (`0600` credentials) for CISA KEV/EPSS, OpenSSF Scorecard, 28-vendor Cloud/LLM outages, and Web ASM.
 - [SecurityHeaders API Alternative — HTTP Security Headers & Set-Cookie Grader](https://webinstudio-plugins.github.io/webin-studio-products/securityheaders-api-alternative.html): Drop-in replacement for Snyk's discontinued SecurityHeaders.com API with live `A+`–`F` header & cookie grading, 6-line GitHub Actions CI gate, and Python/Node.js/cURL snippets.
 - [South Korea KRX, KOSPI/KOSDAQ Foreign Flow & DART Financials API](https://webinstudio-plugins.github.io/webin-studio-products/korea-krx-dart-api.html): Bilingual EN/KO South Korea KRX foreign/institutional/retail net flow (`수급`), normalized GAAP financials & live USD/KRW stock quotes (`005930` Samsung, `000660` SK Hynix, `035420` NAVER).
 - [BuiltWith Alternative API — Live Tech Stack & Security Headers Scanner](https://webinstudio-plugins.github.io/webin-studio-products/builtwith-alternative-api.html): Interactive domain tech-stack, DNS SaaS signal & HTTP security header tester (`$19/mo` vs BuiltWith `$295/mo`) with Python, Node.js & cURL snippets.
@@ -234,9 +238,9 @@
 - [Agent Web Extractor, Email & Domain Intel (#5)](https://rapidapi.com/webinstudio-plugins/api/agent-web-extractor-email-domain-intel): SSRF-safe structured webpage JSON/price/table extractor, URL-to-Markdown, MX/SPF/DMARC email verify, RDAP WHOIS, IP/ASN & OSV CVE (`$0` · `$9/mo` · `$29/mo` · `$79/mo`).
 
 ## Direct Credit-Card, Instant Free Trial, Multi-Marketplace & x402 Rails
-- **1-Click Instant Free 25-Call Trial Key (`POST /v1/trial-key`):** Zero credit card, 25 paid calls / 24h working seamlessly across **all 12 edge gateways (`112` paid APIs + `/mcp`)**.
-- [Polar.sh All-Access Pro API Key (`$19/mo` — Unlocks ALL 12 Gateways · 112 Paid APIs)](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K): One `X-Webin-Api-Key` unlocks all **6 Global Supply-Chain Weather/GeoRisk + 6 Website Tech Stack/Security Headers/CT/AI Policy + 6 AI Citation/OpenAlex/PubMed/arXiv + 6 OSS Supply Chain/OpenSSF/deps.dev + 6 Domain Security/Email Auth/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 6 SEC EDGAR + 6 US FDA/ClinicalTrials + 46 x402 MCP Gateway v2.9.0 endpoints (`112` paid APIs total)** with flat `$19/mo` billing.
-- [MCPize #1 Storefront (`v2.8.0`, 21 Live MCP Tools)](https://mcpize.com/mcp/webin-intelligence-security-suite): 1-click install for Claude Desktop, Cursor & VS Code (`$0` Free 50/mo · `$9/mo` Pro · `$29/mo` Team · `$79/mo` Scale via Stripe, or `x402` Base USDC).
+- **1-Click Instant Free 25-Call Trial Key (`POST /v1/trial-key`):** Zero credit card, 25 paid calls / 24h working seamlessly across **all 13 edge gateways (`122` paid APIs + `/mcp`)**.
+- [Polar.sh All-Access Pro API Key (`$19/mo` — Unlocks ALL 13 Gateways · 122 Paid APIs)](https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K): One `X-Webin-Api-Key` unlocks all **6 Cloud/AI Outage Radar + 6 Global Supply-Chain Weather/GeoRisk + 8 Website Tech Stack/SecurityHeaders Drop-In/CT/AI Policy + 6 AI Citation/OpenAlex/PubMed/arXiv + 6 OSS Supply Chain/OpenSSF/deps.dev + 6 Domain Security/Email Auth/RDAP/BGP + 6 US Fed Liquidity/Treasury/FX/Macro + 6 CVE/KEV/EPSS/OSV SBOM + 6 US Federal Contracts/GovCon + 6 Global KYB/OFAC + 8 SEC EDGAR (incl. 13F QoQ Diff & Form 4 Open-Market Buys) + 6 US FDA/ClinicalTrials + 46 x402 MCP Gateway v2.9.0 endpoints (`122` paid APIs total)** with flat `$19/mo` billing.
+- [MCPize #1 Storefront (`v2.10.0`, 28 Live MCP Tools)](https://mcpize.com/mcp/webin-intelligence-security-suite): 1-click install for Claude Desktop, Cursor & VS Code (`$0` Free 50/mo · `$9/mo` Pro · `$29/mo` Team · `$79/mo` Scale via Stripe, or `x402` Base USDC).
 - [MCPize #2 SEC EDGAR Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/sec-edgar-insider-13f-gaap): Form 4 insider trading, 30-manager 13F diffs & XBRL GAAP (`$0 / $19 / $49 / $149`).
 - [MCPize #3 US FDA Biotech Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/us-fda-clinical-trials-biotech-mcp): ClinicalTrials.gov v2 catalysts, Drugs@FDA approvals, FAERS & recalls.
 - [MCPize #4 Global KYB & OFAC Storefront (`v1.0.0`, 6 Live MCP Tools)](https://mcpize.com/mcp/global-kyb-lei-ofac-sanctions-mcp): GLEIF LEI ownership trees, 20,028 OFAC SDN/Consolidated entities, 1,063 crypto wallets & SHA-256 audit receipts.
@@ -251,13 +255,14 @@
 - **Zyla API Hub (`45+` Public Listings Pipeline)** · **Zero.xyz (`112+` Live Endpoints)** · **MCP Marketplace (`Approved 8.0` on SEC EDGAR & US FDA)**.
 - [Autonomous Agent `x402` Gateway (`v2.9.0`)](https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/llms.txt): Full 46-endpoint REST & 19-tool Streamable HTTP MCP specification for Base Mainnet USDC (`$0.001–$0.04/call`).
 
-## 1-Click Starter Kits & Official MCP Registry (`13/13` Live)
-- [1-Click Starter Kits + GeoRisk Supply-Chain Radar, Web ASM Tech Stack Scanner, AI Citation Verifier, OSS Supply Chain Gatekeeper, Domain/Email/BGP Auditor, Fed Liquidity Macro Tracker, CVE/KEV SBOM Scanner, GovCon Radar, KYB Screener & FDA Biotech Tracker (`webin-mcp-starter-kits`)](https://github.com/webinstudio-plugins/webin-mcp-starter-kits)
+## 1-Click Starter Kits & Official MCP Registry (`16/16` Live)
+- [1-Click Starter Kits + PyPI `webin-mcp` v1.3.2 (20 tools) + GeoRisk Supply-Chain Radar, Web ASM Tech Stack Scanner, AI Citation Verifier, OSS Supply Chain Gatekeeper, Domain/Email/BGP Auditor, Fed Liquidity Macro Tracker, CVE/KEV SBOM Scanner, GovCon Radar, KYB Screener & FDA Biotech Tracker (`webin-mcp-starter-kits`)](https://github.com/webinstudio-plugins/webin-mcp-starter-kits)
 - [Open-Source Gateway Showcase (`webin-x402-mcp-gateway` v2.9.0)](https://github.com/webinstudio-plugins/webin-x402-mcp-gateway)
-- **Official MCP Registry (`13/13` live at `https://registry.modelcontextprotocol.io/v0/servers?search=webinstudio`):**
+- **Official MCP Registry (`16/16` live at `https://registry.modelcontextprotocol.io/v0.1/servers?search=webinstudio`):**
+  - `io.github.webinstudio-plugins/webin-all-access-mcp@1.3.2`
   - `io.github.webinstudio-plugins/x402-intelligence-gateway@2.9.0`
-  - `io.github.webinstudio-plugins/webin-mcpize-intel-server@2.8.0`
-  - `io.github.webinstudio-plugins/sec-edgar-mcp@1.0.0`
+  - `io.github.webinstudio-plugins/webin-mcpize-intel-server@2.10.0`
+  - `io.github.webinstudio-plugins/sec-edgar-mcp@1.1.0`
   - `io.github.webinstudio-plugins/fda-clinical-mcp@1.0.0`
   - `io.github.webinstudio-plugins/kyb-sanctions-mcp@1.0.0`
   - `io.github.webinstudio-plugins/govcon-intel-mcp@1.0.0`
@@ -266,8 +271,9 @@
   - `io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0`
   - `io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0`
   - `io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0`
-  - `io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0`
+  - `io.github.webinstudio-plugins/web-asm-techstack-mcp@1.1.0`
   - `io.github.webinstudio-plugins/georisk-weather-mcp@1.0.0`
+  - `io.github.webinstudio-plugins/cloud-status-outage-mcp@1.0.0`
 
 ## VS Code Security Extensions (Webin Studio)
 - [MCP Guard](https://marketplace.visualstudio.com/items?itemName=webin-studio.webin-mcp-guard)

@@ -577,7 +577,7 @@ test('v2.9.0 Portal Parity: index.html links Cloud Status Radar (#17 · 118 APIs
   assert.ok(indexHtml.includes('web-asm-techstack-scanner'), 'index.html must link starter bot #12');
   assert.ok(indexHtml.includes('georisk-supplychain-radar'), 'index.html must link starter bot #13');
   assert.ok(indexHtml.includes('cloud-status-outage-radar'), 'index.html must link starter bot #14');
-  assert.ok(indexHtml.includes('118 Paid Edge APIs') || indexHtml.includes('118 Paid APIs'), 'index.html must reflect 118 paid APIs');
+  assert.ok(indexHtml.includes('122 Paid Edge APIs') || indexHtml.includes('122 Paid APIs'), 'index.html must reflect 122 paid APIs');
 
   const x402 = JSON.parse(fs.readFileSync(path.join(DOCS_DIR, '.well-known', 'x402.json'), 'utf8'));
   assert.equal(x402.version, '2.9.0');
@@ -659,10 +659,12 @@ test('v2.9.0 Portal Parity: index.html links Cloud Status Radar (#17 · 118 APIs
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/domain-bgp-intel-mcp@1.0.0'), 'llms.txt must list Domain/BGP Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/oss-supplychain-mcp@1.0.0'), 'llms.txt must list OSS Supply Chain Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/sci-citation-intel-mcp@1.0.0'), 'llms.txt must list Sci Citation Official MCP Registry ID');
-  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/web-asm-techstack-mcp@1.0.0'), 'llms.txt must list Web ASM Tech Stack Official MCP Registry ID');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/web-asm-techstack-mcp@1.1.0'), 'llms.txt must list Web ASM Tech Stack Official MCP Registry ID v1.1.0');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/sec-edgar-mcp@1.1.0'), 'llms.txt must list SEC EDGAR Official MCP Registry ID v1.1.0');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/georisk-weather-mcp@1.0.0'), 'llms.txt must list GeoRisk Weather Official MCP Registry ID');
   assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/cloud-status-outage-mcp@1.0.0'), 'llms.txt must list Cloud Status Outage Official MCP Registry ID');
-  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/webin-all-access-mcp@1.2.0'), 'llms.txt must list All-Access Official MCP Registry ID v1.2.0');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/webin-all-access-mcp@1.3.2'), 'llms.txt must list All-Access Official MCP Registry ID v1.3.2');
+  assert.ok(llmsTxt.includes('io.github.webinstudio-plugins/webin-mcpize-intel-server@2.10.0'), 'llms.txt must list MCPize Official MCP Registry ID v2.10.0');
 });
 
 // =========================================================================
