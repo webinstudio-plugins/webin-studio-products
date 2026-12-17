@@ -510,31 +510,31 @@
             </div>
             <button class="copy" data-copy="example"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg> Copy</button>
           </div>
-          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-curl" id="code-curl"><code><span class="comment"># Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-curl -fsS -H "X-Webin-Api-Key: $WEBIN_API_KEY" "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-compat?url=https://stripe.com"</code></pre>
-          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-batch" id="code-batch" hidden><code><span class="comment"># Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-curl" id="code-curl"><code><span class="comment"># Free 25-call key · POST https://api.webinstudio.co.kr/v1/trial-key</span>
+curl -fsS -H "X-Webin-Api-Key: $WEBIN_API_KEY" "https://api.webinstudio.co.kr/v1/security-headers-compat?url=https://stripe.com"</code></pre>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-batch" id="code-batch" hidden><code><span class="comment"># Free 25-call key · POST https://api.webinstudio.co.kr/v1/trial-key</span>
 set -o pipefail
-curl -fsS -X POST "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-batch" \
+curl -fsS -X POST "https://api.webinstudio.co.kr/v1/security-headers-batch" \
   -H "X-Webin-Api-Key: $WEBIN_API_KEY" -H "Content-Type: application/json" \
   -d '{"urls":["https://stripe.com","https://github.com","https://cloudflare.com"],"minGrade":"B"}' | jq -e '.ciPassed == true'</code></pre>
-          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-gha" id="code-gha" hidden><code><span class="comment"># Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-gha" id="code-gha" hidden><code><span class="comment"># Free 25-call key · POST https://api.webinstudio.co.kr/v1/trial-key</span>
 - name: Check deployment headers
   shell: bash
   env:
     WEBIN_API_KEY: ${{ secrets.WEBIN_API_KEY }}
   run: |
     set -eo pipefail
-    curl -fsS -X POST "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-batch" \
+    curl -fsS -X POST "https://api.webinstudio.co.kr/v1/security-headers-batch" \
       -H "X-Webin-Api-Key: $WEBIN_API_KEY" -H "Content-Type: application/json" \
       -d '{"urls":["https://stripe.com","https://github.com","https://cloudflare.com"],"minGrade":"B"}' | jq -e '.ciPassed == true'</code></pre>
-          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-python" id="code-python" hidden><code><span class="comment"># Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-python" id="code-python" hidden><code><span class="comment"># Free 25-call key · POST https://api.webinstudio.co.kr/v1/trial-key</span>
 import json
 import os
 from urllib.request import Request, urlopen
 
 gate = {"urls":["https://stripe.com","https://github.com","https://cloudflare.com"],"minGrade":"B"}
 request = Request(
-    "https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-batch",
+    "https://api.webinstudio.co.kr/v1/security-headers-batch",
     data=json.dumps(gate).encode(),
     headers={"X-Webin-Api-Key": os.environ["WEBIN_API_KEY"],
              "Content-Type": "application/json"},
@@ -544,11 +544,11 @@ with urlopen(request, timeout=60) as response:
 print(result.get("averageScore"))
 if result.get("ciPassed") is not True:
     raise SystemExit("Header gate failed")</code></pre>
-          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-node" id="code-node" hidden><code><span class="comment">// Free 25-call key · POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+          <pre role="tabpanel" tabindex="0" aria-labelledby="tab-node" id="code-node" hidden><code><span class="comment">// Free 25-call key · POST https://api.webinstudio.co.kr/v1/trial-key</span>
 <span class="comment">// Node 18+ · save as headers.mjs</span>
 const key = process.env.WEBIN_API_KEY;
 if (!key) throw new Error("Set WEBIN_API_KEY");
-const response = await fetch("https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-batch", {
+const response = await fetch("https://api.webinstudio.co.kr/v1/security-headers-batch", {
   method: "POST",
   headers: { "X-Webin-Api-Key": key, "Content-Type": "application/json" },
   body: JSON.stringify({"urls":["https://stripe.com","https://github.com","https://cloudflare.com"],"minGrade":"B"})
@@ -641,7 +641,7 @@ if (result.ciPassed !== true) process.exitCode = 1;</code></pre>
           </div>
         </div>
         <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/security-headers-compat?url=https://stripe.com"></div>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/security-headers-compat?url=https://stripe.com"></div>
         <nav class="row" aria-label="Related tools">
           <a href="./web-asm-scanner.html">Web ASM scanner</a>
           <a href="./builtwith-alternative-api.html">BuiltWith API alternative</a>
@@ -714,7 +714,7 @@ if (result.ciPassed !== true) process.exitCode = 1;</code></pre>
       panel.hidden = !target;
       if (!target) return;
 
-      const src = `https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/badge/security-headers.svg?url=${encodeURIComponent(target)}`;
+      const src = `https://api.webinstudio.co.kr/badge/security-headers.svg?url=${encodeURIComponent(target)}`;
       preview.alt = `Security Headers grade badge for ${new URL(target).host}`;
       preview.src = src;
       document.getElementById('badge-markdown').textContent = `[![Security Headers](${src})](${page})`;
