@@ -1,9 +1,9 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#060911">
+  <meta name="theme-color" content="#05080F">
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
   <title>GitHub Repo Security Audit · Webin Studio</title>
   <meta name="description" content="Review repository security grades, CISA KEV exposure, EPSS scores, dependencies and OpenSSF checks. Copy a README badge or GitHub Actions workflow.">
@@ -45,9 +45,9 @@
   <style>
     :root{
       color-scheme:dark;
-      --bg:#060911;--panel:#0b1120;--raised:#101828;--line:#1e293b;--edge:#202b3d;
-      --text:#f4f7fc;--sub:#c6d3e6;--muted:#9fb0c8;--green:#10b981;--mint:#43e5b2;
-      --sky:#38bdf8;--amber:#f59e0b;--red:#ef4444;
+      --bg:#05080F;--panel:#0B111F;--raised:#10192B;--line:#1D2A3F;--edge:#223047;
+      --text:#f4f7fc;--sub:#c6d3e6;--muted:#9fb0c8;--green:#10b981;--mint:#34E5B2;
+      --sky:#38bdf8;--amber:#f59e0b;--red:#FF5C6C;
       --mono:"JetBrains Mono",Consolas,monospace;
       --sans:"Plus Jakarta Sans",Arial,sans-serif;
     }
@@ -57,7 +57,7 @@
     [hidden]{display:none!important}
     a{color:inherit;text-decoration:none}
     a:hover{color:var(--mint)}
-    button,input{color:inherit;font:inherit;min-width:0}
+    button,input,select,textarea{color:inherit;font:inherit;min-width:0}
     button,summary{cursor:pointer}
     button{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:none;border:0;padding:0;font-weight:700}
     button,a,input,summary{transition:background-color .18s,color .18s,border-color .18s,box-shadow .18s}
@@ -74,7 +74,7 @@
     .brand{font-size:20px;letter-spacing:-.8px;font-weight:800;gap:10px;white-space:nowrap}
     .brand svg{width:36px;height:28px}
     header{position:sticky;top:0;background:rgb(6 9 17/.94);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);z-index:10}
-    .navbar{position:relative;display:flex;align-items:center;gap:clamp(20px,3vw,50px);min-height:74px}
+    .navbar{position:relative;display:flex;align-items:center;gap:clamp(20px,3vw,50px);min-height:68px}
     .links{margin-left:auto;gap:clamp(18px,2.4vw,38px);color:var(--sub);font-weight:600;font-size:13px}
     .btn,.primary,.copy,.small-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:13px;line-height:1.35;min-height:40px;padding:10px 16px;border-radius:9px;border:1px solid #2b3950;background:var(--raised);color:var(--text)}
     .btn:hover,.copy:hover,.small-btn:hover{border-color:#435572;background:#182438;color:var(--text)}
@@ -83,42 +83,43 @@
     .primary .ic,.copy .ic,.small-btn .ic{width:16px;height:16px}
     .primary .ic{stroke-width:2.3}
     #menu{display:none}
-    .hero{position:relative;isolation:isolate;padding:64px 0 38px}
+    .hero{position:relative;isolation:isolate;padding:clamp(32px,4.3vh,52px) 0 clamp(28px,4vh,48px)}
     .hero::before,.hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
-    .hero::before{background:radial-gradient(ellipse at 74% 22%,#0d826d21,transparent 49%),radial-gradient(ellipse at 5% 50%,#12437d16,transparent 50%)}
-    .hero::after{background-image:linear-gradient(#a4cdeb09 1px,transparent 1px),linear-gradient(90deg,#a4cdeb09 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 100%)}
-    .hero-layout{display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,1fr);gap:clamp(28px,4.6vw,74px);align-items:center}
+    .hero::before{background:radial-gradient(ellipse at 69% 35%,#0e896e35,transparent 55%),radial-gradient(ellipse at 5% 50%,#12437d16,transparent 50%)}
+    .hero::after{background-image:linear-gradient(#a4cdeb0b 1px,transparent 1px),linear-gradient(90deg,#a4cdeb0b 1px,transparent 1px);background-size:48px 48px;mask-image:linear-gradient(#000,transparent 100%)}
+    .hero-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);gap:clamp(32px,5vw,78px);align-items:center}
     .hero-layout>*,.pair>*,.grid>*,.panel>*,.bar>*,.stat>*,.share>*,.title>*,.foot>*{min-width:0}
-    h1{font-size:clamp(50px,5.05vw,74px);letter-spacing:-.046em;line-height:1.09;font-weight:800}
-    h1 span{display:block;color:var(--mint)}
-    .intro{font-size:clamp(15px,1.22vw,17px);line-height:1.7;color:var(--sub);max-width:510px;margin:19px 0 26px}
+    h1{font-size:clamp(50px,4.95vw,72px);letter-spacing:-.046em;line-height:1.09;font-weight:800}
+    h1 span{display:block;color:var(--mint);background:linear-gradient(102deg,#66f6ce,#21d8a4 78%);background-clip:text;-webkit-text-fill-color:transparent;padding-bottom:.08em}
+    .contours{position:absolute;inset:0;z-index:-1;width:100%;height:100%;pointer-events:none;mask-image:linear-gradient(transparent,#000 25%,#000 85%,transparent)}
+    .command{min-width:0}
+    .intro{font-size:clamp(15px,1.2vw,17px);line-height:1.62;color:var(--sub);max-width:500px;margin:12px 0 23px}
     .query{display:flex;align-items:center;gap:12px;background:#0b1220;border:1px solid #3a5367;box-shadow:0 0 0 4px #43e5b209,0 5px 28px #0003;padding:7px 7px 7px 18px;border-radius:14px}
     .query:focus-within{border-color:var(--mint);box-shadow:0 0 0 4px #43e5b214}
     .github{width:23px;height:23px;fill:currentColor}
     #ra-repo-input{flex:1;width:100%;font:500 15px var(--mono);background:transparent;border:0;outline:none;height:46px;padding:0}
     input::placeholder{color:#889cb6}
-    #ra-repo-input::placeholder{font:500 13px var(--sans)}
+    #ra-repo-input::placeholder{font:500 14px var(--mono)}
     #ra-repo-input:placeholder-shown{text-overflow:ellipsis}
     #ra-scan-btn{min-height:48px;padding:12px 18px;font-size:14px;white-space:nowrap;flex:none}
     #ra-scan-btn::after{content:"";width:14px;height:14px;background:currentColor;clip-path:polygon(0 43%,73% 43%,41% 11%,52% 0,100% 50%,52% 100%,41% 89%,73% 57%,0 57%)}
-    .preset-label{font-size:12px;color:var(--muted);font-weight:600;margin:19px 0 10px}
-    .chips{gap:8px;flex-wrap:wrap}
-    .preset-chip{min-height:35px;background:#0d1422;border:1px solid #28344a;color:var(--sub);font-size:12px;letter-spacing:-.1px;padding:7px 12px;border-radius:30px;line-height:1.35}
+    .preset-label{font-size:12px;color:var(--muted);font-weight:600;margin:16px 0 9px}
+    .chips{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    .preset-chip{justify-content:flex-start;text-align:left;gap:12px;padding:10px 14px;background:#0b1321d9;border:1px solid #253249;color:var(--text);font-size:13px;letter-spacing:-.02em;border-radius:10px;line-height:1.4}
+    .preset-chip small{display:block;color:var(--muted);font-size:10.5px;font-weight:500;margin-top:2px;letter-spacing:0}
     .preset-chip:hover,.preset-chip[aria-pressed=true]{color:var(--mint);border-color:#227660;background:#0b2928}
-    .preset-chip svg{width:17px;height:17px;color:var(--text)}
-    .preset-chip .express{font:400 16px Arial;letter-spacing:-1px}
-    @media(min-width:1330px){
-      .chips{gap:6px}
-      .preset-chip{padding-inline:8px;gap:6px}
-    }
-    @media(min-width:981px) and (max-width:1329px){
-      .chips{display:grid;grid-template-columns:repeat(3,max-content)}
-    }
+    .preset-chip svg,.preset-chip .express{width:22px;height:22px;flex:none;color:var(--text)}
+    .preset-chip .express{font:400 20px/1 Arial;letter-spacing:-1.5px}
+    #ra-manifest-form{display:grid;gap:12px;font-size:12px}
+    #ra-manifest-type,#ra-manifest-input{padding:10px 12px;font:500 12px/1.6 var(--mono);border:1px solid #33465e;border-radius:9px;background:#070d19}
+    #ra-manifest-input{width:100%;resize:vertical;min-height:148px}
+    #ra-manifest-input:focus,#ra-manifest-type:focus{outline:1px solid var(--mint)}
+    #ra-status-bar:empty{display:none}
     .muted,.subtitle{color:var(--muted)}
     .mono,code,pre,.td-num,.ver-tag,.eco-tag{font-family:var(--mono)}
     details summary{list-style:none}
     summary::-webkit-details-marker{display:none}
-    .access{margin-top:20px;font-size:12px}
+    .access{margin-top:15px;font-size:12px}
     .access summary{display:flex;align-items:center;flex-wrap:wrap;gap:10px 16px;width:fit-content;color:var(--muted);font-weight:600}
     .access summary:hover,.raw summary:hover{color:var(--text)}
     .key-label{display:inline-flex;align-items:center;gap:6px}
@@ -128,7 +129,7 @@
     .key-box{margin-top:12px}
     .key-box input{background:var(--bg);border-radius:7px;border:1px solid var(--edge);padding:10px;flex:1 1 220px}
     .pill,.eco-tag,.ver-tag{display:inline-flex;align-items:center;justify-content:center;width:fit-content;gap:6px;font-size:11px;font-weight:600;line-height:1.45;padding:4px 9px;border-radius:6px;color:var(--tone,var(--sub));border:1px solid color-mix(in srgb,currentColor 21%,transparent);background:color-mix(in srgb,currentColor 8%,transparent)}
-    .pill{white-space:nowrap}
+    .pill,.ver-tag{max-width:100%;overflow-wrap:anywhere;text-wrap:pretty}
     .pill-green{--tone:var(--mint)}.pill-amber{--tone:#ffc155}.pill-red{--tone:#ff8086}.pill-sky,.eco-tag{--tone:#69cdff}.pill-neutral,.ver-tag{--tone:var(--sub)}
     .spec-tag{display:inline-flex;vertical-align:middle;white-space:nowrap;font:600 10px/1.4 var(--mono);padding:2px 6px;border:1px solid;border-radius:5px}
     .spec-floor{color:#ffd180;background:#f59e0b17;border-color:#f59e0b50}
@@ -137,42 +138,61 @@
     #ra-status-bar{font-size:12px;color:var(--muted);line-height:1.6;margin-top:12px;overflow-wrap:anywhere}
     #ra-error-banner{margin-top:12px;padding:12px 16px;border:1px solid #ef44444a;color:#ffadb0;background:#ef444414;border-radius:10px;overflow-wrap:anywhere}
     .panel{border:1px solid var(--edge);border-radius:17px;background:var(--panel);min-width:0;padding:26px;box-shadow:0 5px 20px #0000000c}
-    #ra-report-section{padding:0;background:linear-gradient(115deg,#0f1a29,#0b1120 62%);border-color:#2b3c50;box-shadow:0 18px 54px #0003,0 0 45px #10b98107;overflow:hidden}
-    .report-top{padding:17px 24px;border-bottom:1px solid var(--line);background:#101b2a80}
+    #ra-report-section{padding:0;scroll-margin-top:82px;background:radial-gradient(ellipse at 13% 29%,#12333866,transparent 48%),linear-gradient(112deg,#0d1725,#0b111f 65%);border-color:#304655;box-shadow:0 18px 54px #0004,inset 0 1px 0 #ffffff08}
+    .report-top{padding:16px 22px;border-bottom:1px solid #243445;background:#13213270;border-radius:17px 17px 0 0;gap:9px}
+    .report-top .ic,#breakdown-title .ic{color:var(--mint);width:20px;height:20px}
+    .domain{font-size:11px;color:var(--muted)}
+    #source{border-radius:20px;font-size:11px}
+    #ra-report-section[aria-busy=true] .report-body{filter:grayscale(1);color:var(--muted)}
     .title{gap:10px;line-height:1.35;letter-spacing:-.035em;font-weight:700;font-size:19px}
     .title>.ic{color:var(--mint);width:22px;height:22px}
     .report-top .title{font-size:16px}
     .small-btn{background:transparent;min-height:32px;font-size:12px;padding:7px 10px;color:var(--sub);border-radius:7px}
-    .report-body{padding:24px 26px 26px}
-    #ra-repo-title{font-size:clamp(18px,1.62vw,23px);letter-spacing:-.045em;line-height:1.4;overflow-wrap:anywhere}
+    .report-body{padding:19px 24px 20px}
+    #ra-repo-title{font-size:17px;letter-spacing:-.035em;line-height:1.4;overflow-wrap:anywhere;min-width:0}
     .text-link,#ra-repo-link{font-weight:600;font-size:12px;color:var(--sky)}
     .text-link:hover,#ra-repo-link:hover{color:#8fdcff;text-decoration:underline}
-    #ra-manifest-meta{font:400 12px/1.65 var(--mono);color:var(--muted);margin-top:6px;overflow-wrap:anywhere;text-wrap:pretty}
-    .readout{margin-top:23px;display:grid;grid-template-columns:minmax(170px, .9fr) minmax(225px,1.25fr);gap:20px;align-items:center}
-    .dial{display:grid;justify-items:center;gap:14px;min-width:0}
-    #ra-grade-ring{--grade:#43e5b2;position:relative;width:min(100%,196px);aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;color:var(--grade);background:radial-gradient(closest-side,color-mix(in srgb,var(--grade) 12%,transparent),transparent)}
+    #ra-manifest-meta{font:400 12px/1.65 var(--mono);color:var(--muted);margin-bottom:12px;overflow-wrap:anywhere;text-wrap:pretty}
+    .readout{display:grid;grid-template-columns:minmax(0, .82fr) minmax(0,1.23fr);gap:26px;align-items:center}
+    .dial{display:grid;justify-items:center;gap:7px;min-width:0}
+    #ra-grade-ring{--grade:#34E5B2;position:relative;width:min(100%,clamp(145px,18vh,168px));aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;isolation:isolate;color:var(--grade);background:radial-gradient(closest-side,color-mix(in srgb,var(--grade) 12%,transparent),transparent)}
     #ra-grade-ring[data-grade=ready]{--grade:#38bdf8}
     #ra-grade-ring[data-grade=ready] .gauge-value{stroke-dashoffset:100}
-    #ra-grade-ring[data-grade=A]{--grade:#43e5b2}
+    #ra-grade-ring[data-grade=A]{--grade:#34E5B2}
     #ra-grade-ring[data-grade=B]{--grade:#2dd4bf}
     #ra-grade-ring[data-grade=C]{--grade:#f59e0b}
     #ra-grade-ring[data-grade=D]{--grade:#fb923c}
     #ra-grade-ring[data-grade=F]{--grade:#ef4444}
     .gauge{width:100%;height:100%;position:absolute;inset:0;z-index:-1;fill:none}
     .gauge-value{filter:drop-shadow(0 0 5px color-mix(in srgb,currentColor 45%,transparent));transition:stroke-dashoffset .6s}
-    #ra-grade-letter{font:800 clamp(64px,5.5vw,82px)/1 var(--sans);letter-spacing:-.065em;padding-right:.065em;text-shadow:0 0 25px #43e5b21f}
-    #ra-grade-score{font:500 13px/1.6 var(--mono);color:var(--sub);margin-top:5px}
-    #ra-grade-verdict{font:600 10px/1.45 var(--mono);color:var(--mint);display:flex;align-items:center;gap:7px;text-align:center;background:#10b98112;border:1px solid #10b9813b;padding:6px 9px;border-radius:7px;text-wrap:balance}
+    #ra-grade-letter{font:800 clamp(52px,4.2vw,64px)/1 var(--sans);letter-spacing:-.065em;padding-right:.065em;text-shadow:0 0 25px #43e5b21f}
+    #ra-grade-score{font:500 12px/1.6 var(--mono);color:var(--sub);margin-top:4px}
+    #ra-grade-verdict{font:600 10px/1.45 var(--mono);color:var(--mint);display:flex;align-items:center;gap:7px;text-align:center;background:#10b98112;border:1px solid #10b9813b;padding:4px 9px;border-radius:7px;text-wrap:balance;text-transform:uppercase;letter-spacing:.04em}
     #ra-grade-verdict[data-status="partial"],#ra-grade-verdict[data-status="warn"]{background:rgba(245,158,11,.14);border-color:rgba(245,158,11,.42);color:#ffc155}
     #ra-grade-verdict[data-status="blocked"]{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.45);color:#ff8086}
     #ra-grade-verdict[data-status="ready"]{--sky:#7dd3fc;background:rgba(56,189,248,.12);border-color:rgba(56,189,248,.35);color:#7dd3fc}
     .partial-note{margin-top:16px;padding:10px 14px;border-radius:10px;background:rgba(245,158,11,.11);border:1px solid rgba(245,158,11,.36);color:#fde68a;font-size:12px;line-height:1.55}
-    .stat{min-height:49px;border-bottom:1px solid #223044;gap:7px;padding:8px 0}
+    .stat{min-height:clamp(36px,4.5vh,42px);border-bottom:1px solid #223044;gap:7px;padding:8px 0}
     .stat:last-child{border:0}
-    .stat dt{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--sub);font-weight:500;letter-spacing:-.15px}
+    .stat dt{display:flex;align-items:center;gap:9px;font-size:13px;color:var(--sub);font-weight:500;letter-spacing:-.15px}
     .stat .ic{width:16px;height:16px;color:#89a3be}
-    .stat strong{font:600 15px var(--mono);letter-spacing:-.45px;white-space:nowrap}
-    #ra-stat-kev,#ra-stat-scorecard{color:var(--muted)}
+    .stat strong{font:600 15px var(--mono);letter-spacing:-.45px;overflow-wrap:anywhere}
+    #ra-stat-kev,#ra-stat-scorecard{color:var(--mint)}
+    #ra-stat-epss{color:#ffc155}
+    #ra-signal-breakdown{border-top:1px solid #263447;padding-top:15px;margin-top:16px}
+    #breakdown-title{display:flex;align-items:center;gap:9px;font-size:15px;letter-spacing:-.025em;margin-bottom:9px}
+    .signal{display:grid;align-items:center;grid-template-columns:minmax(190px,1.1fr) minmax(75px,1fr) 59px;gap:14px;min-height:29px;font-size:12px;color:var(--sub)}
+    .signal>span{display:flex;align-items:center;gap:9px}
+    .signal>span::before{content:"";width:6px;height:6px;flex:none;border-radius:2px;background:var(--signal)}
+    .signal strong{color:var(--signal);font:600 12px var(--mono);text-align:right}
+    .kev{--signal:#FF5C6C}.epss{--signal:#F59E0B}.cvss-gap{--signal:#38BDF8}.scorecard{--signal:#34E5B2}
+    .track{background:#202e41;height:7px;border-radius:3px;mask-image:repeating-linear-gradient(90deg,black 0 calc(5% - 2px),transparent calc(5% - 2px) 5%)}
+    .track div{height:100%;background:var(--signal);transition:width .75s cubic-bezier(.2,.7,.2,1)}
+    #ra-breakdown-insight{font-size:12px;color:#aec2d8;margin-top:12px;padding:10px 12px;background:#101e30;border:1px solid #22364d;border-radius:8px;line-height:1.55}
+    #ra-details{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;scroll-margin-top:86px}
+    .share{border-radius:0 0 17px 17px}
+    .share:has(#ra-copy-share-btn[hidden])>.ic,.share:has(#ra-copy-share-btn[hidden]) code{display:none}
+    .share:has(#ra-copy-share-btn[hidden]) .report-actions{grid-template-columns:repeat(2,1fr)}
     .share{padding:17px 24px;border-top:1px solid var(--edge);background:#09101d;gap:10px;flex-wrap:wrap}
     .report-actions{flex:1 0 100%;display:grid;grid-template-columns:1.25fr 1.2fr .95fr;gap:8px}
     .report-actions button{padding-inline:6px;gap:6px;font-size:12px;min-height:38px}
@@ -184,28 +204,37 @@
 
     .stack{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;padding-bottom:56px}
     .pair,.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-    .kit{display:flex;flex-direction:column;gap:16px}
-    .kit .title>.ic{color:var(--sky)}
-    .kit .bar{margin-top:auto}
-    /* Keep example targets out of copy actions until a scan finishes. */
-    main:has(#ra-grade-ring[data-grade=ready]) :is(.share>.ic,#ra-share-url-code,#ra-copy-share-btn,.snapshot-kit pre,.snapshot-kit .bar),
-    main:has(#ra-grade-ring:not([data-grade=ready])) .snapshot-kit .ra-ready-callout{display:none}
-    #ra-report-section:has([data-grade=ready]) .report-actions{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .deck{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+    .kit{display:flex;flex-direction:column;gap:15px;padding:21px;position:relative;background:linear-gradient(150deg,#101a2a,#0b111f 65%)}
+    .kit::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;pointer-events:none;background:radial-gradient(200px circle at var(--x,-300px) var(--y,-300px),#34e5b2aa,transparent);mask:linear-gradient(white,white) content-box,linear-gradient(white,white);mask-composite:exclude}
+    .kit:not(:hover)::before{display:none}
+    .kit .title{font-size:17px}
+    .kit .title>.ic{width:30px;height:30px;border:1px solid #34e5b231;border-radius:8px;padding:5px;background:#34e5b211}
+    .kit:nth-child(2) .title>.ic{color:#7dd3fc;background:#38bdf812;border-color:#38bdf836}
+    .kit:nth-child(3) .title>.ic{color:#b9abff;background:#a995ff12;border-color:#a995ff36}
+    .kit .bar{margin-top:auto;font-size:11px}
+    .kit .segmented button{padding:7px 8px;font-size:11px}
+    .kit .segmented,.kit .preview{min-height:39px}
+    .kit .preview{gap:6px}
+    .kit .preview img{max-width:100%}
+    .kit .copy{padding-inline:10px}
     .subtitle{font-size:13px;line-height:1.65;margin-top:6px}
     .preview{display:flex;align-items:center;gap:10px;min-height:36px;flex-wrap:wrap}
     .preview img,.badge img{max-width:100%;object-fit:contain;object-position:left}
-    #badge-caption{font-size:11px}
+    #badge-caption{font-size:11px;overflow-wrap:anywhere}
     .badge-fallback{font:500 11px var(--mono);color:var(--muted);overflow-wrap:anywhere}
     pre{font:400 12px/1.8 var(--mono);min-width:0;color:#c7d9ee;padding:16px;overflow:auto;border-radius:10px;background:#060c17;border:1px solid #1b273b;tab-size:2}
-    .kit pre{height:150px}
+    .kit pre{height:126px;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px;font-size:11px;line-height:1.75;background:#070d19}
+    #ra-mcp-cmd-code{color:var(--mint)}
+    #ra-raw-json{white-space:pre-wrap;overflow-wrap:anywhere}
     #ra-badge-md-code{white-space:pre-wrap;overflow-wrap:anywhere;color:#9ad9fa}
     #ra-action-yaml-code{color:#aeddd7}
     .segmented{display:inline-flex;align-self:flex-start;border:1px solid var(--edge);border-radius:9px;padding:3px;background:#070e1b;max-width:100%}
     .segmented button{padding:7px 12px;border:1px solid transparent;border-radius:6px;font-size:12px;color:var(--muted);line-height:1.4}
     .segmented button:hover{color:var(--text)}
     .segmented .is-active{color:var(--text);border-color:#2a3b53;background:#1b293e}
-    .scan-tabs{margin-bottom:16px;scroll-margin-top:92px}
-    .scan-tabs button{min-height:36px}
+    .scan-tabs{display:flex;margin-bottom:12px;scroll-margin-top:92px}
+    .scan-tabs button{min-height:36px;flex:1;padding:7px 3px}
     .scan-tabs [aria-selected=true]{color:var(--mint);background:#0b2928;border-color:#227660}
     .ci-card,.ci-recovery{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;color:var(--sub);font-size:13px;overflow-wrap:anywhere}
     .ci-card,#ra-error-banner:has(.ci-recovery:not([hidden])){padding:18px;border:1px solid #215049;border-radius:14px;background:linear-gradient(130deg,#0c2226,var(--panel) 65%)}
@@ -228,8 +257,8 @@
     .ra-vuln-summary{font-size:13px;color:var(--muted)}
     .scorecard-pills:not(:empty){margin-top:18px}
     .table-scroll{overflow-x:auto;margin:20px -26px -26px;border-radius:0 0 16px 16px;scrollbar-color:#334660 #0b1120}
-    table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:left;font-size:13px}
-    th,td{padding:14px 20px;border-top:1px solid var(--line);color:var(--sub)}
+    table{border-collapse:collapse;width:100%;table-layout:fixed;overflow-wrap:anywhere;text-align:left;font-size:13px}
+    th,td{padding:14px 10px;border-top:1px solid var(--line);color:var(--sub)}
     th{font-size:12px;background:var(--raised);color:var(--muted);font-weight:600}
     th:first-child,td:first-child{padding-left:26px}
     tbody tr:hover{background:#121d2f}
@@ -264,13 +293,35 @@
     .foot,.foot .row{flex-wrap:wrap;gap:12px 24px}
     .ra-toast{position:fixed;z-index:20;bottom:max(24px,env(safe-area-inset-bottom));left:50%;transform:translate(-50%,10px);padding:12px 18px;color:var(--text);background:#122338;border:1px solid #34546a;border-radius:10px;box-shadow:0 8px 28px #0006;transition:transform .2s;width:max-content;max-width:90vw;text-align:center;font-size:13px}
     .ra-toast.is-visible{transform:translate(-50%,0)}
+    @media(min-width:1101px) and (max-height:800px){
+      .navbar{min-height:60px}
+      .hero{padding:24px 0}
+      h1{font-size:clamp(52px,4.7vw,62px)}
+      .intro{margin:9px 0 17px}
+      .preset-label{margin:12px 0 7px}
+      .preset-chip{padding-block:8px}
+      .access{margin-top:12px}
+      .report-top{padding-block:13px}
+      .report-body{padding-block:16px}
+      .kit{gap:11px;padding:17px}
+    }
+    @media(min-width:1101px) and (max-width:1330px){
+      .kit .segmented,.kit .preview{min-height:45px}
+      .kit .preview{flex-direction:column;justify-content:center;align-items:start;gap:4px}
+    }
     @media(max-width:1150px){
       .wrap{width:94%}.hero-layout{grid-template-columns:minmax(0,1fr) minmax(465px,1.1fr);gap:24px}
       .stat strong{font-size:13px}.report-body{padding:20px}.readout{gap:14px}
       .preset-chip{padding-inline:10px}.hero{padding-top:42px}
       .links{gap:16px}.navbar{gap:22px}
     }
+    @media(max-width:1100px){
+      .deck{grid-template-columns:minmax(0,1fr)}
+      .preset-chip{gap:6px;font-size:12px}
+      .scan-tabs button{font-size:11px}
+    }
     @media(max-width:980px){
+      .contours{display:none}
       .navbar{min-height:66px;gap:14px}
       .navbar>.primary{margin-left:auto}
       #menu{display:flex;border-radius:8px;width:38px;height:38px;border:1px solid var(--edge)}
@@ -320,10 +371,26 @@
       #import-report .ic{display:none}
       .bar{gap:10px}
       #ra-manifest-meta{font-size:11px}
-      .readout{grid-template-columns:minmax(0,1fr);margin-top:16px}
+      .readout{grid-template-columns:minmax(0,.83fr) minmax(0,1.3fr);gap:13px}
+      #ra-grade-letter{font-size:42px}
+      #ra-grade-score{font-size:10px}
+      #ra-grade-verdict{font-size:9px}
+      .stat .ic{display:none}
+      .signal{grid-template-columns:1fr auto;gap:5px 12px;margin-top:12px}
+      .track{grid-column:1/-1;grid-row:2;height:6px}
+      .domain{display:none}
+      #ra-repo-title{font-size:15px}
+      .kit .segmented button{padding-inline:5px}
+      .chips .preset-chip{display:flex;flex-direction:column;gap:5px;padding:10px 3px;text-align:center;font-size:11px}
+      .preset-chip small{display:none}
+      .scan-tabs button{font-size:11px;padding:6px 4px;text-wrap:balance}
+      .report-top .tools{flex-wrap:wrap}
+      .report-top .tools:first-child{flex:1 1 145px}
+      .report-top .tools:first-child h2{flex:1}
+      .report-body{padding:16px}
       .dial{gap:9px}
-      #ra-grade-ring{width:178px}
-      .stat{min-height:44px}.stat dt{font-size:13px}
+      #ra-grade-ring{width:min(100%,136px)}
+      .stat{min-height:34px;padding:6px 0}.stat dt,.stat strong{font-size:11px}
       .stack,.pair{gap:16px}.stack{padding-bottom:36px}
       .table-scroll{margin:16px -18px -18px}
       .title{font-size:17px}
@@ -335,7 +402,17 @@
       .upgrade .wt-btn-upgrade,.upgrade .wt-btn-mint{width:100%;font-size:12px;padding:10px;justify-content:center}
       .foot .row{gap:10px 18px}
     }
+    @media(max-width:760px){
+      table,tbody,td,tr{display:block}
+      thead{display:none}
+      td[data-label]{display:grid;align-items:start;grid-template-columns:38% minmax(0,1fr);gap:4px 8px;padding:10px 18px}
+      td[data-label]::before{content:attr(data-label);font:600 11px/1.7 var(--sans);color:var(--muted);grid-column:1;grid-row:1}
+      td>*{grid-column:2;justify-self:start}
+      tr+tr{border-top:4px solid var(--edge)}
+    }
     @media(max-width:380px){
+      .readout{grid-template-columns:1fr}
+      .stat .ic{display:block}
       .navbar .primary .ic,#import-report .ic,.report-top .title .ic{display:none}
       .navbar .primary{font-size:11px;padding:6px 8px}
       .segmented button{padding-inline:5px}
@@ -371,7 +448,7 @@
         Webin Studio
       </a>
       <nav id="navigation" class="links" aria-label="Main">
-        <a href="./index.html">Hub</a><a href="./cve-triage.html">CVE Triage</a>
+        <a href="./index.html">API Hub</a><a href="./cve-triage.html">CVE Triage</a>
         <a href="./oss-supplychain.html">OSS Supply Chain</a><a href="./cloud-status-radar.html">Cloud Status Radar</a>
       </nav>
       <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Go Pro · $19/mo <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -380,33 +457,86 @@
   </header>
   <main>
     <div class="hero">
+      <svg class="contours" viewBox="0 0 1440 620" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="wave-ink">
+            <stop stop-color="#3090bb" stop-opacity=".13"/><stop offset=".3" stop-color="#34e5b2" stop-opacity=".025"/>
+            <stop offset=".52" stop-color="#34e5b2" stop-opacity=".23"/><stop offset="1" stop-color="#34e5b2" stop-opacity=".27"/>
+          </linearGradient>
+          <path id="wave" d="M-50 445C230 250 430 725 685 395S1030 720 1490 36" fill="none" stroke="url(#wave-ink)" stroke-width=".9"/>
+        </defs>
+        <use href="#wave" transform="translate(0 0) rotate(0.00 710 365)"/>
+        <use href="#wave" transform="translate(0 5) rotate(-0.47 710 365)"/>
+        <use href="#wave" transform="translate(0 10) rotate(-0.94 710 365)"/>
+        <use href="#wave" transform="translate(0 15) rotate(-1.41 710 365)"/>
+        <use href="#wave" transform="translate(0 20) rotate(-1.88 710 365)"/>
+        <use href="#wave" transform="translate(0 25) rotate(-2.35 710 365)"/>
+        <use href="#wave" transform="translate(0 30) rotate(-2.82 710 365)"/>
+        <use href="#wave" transform="translate(0 35) rotate(-3.29 710 365)"/>
+        <use href="#wave" transform="translate(0 40) rotate(-3.76 710 365)"/>
+        <use href="#wave" transform="translate(0 45) rotate(-4.23 710 365)"/>
+        <use href="#wave" transform="translate(0 50) rotate(-4.70 710 365)"/>
+        <use href="#wave" transform="translate(0 55) rotate(-5.17 710 365)"/>
+        <use href="#wave" transform="translate(0 60) rotate(-5.64 710 365)"/>
+        <use href="#wave" transform="translate(0 65) rotate(-6.11 710 365)"/>
+        <use href="#wave" transform="translate(0 70) rotate(-6.58 710 365)"/>
+        <use href="#wave" transform="translate(0 75) rotate(-7.05 710 365)"/>
+        <use href="#wave" transform="translate(0 80) rotate(-7.52 710 365)"/>
+        <use href="#wave" transform="translate(0 85) rotate(-7.99 710 365)"/>
+        <use href="#wave" transform="translate(0 90) rotate(-8.46 710 365)"/>
+        <use href="#wave" transform="translate(0 95) rotate(-8.93 710 365)"/>
+        <use href="#wave" transform="translate(0 100) rotate(-9.40 710 365)"/>
+        <use href="#wave" transform="translate(0 105) rotate(-9.87 710 365)"/>
+        <use href="#wave" transform="translate(0 110) rotate(-10.34 710 365)"/>
+        <use href="#wave" transform="translate(0 115) rotate(-10.81 710 365)"/>
+        <use href="#wave" transform="translate(0 120) rotate(-11.28 710 365)"/>
+        <use href="#wave" transform="translate(0 125) rotate(-11.75 710 365)"/>
+        <use href="#wave" transform="translate(0 130) rotate(-12.22 710 365)"/>
+        <use href="#wave" transform="translate(0 135) rotate(-12.69 710 365)"/>
+      </svg>
       <div class="wrap hero-layout">
         <div class="command">
           <h1>GitHub Repo <span>Security Audit</span></h1>
-          <p class="intro">Review dependency risks, known exploits, and OpenSSF scores in one repository report.</p>
+          <p class="intro">Check up to 25 dependencies against CISA KEV and EPSS. Get a security grade and a prioritized list of fixes.</p>
           <div class="segmented scan-tabs" role="tablist" aria-label="Repository audit mode">
             <button type="button" id="ra-tab-public" role="tab" aria-selected="true" aria-controls="ra-panel-public">Public Repo Scan</button>
+            <button type="button" id="ra-tab-manifest" role="tab" aria-selected="false" aria-controls="ra-panel-manifest" tabindex="-1">Paste package.json</button>
             <button type="button" id="ra-tab-private" role="tab" aria-selected="false" aria-controls="ra-panel-private" tabindex="-1">Private Repo / Org CI</button>
           </div>
           <div id="ra-panel-public" role="tabpanel" aria-labelledby="ra-tab-public">
             <form id="ra-form">
               <div class="query">
                 <svg class="github" aria-hidden="true"><use href="#github"/></svg>
-                <input id="ra-repo-input" type="text" placeholder="owner/repo or https://github.com/owner/repo (e.g. expressjs/express)" value="" autocomplete="off" spellcheck="false" aria-label="GitHub repository" required />
-                <button id="ra-scan-btn" type="submit" class="primary" aria-describedby="ra-status-bar">Audit Repo Now</button>
+                <input id="ra-repo-input" type="text" placeholder="GitHub URL or owner/repo" value="" autocomplete="off" spellcheck="false" aria-label="GitHub repository" required />
+                <button id="ra-scan-btn" type="submit" class="primary" aria-describedby="ra-status-bar">Audit Repo</button>
               </div>
             </form>
-            <p class="preset-label">Popular repositories</p>
+            <p class="preset-label">Scan a popular repository</p>
             <div id="ra-presets" role="group" aria-label="Popular repositories" class="chips">
-              <button type="button" class="preset-chip" data-repo="vercel/next.js"><svg viewBox="0 0 20 20" aria-hidden="true"><circle fill="currentColor" cx="10" cy="10" r="9"/><path d="M6 14V6l9 11M13 6v6" fill="none" stroke="#101828" stroke-width="1.5"/></svg>Next.js</button>
-              <button type="button" class="preset-chip" data-repo="langchain-ai/langchain"><svg class="ic" aria-hidden="true"><use href="#link"/></svg>LangChain</button>
-              <button type="button" class="preset-chip" data-repo="modelcontextprotocol/servers"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m3 12 8-8a3.6 3.6 0 1 1 5 5l-7 7m-3-1 8-8a3.6 3.6 0 1 1 5 5l-7 7 3 3"/></svg>MCP Servers</button>
-              <button type="button" class="preset-chip" data-repo="openai/openai-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="loop" d="M8 14V6a5 5 0 0 1 9-2"/><use href="#loop" transform="rotate(60 12 12)"/><use href="#loop" transform="rotate(120 12 12)"/><use href="#loop" transform="rotate(180 12 12)"/><use href="#loop" transform="rotate(240 12 12)"/><use href="#loop" transform="rotate(300 12 12)"/></svg>OpenAI</button>
-              <button type="button" class="preset-chip" data-repo="anthropics/anthropic-sdk-python"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="currentColor" fill-rule="evenodd" d="M1 20 7 4h4l6 16h-4l-1-3H6l-1 3ZM7 14h4L9 8Zm7-10h4l6 16h-4Z"/></svg>Anthropic</button>
-              <button type="button" class="preset-chip" data-repo="expressjs/express"><span class="express" aria-hidden="true">ex</span>Express</button>
+              <button type="button" class="preset-chip" data-repo="vitejs/vite" title="vitejs/vite · npm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#9975ff" d="M1 4 12 23 23 4 12 6Z"/><path fill="#62dbff" d="M1 4 12 23 9 5Z"/><path fill="#ffd04a" d="m10 2 7-1-3 7 3-1-7 13 1-8-4 1Z"/></svg><span>Vite<small>Build Tool</small></span></button>
+              <button type="button" class="preset-chip" data-repo="langchain-ai/langchain" title="langchain-ai/langchain · PyPI"><svg class="ic" aria-hidden="true"><use href="#link"/></svg><span>LangChain<small>AI Agent SDK</small></span></button>
+              <button type="button" class="preset-chip" data-repo="vercel/next.js" title="vercel/next.js · npm"><svg viewBox="0 0 20 20" aria-hidden="true"><circle fill="currentColor" cx="10" cy="10" r="9"/><path d="M6 14V6l9 11M13 6v6" fill="none" stroke="#101828" stroke-width="1.5"/></svg><span>Next.js<small>Web Framework</small></span></button>
+              <button type="button" class="preset-chip" data-repo="modelcontextprotocol/servers" title="modelcontextprotocol/servers · npm"><svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="m3 12 8-8a3.6 3.6 0 1 1 5 5l-7 7m-3-1 8-8a3.6 3.6 0 1 1 5 5l-7 7 3 3"/></svg><span>MCP Servers<small>MCP Spec</small></span></button>
+              <button type="button" class="preset-chip" data-repo="openai/openai-python" title="openai/openai-python · PyPI"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path id="loop" d="M8 14V6a5 5 0 0 1 9-2"/><use href="#loop" transform="rotate(60 12 12)"/><use href="#loop" transform="rotate(120 12 12)"/><use href="#loop" transform="rotate(180 12 12)"/><use href="#loop" transform="rotate(240 12 12)"/><use href="#loop" transform="rotate(300 12 12)"/></svg><span>OpenAI SDK<small>LLM SDK</small></span></button>
+              <button type="button" class="preset-chip" data-repo="expressjs/express" title="expressjs/express · npm"><span class="express" aria-hidden="true">ex</span><span>Express<small>Node HTTP</small></span></button>
             </div>
+          </div>
+          <div id="ra-panel-manifest" role="tabpanel" aria-labelledby="ra-tab-manifest" hidden>
+            <form id="ra-manifest-form">
+              <div class="bar">
+                <select id="ra-manifest-type" aria-label="Manifest filename">
+                  <option>package.json</option><option>requirements.txt</option><option>pyproject.toml</option><option>go.mod</option><option>Cargo.lock</option>
+                </select>
+                <button type="button" class="text-link" id="ra-load-sample-manifest">Load Sample package.json</button>
+              </div>
+              <textarea id="ra-manifest-input" aria-label="Manifest contents" spellcheck="false" required placeholder='Paste package.json or lockfile contents here…&#10;&#10;{ "dependencies": { "lodash": "4.17.20" } }'></textarea>
+              <p class="muted">Parsed in your browser. Only ecosystems, package names and versions go to the live API.</p>
+              <button type="submit" class="primary" id="ra-manifest-scan-btn">Audit Manifest Locally</button>
+            </form>
+          </div>
+          <div id="ra-feedback">
             <details class="access">
-              <summary><span id="ra-auth-pill" class="pill pill-green">Zero-Signup Ready · 25 Free Calls</span><span class="key-label"><svg class="ic" aria-hidden="true"><use href="#key"/></svg>API key<svg class="ic chevron" aria-hidden="true"><use href="#chev"/></svg></span></summary>
+              <summary><span id="ra-auth-pill" class="pill pill-green">25 free calls · No signup</span><span class="key-label"><svg class="ic" aria-hidden="true"><use href="#key"/></svg>API key<svg class="ic chevron" aria-hidden="true"><use href="#chev"/></svg></span></summary>
               <div class="key-box">
                 <p class="muted">Pro keys stay in memory. Trial keys are stored locally in this browser for reuse across Webin Studio pages.</p>
                 <div class="row">
@@ -416,13 +546,13 @@
                 </div>
               </div>
             </details>
-            <div id="ra-status-bar" role="status" aria-live="polite">Paste a public GitHub URL or choose a preset to check up to 25 dependencies.</div>
+            <div id="ra-status-bar" role="status" aria-live="polite"></div>
             <div id="ra-error-banner" role="alert" hidden>
               <p id="ra-error-message"></p>
               <div id="ra-error-recovery" class="ci-recovery" hidden>
                 <p>Could not read public manifests for "<strong id="ra-error-repo"></strong>" — if this is a private repository or uses a custom lockfile path, run our zero-upload MIT GitHub Action inside your CI.</p>
                 <span class="pill pill-green">1 $19/mo Pro key covers unlimited private repos · zero source code uploaded</span>
-                <pre><code>gh secret set WEBIN_API_KEY --body "WEBIN_API_..."</code></pre>
+                <pre><code>gh secret set WEBIN_API_KEY</code></pre>
                 <div class="row">
                   <button id="ra-error-private-btn" type="button" class="primary">Open Private Repo / Org CI Setup →</button>
                   <a class="text-link" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Get Pro · $19/mo ↗</a>
@@ -439,11 +569,11 @@
                   <h3>Step 1 — Add your Pro Key as a GitHub Secret</h3>
                   <button type="button" class="copy" id="ra-copy-private-secret-btn" aria-label="Copy GitHub secret command">Copy</button>
                 </div>
-                <pre><code id="ra-private-secret-code">gh secret set WEBIN_API_KEY --body "WEBIN_API_YOUR_KEY"</code></pre>
+                <pre><code id="ra-private-secret-code">gh secret set WEBIN_API_KEY</code></pre>
               </div>
               <div>
                 <div class="bar">
-                  <h3>Step 2 — Add the 4-Line CISA KEV + EPSS Security Gate to <code>.github/workflows/security.yml</code></h3>
+                  <h3>Step 2 — Add this step under <code>steps</code> in <code>.github/workflows/security.yml</code></h3>
                   <button type="button" class="copy" id="ra-copy-private-yaml-btn" aria-label="Copy private repository action YAML">Copy</button>
                 </div>
                 <pre><code id="ra-private-yaml-code"></code></pre>
@@ -457,84 +587,104 @@
         </div>
         <section id="ra-report-section" class="panel" aria-labelledby="ra-repo-title">
           <div class="bar report-top">
-            <div class="title"><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>Security Grade</div>
             <div class="tools">
-              <span class="pill pill-sky" id="source">Ready to Scan</span>
+              <svg class="ic" aria-hidden="true"><use href="#shield"/></svg>
+              <h2 id="ra-repo-title">Security report</h2>
+              <a id="ra-repo-link" hidden target="_blank" rel="noopener">GitHub ↗</a>
+            </div>
+            <div class="tools">
+              <span class="pill pill-sky dot" id="source">Sample data</span>
               <span class="pill pill-amber" id="ra-partial-pill" hidden></span>
+              <code class="domain">api.webinstudio.co.kr</code>
             </div>
           </div>
           <div class="report-body">
-            <div class="bar">
-              <h2 id="ra-repo-title">Ready to audit a repository</h2>
-              <a id="ra-repo-link" hidden target="_blank" rel="noopener">View on GitHub ↗</a>
-            </div>
-            <p id="ra-manifest-meta">Enter any public GitHub repo above to run a live scan</p>
+            <p id="ra-manifest-meta" hidden></p>
             <div class="readout">
               <div class="dial">
-                <div id="ra-grade-ring" data-grade="ready">
+                <div id="ra-grade-ring" data-grade="A">
                   <svg class="gauge" viewBox="0 0 200 200" aria-hidden="true">
-                    <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-opacity=".55" stroke-width="5" pathLength="120" stroke-dasharray=".24 1.76"/>
+                    <circle cx="100" cy="100" r="95" stroke="currentColor" stroke-opacity=".55" stroke-width="5" pathLength="120" stroke-dasharray=".22 .78"/>
                     <circle cx="100" cy="100" r="84" stroke="#213244" stroke-width="9"/>
-                    <circle class="gauge-value" cx="100" cy="100" r="84" transform="rotate(-90 100 100)" stroke="currentColor" stroke-width="9" pathLength="100" stroke-dasharray="100" stroke-linecap="round"/>
+                    <circle class="gauge-value" cx="100" cy="100" r="84" transform="rotate(-90 100 100)" stroke="currentColor" stroke-width="9" pathLength="100" stroke-dasharray="100" stroke-dashoffset="6" stroke-linecap="round"/>
                     <circle cx="100" cy="100" r="74" stroke="currentColor" stroke-opacity=".18"/>
                   </svg>
-                  <span id="ra-grade-letter">—</span><span id="ra-grade-score">Ready</span>
+                  <span id="ra-grade-letter">A</span><span id="ra-grade-score">94 / 100</span>
                 </div>
-                <div id="ra-grade-verdict" data-status="ready">READY · ENTER PUBLIC GITHUB REPO ABOVE</div>
+                <div id="ra-grade-verdict" data-status="pass">Pass</div>
               </div>
               <dl>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#alert"/></svg>CISA KEV Exploited</dt><dd><strong id="ra-stat-kev">—</strong></dd></div>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#pulse"/></svg>Highest 30d EPSS</dt><dd><strong id="ra-stat-epss">—</strong></dd></div>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#bug"/></svg>Unique CVEs</dt><dd><strong id="ra-stat-vulns">—</strong></dd></div>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#box"/></svg>Packages Scanned</dt><dd><strong id="ra-stat-pkgs">—</strong></dd></div>
-                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>OpenSSF Scorecard</dt><dd><strong id="ra-stat-scorecard">—</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#alert"/></svg>Known exploits</dt><dd><strong id="ra-stat-kev">0</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#pulse"/></svg>Peak EPSS</dt><dd><strong id="ra-stat-epss">18.4%</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#bug"/></svg>Unique CVEs</dt><dd><strong id="ra-stat-vulns">6</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#box"/></svg>Packages scanned</dt><dd><strong id="ra-stat-pkgs">25 / 25</strong></dd></div>
+                <div class="stat"><dt><svg class="ic" aria-hidden="true"><use href="#shield"/></svg>OpenSSF Scorecard</dt><dd><strong id="ra-stat-scorecard">8.7 / 10</strong></dd></div>
               </dl>
             </div>
+            <section id="ra-signal-breakdown" aria-labelledby="breakdown-title">
+              <h3 id="breakdown-title"><svg class="ic" aria-hidden="true"><use href="#pulse"/></svg>Exploit reality</h3>
+              <div class="signal kev"><span>CISA KEV active exploits</span><div class="track" aria-hidden="true"><div id="ra-bar-kev" style="width:0%"></div></div><strong id="ra-val-kev">0</strong></div>
+              <div class="signal epss"><span>EPSS 30d exploit probability</span><div class="track" aria-hidden="true"><div id="ra-bar-epss" style="width:18.4%"></div></div><strong id="ra-val-epss">18.4%</strong></div>
+              <div class="signal cvss-gap"><span>CVSS noise / false-negative gap</span><div class="track" aria-hidden="true"><div id="ra-bar-cvss-gap" style="width:66.67%"></div></div><strong id="ra-val-cvss-gap">4/6</strong></div>
+              <div class="signal scorecard"><span>OpenSSF Scorecard hygiene</span><div class="track" aria-hidden="true"><div id="ra-bar-scorecard" style="width:87%"></div></div><strong id="ra-val-scorecard">8.7/10</strong></div>
+              <p id="ra-breakdown-insight">Peak CVSS 9.1 · 4 high-severity findings below 50% EPSS, no KEV hits.</p>
+            </section>
             <p id="ra-partial-note" class="partial-note" hidden></p>
           </div>
-          <div class="share">
+          <div class="share" id="ra-share" hidden>
+            <a class="text-link" href="#ra-details">View findings ↓</a>
             <svg class="ic" aria-hidden="true"><use href="#link"/></svg>
             <code id="ra-share-url-code"></code>
             <div class="report-actions">
-              <button id="ra-copy-share-btn" type="button" class="copy">Copy Shareable Link</button>
-              <button id="ra-export-md-btn" type="button" class="small-btn"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>Export Markdown</button>
-              <button id="ra-export-csv-btn" type="button" class="small-btn"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>Export CSV</button>
+              <button id="ra-copy-share-btn" type="button" class="copy">Copy link</button>
+              <button id="ra-export-md-btn" type="button" class="small-btn"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>Markdown</button>
+              <button id="ra-export-csv-btn" type="button" class="small-btn"><svg class="ic" aria-hidden="true"><use href="#download"/></svg>CSV</button>
             </div>
           </div>
         </section>
       </div>
     </div>
     <div class="wrap stack">
-      <div class="pair">
+      <div class="deck">
         <section class="panel kit snapshot-kit">
-          <div>
-            <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>Live Dynamic README Badge</h2>
-            <p class="subtitle">Edge-cached SVG dynamically scanned from your repository — zero spoofable query params. Auto-refreshes with your latest manifest.</p>
-          </div>
-          <p class="ra-ready-callout"><strong>Run an audit to create your badge</strong>Preview the result here, then copy the Markdown into your README.</p>
+          <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>README security badge</h2>
           <div class="preview">
-            <img id="ra-badge-preview-img" alt="Webin Security Audit badge" height="20" hidden />
-            <span class="muted" id="badge-caption">Preview</span>
+            <img id="ra-badge-preview-img" src="https://api.webinstudio.co.kr/badge/repo/vitejs/vite.svg" alt="Security Grade for vitejs/vite" height="20">
+            <span class="muted" id="badge-caption">Example · vitejs/vite</span>
           </div>
-          <pre><code id="ra-badge-md-code"></code></pre>
-          <div class="bar"><button id="ra-copy-badge-btn" type="button" class="copy">Copy README Badge</button></div>
+          <pre><code id="ra-badge-md-code">[![Security Grade](https://api.webinstudio.co.kr/badge/repo/vitejs/vite.svg)](https://webinstudio-plugins.github.io/webin-studio-products/repo-audit.html?repo=vitejs%2Fvite)</code></pre>
+          <div class="bar"><button id="ra-copy-badge-btn" type="button" class="copy">Copy README Badge</button><span class="muted">Live SVG</span></div>
         </section>
         <section class="panel kit">
-          <div>
-            <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#workflow"/></svg>GitHub Action</h2>
-            <p class="subtitle">Add a security gate to your CI workflow.</p>
-          </div>
+          <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#workflow"/></svg>GitHub Action PR gate</h2>
           <div class="segmented" role="group" aria-label="YAML format">
             <button id="ra-yaml-mode-short" type="button" class="is-active" aria-pressed="true">4-Line Step</button>
             <button id="ra-yaml-mode-full" type="button" aria-pressed="false">Full Workflow</button>
           </div>
-          <pre><code id="ra-action-yaml-code">- name: CISA KEV &amp; EPSS Security Gate&#10;  uses: webinstudio-plugins/cve-kev-sbom-gate-action@v1&#10;  with:&#10;    fail-on-kev: 'true'&#10;    epss-threshold: '0.5'</code></pre>
+          <pre><code id="ra-action-yaml-code">- uses: webinstudio-plugins/cve-kev-sbom-gate-action@v1
+  with:
+    fail-on-kev: 'true'
+    epss-threshold: '0.5'</code></pre>
           <div class="bar">
-            <button id="ra-copy-yaml-btn" type="button" class="copy">Copy GitHub Action YAML</button>
+            <button id="ra-copy-yaml-btn" type="button" class="copy" aria-label="Copy GitHub Action YAML">Copy YAML</button>
             <a class="text-link" href="https://github.com/webinstudio-plugins/cve-kev-sbom-gate-action">View action ↗</a>
           </div>
         </section>
+        <section class="panel kit">
+          <h2 class="title"><svg class="ic" aria-hidden="true" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m6 9 3 3-3 3m6 0h5"/></svg>MCP server for AI IDEs</h2>
+          <div class="segmented" role="group" aria-label="MCP format">
+            <button type="button" id="ra-mcp-mode-cli" class="is-active" data-mode="cli" aria-pressed="true">uvx CLI</button>
+            <button type="button" id="ra-mcp-mode-claude" data-mode="claude" aria-pressed="false">Claude Code</button>
+            <button type="button" id="ra-mcp-mode-json" data-mode="json" aria-pressed="false">Cursor / MCP JSON</button>
+          </div>
+          <pre><code id="ra-mcp-cmd-code">uvx webin-mcp --suite devsecops</code></pre>
+          <div class="bar">
+            <button type="button" id="ra-copy-mcp-btn" class="copy">Copy MCP Command</button>
+            <div class="row"><a class="text-link" href="./mcp-devsecops-server.html">Docs ↗</a><a class="text-link" href="https://pypi.org/project/webin-mcp/">PyPI ↗</a></div>
+          </div>
+        </section>
       </div>
+      <div id="ra-details" hidden>
       <div id="ra-vulns-section" class="panel">
         <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#alert"/></svg>Prioritized CVE &amp; KEV Findings</h2>
         <div id="ra-vulns-list"></div>
@@ -573,48 +723,55 @@
         <div class="bar"><button id="ra-copy-json-btn" type="button" class="copy">Copy JSON</button></div>
         <pre id="ra-raw-json"></pre>
       </details>
+      </div>
       <section class="panel">
         <h2 class="title"><svg class="ic" aria-hidden="true"><use href="#badge"/></svg>Free Live Status Badges</h2>
         <div id="ra-bonus-badges-grid" class="grid">
           <article class="badge">
             <h3>AI LLM Failover</h3>
-            <a href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html"><img src="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/badge/ai-failover.svg" alt="AI LLM Failover" height="20" loading="lazy"></a>
-            <button type="button" data-copy-text="[![AI LLM Failover](https://webinstudio-cloud-status-api.thenthenthen.workers.dev/badge/ai-failover.svg)](https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html)">Copy Markdown</button>
+            <a href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html"><img src="https://api.webinstudio.co.kr/badge/ai-failover.svg" alt="AI LLM Failover" height="20" loading="lazy"></a>
+            <button type="button" data-copy-text="[![AI LLM Failover](https://api.webinstudio.co.kr/badge/ai-failover.svg)](https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html)">Copy Markdown</button>
           </article>
           <article class="badge">
             <h3>OpenAI Live Status</h3>
-            <a href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html"><img src="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/badge/vendor/openai.svg" alt="OpenAI Live Status" height="20" loading="lazy"></a>
-            <button type="button" data-copy-text="[![OpenAI Live Status](https://webinstudio-cloud-status-api.thenthenthen.workers.dev/badge/vendor/openai.svg)](https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html)">Copy Markdown</button>
+            <a href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html"><img src="https://api.webinstudio.co.kr/badge/vendor/openai.svg" alt="OpenAI Live Status" height="20" loading="lazy"></a>
+            <button type="button" data-copy-text="[![OpenAI Live Status](https://api.webinstudio.co.kr/badge/vendor/openai.svg)](https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html)">Copy Markdown</button>
           </article>
           <article class="badge">
             <h3>Multi-Vendor Stack Health</h3>
-            <a href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html"><img src="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/badge/stack.svg?vendors=openai,anthropic,cloudflare,stripe" alt="Multi-Vendor Stack Health" height="20" loading="lazy"></a>
-            <button type="button" data-copy-text="[![Multi-Vendor Stack Health](https://webinstudio-cloud-status-api.thenthenthen.workers.dev/badge/stack.svg?vendors=openai,anthropic,cloudflare,stripe)](https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html)">Copy Markdown</button>
+            <a href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html"><img src="https://api.webinstudio.co.kr/badge/stack.svg?vendors=openai,anthropic,cloudflare,stripe" alt="Multi-Vendor Stack Health" height="20" loading="lazy"></a>
+            <button type="button" data-copy-text="[![Multi-Vendor Stack Health](https://api.webinstudio.co.kr/badge/stack.svg?vendors=openai,anthropic,cloudflare,stripe)](https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html)">Copy Markdown</button>
           </article>
           <article class="badge">
             <h3>CISA KEV · Log4Shell</h3>
-            <a href="https://webinstudio-plugins.github.io/webin-studio-products/cve-triage.html"><img src="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/badge/kev/CVE-2021-44228.svg" alt="CISA KEV CVE-2021-44228" height="20" loading="lazy"></a>
-            <button type="button" data-copy-text="[![CISA KEV · Log4Shell](https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/badge/kev/CVE-2021-44228.svg)](https://webinstudio-plugins.github.io/webin-studio-products/cve-triage.html)">Copy Markdown</button>
+            <a href="https://webinstudio-plugins.github.io/webin-studio-products/cve-triage.html"><img src="https://api.webinstudio.co.kr/badge/kev/CVE-2021-44228.svg" alt="CISA KEV CVE-2021-44228" height="20" loading="lazy"></a>
+            <button type="button" data-copy-text="[![CISA KEV · Log4Shell](https://api.webinstudio.co.kr/badge/kev/CVE-2021-44228.svg)](https://webinstudio-plugins.github.io/webin-studio-products/cve-triage.html)">Copy Markdown</button>
           </article>
         </div>
       </section>
       <section class="panel upgrade">
         <div>
-          <h2>Full lockfile CI scans &amp; 10,000 calls/mo across all Webin Studio APIs</h2>
+          <h2>All-Access Pro · $19/mo</h2>
+          <p class="subtitle">10,000 calls/mo across all 122 APIs. Run CI checks on unlimited private repositories with one key.</p>
           <div class="row">
             <a class="text-link" href="https://github.com/webinstudio-plugins/cve-kev-sbom-gate-action">CVE &amp; KEV Action ↗</a>
             <a class="text-link" href="https://github.com/webinstudio-plugins/ai-stack-health-gate-action">Stack Health Action ↗</a>
             <a class="text-link" href="./index.html">API Hub ↗</a>
+            <a class="text-link" href="https://apify.com/webinstudio">Run Scheduled Web &amp; Security Actors on Apify Store ↗</a>
           </div>
         </div>
         <div>
-          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Upgrade to Pro · $19/mo <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
-          <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
+          <a class="primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Get All-Access Pro on Polar · $19/mo <svg class="ic" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p class="expense-trust-strip">Business VAT invoice via Polar.sh, merchant of record. Pay with a company card.</p>
         </div>
-        <div data-webin-trial-widget data-quick-endpoint="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/sbom-batch?packages=npm:lodash@4.17.20,PyPI:urllib3@1.26.4"></div>
+        <div data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/vuln/sbom-batch?packages=npm:lodash@4.17.20,PyPI:urllib3@1.26.4"></div>
       </section>
       <section class="panel faq">
         <h2 class="title">Developer FAQ</h2>
+        <details>
+          <summary>How do I read the exploit signals?</summary>
+          <p>A CISA KEV hit blocks CI. EPSS estimates the chance of exploitation in the next 30 days. The CVSS gap counts advisories where a severity threshold of 7 and the KEV or 50% EPSS gate disagree. The denominator includes only distinct returned advisories with comparable scores. Review lower-probability findings too, especially for exposed services.</p>
+        </details>
         <details>
           <summary>What does the free browser audit cover?</summary>
           <p>Your browser reads public GitHub manifests and checks up to 25 dependencies against OSV, CISA KEV and FIRST EPSS. The report also shows the OpenSSF Scorecard when available. Run the MIT GitHub Action for full lockfile coverage.</p>
@@ -661,6 +818,15 @@
       });
       window.matchMedia('(min-width:981px)').addEventListener('change', () => toggleMenu(false));
     }
+    if (window.matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches) {
+      document.querySelectorAll('.kit').forEach(card => {
+        card.addEventListener('pointermove', event => {
+          const bounds = card.getBoundingClientRect();
+          card.style.setProperty('--x', (event.clientX - bounds.left) + 'px');
+          card.style.setProperty('--y', (event.clientY - bounds.top) + 'px');
+        });
+      });
+    }
     document.querySelectorAll('.badge img').forEach(img => {
       function fallback() {
         img.classList.add('badge-fallback');
@@ -677,11 +843,11 @@
       if (window.gsap && window.ScrollTrigger && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         gsap.registerPlugin(ScrollTrigger);
         gsap.from('.command h1, .command .intro, .scan-tabs, #ra-form, .preset-label, #ra-presets, .access, #ra-report-section', {
-          y:16, duration:0.56, ease:'power3.out', stagger:0.055, immediateRender:false, clearProps:'transform'
+          y:16, duration:0.56, ease:'power3.out', stagger:0.055, immediateRender: false, clearProps: 'transform,opacity'
         });
         document.querySelectorAll('.stack .panel').forEach(panel => {
           gsap.from(panel, {
-            y:22, duration:0.55, ease:'power3.out', clearProps:'transform', immediateRender:false,
+            y:22, duration:0.55, ease:'power3.out', clearProps: 'transform,opacity', immediateRender: false,
             scrollTrigger:{trigger:panel,start:'top 96%',once:true}
           });
         });

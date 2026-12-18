@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Webin Studio — Security, Outage &amp; Regulatory APIs</title>
+  <title>Webin Studio — Developer Intelligence &amp; Security APIs</title>
   <meta name="description" content="Check dependencies in CI, monitor cloud outages and query SEC and OFAC data over REST or MCP. Try 25 free calls or get 10,000 calls for $19/month." />
-  <meta name="theme-color" content="#060911" />
+  <meta name="theme-color" content="#05080f" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E" />
   <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://webinstudio-plugins.github.io/webin-studio-products/" />
-  <meta property="og:title" content="Webin Studio — Security, Outage &amp; Regulatory APIs" />
+  <meta property="og:title" content="Webin Studio — Developer Intelligence &amp; Security APIs" />
   <meta property="og:description" content="Check dependencies in CI, monitor cloud outages and query SEC and OFAC data over REST or MCP. Try 25 free calls or get 10,000 calls for $19/month." />
   <meta property="og:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Webin Studio — Security, Outage &amp; Regulatory APIs" />
+  <meta name="twitter:title" content="Webin Studio — Developer Intelligence &amp; Security APIs" />
   <meta name="twitter:description" content="Check dependencies in CI, monitor cloud outages and query SEC and OFAC data over REST or MCP. Try 25 free calls or get 10,000 calls for $19/month." />
   <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
   <script type="application/ld+json">
@@ -109,15 +109,16 @@
       <a class="brand" href="#top"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#10b981" d="M0 3h8l6 17L20 3h7L17 30h-7Z"/><path fill="#34e2ad" d="M16 3h8l5 17 6-17h7L32 30h-7Z"/></svg>Webin Studio</a>
       <nav id="navigation" aria-label="Main">
         <a href="#console">Live Console</a>
-        <a href="#pricing">Pricing</a>
         <a href="#directory">API Directory</a>
         <a href="#playgrounds">Playgrounds</a>
+        <a href="./scanner.html">Free Live Scanner</a>
+        <a href="#apify-store">Apify Store</a>
+        <a href="#pricing">Pricing</a>
         <a href="#mcp">MCP &amp; IDE</a>
+        <a href="#protocols">Docs <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg></a>
         <a href="./activate.html">Activate Key</a>
-        <a href="./repo-audit.html">Repo Auditor <svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></a>
-        <a href="./scanner.html">Free Live Scanner <svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></a>
       </nav>
-      <button class="btn primary" data-mint>Try Free Key <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button>
+      <button class="btn primary" data-mint>Get free key <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></button>
       <button id="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="navigation"><svg aria-hidden="true" class="icon"><use href="#i-menu"/></svg></button>
     </div>
   </header>
@@ -126,61 +127,70 @@
       <canvas id="mesh" aria-hidden="true"></canvas>
       <div class="wrap split">
         <div class="intro">
-          <div class="telemetry"><i class="dot"></i><span>Developer Security, Outage &amp; Regulatory Edge APIs · REST, CI &amp; MCP</span></div>
-          <h1>Security, Outage &amp; Regulatory APIs.<br><em>One $19/mo Pro Key.</em></h1>
-          <p>Gate pull requests on CISA KEV + FIRST EPSS, monitor 28 cloud &amp; LLM vendors without handing over API keys, replace discontinued SecurityHeaders.com API, and query parsed SEC 13F/Form 4 or US OFAC + LEI data — over REST, GitHub Actions, or uvx webin-mcp.</p>
+          <button class="base-pill" data-copy="base"><i class="dot"></i><code>https://api.webinstudio.co.kr</code><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy Base URL</span></button>
+          <h1>Developer<br>intelligence &amp;<br><em>security APIs</em></h1>
+          <p>Check security headers, prioritize exploited vulnerabilities, track insider buys and route around AI outages. One key unlocks 122 APIs over REST, CI and MCP.</p>
           <div class="actions">
-            <a class="btn primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Get All-Access Pro Key — $19/mo <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
-            <button class="btn" data-mint><svg aria-hidden="true" class="icon"><use href="#i-key"/></svg> Mint Free 25-Call Key ($0)</button>
+            <button class="btn primary" data-mint><svg aria-hidden="true" class="icon"><use href="#i-key"/></svg>Get free API key</button>
+            <a class="btn" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Get Pro · $19/mo <svg aria-hidden="true" class="icon"><use href="#i-arrow"/></svg></a>
           </div>
-          <div class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</div>
+          <small class="trial-note">25 free calls in 24 hours · No signup or credit card</small>
           <div class="quick-tools">
-            <div class="scanner-link"><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg><a class="btn btn-primary" href="./scanner.html">Free Live AI Config Scanner</a><svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></div>
-            <div class="scanner-link"><svg aria-hidden="true" class="icon"><use href="#i-code"/></svg><a class="btn btn-primary" href="./repo-audit.html">Instant GitHub Repo Security Auditor &amp; Live SVG Badges</a><svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></div>
+            <span class="scanner-link"><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg><a class="btn btn-primary" href="./scanner.html">Free Live AI Config Scanner</a><svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></span>
+            <a class="scanner-link" href="./repo-audit.html"><svg aria-hidden="true" class="icon"><use href="#i-code"/></svg>Repo Auditor <svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></a>
           </div>
         </div>
         <section class="console panel" id="console" aria-label="Live edge console">
           <div class="console-top">
             <h2><svg aria-hidden="true" class="icon"><use href="#i-terminal"/></svg> Live Edge Console</h2>
-            <span class="ready"><i class="dot"></i> Edge ready <svg aria-hidden="true" class="icon"><use href="#i-signal"/></svg></span>
+            <span class="ready"><i class="dot"></i> Try it in 5s <svg aria-hidden="true" class="icon"><use href="#i-signal"/></svg></span>
           </div>
-          <div id="presets" role="group" aria-label="API presets">
-            <button data-preset="sec" aria-pressed="true">SEC 13F/Insider</button>
+          <div id="presets" role="group" aria-label="Try an API in five seconds">
+            <button data-preset="headers" aria-pressed="true">SecurityHeaders Sunset</button>
+            <button data-preset="sec" aria-pressed="false">SEC Form 4 Code-P</button>
+            <button data-preset="vuln" aria-pressed="false">Repo KEV Audit</button>
+            <button data-preset="status" aria-pressed="false">AI Outage Failover</button>
+          </div>
+          <div class="chips" role="group" aria-label="More APIs">
             <button data-preset="kyb" aria-pressed="false">OFAC/LEI KYB</button>
-            <button data-preset="vuln" aria-pressed="false">CVE/KEV SBOM</button>
-            <button data-preset="asm" aria-pressed="false">Website Tech Stack</button>
-            <button data-preset="sci" aria-pressed="false">AI Citation Verifier</button>
-            <button data-preset="geo" aria-pressed="false">Global GeoRisk</button>
+            <button data-preset="asm" aria-pressed="false">Website ASM</button>
+            <button data-preset="sci" aria-pressed="false">AI Citations</button>
             <button data-preset="macro" aria-pressed="false">US Fed Liquidity</button>
             <button data-preset="fda" aria-pressed="false">FDA Catalysts</button>
+            <button data-preset="geo" aria-pressed="false">Global GeoRisk</button>
           </div>
           <div class="request">
-            <div><b>GET</b><code id="route">/v1/sec/insider-trades?ticker=TSLA</code></div>
+            <div><b>GET</b><div><code class="request-origin">https://api.webinstudio.co.kr</code><code id="route">/v1/security-headers-compat?url=https://stripe.com</code></div></div>
             <button class="btn primary" id="run"><svg aria-hidden="true" class="icon"><use href="#i-play"/></svg><span>Run Live Now</span></button>
           </div>
           <div class="response">
             <div class="response-head">
-              <div id="metrics" role="status"><span>Sample Snapshot · Click "Run Live Now"</span></div>
+              <div id="metrics" role="status"><span>Snapshot</span></div>
+              <button data-copy="curl"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><span>Copy cURL</span></button>
               <button data-copy="json"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><span>Copy JSON</span></button>
             </div>
             <div class="output">
               <canvas id="globe" width="640" height="540" aria-hidden="true"></canvas>
               <pre id="json" tabindex="0" aria-label="JSON response">{
   "ok": true,
-  "ticker": "TSLA",
-  "cik": "0001318605",
-  "filingsParsed": 6,
-  "transactionCount": 6,
+  "domain": "stripe.com",
+  "compat": "securityheaders.com-v1-drop-in",
+  "grade": "A",
+  "score": 84,
   "summary": {
-    "totalSalesUsd": 1995201.17,
-    "openMarketSaleCount": 2
+    "canonicalPresentCount": 5,
+    "canonicalTotal": 6,
+    "passedCount": 7,
+    "warnCount": 1,
+    "failCount": 1,
+    "missingCanonicalHeaders": ["Permissions-Policy"]
   }
 }</pre>
             </div>
           </div>
           <div class="console-foot">
             <span id="quota" role="status"><svg aria-hidden="true" class="icon"><use href="#i-bolt"/></svg> 25 free calls · No signup</span>
-            <a id="playground" href="./sec-radar.html">Open playground <svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></a>
+            <a id="playground" href="./securityheaders-api-alternative.html">Open playground <svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></a>
           </div>
           <div class="key-row" hidden><code id="key"></code><button data-copy="key"><svg aria-hidden="true" class="icon"><use href="#i-copy"/></svg><span>Copy key</span></button></div>
           <div class="notice" role="alert" hidden><span></span> <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">All-Access Pro · $19/mo →</a></div>
@@ -188,7 +198,7 @@
       </div>
     </div>
     <section class="wrap trust" aria-labelledby="sources-title">
-      <h2 id="sources-title">Official Primary Data Sources · Zero Scraped Guesswork</h2>
+      <h2 id="sources-title">Primary data sources</h2>
       <div class="sources">
         <span>SEC EDGAR</span>
         <span>CISA KEV</span>
@@ -203,15 +213,15 @@
       </div>
     </section>
     <section class="wrap block" id="suites">
-      <span class="label">3 Engineering Suites · 1 All-Access Key ($19/mo)</span>
-      <h2>Built for high-urgency developer workflows</h2>
-      <p>One Pro key covers all three suites with a shared allowance of 10,000 calls/mo.</p>
+      <span class="label">REST · GitHub Actions · MCP</span>
+      <h2>Three suites, one API key</h2>
+      <p>Share 10,000 monthly calls across all three suites for $19/mo.</p>
       <div class="suites-grid">
         <article class="panel">
           <div class="suite-top"><svg aria-hidden="true" class="icon"><use href="#i-shield"/></svg><span>Included in $19/mo Pro</span></div>
           <h3>DevSecOps &amp; CI Gate</h3>
           <ul>
-            <li><div><strong>CISA KEV + EPSS GitHub Action</strong>Block risky pull requests with a zero-dependency MIT PR gate.</div></li>
+            <li><div><strong>CISA KEV + EPSS GitHub Action</strong>Use CISA KEV to flag active exploitation and FIRST EPSS to estimate 30-day risk alongside CVSS severity.</div></li>
             <li><div><strong>OpenSSF Scorecard</strong>Check project security and package provenance before merging.</div></li>
             <li><div><strong>25-Pkg Repo Auditor</strong>Run a polyglot manifest scan for up to 25 packages.</div></li>
           </ul>
@@ -224,9 +234,9 @@
         </article>
         <article class="panel">
           <div class="suite-top"><svg aria-hidden="true" class="icon"><use href="#i-signal"/></svg><span>Included in $19/mo Pro</span></div>
-          <h3>Live Cloud/AI Outage &amp; Security Headers/ASM</h3>
+          <h3>Uptime &amp; web security</h3>
           <ul>
-            <li><div><strong>28-Vendor AWS/GCP/6-LLM Zero-Credential Outage Radar</strong>Replace StatusGator ($79/mo) without routing LLM keys through proxies.</div></li>
+            <li><div><strong>28-Vendor AWS/GCP/6-LLM Zero-Credential Outage Radar</strong>Route around outages without sharing provider credentials.</div></li>
             <li><div><strong>SecurityHeaders.com API Replacement</strong>Keep header checks running after the Snyk sunset.</div></li>
             <li><div><strong>101-Tech + 36 DNS-SaaS + llms.txt Recon</strong>Check the public footprint of your domains.</div></li>
           </ul>
@@ -240,9 +250,9 @@
         </article>
         <article class="panel">
           <div class="suite-top"><svg aria-hidden="true" class="icon"><use href="#i-stack"/></svg><span>Included in $19/mo Pro</span></div>
-          <h3>SEC 13F/Form 4, US OFAC/LEI &amp; MCP Agent Data</h3>
+          <h3>Filings &amp; compliance</h3>
           <ul>
-            <li><div><strong>Parsed Form 4 &amp; 13F QoQ Diffs</strong>Replace FMP Ultimate ($139/mo) and SEC-API.io ($55/mo) for these filing queries.</div></li>
+            <li><div><strong>Parsed Form 4 &amp; 13F QoQ Diffs</strong>Track open-market purchases and compare institutional holdings quarter over quarter.</div></li>
             <li><div><strong>US OFAC SDN + GLEIF LEI</strong>Screen entities and get a SHA-256 audit receipt.</div></li>
             <li><div><strong><code>uvx webin-mcp</code></strong>Connect Claude Code, Cursor or Windsurf in one command.</div></li>
           </ul>
@@ -252,6 +262,79 @@
             <a href="./ofac-sanctions-screening-api.html">OFAC &amp; LEI Guide →</a>
             <a href="./korea-krx-dart-api.html">Korea KRX &amp; DART API →</a>
             <a href="#mcp">Connect MCP →</a>
+          </div>
+        </article>
+      </div>
+    </section>
+    <section class="wrap block" id="apify-store" aria-labelledby="actor-title">
+      <div class="section-head">
+        <h2 id="actor-title">Apify Store</h2>
+        <a class="btn" href="https://apify.com/webinstudio">Browse All Actors on apify.com/webinstudio ↗</a>
+      </div>
+      <div class="actors">
+        <article class="panel actor">
+          <div class="actor-meta">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M5 7h14l2 14H3L5 7zm3 2V6a4 4 0 0 1 8 0v3"/></svg>
+            <span class="ready" title="Listing status at review"><i class="dot"></i>LIVE · HTTP 200</span>
+          </div>
+          <h3>Olive Young K-Beauty Intel</h3>
+          <code>webinstudio/oliveyoung-kbeauty-intel</code>
+          <p>Track Olive Young Global bestsellers across 14 categories in real time. Compare USD and KRW prices, discounts, rankings and ingredients.</p>
+          <div class="actor-foot">
+            <a href="https://apify.com/webinstudio/oliveyoung-kbeauty-intel">Run on Apify Store ↗</a>
+            <span>MCP / JSON</span>
+          </div>
+        </article>
+        <article class="panel actor">
+          <div class="actor-meta">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 19h18M5 15l5-6 4 4 7-9m-6 0h6v6"/></svg>
+            <span class="ready" title="Listing status at review"><i class="dot"></i>LIVE · HTTP 200</span>
+          </div>
+          <h3>Korea DART / KRX EN Intel</h3>
+          <code>webinstudio/korea-dart-krx-english-intel</code>
+          <p>Read FSS OpenDART disclosures and KRX/KOSCOM filings in English. Compare USD-normalized KOSPI and KOSDAQ financials and foreign investor flows.</p>
+          <div class="actor-foot">
+            <a href="https://apify.com/webinstudio/korea-dart-krx-english-intel">Run on Apify Store ↗</a>
+            <span>MCP / JSON</span>
+          </div>
+        </article>
+        <article class="panel actor">
+          <div class="actor-meta">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M3 3h9l9 9-9 9-9-9V3zm5 5h.1"/></svg>
+            <span class="ready" title="Listing status at review"><i class="dot"></i>LIVE · HTTP 200</span>
+          </div>
+          <h3>SaaS Pricing Monitor</h3>
+          <code>webinstudio/saas-pricing-changelog-monitor</code>
+          <p>Compare monthly and annual unit prices across tiers, seats and usage. See what changed between changelog snapshots.</p>
+          <div class="actor-foot">
+            <a href="https://apify.com/webinstudio/saas-pricing-changelog-monitor">Run on Apify Store ↗</a>
+            <span>MCP / JSON</span>
+          </div>
+        </article>
+        <article class="panel actor">
+          <div class="actor-meta">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M4 21V3h11v18M15 9h5v12M2 21h20M8 7h3M8 11h3M8 15h3"/></svg>
+            <span class="ready" title="Listing status at review"><i class="dot"></i>LIVE · HTTP 200</span>
+          </div>
+          <h3>KR Corporate Signals</h3>
+          <code>webinstudio/kr-corporate-public-signals</code>
+          <p>Look up Korean regulatory disclosures, KRX listings and financial ratios in English or Korean.</p>
+          <div class="actor-foot">
+            <a href="https://apify.com/webinstudio/kr-corporate-public-signals">Run on Apify Store ↗</a>
+            <span>MCP / JSON</span>
+          </div>
+        </article>
+        <article class="panel actor">
+          <div class="actor-meta">
+            <svg aria-hidden="true" class="icon" viewBox="0 0 24 24"><path d="M12 2 4 5v7q0 6 8 10 8-4 8-10V5zM8 12l3 3 5-6"/></svg>
+            <span class="ready" title="Listing status at review"><i class="dot"></i>LIVE · HTTP 200</span>
+          </div>
+          <h3>AI / MCP Security Intel</h3>
+          <code>webinstudio/ai-model-mcp-security-intel</code>
+          <p>Compare token prices and context windows for 450+ OpenRouter models alongside official MCP CVE advisories.</p>
+          <div class="actor-foot">
+            <a href="https://apify.com/webinstudio/ai-model-mcp-security-intel">Run on Apify Store ↗</a>
+            <span>MCP / JSON</span>
           </div>
         </article>
       </div>
@@ -297,6 +380,50 @@
           </ul>
         </article>
       </div>
+      <section class="comparison panel" aria-labelledby="comparison-title">
+        <div class="comparison-head">
+          <h3 id="comparison-title">What could you save with All-Access Pro?</h3>
+          <p>Compare the same four workflows against a sample monthly budget. Each row compares one subscription with the full $19 Pro plan.</p>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-labelledby="comparison-title">
+          <table>
+            <thead>
+              <tr><th scope="col">Plan &amp; workflow</th><th scope="col">Monthly budget</th><th scope="col">Webin Studio All-Access Pro · $19/mo</th><th scope="col">Annual savings</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row"><a href="https://site.financialmodelingprep.com/pricing-plans">FMP Ultimate ↗</a><small>SEC 13F &amp; Form 4 data</small></th>
+                <td>$139/mo</td><td>Compare institutional holdings and filter Form 4 purchases by Code P.</td>
+                <td>Save $1,440/yr <small>86% less</small></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://snyk.io/plans/">Snyk Team ↗</a> / SecurityHeaders<small>CVSS alert noise &amp; header API sunset</small></th>
+                <td>$299/mo <small>Team budget</small></td><td>Prioritize alerts with CISA KEV and EPSS. Keep header checks running with a drop-in API.</td>
+                <td>Save $3,360/yr <small>94% less</small></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://builtwith.com/plans">BuiltWith Basic ↗</a><small>Website technology lookup</small></th>
+                <td>$295/mo</td><td>Identify 101 technologies, 36 DNS-based SaaS signals and <code>llms.txt</code> policies.</td>
+                <td>Save $3,312/yr <small>94% less</small></td>
+              </tr>
+              <tr>
+                <th scope="row"><a href="https://statusgator.com/pricing">StatusGator Business ↗</a><small>Status monitoring</small></th>
+                <td>$79/mo</td><td>Monitor 28 vendors and choose a failover across 6 LLM providers without sharing credentials.</td>
+                <td>Save $720/yr <small>76% less</small></td>
+              </tr>
+            </tbody>
+            <tfoot>
+              <tr>
+                <th scope="row">Combined Legacy Stack<small>Four subscriptions</small></th>
+                <td>$812/mo <small>$9,744/yr</small></td>
+                <td><strong>Webin Studio All-Access Pro · $19/mo · $228/yr</strong><small>10,000 calls/mo · All 122 APIs + CI + MCP</small></td>
+                <td>Save $9,516/yr</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+        <p class="basis">Estimates in USD use 12 months of spend and one Pro subscription. The $299 team budget is illustrative. Vendor prices, seat counts, billing terms and feature sets vary. Follow the plan links for current rates.</p>
+      </section>
       <div class="trust-box">
         <div>
           <h3><svg aria-hidden="true" class="icon"><use href="#i-code"/></svg>MIT Open-Source CLI &amp; GitHub Actions</h3>
@@ -315,6 +442,7 @@
         <a href="https://rapidapi.com/organization/webinstudio-plugins">RapidAPI Hub</a> ·
         <a href="https://mcpize.com/mcp/webin-intelligence-security-suite">MCPize $0/$9/$29/$79</a> ·
         <a href="https://mcpize.com/marketplace">MCPize marketplace</a> ·
+        <a href="https://apify.com/webinstudio">Apify Store</a> ·
         <a href="https://api.market/store/webinstudio">API.market</a> ·
         <a href="https://zylalabs.com/api-marketplace/security%2B%26%2Bcybersecurity/ai%2Bagent%2Bguardrail%2Bmiddleware%2Bapi/16504">Zyla API Hub</a> ·
         MCP Marketplace (<a href="https://mcp-marketplace.io/server/webin-sec-edgar-form-4-insider-trading-13f-gaap-mcp">SEC</a> /
@@ -326,6 +454,7 @@
         <div><span class="label">MCP &amp; IDE</span><h2>Connect your client</h2></div>
         <label>Gateway <select id="gateway"></select></label>
       </div>
+      <p class="setup-info">Run <code>uvx webin-mcp</code> or send REST requests to <code>https://api.webinstudio.co.kr</code>.</p>
       <div class="panel setup">
         <div class="tabs" role="group" aria-label="Select client">
           <button aria-pressed="true">Claude Desktop</button>
@@ -341,7 +470,7 @@
       </div>
       <details class="onboarding">
         <summary>Trial key &amp; quick start <span>25 calls · 24 hours</span></summary>
-        <div class="webin-trial-mount" data-webin-trial-widget data-variant="portal" data-quick-endpoint="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cve-triage?cve=CVE-2021-44228"></div>
+        <div class="webin-trial-mount" data-webin-trial-widget data-variant="portal" data-quick-endpoint="https://api.webinstudio.co.kr/v1/vuln/cve-triage?cve=CVE-2021-44228"></div>
       </details>
     </section>
     <section class="wrap block" id="directory">
@@ -363,7 +492,7 @@
       </div>
       <div class="result-line"><output id="count" for="search">13 gateways</output><button id="reset" hidden>Reset filters</button></div>
       <div class="directory-list">
-        <article data-gateway="sec" data-category="finance" data-sample="/v1/sec/insider-trades?ticker=TSLA">
+        <article data-gateway="sec" data-category="finance" data-sample="/v1/sec/form4-insider-buys-feed?minUsd=100000">
           <div><h3><a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/">SEC EDGAR <svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></a></h3><p>Insider trades, institutional 13F holdings and GAAP financials.</p></div>
           <div class="links">
             <a class="demo" href="./sec-radar.html">Playground</a>
@@ -399,7 +528,7 @@
             <a class="kit" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/fed-liquidity-macro-tracker">Python kit</a>
           </div>
         </article>
-        <article data-gateway="vuln" data-category="cyber" data-sample="/v1/vuln/cve-triage?cve=CVE-2021-44228">
+        <article data-gateway="vuln" data-category="cyber" data-sample="/v1/vuln/sbom-batch?packages=npm:lodash@4.17.20,PyPI:urllib3@1.26.4">
           <div><h3><a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/">CVE & KEV triage <svg aria-hidden="true" class="icon"><use href="#i-out"/></svg></a></h3><p>Prioritize software updates using CISA KEV, EPSS, OSV and SBOM data.</p></div>
           <div class="links">
             <a class="demo" href="./repo-audit.html">Repo Auditor</a>
@@ -528,7 +657,13 @@
     <section class="wrap block" id="protocols">
       <span class="label">Protocol reference · x402 v2.9.0</span>
       <h2>122 Paid Edge APIs</h2>
-      <p>Expand a gateway and select a route to open its free preview. The x402 gateway includes 46 paid routes, 46 Previews and 19 Grade-A MCP Tools.</p>
+      <p>Select a route for a free preview on <code>https://api.webinstudio.co.kr</code>. Each gateway hosts its own Streamable HTTP MCP endpoint. The x402 gateway includes 46 paid routes, 46 Previews and 19 Grade-A MCP Tools.</p>
+      <div class="links" aria-label="Featured API previews">
+        <a href="https://api.webinstudio.co.kr/v1/preview/security-headers-compat?url=https://stripe.com">SecurityHeaders preview ↗</a>
+        <a href="https://api.webinstudio.co.kr/v1/preview/sec/form4-insider-buys-feed?minUsd=100000">Form 4 preview ↗</a>
+        <a href="https://api.webinstudio.co.kr/v1/preview/vuln/sbom-batch?packages=npm:lodash@4.17.20,PyPI:urllib3@1.26.4">Repo KEV preview ↗</a>
+        <a href="https://api.webinstudio.co.kr/v1/preview/status/ai-failover?preferred_llm=anthropic">AI failover preview ↗</a>
+      </div>
       <div class="links manifests">
         <a href="./.well-known/x402.json">.well-known/x402.json</a>
             <a href="./.well-known/mcp.json">.well-known/mcp.json</a>
@@ -576,12 +711,12 @@
             <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/company-resolve"><code>/v1/sec/company-resolve</code></a>
-            <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/insider-trades"><code>/v1/sec/insider-trades</code></a>
-            <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/13f-holdings"><code>/v1/sec/13f-holdings</code></a>
-            <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/financials"><code>/v1/sec/financials</code></a>
-            <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/screener"><code>/v1/sec/screener</code></a>
-            <a href="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/recent-filings"><code>/v1/sec/recent-filings</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sec/company-resolve"><code>/v1/sec/company-resolve</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sec/insider-trades"><code>/v1/sec/insider-trades</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sec/13f-holdings"><code>/v1/sec/13f-holdings</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sec/financials"><code>/v1/sec/financials</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sec/screener"><code>/v1/sec/screener</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sec/recent-filings"><code>/v1/sec/recent-filings</code></a>
           </div>
         </details>
         <details id="routes-kyb">
@@ -590,12 +725,12 @@
             <a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/screen-entity"><code>/v1/kyb/screen-entity</code></a>
-            <a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/ownership-tree"><code>/v1/kyb/ownership-tree</code></a>
-            <a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/sanctions-screen"><code>/v1/kyb/sanctions-screen</code></a>
-            <a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/wallet-sanctions"><code>/v1/kyb/wallet-sanctions</code></a>
-            <a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/lei-lookup"><code>/v1/kyb/lei-lookup</code></a>
-            <a href="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/batch-screen"><code>/v1/kyb/batch-screen</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kyb/screen-entity"><code>/v1/kyb/screen-entity</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kyb/ownership-tree"><code>/v1/kyb/ownership-tree</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kyb/sanctions-screen"><code>/v1/kyb/sanctions-screen</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kyb/wallet-sanctions"><code>/v1/kyb/wallet-sanctions</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kyb/lei-lookup"><code>/v1/kyb/lei-lookup</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kyb/batch-screen"><code>/v1/kyb/batch-screen</code></a>
           </div>
         </details>
         <details id="routes-macro">
@@ -604,12 +739,12 @@
             <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/fed-liquidity"><code>/v1/macro/fed-liquidity</code></a>
-            <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/policy-rates"><code>/v1/macro/policy-rates</code></a>
-            <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/treasury-debt"><code>/v1/macro/treasury-debt</code></a>
-            <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/fx-rates"><code>/v1/macro/fx-rates</code></a>
-            <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/country-macro"><code>/v1/macro/country-macro</code></a>
-            <a href="https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/macro-dashboard"><code>/v1/macro/macro-dashboard</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/macro/fed-liquidity"><code>/v1/macro/fed-liquidity</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/macro/policy-rates"><code>/v1/macro/policy-rates</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/macro/treasury-debt"><code>/v1/macro/treasury-debt</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/macro/fx-rates"><code>/v1/macro/fx-rates</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/macro/country-macro"><code>/v1/macro/country-macro</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/macro/macro-dashboard"><code>/v1/macro/macro-dashboard</code></a>
           </div>
         </details>
         <details id="routes-vuln">
@@ -618,12 +753,12 @@
             <a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/preview/vuln/cve-triage"><code>/v1/vuln/cve-triage</code></a>
-            <a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/preview/vuln/cisa-kev-feed"><code>/v1/vuln/cisa-kev-feed</code></a>
-            <a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/preview/vuln/epss-top"><code>/v1/vuln/epss-top</code></a>
-            <a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/preview/vuln/package-audit"><code>/v1/vuln/package-audit</code></a>
-            <a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/preview/vuln/sbom-batch"><code>/v1/vuln/sbom-batch</code></a>
-            <a href="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/preview/vuln/vendor-advisories"><code>/v1/vuln/vendor-advisories</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/vuln/cve-triage"><code>/v1/vuln/cve-triage</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/vuln/cisa-kev-feed"><code>/v1/vuln/cisa-kev-feed</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/vuln/epss-top"><code>/v1/vuln/epss-top</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/vuln/package-audit"><code>/v1/vuln/package-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/vuln/sbom-batch"><code>/v1/vuln/sbom-batch</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/vuln/vendor-advisories"><code>/v1/vuln/vendor-advisories</code></a>
           </div>
         </details>
         <details id="routes-asm">
@@ -632,12 +767,12 @@
             <a href="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/tech-stack"><code>/v1/asm/tech-stack</code></a>
-            <a href="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/security-headers"><code>/v1/asm/security-headers</code></a>
-            <a href="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/ct-subdomains"><code>/v1/asm/ct-subdomains</code></a>
-            <a href="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/ai-crawler-policy"><code>/v1/asm/ai-crawler-policy</code></a>
-            <a href="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/redirect-chain"><code>/v1/asm/redirect-chain</code></a>
-            <a href="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/site-dossier"><code>/v1/asm/site-dossier</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/asm/tech-stack"><code>/v1/asm/tech-stack</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/asm/security-headers"><code>/v1/asm/security-headers</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/asm/ct-subdomains"><code>/v1/asm/ct-subdomains</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/asm/ai-crawler-policy"><code>/v1/asm/ai-crawler-policy</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/asm/redirect-chain"><code>/v1/asm/redirect-chain</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/asm/site-dossier"><code>/v1/asm/site-dossier</code></a>
           </div>
         </details>
         <details id="routes-net">
@@ -646,12 +781,12 @@
             <a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/preview/net/email-deliverability"><code>/v1/net/email-deliverability</code></a>
-            <a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/preview/net/domain-whois"><code>/v1/net/domain-whois</code></a>
-            <a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/preview/net/ip-bgp-intel"><code>/v1/net/ip-bgp-intel</code></a>
-            <a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/preview/net/asn-profile"><code>/v1/net/asn-profile</code></a>
-            <a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/preview/net/dns-security-audit"><code>/v1/net/dns-security-audit</code></a>
-            <a href="https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/preview/net/domain-risk-triage"><code>/v1/net/domain-risk-triage</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/net/email-deliverability"><code>/v1/net/email-deliverability</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/net/domain-whois"><code>/v1/net/domain-whois</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/net/ip-bgp-intel"><code>/v1/net/ip-bgp-intel</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/net/asn-profile"><code>/v1/net/asn-profile</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/net/dns-security-audit"><code>/v1/net/dns-security-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/net/domain-risk-triage"><code>/v1/net/domain-risk-triage</code></a>
           </div>
         </details>
         <details id="routes-oss">
@@ -660,12 +795,12 @@
             <a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/package-health"><code>/v1/oss/package-health</code></a>
-            <a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/dependency-tree"><code>/v1/oss/dependency-tree</code></a>
-            <a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/openssf-scorecard"><code>/v1/oss/openssf-scorecard</code></a>
-            <a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/license-compliance"><code>/v1/oss/license-compliance</code></a>
-            <a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/download-velocity"><code>/v1/oss/download-velocity</code></a>
-            <a href="https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/supply-chain-triage"><code>/v1/oss/supply-chain-triage</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/oss/package-health"><code>/v1/oss/package-health</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/oss/dependency-tree"><code>/v1/oss/dependency-tree</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/oss/openssf-scorecard"><code>/v1/oss/openssf-scorecard</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/oss/license-compliance"><code>/v1/oss/license-compliance</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/oss/download-velocity"><code>/v1/oss/download-velocity</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/oss/supply-chain-triage"><code>/v1/oss/supply-chain-triage</code></a>
           </div>
         </details>
         <details id="routes-govcon">
@@ -674,12 +809,12 @@
             <a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/preview/govcon/expiring-contracts"><code>/v1/govcon/expiring-contracts</code></a>
-            <a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/preview/govcon/contractor-profile"><code>/v1/govcon/contractor-profile</code></a>
-            <a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/preview/govcon/awards-search"><code>/v1/govcon/awards-search</code></a>
-            <a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/preview/govcon/top-contractors"><code>/v1/govcon/top-contractors</code></a>
-            <a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/preview/govcon/agency-spending"><code>/v1/govcon/agency-spending</code></a>
-            <a href="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/preview/govcon/federal-regulations"><code>/v1/govcon/federal-regulations</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/govcon/expiring-contracts"><code>/v1/govcon/expiring-contracts</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/govcon/contractor-profile"><code>/v1/govcon/contractor-profile</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/govcon/awards-search"><code>/v1/govcon/awards-search</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/govcon/top-contractors"><code>/v1/govcon/top-contractors</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/govcon/agency-spending"><code>/v1/govcon/agency-spending</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/govcon/federal-regulations"><code>/v1/govcon/federal-regulations</code></a>
           </div>
         </details>
         <details id="routes-fda">
@@ -688,12 +823,12 @@
             <a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/catalyst-calendar"><code>/v1/fda/catalyst-calendar</code></a>
-            <a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/clinical-trials"><code>/v1/fda/clinical-trials</code></a>
-            <a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/drug-approvals"><code>/v1/fda/drug-approvals</code></a>
-            <a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/adverse-events"><code>/v1/fda/adverse-events</code></a>
-            <a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/drug-recalls"><code>/v1/fda/drug-recalls</code></a>
-            <a href="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/drug-label"><code>/v1/fda/drug-label</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/fda/catalyst-calendar"><code>/v1/fda/catalyst-calendar</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/fda/clinical-trials"><code>/v1/fda/clinical-trials</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/fda/drug-approvals"><code>/v1/fda/drug-approvals</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/fda/adverse-events"><code>/v1/fda/adverse-events</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/fda/drug-recalls"><code>/v1/fda/drug-recalls</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/fda/drug-label"><code>/v1/fda/drug-label</code></a>
           </div>
         </details>
         <details id="routes-sci">
@@ -702,12 +837,12 @@
             <a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/preview/sci/verify-citation"><code>/v1/sci/verify-citation</code></a>
-            <a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/preview/sci/paper-search"><code>/v1/sci/paper-search</code></a>
-            <a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/preview/sci/author-profile"><code>/v1/sci/author-profile</code></a>
-            <a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/preview/sci/pubmed-clinical"><code>/v1/sci/pubmed-clinical</code></a>
-            <a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/preview/sci/arxiv-radar"><code>/v1/sci/arxiv-radar</code></a>
-            <a href="https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/preview/sci/topic-frontier"><code>/v1/sci/topic-frontier</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sci/verify-citation"><code>/v1/sci/verify-citation</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sci/paper-search"><code>/v1/sci/paper-search</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sci/author-profile"><code>/v1/sci/author-profile</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sci/pubmed-clinical"><code>/v1/sci/pubmed-clinical</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sci/arxiv-radar"><code>/v1/sci/arxiv-radar</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sci/topic-frontier"><code>/v1/sci/topic-frontier</code></a>
           </div>
         </details>
         <details id="routes-geo">
@@ -716,12 +851,12 @@
             <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/weather-ops"><code>/v1/geo/weather-ops</code></a>
-            <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/air-quality"><code>/v1/geo/air-quality</code></a>
-            <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/marine-sea-state"><code>/v1/geo/marine-sea-state</code></a>
-            <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/earthquakes"><code>/v1/geo/earthquakes</code></a>
-            <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/space-weather"><code>/v1/geo/space-weather</code></a>
-            <a href="https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/supply-chain-risk"><code>/v1/geo/supply-chain-risk</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/geo/weather-ops"><code>/v1/geo/weather-ops</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/geo/air-quality"><code>/v1/geo/air-quality</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/geo/marine-sea-state"><code>/v1/geo/marine-sea-state</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/geo/earthquakes"><code>/v1/geo/earthquakes</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/geo/space-weather"><code>/v1/geo/space-weather</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/geo/supply-chain-risk"><code>/v1/geo/supply-chain-risk</code></a>
           </div>
         </details>
         <details id="routes-status">
@@ -730,12 +865,12 @@
             <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/ai-failover"><code>/v1/status/ai-failover</code></a>
-            <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/vendor"><code>/v1/status/vendor</code></a>
-            <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/stack-health"><code>/v1/status/stack-health</code></a>
-            <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/incidents-feed"><code>/v1/status/incidents-feed</code></a>
-            <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/internet-outages"><code>/v1/status/internet-outages</code></a>
-            <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/endpoint-probe"><code>/v1/status/endpoint-probe</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/status/ai-failover"><code>/v1/status/ai-failover</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/status/vendor"><code>/v1/status/vendor</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/status/stack-health"><code>/v1/status/stack-health</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/status/incidents-feed"><code>/v1/status/incidents-feed</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/status/internet-outages"><code>/v1/status/internet-outages</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/status/endpoint-probe"><code>/v1/status/endpoint-probe</code></a>
           </div>
         </details>
         <details id="routes-x402">
@@ -744,52 +879,52 @@
             <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/mcp">Streamable HTTP MCP</a>
             <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/openapi.json">OpenAPI 3.1</a></div>
           <div class="routes">
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-arb-live"><code>/v1/prediction-arb-live</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/quote"><code>/v1/kr/quote</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/investor-flow?query=005930"><code>/v1/kr/investor-flow</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/financials"><code>/v1/kr/financials</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr/ohlcv"><code>/v1/kr/ohlcv</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/guardrail-batch"><code>/v1/guardrail-batch</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/structured-web-extract"><code>/v1/structured-web-extract</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/web-batch-extract"><code>/v1/web-batch-extract</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-market-odds"><code>/v1/prediction-market-odds</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/defi-yield-tvl"><code>/v1/defi-yield-tvl</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/solana-wallet-intel"><code>/v1/solana-wallet-intel</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/tech-research-search"><code>/v1/tech-research-search</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/osv-vuln-lookup"><code>/v1/osv-vuln-lookup</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ip-asn-threat-intel"><code>/v1/ip-asn-threat-intel</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ens-basename-resolve"><code>/v1/ens-basename-resolve</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/evm-tx-receipt-decode"><code>/v1/evm-tx-receipt-decode</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/github-release-pulse"><code>/v1/github-release-pulse</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/token-risk-verdict"><code>/v1/token-risk-verdict</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/email-verify"><code>/v1/email-verify</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/evm-wallet-gas-intel"><code>/v1/evm-wallet-gas-intel</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/crypto-funding-pulse"><code>/v1/crypto-funding-pulse</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/crypto-news-digest"><code>/v1/crypto-news-digest</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/weather-alerts"><code>/v1/weather-alerts</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/fx-stablecoin-rates"><code>/v1/fx-stablecoin-rates</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/domain-whois-rdap"><code>/v1/domain-whois-rdap</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/sec-ofac-compliance"><code>/v1/sec-ofac-compliance</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prompt-injection-scan"><code>/v1/prompt-injection-scan</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/url-safety-check"><code>/v1/url-safety-check</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/json-repair-validate"><code>/v1/json-repair-validate</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/url-to-markdown"><code>/v1/url-to-markdown</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/github-repo-intel"><code>/v1/github-repo-intel</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/domain-security-audit"><code>/v1/domain-security-audit</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/package-risk-brief"><code>/v1/package-risk-brief</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/ai-mcp-intel"><code>/v1/ai-mcp-intel</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/saas-pricing"><code>/v1/saas-pricing</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/kr-corporate-signals"><code>/v1/kr-corporate-signals</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/pii-secret-redact"><code>/v1/pii-secret-redact</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/sql-safety-lint"><code>/v1/sql-safety-lint</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/cron-schedule-explain"><code>/v1/cron-schedule-explain</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/jwt-inspect-audit"><code>/v1/jwt-inspect-audit</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/markdown-table-to-json"><code>/v1/markdown-table-to-json</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/regex-redos-audit"><code>/v1/regex-redos-audit</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/robots-llms-audit"><code>/v1/robots-llms-audit</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/http-headers-audit"><code>/v1/http-headers-audit</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/dependency-manifest-audit"><code>/v1/dependency-manifest-audit</code></a>
-            <a href="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/mcp-config-audit"><code>/v1/mcp-config-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/prediction-arb-live"><code>/v1/prediction-arb-live</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kr/quote"><code>/v1/kr/quote</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kr/investor-flow?query=005930"><code>/v1/kr/investor-flow</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kr/financials"><code>/v1/kr/financials</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kr/ohlcv"><code>/v1/kr/ohlcv</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/guardrail-batch"><code>/v1/guardrail-batch</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/structured-web-extract"><code>/v1/structured-web-extract</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/web-batch-extract"><code>/v1/web-batch-extract</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/prediction-market-odds"><code>/v1/prediction-market-odds</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/defi-yield-tvl"><code>/v1/defi-yield-tvl</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/solana-wallet-intel"><code>/v1/solana-wallet-intel</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/tech-research-search"><code>/v1/tech-research-search</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/osv-vuln-lookup"><code>/v1/osv-vuln-lookup</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/ip-asn-threat-intel"><code>/v1/ip-asn-threat-intel</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/ens-basename-resolve"><code>/v1/ens-basename-resolve</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/evm-tx-receipt-decode"><code>/v1/evm-tx-receipt-decode</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/github-release-pulse"><code>/v1/github-release-pulse</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/token-risk-verdict"><code>/v1/token-risk-verdict</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/email-verify"><code>/v1/email-verify</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/evm-wallet-gas-intel"><code>/v1/evm-wallet-gas-intel</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/crypto-funding-pulse"><code>/v1/crypto-funding-pulse</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/crypto-news-digest"><code>/v1/crypto-news-digest</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/weather-alerts"><code>/v1/weather-alerts</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/fx-stablecoin-rates"><code>/v1/fx-stablecoin-rates</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/domain-whois-rdap"><code>/v1/domain-whois-rdap</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sec-ofac-compliance"><code>/v1/sec-ofac-compliance</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/prompt-injection-scan"><code>/v1/prompt-injection-scan</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/url-safety-check"><code>/v1/url-safety-check</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/json-repair-validate"><code>/v1/json-repair-validate</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/url-to-markdown"><code>/v1/url-to-markdown</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/github-repo-intel"><code>/v1/github-repo-intel</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/domain-security-audit"><code>/v1/domain-security-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/package-risk-brief"><code>/v1/package-risk-brief</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/ai-mcp-intel"><code>/v1/ai-mcp-intel</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/saas-pricing"><code>/v1/saas-pricing</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/kr-corporate-signals"><code>/v1/kr-corporate-signals</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/pii-secret-redact"><code>/v1/pii-secret-redact</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/sql-safety-lint"><code>/v1/sql-safety-lint</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/cron-schedule-explain"><code>/v1/cron-schedule-explain</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/jwt-inspect-audit"><code>/v1/jwt-inspect-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/markdown-table-to-json"><code>/v1/markdown-table-to-json</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/regex-redos-audit"><code>/v1/regex-redos-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/robots-llms-audit"><code>/v1/robots-llms-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/http-headers-audit"><code>/v1/http-headers-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/dependency-manifest-audit"><code>/v1/dependency-manifest-audit</code></a>
+            <a href="https://api.webinstudio.co.kr/v1/preview/mcp-config-audit"><code>/v1/mcp-config-audit</code></a>
           </div>
         </details>
       </div>

@@ -9,17 +9,27 @@ import {
   isTrialApiKey,
 } from './trial-key-widget.js';
 
+const CUSTOM_API_ORIGIN = 'https://api.webinstudio.co.kr';
 const $ = selector => document.querySelector(selector);
 const $$ = selector => Array.from(document.querySelectorAll(selector));
 const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
 const motion = () => reduced.matches ? undefined : window.gsap;
 
 function transition(element) {
-  motion()?.from(element, { y: 4, opacity: .68, duration: .22, overwrite: 'auto', clearProps: 'transform,opacity' });
+  motion()?.from(element, { y: 4, opacity: .68, duration: .22, overwrite: 'auto', immediateRender: false, clearProps: 'transform,opacity' });
 }
 
 function press(buttons, selected) {
   for (const button of buttons) button.setAttribute('aria-pressed', String(button === selected));
+}
+
+// REST shares one origin. Streamable HTTP stays on the individual gateway.
+function restRoutes(sample) {
+  return {
+    sample,
+    paidUrl: CUSTOM_API_ORIGIN + sample,
+    previewUrl: CUSTOM_API_ORIGIN + sample.replace('/v1/', '/v1/preview/'),
+  };
 }
 
 // The static reference is also the directory's search index and config source.
@@ -42,22 +52,37 @@ for (const row of $$('[data-gateway]')) {
     id === 'x402' ? $('#verticals').textContent + ' ' + $$('#verticals a').map(a => a.href).join(' ') : ''
   ].join(' ').toLowerCase();
   gateways.set(id, {
-    id, row, category, index, routes, routeMatch, sample, origin, playground: row.querySelector('.demo').href,
-    paidUrl: origin + sample,
-    previewUrl: origin + sample.replace('/v1/', '/v1/preview/'),
+    id, row, category, index, routes, routeMatch,
+    playground: row.querySelector('.demo').href,
+    ...restRoutes(sample),
     mcp: origin + '/mcp',
   });
   selector.add(new Option(link.textContent.trim() + (id === 'x402' ? ' · 46 APIs' : ''), id));
 }
 
 const samples = {
-  sec: JSON.parse($('#json').textContent),
+  headers: JSON.parse($('#json').textContent),
+  sec: {
+    ok: true, storageBackend: 'cloudflare-d1', minUsd: 100000,
+    filterCriteria: 'SEC Form 4 Open-Market Purchases (Code P) ONLY',
+    summary: { signalCount: 10, totalBuyValueUsd: 7722596.65 },
+  },
   kyb: { name: 'Apple Inc', country: 'US', verdict: 'PASS', lei: 'HWUPKR0MPOU8FGXBT394', sanctions: { matches: 0, source: 'OFAC' }, domain: 'apple.com' },
-  vuln: { cve: 'CVE-2021-44228', severity: 'CRITICAL', cvss: 10, cisaKev: true, recommendation: 'UPGRADE_IMMEDIATELY', source: 'CISA' },
+  vuln: {
+    ok: true, epssDate: '2026-12-17',
+    summary: {
+      totalPackages: 2, totalUniqueVulnerabilities: 15, totalKevHits: 0,
+      highestEpss: 0.2061, highestCvss: 8.1, overallRiskVerdict: 'HIGH_PRIORITY_PATCH',
+    },
+  },
   asm: { domain: 'stripe.com', https: true, postureScore: 89, headers: { hsts: true, csp: true }, aiCrawlerPolicy: 'MIXED' },
   sci: { doi: '10.1038/nature14539', title: 'Deep learning', journal: 'Nature', year: 2015, verified: true, retracted: false, source: 'Crossref' },
   geo: { city: 'Busan', radius_km: 500, disruptionScore: 21, disruptionTier: 'LOW', weather: { waveHeightM: 0.8, windKmh: 14 }, alerts: 0 },
-  status: { routingVerdict: 'FAILOVER_RECOMMENDED', recommendedLlmProvider: 'anthropic', fallbackLlmProvider: 'openai', healthyCount: 5, totalVendorsChecked: 6 },
+  status: {
+    ok: true, routingVerdict: 'ALL_PRIMARY_HEALTHY', preferredLlm: 'anthropic',
+    recommendedLlmProvider: 'anthropic', fallbackLlmProvider: 'openai',
+    rankedLlmProviders: ['anthropic', 'openai', 'gcp', 'aws', 'groq', 'cohere'],
+  },
   macro: { currency: 'USD', unit: 'billions', soma: 6320, tga: 659, onRrp: 102, netLiquidity: 5559, change5d: 12.4 },
   fda: { phase: 'PHASE3', monthsAhead: 6, trialCount: 42, nextReadout: { condition: 'Obesity', daysUntil: 12, enrollment: 640 } },
 };
@@ -90,7 +115,7 @@ function highlight(target, text, numbered = false) {
 let jsonText = '';
 function showJSON(value, sample = false) {
   jsonText = JSON.stringify(value, null, 2);
-  $('#globe').hidden = !sample;
+  $('#globe').hidden = !sample || active.id !== 'headers';
   // Limit syntax-highlight DOM work for large filings. Copy always uses the full JSON.
   if (jsonText.length > 250000) {
     $('#json').textContent = jsonText;
@@ -119,9 +144,9 @@ function renderConfig() {
       Cursor: '~/.cursor/mcp.json · 1-cmd: uvx webin-mcp --install cursor',
       Windsurf: '~/.codeium/windsurf/mcp_config.json · 1-cmd: uvx webin-mcp --install windsurf',
       'VS Code': '.vscode/mcp.json · 1-cmd: uvx webin-mcp --install vscode',
-      'Claude Code': 'Terminal · PyPI webin-mcp v1.2.0 (13 gateways · 118 APIs)',
+      'Claude Code': 'Terminal · PyPI webin-mcp (13 gateways · 118 APIs)',
       cURL: 'Terminal · 3s Live Edge Demo & REST Quickstart',
-      Python: 'Python 3 · PyPI webin-mcp v1.2.0 & requests',
+      Python: 'Python 3 · PyPI webin-mcp & requests',
     };
     const keyNotice = mintedKey && client !== 'VS Code' ? ' · Includes your key. Keep private.' : '';
     $('#destination').textContent = allDestinations[client] + keyNotice;
@@ -138,19 +163,19 @@ function renderConfig() {
       ].join('\n');
       config.textContent = configCopyText;
     } else if (client === 'cURL') {
-      const sampleUrl = gateways.get('sec').paidUrl;
+      const sampleUrl = active.paidUrl;
       configCopyText = [
-        '# Instant multi-gateway live demo (Cloud Status, SEC EDGAR, Web ASM, GeoRisk) via PyPI webin-mcp v1.2.0:',
+        '# Instant multi-gateway live demo (Cloud Status, SEC EDGAR, Web ASM, GeoRisk) via PyPI webin-mcp:',
         'uvx webin-mcp --demo',
         '',
-        '# Or call any of the 118 REST endpoints directly:',
+        '# Or call the selected REST endpoint directly:',
         buildQuickStartCurl(key, sampleUrl),
       ].join('\n');
       config.textContent = configCopyText;
     } else if (client === 'Python') {
-      const sampleUrl = gateways.get('sec').paidUrl;
+      const sampleUrl = active.paidUrl;
       configCopyText = [
-        '# PyPI v1.2.0 1-command IDE install: uvx webin-mcp --install claude | 3s demo: uvx webin-mcp --demo',
+        '# PyPI 1-command IDE install: uvx webin-mcp --install claude | 3s demo: uvx webin-mcp --demo',
         'import requests',
         '',
         'headers = ' + JSON.stringify(headers),
@@ -225,30 +250,37 @@ for (const tab of tabs) tab.onclick = () => {
 };
 
 const presets = $$('[data-preset]');
+// The compatibility route has no separate MCP gateway or directory row.
+const consoleRoutes = new Map(gateways);
+consoleRoutes.set('headers', {
+  id: 'headers', playground: './securityheaders-api-alternative.html',
+  ...restRoutes('/v1/security-headers-compat?url=https://stripe.com'),
+});
+consoleRoutes.set('sec', { ...gateways.get('sec'), playground: './sec-form4-insider-api.html' });
+consoleRoutes.set('status', { ...gateways.get('status'), playground: './openai-outage-failover-api.html' });
+
 let active;
-function selectPreset(button, syncSelector = true) {
+function selectPreset(button) {
   press(presets, button);
-  active = gateways.get(button.dataset.preset);
-  if (syncSelector) selector.value = active.id;
+  active = consoleRoutes.get(button.dataset.preset);
   $('#playground').href = active.playground;
   $('#route').textContent = active.sample;
   $('#route').title = active.paidUrl;
   $('#metrics').className = '';
-  $('#metrics').textContent = 'Sample Snapshot · Click "Run Live Now"';
+  $('#metrics').textContent = 'Snapshot';
   $('.notice').hidden = true;
   showJSON(samples[active.id], true);
   renderConfig();
   transition($('.output'));
 }
 presets.forEach(button => button.onclick = () => selectPreset(button));
+// Keep client configuration independent of the console. All-Access REST follows the active tab.
 selector.onchange = () => {
-  const preset = presets.find(b => b.dataset.preset === selector.value);
-  if (preset) selectPreset(preset);
-  else renderConfig();
+  renderConfig();
   transition($('#config'));
 };
 selector.value = 'all';
-selectPreset(presets[0], false);
+selectPreset(presets[0]);
 
 function wireCopy(button, getText) {
   const label = button.querySelector('span') || button;
@@ -269,7 +301,13 @@ function wireCopy(button, getText) {
 
 for (const button of $$('[data-copy]')) {
   const id = button.dataset.copy;
-  wireCopy(button, () => id === 'json' ? jsonText : id === 'config' ? (configCopyText || $('#config').textContent) : $('#' + id).textContent);
+  wireCopy(button, () => {
+    if (id === 'base') return CUSTOM_API_ORIGIN;
+    if (id === 'curl') return buildQuickStartCurl(window.__webinTrialApiKey, active.paidUrl);
+    if (id === 'json') return jsonText;
+    if (id === 'config') return configCopyText;
+    return $('#' + id).textContent;
+  });
 }
 
 // The shared widget owns its own key closure. Use the shared in-memory value
@@ -284,6 +322,12 @@ function updateQuota(remaining) {
   $('#quota').textContent = remaining + ' / ' + allowance + ' calls left · 24h';
   if ($('[data-wt-remaining]')) $('[data-wt-remaining]').textContent = formatRemainingBadge(remaining, allowance);
   updateStoredTrialRemaining(remaining);
+  if (remaining === 0) {
+    clearStoredTrialKey();
+    $('.key-row').hidden = true;
+    $('[data-wt-result]').hidden = true;
+    renderConfig();
+  }
 }
 function applyKey({ apiKey, callsIncluded = 25, remaining = callsIncluded, expiresAt = null }) {
   if (!apiKey) return;
@@ -314,8 +358,12 @@ function busy(state) {
   for (const button of [run, ...mintButtons, ...presets, selector]) button.disabled = state;
   $('#console').setAttribute('aria-busy', String(state));
 }
-// Avoid issuing a second key while the standalone widget is processing.
-new MutationObserver(() => busy(widgetMint.disabled)).observe(widgetMint, { attributes: true, attributeFilter: ['disabled'] });
+// Reuse the hub's custom-origin mint flow. The widget still handles active-key copies.
+widgetMint.addEventListener('click', event => {
+  if (window.__webinTrialApiKey) return;
+  event.stopImmediatePropagation();
+  execute(false, true);
+}, true);
 
 function notice(message) {
   $('.notice span').textContent = message;
@@ -331,8 +379,8 @@ async function mint() {
     return;
   }
   progress('Minting…');
-  const data = await requestInstantTrialKey((url, options) =>
-    fetch(url, { ...options, signal: AbortSignal.timeout(20000) }));
+  const data = await requestInstantTrialKey((_, options) =>
+    fetch(CUSTOM_API_ORIGIN + '/v1/trial-key', { ...options, signal: AbortSignal.timeout(20000) }));
   const total = data.callsIncluded || 25;
   const rem = data.remaining ?? total;
   saveStoredTrialKey({ apiKey: data.apiKey, expiresAt: data.expiresAt || null, remaining: rem, callsIncluded: total });
@@ -344,7 +392,8 @@ async function mint() {
 async function requestEdge(gateway, preview) {
   progress(preview ? 'Preview…' : 'Running…');
   const start = performance.now();
-  const response = await fetch(preview ? gateway.previewUrl : gateway.paidUrl, {
+  const url = preview ? gateway.previewUrl : gateway.paidUrl;
+  const response = await fetch(url, {
     method: 'GET', signal: AbortSignal.timeout(30000), cache: 'no-store',
     headers: preview ? {} : { 'X-Webin-Api-Key': window.__webinTrialApiKey },
   });
@@ -353,7 +402,7 @@ async function requestEdge(gateway, preview) {
     window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: Number(left) } }));
   }
   if (!preview && [402, 429].includes(response.status)) {
-    if (isTrialApiKey(window.__webinTrialApiKey)) clearStoredTrialKey();
+    if (isTrialApiKey(window.__webinTrialApiKey)) window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: 0 } }));
     notice('Paid access limited (HTTP ' + response.status + '). Requesting a free preview.');
     return requestEdge(gateway, true);
   }
@@ -373,16 +422,20 @@ async function requestEdge(gateway, preview) {
     if (!metrics.childElementCount) badge.className = response.ok ? 'ok' : 'error';
     metrics.append(badge);
   }
-  $('#route').textContent = preview ? gateway.previewUrl.slice(gateway.origin.length) : gateway.sample;
-  $('#route').title = preview ? gateway.previewUrl : gateway.paidUrl;
-  if (preview && response.ok) notice('Trial or paid access limited. Showing a free preview.');
+  $('#route').textContent = url.slice(CUSTOM_API_ORIGIN.length);
+  $('#route').title = url;
+  if (preview && response.ok) notice('Showing a free preview. Full access requires an active key.');
   if (!response.ok) notice('Request failed. Check your access or retry shortly.');
   showJSON(data);
   transition($('.output'));
 }
 
-async function execute(live) {
+async function execute(live, fromWidget = false) {
   if (run.disabled || widgetMint.disabled) return;
+  if (fromWidget) {
+    $('[data-wt-error]').hidden = true;
+    widgetMint.textContent = 'Getting trial key…';
+  }
   busy(true);
   widgetMint.disabled = true;
   $('.notice').hidden = true;
@@ -391,17 +444,22 @@ async function execute(live) {
     if (!window.__webinTrialApiKey) {
       try { await mint(); }
       catch (error) {
-        if (error.status !== 429) throw error;
+        if (!live) throw error;
         preview = true;
-        notice('Trial limit reached. Requesting a free preview.');
+        notice('Trial unavailable. Requesting a free preview.');
       }
     }
     if (live || preview) await requestEdge(active, preview);
   } catch (error) {
-    notice(error.status ? 'Trial request failed (HTTP ' + error.status + '). Please retry.'
-      : 'Could not reach the edge. Check your connection and retry. The previous result is unchanged.');
+    const message = error.status ? 'Trial request failed (HTTP ' + error.status + '). Please retry.'
+      : 'Could not reach the edge. Check your connection and retry. The previous result is unchanged.';
+    if (fromWidget) {
+      $('[data-wt-error-text]').textContent = message;
+      $('[data-wt-error]').hidden = false;
+    } else notice(message);
   } finally {
     progress('Run Live Now');
+    if (fromWidget && !window.__webinTrialApiKey) widgetMint.textContent = 'Get free API key';
     widgetMint.disabled = false;
     busy(false);
   }
@@ -618,10 +676,21 @@ drawMesh();
 drawGlobe();
 new ResizeObserver(drawMesh).observe($('#mesh'));
 
+if (matchMedia('(hover: hover)').matches) {
+  for (const card of $$('.actor, .suites-grid article')) {
+    card.addEventListener('pointermove', event => {
+      if (reduced.matches) return;
+      const rect = card.getBoundingClientRect();
+      card.style.setProperty('--x', event.clientX - rect.left + 'px');
+      card.style.setProperty('--y', event.clientY - rect.top + 'px');
+    });
+  }
+}
+
 const gsap = motion();
 if (gsap) {
   gsap.from('.intro > *, .console, .trust', {
-    y: 12, opacity: .45, duration: .65, ease: 'power3.out', stagger: .065, clearProps: 'transform,opacity'
+    y: 12, opacity: .45, duration: .65, ease: 'power3.out', stagger: .065, immediateRender: false, clearProps: 'transform,opacity'
   });
   if (window.ScrollTrigger) {
     gsap.registerPlugin(window.ScrollTrigger);
@@ -629,7 +698,7 @@ if (gsap) {
       window.ScrollTrigger.create({
         trigger: el, start: 'top 95%', once: true,
         onEnter: () => {
-          if (!reduced.matches) gsap.from(el, { y: 12, opacity: .55, duration: .5, clearProps: 'transform,opacity' });
+          if (!reduced.matches) gsap.from(el, { y: 12, opacity: .55, duration: .5, immediateRender: false, clearProps: 'transform,opacity' });
         }
       });
     }

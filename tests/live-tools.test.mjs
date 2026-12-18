@@ -2241,7 +2241,7 @@ test('Instant GitHub Repo Security Auditor (repo-audit.html & repo-audit-app.js)
 
   assert.equal(
     mod.buildRepoBadgeUrl('expressjs/express'),
-    'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/badge/repo/expressjs/express.svg'
+    'https://api.webinstudio.co.kr/badge/repo/expressjs/express.svg'
   );
   const md = mod.buildReadmeBadgeMarkdown({ repoSlug: 'expressjs/express', status: 'pass', grade: 'A', kev: 0, pkgs: 25 });
   assert.ok(md.includes('/badge/repo/expressjs/express.svg'));
