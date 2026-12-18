@@ -1,6 +1,6 @@
-export const VERIFY_ENDPOINT = 'https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/ai-failover?preferred_llm=anthropic';
-const ASM_ENDPOINT = 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/security-headers?domain=stripe.com';
-const CVE_ENDPOINT = 'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cve-triage?cve=CVE-2021-44228';
+export const VERIFY_ENDPOINT = 'https://api.webinstudio.co.kr/v1/status/ai-failover?preferred_llm=anthropic';
+const ASM_ENDPOINT = 'https://api.webinstudio.co.kr/v1/asm/security-headers?domain=stripe.com';
+const CVE_ENDPOINT = 'https://api.webinstudio.co.kr/v1/vuln/cve-triage?cve=CVE-2021-44228';
 const PLACEHOLDER = 'YOUR_WEBIN_API_KEY';
 
 export function hasCheckoutConfirmation(search = '') {

@@ -1,9 +1,10 @@
 // Webin Studio — Live AI Citation Hallucination Verifier, OpenAlex 250M+ Papers,
 // NCBI PubMed & arXiv Research Intelligence Playground
-// Connects directly to webinstudio-sci-citation-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/sci/* or full /v1/sci/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
-export const SCI_API_ORIGIN = 'https://webinstudio-sci-citation-api.thenthenthen.workers.dev';
+export const SCI_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const SCI_MCP_ORIGIN = 'https://webinstudio-sci-citation-api.thenthenthen.workers.dev';
 
 export const SCI_CTAS = {
   rapidApiUrl: 'https://rapidapi.com/organization/webinstudio-plugins',
@@ -602,7 +603,7 @@ curl -sS -X POST "${SCI_API_ORIGIN}/v1/trial-key"
 
 # 3. Full Uncapped Paid Call (Free Trial Key or Polar $19/mo All-Access Key unlocking 112 APIs)
 curl -sS "${SCI_API_ORIGIN}/v1/sci/verify-citation?${verifyQs}" \\
-  -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
+  -H "X-API-Key: ${keyPlaceholder}"`,
 
     python: `# Zero-dependency Python 3.9+ (or run Starter Bot #11: ${SCI_CTAS.starterBotUrl})
 import json, os, urllib.parse, urllib.request
@@ -636,7 +637,7 @@ print("Topic Frontier:", frontier["frontierMaturity"], "| Signals:", frontier["t
   "mcpServers": {
     "webin-sci-citation-direct": {
       "type": "streamable-http",
-      "url": "${SCI_API_ORIGIN}/mcp",
+      "url": "${SCI_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "${keyPlaceholder}"
       }

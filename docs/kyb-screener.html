@@ -87,7 +87,7 @@
             "name": "Which official compliance datasets power Webin Studio's Global KYB & OFAC Sanctions Screener?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "All results are fetched live from Webin Studio's Cloudflare Workers KYB & Sanctions API (webinstudio-kyb-sanctions-api.thenthenthen.workers.dev), combining official GLEIF Global LEI System API v1 (ISO 17442 Level 1 & Level 2 ownership relationships), daily auto-refreshed US Treasury OFAC SDN & Consolidated Non-SDN shards (20,028 entries, 21,342 aliases, 1,063 digital currency wallets), and live Cloudflare DNS-over-HTTPS A/MX/SPF/DMARC verification with SHA-256 audit receipt hashes."
+              "text": "All results are fetched live from Webin Studio's Cloudflare Workers KYB & Sanctions API (api.webinstudio.co.kr), combining official GLEIF Global LEI System API v1 (ISO 17442 Level 1 & Level 2 ownership relationships), daily auto-refreshed US Treasury OFAC SDN & Consolidated Non-SDN shards (20,028 entries, 21,342 aliases, 1,063 digital currency wallets), and live Cloudflare DNS-over-HTTPS A/MX/SPF/DMARC verification with SHA-256 audit receipt hashes."
             }
           },
           {
@@ -176,7 +176,7 @@
             <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
             <h2>25 free API calls for 24 hours</h2>
             <p>No sign-up or credit card required. Your trial key applies to this tab automatically.</p>
-            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/screen-entity?name=Apple+Inc&amp;country=US"></div>
+            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/kyb/screen-entity?name=Apple+Inc&amp;country=US"></div>
           </section>
           <section class="pro">
             <div class="plan-label">
@@ -206,7 +206,7 @@
               <button class="btn btn-ghost btn-sm" id="btn-clear-kyb-key" type="button">Clear Key</button>
             </div>
             <p class="api-key-note">
-              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-kyb-sanctions-api.thenthenthen.workers.dev</code>.
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>api.webinstudio.co.kr</code>.
             </p>
           </div>
         </details>

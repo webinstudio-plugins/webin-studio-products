@@ -269,11 +269,11 @@
             <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
           </div>
           <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
-            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
 <span class="kw">import</span> json, os
 <span class="kw">from</span> urllib.request <span class="kw">import</span> Request, urlopen
 
-base = <span class="str">"https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev"</span>
+base = <span class="str">"https://api.webinstudio.co.kr"</span>
 headers = {<span class="str">"X-Webin-Api-Key"</span>: os.environ[<span class="str">"WEBIN_API_KEY"</span>]}
 <span class="kw">for</span> path <span class="kw">in</span> (
     <span class="str">"/v1/kr/investor-flow?query=005930"</span>,
@@ -285,8 +285,8 @@ headers = {<span class="str">"X-Webin-Api-Key"</span>: os.environ[<span class="s
         print(path, json.load(response))</code></pre>
           </div>
           <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
-            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">const</span> base = <span class="str">"https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev"</span>;
+            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
+<span class="kw">const</span> base = <span class="str">"https://api.webinstudio.co.kr"</span>;
 <span class="kw">const</span> headers = { <span class="str">"X-Webin-Api-Key"</span>: process.env.WEBIN_API_KEY };
 <span class="kw">for</span> (<span class="kw">const</span> path of [
   <span class="str">"/v1/kr/investor-flow?query=005930"</span>,
@@ -301,13 +301,13 @@ headers = {<span class="str">"X-Webin-Api-Key"</span>: os.environ[<span class="s
 }</code></pre>
           </div>
           <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
-            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
-  <span class="str">'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/investor-flow?query=005930'</span>
-<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
-  <span class="str">'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/financials?query=000660'</span>
-<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
-  <span class="str">'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/quote?query=035420'</span></code></pre>
+            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
+<span class="kw">curl</span> -fsS -H <span class="str">"X-API-Key: YOUR_KEY"</span> \
+  <span class="str">'https://api.webinstudio.co.kr/v1/kr/investor-flow?query=005930'</span>
+<span class="kw">curl</span> -fsS -H <span class="str">"X-API-Key: YOUR_KEY"</span> \
+  <span class="str">'https://api.webinstudio.co.kr/v1/kr/financials?query=000660'</span>
+<span class="kw">curl</span> -fsS -H <span class="str">"X-API-Key: YOUR_KEY"</span> \
+  <span class="str">'https://api.webinstudio.co.kr/v1/kr/quote?query=035420'</span></code></pre>
           </div>
         </div>
       </section>
@@ -355,7 +355,7 @@ headers = {<span class="str">"X-Webin-Api-Key"</span>: os.environ[<span class="s
         </div>
         <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
         <p>Apply a trial key to try SK Hynix, NAVER or your own watchlist. Switch tabs to keep the same company in view. Each request uses one call.</p>
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/kr/investor-flow?query=005930"></div>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/kr/investor-flow?query=005930"></div>
         <nav class="row" aria-label="Related tools">
           <a href="https://github.com/webinstudio-plugins/krx-foreign-flow-screener">Python flow screener</a>
           <a href="https://opendart.fss.or.kr/guide/main.do?apiGrpCd=DE003">OpenDART filings</a>

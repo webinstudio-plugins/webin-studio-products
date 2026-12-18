@@ -1,7 +1,7 @@
 // Webin Studio — Live <2ms LLM Prompt-Injection, Invisible Unicode & Secret Firewall Playground
-// Calls POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/guardrail-batch
+// Calls POST https://api.webinstudio.co.kr/v1/preview/guardrail-batch
 
-export const GATEWAY_ORIGIN = 'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev';
+export const GATEWAY_ORIGIN = 'https://api.webinstudio.co.kr';
 export const GUARDRAIL_PREVIEW_URL = `${GATEWAY_ORIGIN}/v1/preview/guardrail-batch`;
 export const GUARDRAIL_PAID_URL = `${GATEWAY_ORIGIN}/v1/guardrail-batch`;
 export const FREE_PREVIEW_CHAR_CAP = 600;

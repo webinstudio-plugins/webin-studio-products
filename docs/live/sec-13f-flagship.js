@@ -5,7 +5,7 @@ import {
 
 const $ = selector => document.querySelector(selector);
 const all = selector => [...document.querySelectorAll(selector)];
-const api = 'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev';
+const api = 'https://api.webinstudio.co.kr';
 const lookup = $('#lookup');
 const results = $('#results');
 const fields = lookup.elements;

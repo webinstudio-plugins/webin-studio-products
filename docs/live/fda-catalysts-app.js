@@ -1,8 +1,9 @@
 // Webin Studio — Live US FDA Phase 3 Biotech Catalyst & FAERS Safety Radar
-// Connects directly to webinstudio-fda-clinical-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/fda/* or uncapped /v1/fda/* when user supplies X-Webin-Api-Key in memory).
 
-export const FDA_API_ORIGIN = 'https://webinstudio-fda-clinical-api.thenthenthen.workers.dev';
+export const FDA_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const FDA_MCP_ORIGIN = 'https://webinstudio-fda-clinical-api.thenthenthen.workers.dev';
 
 export const FDA_CTAS = {
   rapidApiUrl:
@@ -363,7 +364,7 @@ print(label["brandName"], "| Boxed Warning:", label["hasBoxedWarning"])`,
     },
     "webin-fda-biotech-direct": {
       "type": "streamable-http",
-      "url": "${FDA_API_ORIGIN}/mcp",
+      "url": "${FDA_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "WEBIN_API_YOUR_PRO_KEY"
       }

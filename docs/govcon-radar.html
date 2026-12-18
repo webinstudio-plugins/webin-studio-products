@@ -87,7 +87,7 @@
             "name": "Which official US government data sources power Webin Studio's GovCon Recompete Radar?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Every table is fetched live from Webin Studio's Cloudflare Workers GovCon Intelligence API (webinstudio-govcon-intel-api.thenthenthen.workers.dev), aggregating official USASpending.gov API v2 federal prime contracts (award types A/B/C/D), toptier cabinet agency budget authority & outlays, and the US Federal Register API v1."
+              "text": "Every table is fetched live from Webin Studio's Cloudflare Workers GovCon Intelligence API (api.webinstudio.co.kr), aggregating official USASpending.gov API v2 federal prime contracts (award types A/B/C/D), toptier cabinet agency budget authority & outlays, and the US Federal Register API v1."
             }
           },
           {
@@ -176,7 +176,7 @@
             <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
             <h2>25 free API calls for 24 hours</h2>
             <p>No sign-up or credit card required. Your trial key applies to this tab automatically.</p>
-            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/govcon/expiring-contracts?naics=541511"></div>
+            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/govcon/expiring-contracts?naics=541511"></div>
           </section>
           <section class="pro">
             <div class="plan-label">
@@ -206,7 +206,7 @@
               <button class="btn btn-ghost btn-sm" id="btn-clear-govcon-key" type="button">Clear Key</button>
             </div>
             <p class="api-key-note">
-              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-govcon-intel-api.thenthenthen.workers.dev</code>.
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>api.webinstudio.co.kr</code>.
             </p>
           </div>
         </details>

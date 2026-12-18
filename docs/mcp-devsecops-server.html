@@ -297,7 +297,7 @@
 claude mcp add webin-studio -- uvx webin-mcp --suite devsecops
 
 <span class="comment"># 2. Save Pro or free 25-call key once to ~/.webin-mcp/credentials.json (0600, no JSON editing)</span>
-<span class="comment"># Free 25-call key: curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="comment"># Free 25-call key: curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
 uvx webin-mcp --set-key <span class="str">"$WEBIN_API_KEY"</span>
 
 <span class="comment"># 3. Optional: install Claude Code routing skill so Claude invokes webin_* tools automatically</span>
@@ -308,7 +308,7 @@ uvx webin-mcp --install-skill claude</code></pre>
 uvx webin-mcp --install cursor --suite devsecops
 
 <span class="comment"># 2. Save your key once to ~/.webin-mcp/credentials.json (0600 · works across all IDEs)</span>
-<span class="comment"># Free 25-call key: curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="comment"># Free 25-call key: curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
 uvx webin-mcp --set-key <span class="str">"$WEBIN_API_KEY"</span>
 
 <span class="comment"># 3. Install Cursor .cursor/rules/webin-intelligence.mdc routing rule &amp; verify live</span>
@@ -320,7 +320,7 @@ uvx webin-mcp --demo</code></pre>
 uvx webin-mcp --install windsurf --suite devsecops
 
 <span class="comment"># 2. Activate key globally in ~/.webin-mcp/credentials.json (chmod 0600)</span>
-<span class="comment"># Free 25-call key: curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="comment"># Free 25-call key: curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
 uvx webin-mcp --set-key <span class="str">"$WEBIN_API_KEY"</span>
 
 <span class="comment"># 3. Optional REST health check header: X-Webin-Api-Key</span>
@@ -344,7 +344,7 @@ uvx webin-mcp --status</code></pre>
 codex mcp add webin-studio -- uvx webin-mcp --suite devsecops
 
 <span class="comment"># 2. Save key once to ~/.webin-mcp/credentials.json (0600 · zero config.toml secret leaks)</span>
-<span class="comment"># Free 25-call key: curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+<span class="comment"># Free 25-call key: curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
 uvx webin-mcp --set-key <span class="str">"$WEBIN_API_KEY"</span>
 
 <span class="comment"># 3. Merge routing block into AGENTS.md &amp; smoke-test live edge tools</span>
@@ -470,7 +470,7 @@ uvx webin-mcp --list-tools --suite devsecops</code></pre>
         </div>
         <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
         <p>Get 25 production calls for 24 hours. Try the first call here, then use the same key in your editor. Pro includes 10,000 monthly calls across all 13 gateways.</p>
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cve-triage?cve=CVE-2021-44228"></div>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/vuln/cve-triage?cve=CVE-2021-44228"></div>
         <nav class="row" aria-label="Related tools">
           <a href="./cisa-kev-epss-github-action.html">CISA KEV + EPSS in CI</a>
           <a href="./openai-outage-failover-api.html">LLM failover</a>

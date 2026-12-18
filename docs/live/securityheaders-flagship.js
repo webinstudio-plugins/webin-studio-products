@@ -3,7 +3,7 @@ import {
   saveStoredTrialKey, updateStoredTrialRemaining,
 } from './trial-key-widget.js';
 
-const base = 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1';
+const base = 'https://api.webinstudio.co.kr/v1';
 const byId = id => document.getElementById(id);
 const target = byId('target');
 const presets = document.querySelectorAll('.preset-row button');

@@ -87,7 +87,7 @@
             "name": "Where does this SEC EDGAR Form 4, 13F & XBRL GAAP Radar source its data?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "All numbers are fetched live from Webin Studio's Cloudflare Workers SEC EDGAR API (webinstudio-sec-edgar-api.thenthenthen.workers.dev), which parses official SEC.gov Form 4 XML filings, 13F-HR institutional information tables with CUSIP deduplication, and XBRL companyconcept / Frames GAAP data."
+              "text": "All numbers are fetched live from Webin Studio's Cloudflare Workers SEC EDGAR API (api.webinstudio.co.kr), which parses official SEC.gov Form 4 XML filings, 13F-HR institutional information tables with CUSIP deduplication, and XBRL companyconcept / Frames GAAP data."
             }
           },
           {
@@ -173,7 +173,7 @@
             <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
             <h2>25 free API calls for 24 hours</h2>
             <p>No sign-up or credit card required. Your trial key applies to this tab automatically.</p>
-            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades?ticker=TSLA"></div>
+            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/sec/insider-trades?ticker=TSLA"></div>
           </section>
           <section class="pro">
             <div class="plan-label">
@@ -203,7 +203,7 @@
               <button class="btn btn-ghost btn-sm" id="btn-clear-sec-key" type="button">Clear Key</button>
             </div>
             <p class="api-key-note">
-              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-sec-edgar-api.thenthenthen.workers.dev</code>.
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>api.webinstudio.co.kr</code>.
             </p>
           </div>
         </details>

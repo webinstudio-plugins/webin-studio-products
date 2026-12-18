@@ -204,11 +204,11 @@
             <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
           </div>
           <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
-            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
 <span class="kw">import</span> json, os
 <span class="kw">from</span> urllib.request <span class="kw">import</span> Request, urlopen
 
-base = <span class="str">&quot;https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/&quot;</span>
+base = <span class="str">&quot;https://api.webinstudio.co.kr/v1/sec/&quot;</span>
 headers = {<span class="str">&quot;X-Webin-Api-Key&quot;</span>: os.environ[<span class="str">&quot;WEBIN_API_KEY&quot;</span>]}
 <span class="kw">for</span> query, field <span class="kw">in</span> [
     (<span class="str">&quot;insider-trades?ticker=NVDA&amp;limit=25&quot;</span>, <span class="str">&quot;transactions&quot;</span>),
@@ -219,8 +219,8 @@ headers = {<span class="str">&quot;X-Webin-Api-Key&quot;</span>: os.environ[<spa
     print(field, len(data[field]), data[field][:2])</code></pre>
           </div>
           <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
-            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">const</span> base = <span class="str">&quot;https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/&quot;</span>;
+            <pre tabindex="0"><code id="code-node"><span class="comment">// Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
+<span class="kw">const</span> base = <span class="str">&quot;https://api.webinstudio.co.kr/v1/sec/&quot;</span>;
 <span class="kw">const</span> headers = { <span class="str">&quot;X-Webin-Api-Key&quot;</span>: process.env.WEBIN_API_KEY };
 <span class="kw">for</span> (<span class="kw">const</span> [query, field] of [
   [<span class="str">&quot;insider-trades?ticker=NVDA&amp;limit=25&quot;</span>, <span class="str">&quot;transactions&quot;</span>],
@@ -233,11 +233,11 @@ headers = {<span class="str">&quot;X-Webin-Api-Key&quot;</span>: os.environ[<spa
 }</code></pre>
           </div>
           <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
-            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
-  <span class="str">'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades?ticker=NVDA&amp;limit=25'</span>
-<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
-  <span class="str">'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-holdings?manager=berkshire&amp;limit=50'</span></code></pre>
+            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
+<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-API-Key: YOUR_KEY"</span> \
+  <span class="str">'https://api.webinstudio.co.kr/v1/sec/insider-trades?ticker=NVDA&amp;limit=25'</span>
+<span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-API-Key: YOUR_KEY"</span> \
+  <span class="str">'https://api.webinstudio.co.kr/v1/sec/13f-holdings?manager=berkshire&amp;limit=50'</span></code></pre>
           </div>
         </div>
       </section>
@@ -288,7 +288,7 @@ headers = {<span class="str">&quot;X-Webin-Api-Key&quot;</span>: os.environ[<spa
         </div>
         <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
         <p>Apply a free 25-call trial key or $19/mo Pro key to request <code>limit=25</code> for Form 4 or <code>limit=50</code> for 13F institutional holdings.</p>
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/insider-trades?ticker=NVDA"></div>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/sec/insider-trades?ticker=NVDA"></div>
         <nav class="row" aria-label="Related tools">
           <a href="./sec-radar.html">SEC Radar playground</a>
         </nav>

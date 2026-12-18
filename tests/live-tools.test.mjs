@@ -403,8 +403,8 @@ function walkFiles(dir, out = []) {
 // =========================================================================
 
 test('arbitrage.html: live endpoints, CTAs, binary edge math, formatting & snippets are accurate', () => {
-  assert.equal(ODDS_PREVIEW_URL, 'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/prediction-market-odds');
-  assert.equal(FUNDING_PREVIEW_URL, 'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/crypto-funding-pulse');
+  assert.equal(ODDS_PREVIEW_URL, 'https://api.webinstudio.co.kr/v1/preview/prediction-market-odds');
+  assert.equal(FUNDING_PREVIEW_URL, 'https://api.webinstudio.co.kr/v1/preview/crypto-funding-pulse');
 
   // Verify binary arbitrage spread math: YES @ 0.42 + NO @ 0.49 = $0.91 combined cost -> 900 bps spread
   const edge = computeBinaryArbEdge(0.42, 0.51, 50);
@@ -465,8 +465,8 @@ test('DOM Integrity (arbitrage.html): every element ID referenced by arbitrage-a
 // =========================================================================
 
 test('guardrail.html: 4 attack presets + clean baseline, Unicode Tag encoder, unified findings & CTAs', () => {
-  assert.equal(GUARDRAIL_PREVIEW_URL, 'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/preview/guardrail-batch');
-  assert.equal(GUARDRAIL_PAID_URL, 'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/guardrail-batch');
+  assert.equal(GUARDRAIL_PREVIEW_URL, 'https://api.webinstudio.co.kr/v1/preview/guardrail-batch');
+  assert.equal(GUARDRAIL_PAID_URL, 'https://api.webinstudio.co.kr/v1/guardrail-batch');
   assert.equal(FREE_PREVIEW_CHAR_CAP, 600);
 
   const encoded = encodeUnicodeTagBlock('test');
@@ -672,7 +672,7 @@ test('v2.9.0 Portal Parity: index.html links Cloud Status Radar (#17 · 118 APIs
 // =========================================================================
 
 test('sec-radar.html: live endpoints, CTAs, presets, URL builder, unwrap, snippets & SEO/JSON-LD', () => {
-  assert.equal(SEC_API_ORIGIN, 'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev');
+  assert.equal(SEC_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(INSIDER_PRESET_TICKERS, ['TSLA', 'NVDA', 'AAPL', 'MSFT', 'META', 'PLTR']);
   assert.deepEqual(
     HEDGE_FUND_MANAGERS.map((m) => m.slug),
@@ -686,11 +686,11 @@ test('sec-radar.html: live endpoints, CTAs, presets, URL builder, unwrap, snippe
   // Preview vs uncapped paid URL builder
   assert.equal(
     buildSecEndpointUrl('insider-trades', { ticker: 'TSLA' }, ''),
-    'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/preview/sec/insider-trades?ticker=TSLA'
+    'https://api.webinstudio.co.kr/v1/preview/sec/insider-trades?ticker=TSLA'
   );
   assert.equal(
     buildSecEndpointUrl('13f-holdings', { manager: 'berkshire' }, 'WEBIN_API_DEMO'),
-    'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev/v1/sec/13f-holdings?manager=berkshire&limit=50'
+    'https://api.webinstudio.co.kr/v1/sec/13f-holdings?manager=berkshire&limit=50'
   );
 
   // Payload unwrapping works for both preview wrapper and direct paid response
@@ -760,16 +760,16 @@ test('DOM Integrity (sec-radar.html): every element ID referenced by sec-radar-a
 // =========================================================================
 
 test('fda-catalysts.html: live endpoints, CTAs, presets, URL builder, pills, snippets & SEO/JSON-LD', () => {
-  assert.equal(FDA_API_ORIGIN, 'https://webinstudio-fda-clinical-api.thenthenthen.workers.dev');
+  assert.equal(FDA_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(DRUG_PRESET_CHIPS, ['ozempic', 'semaglutide', 'keytruda', 'mounjaro', 'humira', 'wegovy']);
 
   assert.equal(
     buildFdaEndpointUrl('catalyst-calendar', { monthsAhead: '6', phase: 'PHASE3' }, ''),
-    'https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/preview/fda/catalyst-calendar?monthsAhead=6&phase=PHASE3'
+    'https://api.webinstudio.co.kr/v1/preview/fda/catalyst-calendar?monthsAhead=6&phase=PHASE3'
   );
   assert.equal(
     buildFdaEndpointUrl('adverse-events', { drug: 'semaglutide', seriousOnly: 'true' }, 'WEBIN_API_DEMO'),
-    'https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/fda/adverse-events?drug=semaglutide&seriousOnly=true&limit=25'
+    'https://api.webinstudio.co.kr/v1/fda/adverse-events?drug=semaglutide&seriousOnly=true&limit=25'
   );
 
   // Unwrap & UI pill helpers
@@ -835,7 +835,7 @@ test('DOM Integrity (fda-catalysts.html): every element ID referenced by fda-cat
 // =========================================================================
 
 test('kyb-screener.html: live endpoints, CTAs, presets, URL builder, payload renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(KYB_API_ORIGIN, 'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev');
+  assert.equal(KYB_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(
     ENTITY_PRESETS.map((p) => p.name),
     ['Apple Inc', 'Lazarus Group', 'Sberbank', 'Garantex', 'Stripe']
@@ -853,11 +853,11 @@ test('kyb-screener.html: live endpoints, CTAs, presets, URL builder, payload ren
   assert.equal(isLeiCode('Apple Inc'), false);
   assert.equal(
     buildKybEndpointUrl('screen-entity', { name: 'Apple Inc', country: 'US', domain: 'apple.com' }, ''),
-    'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/preview/kyb/screen-entity?name=Apple+Inc&country=US&domain=apple.com'
+    'https://api.webinstudio.co.kr/v1/preview/kyb/screen-entity?name=Apple+Inc&country=US&domain=apple.com'
   );
   assert.equal(
     buildKybEndpointUrl('sanctions-screen', { name: 'Lazarus Group', minScore: '70' }, 'WEBIN_API_DEMO'),
-    'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev/v1/kyb/sanctions-screen?name=Lazarus+Group&minScore=70&limit=20'
+    'https://api.webinstudio.co.kr/v1/kyb/sanctions-screen?name=Lazarus+Group&minScore=70&limit=20'
   );
 
   // Unwrap, formatting & badge classes
@@ -959,7 +959,7 @@ test('DOM Integrity (kyb-screener.html): every element ID referenced by kyb-scre
 // =========================================================================
 
 test('govcon-radar.html: live endpoints, CTAs, presets, URL builder, 5 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(GOVCON_API_ORIGIN, 'https://webinstudio-govcon-intel-api.thenthenthen.workers.dev');
+  assert.equal(GOVCON_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(CONTRACTOR_PRESETS, ['Palantir', 'SpaceX', 'Lockheed Martin', 'Booz Allen']);
   assert.deepEqual(
     NAICS_PRESETS.map((n) => n.code),
@@ -971,11 +971,11 @@ test('govcon-radar.html: live endpoints, CTAs, presets, URL builder, 5 table ren
   // Preview vs uncapped paid URL builder
   assert.equal(
     buildGovConEndpointUrl('expiring-contracts', { naics: '541511', agency: 'Department of Defense' }, ''),
-    'https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/preview/govcon/expiring-contracts?naics=541511&agency=Department+of+Defense'
+    'https://api.webinstudio.co.kr/v1/preview/govcon/expiring-contracts?naics=541511&agency=Department+of+Defense'
   );
   assert.equal(
     buildGovConEndpointUrl('contractor-profile', { name: 'Palantir' }, 'WEBIN_API_DEMO'),
-    'https://webinstudio-govcon-intel-api.thenthenthen.workers.dev/v1/govcon/contractor-profile?name=Palantir&limit=15'
+    'https://api.webinstudio.co.kr/v1/govcon/contractor-profile?name=Palantir&limit=15'
   );
 
   // Unwrap, formatting & badge classes
@@ -1069,7 +1069,7 @@ test('DOM Integrity (govcon-radar.html): every element ID referenced by govcon-r
 // =========================================================================
 
 test('cve-triage.html: live endpoints, CTAs, presets, URL builder, 5 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(CVE_API_ORIGIN, 'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev');
+  assert.equal(CVE_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(
     CVE_PRESETS.map((c) => c.id),
     ['CVE-2021-44228', 'CVE-2024-3400', 'CVE-2024-3094']
@@ -1084,11 +1084,11 @@ test('cve-triage.html: live endpoints, CTAs, presets, URL builder, 5 table rende
   // Preview vs uncapped paid URL builder
   assert.equal(
     buildCveEndpointUrl('cve-triage', { cve: 'CVE-2021-44228' }, ''),
-    'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/preview/vuln/cve-triage?cve=CVE-2021-44228'
+    'https://api.webinstudio.co.kr/v1/preview/vuln/cve-triage?cve=CVE-2021-44228'
   );
   assert.equal(
     buildCveEndpointUrl('cisa-kev-feed', { ransomwareOnly: 'true' }, 'WEBIN_API_DEMO'),
-    'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cisa-kev-feed?ransomwareOnly=true&limit=25'
+    'https://api.webinstudio.co.kr/v1/vuln/cisa-kev-feed?ransomwareOnly=true&limit=25'
   );
 
   // Unwrap, formatting & badge helpers
@@ -1183,7 +1183,7 @@ test('DOM Integrity (cve-triage.html): every element ID referenced by cve-triage
 // =========================================================================
 
 test('macro-liquidity.html: live endpoints, CTAs, presets, URL builder, 5 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(MACRO_API_ORIGIN, 'https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev');
+  assert.equal(MACRO_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(FX_BASE_PRESETS, ['USD', 'EUR', 'KRW', 'JPY', 'GBP']);
   assert.deepEqual(
     COUNTRY_PRESETS.map((c) => c.countries),
@@ -1196,11 +1196,11 @@ test('macro-liquidity.html: live endpoints, CTAs, presets, URL builder, 5 table 
   // Preview vs uncapped paid URL builder
   assert.equal(
     buildMacroEndpointUrl('fed-liquidity', { days: '30' }, ''),
-    'https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/preview/macro/fed-liquidity?days=30'
+    'https://api.webinstudio.co.kr/v1/preview/macro/fed-liquidity?days=30'
   );
   assert.equal(
     buildMacroEndpointUrl('fx-rates', { base: 'EUR', symbols: 'USD,KRW,JPY' }, 'WEBIN_API_DEMO'),
-    'https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev/v1/macro/fx-rates?base=EUR&symbols=USD%2CKRW%2CJPY'
+    'https://api.webinstudio.co.kr/v1/macro/fx-rates?base=EUR&symbols=USD%2CKRW%2CJPY'
   );
 
   // Unwrap, formatting & badge helpers
@@ -1310,7 +1310,7 @@ test('DOM Integrity (macro-liquidity.html): every element ID referenced by macro
 // =========================================================================
 
 test('domain-audit.html: live endpoints, CTAs, presets, URL builder, 5 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(DOMAIN_API_ORIGIN, 'https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev');
+  assert.equal(DOMAIN_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(DOMAIN_PRESETS, ['stripe.com', 'cloudflare.com', 'github.com']);
   assert.deepEqual(IP_PRESETS, ['1.1.1.1', '8.8.8.8', '9.9.9.9']);
   assert.deepEqual(ASN_PRESETS, ['AS13335', 'AS15169', 'AS16509']);
@@ -1318,11 +1318,11 @@ test('domain-audit.html: live endpoints, CTAs, presets, URL builder, 5 table ren
   // Preview vs paid/trial URL builder
   assert.equal(
     buildDomainEndpointUrl('email-deliverability', { domain: 'stripe.com' }, ''),
-    'https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/preview/net/email-deliverability?domain=stripe.com'
+    'https://api.webinstudio.co.kr/v1/preview/net/email-deliverability?domain=stripe.com'
   );
   assert.equal(
     buildDomainEndpointUrl('domain-risk-triage', { domain: 'stripe.com' }, 'WEBIN_TRIAL_DEMO'),
-    'https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev/v1/net/domain-risk-triage?domain=stripe.com'
+    'https://api.webinstudio.co.kr/v1/net/domain-risk-triage?domain=stripe.com'
   );
 
   // Unwrap, formatting & badge helpers
@@ -1419,7 +1419,7 @@ test('DOM Integrity (domain-audit.html): every element ID referenced by domain-a
 // =========================================================================
 
 test('oss-supplychain.html: live endpoints, CTAs, presets, URL builder, 5 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(OSS_API_ORIGIN, 'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev');
+  assert.equal(OSS_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(
     HEALTH_PRESETS.map((p) => p.label),
     ['npm:lodash', 'pypi:requests', 'cargo:serde', 'npm:express']
@@ -1439,11 +1439,11 @@ test('oss-supplychain.html: live endpoints, CTAs, presets, URL builder, 5 table 
   // Preview vs paid/trial URL builder
   assert.equal(
     buildOssEndpointUrl('package-health', { ecosystem: 'npm', name: 'lodash' }, ''),
-    'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/preview/oss/package-health?ecosystem=npm&name=lodash'
+    'https://api.webinstudio.co.kr/v1/preview/oss/package-health?ecosystem=npm&name=lodash'
   );
   assert.equal(
     buildOssEndpointUrl('supply-chain-triage', { ecosystem: 'npm', name: 'express' }, 'WEBIN_TRIAL_DEMO'),
-    'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev/v1/oss/supply-chain-triage?ecosystem=npm&name=express'
+    'https://api.webinstudio.co.kr/v1/oss/supply-chain-triage?ecosystem=npm&name=express'
   );
 
   // Unwrap, formatting & badge helpers
@@ -1551,7 +1551,7 @@ test('DOM Integrity (oss-supplychain.html): every element ID referenced by oss-s
 // =========================================================================
 
 test('citation-verifier.html: live endpoints, CTAs, presets, URL builder, 6 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(SCI_API_ORIGIN, 'https://webinstudio-sci-citation-api.thenthenthen.workers.dev');
+  assert.equal(SCI_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.equal(VERIFY_PRESETS.length, 4);
   assert.ok(VERIFY_PRESETS.some((p) => p.doi === '10.1038/nature14539'));
   assert.ok(VERIFY_PRESETS.some((p) => p.doi === '10.1016/S0140-6736(97)11096-0'));
@@ -1564,11 +1564,11 @@ test('citation-verifier.html: live endpoints, CTAs, presets, URL builder, 6 tabl
   // Preview vs paid/trial URL builder
   assert.equal(
     buildSciEndpointUrl('verify-citation', { doi: '10.1038/nature14539' }, ''),
-    'https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/preview/sci/verify-citation?doi=10.1038%2Fnature14539'
+    'https://api.webinstudio.co.kr/v1/preview/sci/verify-citation?doi=10.1038%2Fnature14539'
   );
   assert.equal(
     buildSciEndpointUrl('topic-frontier', { topic: 'GLP-1 receptor agonist' }, 'WEBIN_TRIAL_DEMO'),
-    'https://webinstudio-sci-citation-api.thenthenthen.workers.dev/v1/sci/topic-frontier?topic=GLP-1+receptor+agonist'
+    'https://api.webinstudio.co.kr/v1/sci/topic-frontier?topic=GLP-1+receptor+agonist'
   );
 
   // Unwrap, formatting & badge helpers
@@ -1666,7 +1666,7 @@ test('DOM Integrity (citation-verifier.html): every element ID referenced by cit
 // =========================================================================
 
 test('web-asm-scanner.html: live endpoints, CTAs, presets, URL builder, 7 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(ASM_API_ORIGIN, 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev');
+  assert.equal(ASM_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.ok(TECH_PRESETS.includes('stripe.com') && TECH_PRESETS.includes('vercel.com'));
   assert.ok(HEADERS_PRESETS.includes('stripe.com') && HEADERS_PRESETS.includes('cloudflare.com'));
   assert.ok(CT_PRESETS.includes('stripe.com') && CT_PRESETS.includes('github.com'));
@@ -1677,11 +1677,11 @@ test('web-asm-scanner.html: live endpoints, CTAs, presets, URL builder, 7 table 
   // Preview vs paid/trial URL builder
   assert.equal(
     buildAsmEndpointUrl('tech-stack', { domain: 'stripe.com' }, ''),
-    'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/preview/asm/tech-stack?domain=stripe.com'
+    'https://api.webinstudio.co.kr/v1/preview/asm/tech-stack?domain=stripe.com'
   );
   assert.equal(
     buildAsmEndpointUrl('site-dossier', { domain: 'stripe.com' }, 'WEBIN_TRIAL_DEMO'),
-    'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/site-dossier?domain=stripe.com'
+    'https://api.webinstudio.co.kr/v1/asm/site-dossier?domain=stripe.com'
   );
 
   // Unwrap, formatting & badge helpers
@@ -1784,7 +1784,7 @@ test('DOM Integrity (web-asm-scanner.html): every element ID referenced by web-a
 // =========================================================================
 
 test('georisk-radar.html: live endpoints, CTAs, presets, URL builder, 6 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(GEO_API_ORIGIN, 'https://webinstudio-georisk-weather-api.thenthenthen.workers.dev');
+  assert.equal(GEO_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.deepEqual(WEATHER_PRESETS, ['Busan', 'Tokyo', 'Rotterdam', 'New York']);
   assert.ok(AQI_PRESETS.includes('Seoul') && AQI_PRESETS.includes('Busan'));
   assert.equal(MARINE_PRESETS.length, 4);
@@ -1794,11 +1794,11 @@ test('georisk-radar.html: live endpoints, CTAs, presets, URL builder, 6 table re
   // Preview vs paid/trial URL builder
   assert.equal(
     buildGeoEndpointUrl('weather-ops', { city: 'Busan' }, ''),
-    'https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/preview/geo/weather-ops?city=Busan'
+    'https://api.webinstudio.co.kr/v1/preview/geo/weather-ops?city=Busan'
   );
   assert.equal(
     buildGeoEndpointUrl('supply-chain-risk', { city: 'Busan', radius_km: 500 }, 'WEBIN_TRIAL_DEMO'),
-    'https://webinstudio-georisk-weather-api.thenthenthen.workers.dev/v1/geo/supply-chain-risk?city=Busan&radius_km=500'
+    'https://api.webinstudio.co.kr/v1/geo/supply-chain-risk?city=Busan&radius_km=500'
   );
 
   // Unwrap, formatting & badge helpers
@@ -1906,7 +1906,7 @@ test('DOM Integrity (georisk-radar.html): every element ID referenced by georisk
 // =========================================================================
 
 test('cloud-status-radar.html: live endpoints, CTAs, presets, URL builder, 6 table renderers (0 undefined/NaN), snippets & SEO/JSON-LD', () => {
-  assert.equal(STATUS_API_ORIGIN, 'https://webinstudio-cloud-status-api.thenthenthen.workers.dev');
+  assert.equal(STATUS_API_ORIGIN, 'https://api.webinstudio.co.kr');
   assert.equal(SUPPORTED_VENDORS.length, 28);
   for (const v of ['aws', 'gcp', 'groq', 'cohere', 'elevenlabs', 'pinecone', 'cursor', 'flyio']) {
     assert.ok(SUPPORTED_VENDORS.includes(v), `SUPPORTED_VENDORS missing upgraded vendor "${v}"`);
@@ -1921,11 +1921,11 @@ test('cloud-status-radar.html: live endpoints, CTAs, presets, URL builder, 6 tab
   // Preview vs paid/trial URL builder
   assert.equal(
     buildStatusEndpointUrl('ai-failover', { preferred_llm: 'anthropic' }, ''),
-    'https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/preview/status/ai-failover?preferred_llm=anthropic'
+    'https://api.webinstudio.co.kr/v1/preview/status/ai-failover?preferred_llm=anthropic'
   );
   assert.equal(
     buildStatusEndpointUrl('endpoint-probe', { url: 'https://stripe.com' }, 'WEBIN_TRIAL_DEMO'),
-    'https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/endpoint-probe?url=https%3A%2F%2Fstripe.com'
+    'https://api.webinstudio.co.kr/v1/status/endpoint-probe?url=https%3A%2F%2Fstripe.com'
   );
 
   // Unwrap, formatting & badge helpers
@@ -2115,7 +2115,7 @@ test('Tax Firewall Audit: ZERO leaks of forbidden sibling entity names or BRNs a
 test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across index.html + all 15 playgrounds', async () => {
   assert.equal(
     TRIAL_KEY_ENDPOINT,
-    'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key'
+    'https://api.webinstudio.co.kr/v1/trial-key'
   );
   assert.equal(
     POLAR_ALL_ACCESS_URL,
@@ -2124,7 +2124,7 @@ test('PLG Trial Key Widget: endpoint, helpers, 429 handling, and wiring across i
   assert.equal(PLAYGROUND_KEY_BINDINGS.length, 12);
 
   const curlCmd = buildQuickStartCurl('WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef', 'https://example.workers.dev/v1/test');
-  assert.ok(curlCmd.includes('X-Webin-Api-Key: WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef'));
+  assert.ok(curlCmd.includes('X-API-Key: WEBIN_TRIAL_1797337958_a1b2c3d4_0123456789abcdef'));
   assert.ok(curlCmd.includes('https://example.workers.dev/v1/test'));
 
   assert.equal(formatRemainingBadge(24, 25), '24 / 25 calls left · 24h · 13 Gateways (118 APIs)');
@@ -2417,7 +2417,7 @@ test('P1 Deliverables: SecurityHeaders & Korea KRX pSEO pages, Activate Key Veri
   const actMod = await import('../docs/live/activate-app.js');
   assert.equal(
     actMod.VERIFY_ENDPOINT,
-    'https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/ai-failover?preferred_llm=anthropic'
+    'https://api.webinstudio.co.kr/v1/status/ai-failover?preferred_llm=anthropic'
   );
   assert.equal(actMod.maskApiKey('WEBIN_API_live_secret_12345'), 'WEBIN_API_••••••••');
   assert.equal(actMod.maskApiKey('WEBIN_TRIAL_123_abc'), 'WEBIN_TRIAL_••••••••');

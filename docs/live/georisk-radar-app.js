@@ -1,9 +1,10 @@
 // Webin Studio — Live Global Supply-Chain Weather, Natural Hazards (USGS & NASA EONET),
 // Marine Sea-State, Air Quality & NOAA Space Weather Risk Playground (#14 — 12th Gateway · 112 Paid APIs!)
-// Connects directly to webinstudio-georisk-weather-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/geo/* or full /v1/geo/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
-export const GEO_API_ORIGIN = 'https://webinstudio-georisk-weather-api.thenthenthen.workers.dev';
+export const GEO_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const GEO_MCP_ORIGIN = 'https://webinstudio-georisk-weather-api.thenthenthen.workers.dev';
 
 export const GEO_CTAS = {
   rapidApiUrl: 'https://rapidapi.com/organization/webinstudio-plugins',
@@ -516,7 +517,7 @@ curl -sS -X POST "${GEO_API_ORIGIN}/v1/trial-key"
 
 # 3. Full Uncapped Paid Call (Free Trial Key or Polar $19/mo All-Access Key unlocking 112 APIs)
 curl -sS "${GEO_API_ORIGIN}/v1/geo/supply-chain-risk?city=${encodeURIComponent(riskCity)}&radius_km=${encodeURIComponent(riskRadius)}" \\
-  -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
+  -H "X-API-Key: ${keyPlaceholder}"`,
 
     python: `# Zero-dependency Python 3.9+ (or run Starter Bot #13: ${GEO_CTAS.starterBotUrl})
 import json, os, urllib.parse, urllib.request
@@ -551,7 +552,7 @@ print("Supply-Chain Risk:", risk["disruptionScore"], risk["disruptionTier"], "fe
   "mcpServers": {
     "webin-georisk-weather": {
       "type": "streamable-http",
-      "url": "${GEO_API_ORIGIN}/mcp",
+      "url": "${GEO_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "${keyPlaceholder}"
       }

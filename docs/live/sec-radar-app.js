@@ -1,8 +1,9 @@
 // Webin Studio — Live SEC EDGAR Form 4 Insider, 13F Hedge Fund & XBRL GAAP Radar
-// Connects directly to webinstudio-sec-edgar-api.thenthenthen.workers.dev (zero-signup /v1/preview/sec/*
+// Connects directly to api.webinstudio.co.kr (zero-signup /v1/preview/sec/*
 // or uncapped /v1/sec/* when the visitor enters their own X-Webin-Api-Key in memory).
 
-export const SEC_API_ORIGIN = 'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev';
+export const SEC_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const SEC_MCP_ORIGIN = 'https://webinstudio-sec-edgar-api.thenthenthen.workers.dev';
 
 export const SEC_CTAS = {
   rapidApiUrl:
@@ -360,7 +361,7 @@ print("${finTicker} Latest FY Revenue:", fin["latest"]["revenueUsd"],
     },
     "webin-sec-edgar-direct": {
       "type": "streamable-http",
-      "url": "${SEC_API_ORIGIN}/mcp",
+      "url": "${SEC_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "WEBIN_API_YOUR_PRO_KEY"
       }

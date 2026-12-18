@@ -87,7 +87,7 @@
             "name": "Which official US healthcare and biotech datasets power this live FDA radar?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The radar queries Webin Studio's Cloudflare Workers FDA & ClinicalTrials API (webinstudio-fda-clinical-api.thenthenthen.workers.dev), aggregating live ClinicalTrials.gov API v2 studies, openFDA Drugs@FDA NDA/BLA approvals, FAERS pharmacovigilance adverse events, FDA Drug Enforcement recall alerts, and Structured Product Labeling (SPL) boxed warnings."
+              "text": "The radar queries Webin Studio's Cloudflare Workers FDA & ClinicalTrials API (api.webinstudio.co.kr), aggregating live ClinicalTrials.gov API v2 studies, openFDA Drugs@FDA NDA/BLA approvals, FAERS pharmacovigilance adverse events, FDA Drug Enforcement recall alerts, and Structured Product Labeling (SPL) boxed warnings."
             }
           },
           {
@@ -173,7 +173,7 @@
             <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
             <h2>25 free API calls for 24 hours</h2>
             <p>No sign-up or credit card required. Your trial key applies to this tab automatically.</p>
-            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-fda-clinical-api.thenthenthen.workers.dev/v1/fda/catalyst-calendar?monthsAhead=6&amp;phase=PHASE3"></div>
+            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/fda/catalyst-calendar?monthsAhead=6&amp;phase=PHASE3"></div>
           </section>
           <section class="pro">
             <div class="plan-label">
@@ -203,7 +203,7 @@
               <button class="btn btn-ghost btn-sm" id="btn-clear-fda-key" type="button">Clear Key</button>
             </div>
             <p class="api-key-note">
-              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-fda-clinical-api.thenthenthen.workers.dev</code>.
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>api.webinstudio.co.kr</code>.
             </p>
           </div>
         </details>

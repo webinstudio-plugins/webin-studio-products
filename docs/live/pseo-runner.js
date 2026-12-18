@@ -9,59 +9,59 @@ import {
 } from './trial-key-widget.js';
 
 const pages = {
-  builtwith: ['https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev', {
+  builtwith: ['https://api.webinstudio.co.kr', {
     'tech-stack': ['asm/tech-stack', 'domain'],
     'security-headers': ['asm/security-headers', 'domain'],
     'site-dossier': ['asm/site-dossier', 'domain'],
   }],
-  securityheaders: ['https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev', {
+  securityheaders: ['https://api.webinstudio.co.kr', {
     'security-headers': ['asm/security-headers', 'domain'],
     'site-dossier': ['asm/site-dossier', 'domain'],
   }],
-  'krx-dart': ['https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev', {
+  'krx-dart': ['https://api.webinstudio.co.kr', {
     'kr-investor-flow': ['kr/investor-flow', 'query'],
     'kr-financials': ['kr/financials', 'query'],
     'kr-quote': ['kr/quote', 'query'],
   }],
-  'openai-failover': ['https://webinstudio-cloud-status-api.thenthenthen.workers.dev', {
+  'openai-failover': ['https://api.webinstudio.co.kr', {
     'ai-failover': ['status/ai-failover', 'preferred_llm'],
     'stack-health': ['status/stack-health', 'vendors'],
   }],
-  'cisa-kev': ['https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev', {
+  'cisa-kev': ['https://api.webinstudio.co.kr', {
     'cve-triage': ['vuln/cve-triage', 'cve'],
     'kev-feed': ['vuln/cisa-kev-feed', 'ransomwareOnly'],
   }],
-  'sec-form4': ['https://webinstudio-sec-edgar-api.thenthenthen.workers.dev', {
+  'sec-form4': ['https://api.webinstudio.co.kr', {
     'insider-trades': ['sec/insider-trades', 'ticker'],
     '13f-holdings': ['sec/13f-holdings', 'manager'],
   }],
-  'sec-13f': ['https://webinstudio-sec-edgar-api.thenthenthen.workers.dev', {
+  'sec-13f': ['https://api.webinstudio.co.kr', {
     '13f-holdings': ['sec/13f-holdings', 'manager'],
     'sec-financials': ['sec/financials', 'ticker'],
   }],
-  'llms-txt': ['https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev', {
+  'llms-txt': ['https://api.webinstudio.co.kr', {
     'ai-crawler-policy': ['asm/ai-crawler-policy', 'domain'],
     'site-dossier': ['asm/site-dossier', 'domain'],
   }],
-  'mcp-devsecops': ['https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev', {
+  'mcp-devsecops': ['https://api.webinstudio.co.kr', {
     'cve-triage': {
-      origin: 'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev',
+      origin: 'https://api.webinstudio.co.kr',
       path: 'vuln/cve-triage', fields: ['cve'],
     },
     'ai-failover': {
-      origin: 'https://webinstudio-cloud-status-api.thenthenthen.workers.dev',
+      origin: 'https://api.webinstudio.co.kr',
       path: 'status/ai-failover', fields: ['preferred_llm'],
     },
     'security-headers': {
-      origin: 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev',
+      origin: 'https://api.webinstudio.co.kr',
       path: 'asm/security-headers', fields: ['domain'],
     },
   }],
-  'ofac-kyb': ['https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev', {
+  'ofac-kyb': ['https://api.webinstudio.co.kr', {
     'sanctions-screen': ['kyb/sanctions-screen', 'name'],
     'screen-entity': ['kyb/screen-entity', 'name', 'country', 'domain'],
   }],
-  openssf: ['https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev', {
+  openssf: ['https://api.webinstudio.co.kr', {
     scorecard: ['oss/openssf-scorecard', 'repo'],
     'package-health': ['oss/package-health', 'ecosystem', 'name'],
   }],

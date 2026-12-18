@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Cloud &amp; AI Outage Radar | Webin Studio</title>
   <meta name="description" content="Track 28 vendors and compare 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere) for failover. Check stack health, incidents, IODA outages and latency." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 42 32'%3E%3Cpath fill='%2310b981' d='M0 3h8l6 17L20 3h7L17 30h-7Z'/%3E%3Cpath fill='%2334e2ad' d='M16 3h8l5 17 6-17h7L32 30h-7Z'/%3E%3C/svg%3E">
   <link rel="canonical" href="https://webinstudio-plugins.github.io/webin-studio-products/cloud-status-radar.html" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Webin Studio" />
@@ -18,14 +19,13 @@
   <meta name="twitter:title" content="Cloud &amp; AI Outage Radar | Webin Studio" />
   <meta name="twitter:description" content="Track 28 vendors and compare 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere) for failover. Check stack health, incidents, IODA outages and latency." />
   <meta name="twitter:image" content="https://webinstudio-plugins.github.io/webin-studio-products/assets/og-portal.png" />
+  <link rel="preconnect" href="https://api.webinstudio.co.kr" crossorigin>
+  <script type="module" src="./live/cloud-status-radar-app.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;display=swap" />
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
-  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <link rel="stylesheet" href="./live/playground-astra.css" />
   <style>
-    .live-status-card .orbit { right: 0; max-height: 100% }
     .truncation-banner[hidden] + .raw-details .preview-path { display: none }
     .upgrade-band .raw-details p { padding: 0 var(--pad) 15px }
     #cs-failover-ranked {
@@ -52,21 +52,142 @@
       #cs-failover-ranked { grid-template-columns: repeat(3, minmax(0, 1fr)) }
     }
     @media (max-width: 650px) {
-      .live-status-card .orbit { width: 34% }
       #cs-failover-ranked { grid-template-columns: repeat(2, minmax(0, 1fr)) }
       #select-failover-llm, #select-vendor-slug { flex-basis: 100% }
     }
-    /* Pair the four resource links beside the CTA until Astra expands the trial result. */
-    .plan-actions { display: grid; grid-template-columns: 1fr auto auto; row-gap: 6px }
-    .plan-actions .btn { grid-row: span 2 }
-    @media (max-width: 1140px) {
-      .plan-actions { grid-template-columns: 1fr auto }
-      .plan-actions .btn { grid-row: auto; grid-column: 1 / -1 }
+    :root { --bg: #05080f; --canvas: #05080f; --line: #1e293b; --edge: #28374d; --raised: #101829; --red: #f43f5e }
+    body { background: var(--bg) }
+    .radar { padding-top: clamp(26px, 3vw, 46px); line-height: 1.55 }
+    .lead, #trial { display: grid; grid-template-columns: 1.15fr 1fr; gap: 4%; align-items: center }
+    .lead > :first-child { container-type: inline-size }
+    .kicker, #probe-time, .routing small, .verdict, .readings { font: 500 12px/1.5 var(--mono) }
+    .kicker { display: flex; align-items: center; gap: 10px; color: var(--sky); font-size: 11px; letter-spacing: .1em; text-transform: uppercase }
+    .kicker svg, .controls svg, .routing svg { width: 24px; fill: none; stroke: currentColor; stroke-width: 1.7 }
+    .radar h1 { margin: 16px 0; font-size: min(11.6cqi, 76px); letter-spacing: -.05em; word-spacing: .02em; line-height: 1.06; font-weight: 800; text-wrap: initial }
+    .radar h1 span { display: block; color: var(--mint) }
+    .lead p { font-size: clamp(15px, 1.17vw, 17px); line-height: 1.65; color: #b4c3d8; max-width: 58ch }
+    .controls, .controls > *, .strip-title, #access nav { display: flex; align-items: center; flex-wrap: wrap; gap: 12px }
+    .controls { margin-top: 24px }
+    .controls > *, .commands button { text-decoration: none; padding: 10px 17px; min-height: 46px; gap: 10px; border-radius: 9px; border: 1px solid #34445e; color: var(--text); background: var(--raised); font: 700 14px/1.4 'Plus Jakarta Sans', sans-serif }
+    .controls > :last-child { background: none; border-color: transparent; color: #b4c3d8; padding-inline: 5px }
+    .controls > :hover, .commands button:hover { border-color: var(--sky); color: white }
+    #probe-now, #trial .wt-btn-mint { background: var(--mint); color: #04231c; border-color: #63eabe; font-weight: 800 }
+    #probe-now:hover, #trial .wt-btn-mint:hover { background: #80f4cf }
+    #probe-now:disabled { cursor: progress; opacity: .8 }
+    .controls svg { width: 19px }
+    .plot { display: block; width: 100%; max-height: 278px; margin-bottom: 12px; color: var(--sky); mask-image: linear-gradient(90deg, transparent, black 14% 86%, transparent) }
+    .plot text { fill: #d8e4f5; font: 500 12px var(--mono); paint-order: stroke; stroke: #05080f; stroke-width: 5px; stroke-linejoin: round }
+    .routing { display: grid; grid-template-columns: 1.4fr 1fr 8% 1fr; align-items: center; gap: 4%; padding: 15px 5%; border: 1px solid #284257; background: #0b1423; border-radius: 12px; font-size: 16px; font-weight: 700 }
+    .routing > :first-child { border-right: 1px solid var(--edge) }
+    .routing small { display: block; font-size: 11px; color: var(--muted) }
+    .routing strong { font-size: 17px; letter-spacing: -.02em }
+    .routing svg { width: 100%; color: var(--sky) }
+    .strip-title { margin: 32px 0 14px }
+    .strip-title h2, #trial h2 { font-size: 21px; letter-spacing: -.035em }
+    .strip-title span, #trial p, .plans p { font-size: 13px; color: var(--muted); line-height: 1.6 }
+    #probe-time { margin-left: auto; color: #85d8ff }
+    .providers, .plans { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px }
+    .providers article, #trial, .plans article { border: 1px solid var(--edge); background: var(--panel); border-radius: 14px; padding: clamp(14px, 1.35vw, 20px) }
+    .providers article { color: var(--sky); transition: border-color .2s, background-color .2s }
+    .providers article:hover { border-color: #4a637f; background: var(--raised) }
+    .radar [data-tone="good"] { color: #10b981 }
+    .radar [data-tone="warn"] { color: #f59e0b }
+    .radar [data-tone="bad"] { color: #f43f5e }
+    .providers h3 { font-size: 18px; display: flex; gap: 10px; align-items: center; color: inherit }
+    .providers h3::before { content: ""; width: 8px; height: 8px; background: currentColor; border-radius: 50%; outline: 3px solid color-mix(in srgb, currentColor 14%, transparent) }
+    .providers h3 span { color: var(--text) }
+    .verdict { display: inline-block; font-size: 11px; margin-block: 12px; border-radius: 5px; background: color-mix(in srgb, currentColor 10%, transparent); padding: 3px 7px; letter-spacing: .04em }
+    [data-tone="good"] .verdict { color: #6ee7b7 }
+    [data-tone="warn"] .verdict { color: #ffca78 }
+    [data-tone="bad"] .verdict { color: #ff9299 }
+    .readings { display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; color: var(--muted) }
+    .readings b { color: var(--text); font-size: 16px; font-weight: 600 }
+    .readings span:first-child b { font-size: 20px; color: #85d8ff }
+    .readings span + span { padding-left: 12px; border-left: 1px solid var(--edge) }
+    .providers p { font-size: 13px; color: #b4c3d8; line-height: 1.5; margin-top: 10px; overflow-wrap: anywhere }
+    #trial { margin: 24px 0; grid-template-columns: 2fr 3fr; gap: 24px; padding: clamp(18px, 2vw, 28px) }
+    #trial p { margin-top: 6px }
+    #trial .webin-trial-mount { margin: 0 }
+    #trial .wt-top { gap: 0 }
+    #trial .wt-actions { width: 100% }
+    #trial .wt-result { padding: 12px; background: var(--bg); border-color: #25574c }
+    #trial .wt-banner { margin-top: 14px; background: none; padding: 0; border: none }
+    #trial :is(.wt-copy, .wt-actions .wt-btn-upgrade, .wt-links, [data-wt-copy-curl], [data-wt-copy-key]) { display: none }
+    #trial .wt-btn-mint { min-height: 42px; padding: 9px 16px; font-size: 13px; width: auto; border-radius: 8px }
+    #trial .wt-pill, #trial .wt-key-code, #trial .wt-btn-upgrade { min-width: 0; overflow-wrap: anywhere; white-space: normal }
+    #trial .wt-key-code { word-break: break-all }
+    .commands { background: #070c16; border: 1px solid var(--edge); border-radius: 10px }
+    .commands div { display: flex; align-items: center; gap: 14px; padding: 14px }
+    .commands div + div { border-top: 1px solid var(--line) }
+    .commands code, .plans code { font: 500 12px/1.65 var(--mono); overflow-wrap: anywhere; word-break: normal; color: #bfe7fa; user-select: all }
+    .commands button { flex: none; min-height: 36px; margin-left: auto; font-size: 12px; padding: 7px 12px }
+    #access { padding: 40px 0 }
+    #access h2 { font-size: clamp(24px, 2.2vw, 32px); margin-bottom: 22px }
+    .plans { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+    .plans article { display: flex; flex-direction: column; gap: 12px }
+    .plans article:nth-child(2) { background: #0a1d20; border-color: #226556 }
+    .plans h3 { font-size: 16px }
+    .plans article > code { font-size: 11px }
+    .plans strong { font: 600 22px var(--mono); letter-spacing: -.05em }
+    #access a { color: var(--mint); font-size: 13px; font-weight: 700; text-decoration: none; margin-top: auto; padding-top: 10px }
+    #access nav { margin-top: 12px; column-gap: 24px }
+    #access nav a { color: #a4dfff }
+    #access a:hover { text-decoration: underline; text-underline-offset: 4px }
+    @media (prefers-reduced-motion: no-preference) {
+      .sweep { animation: scan 14s linear infinite }
+      [data-tone] h3::before { animation: signal 3s ease-in-out infinite }
+      @keyframes scan { to { transform: rotate(360deg) } }
+      @keyframes signal { 50% { outline-width: 6px } }
     }
-    @media (min-width: 901px) {
-      .access:has(.wt-result:not([hidden])) .plan-actions { grid-template-columns: 1fr }
-      .access:has(.wt-result:not([hidden])) .plan-actions .btn { grid-row: auto }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important }
     }
+    @media (max-width: 1120px) {
+      .routing { padding: 12px; gap: 2% }
+      .routing strong, .routing > :first-child { font-size: 14px }
+      .controls { gap: 8px }
+      .controls > * { font-size: 13px; padding-inline: 12px }
+      .readings { gap: 7px; font-size: 11px }
+      .readings b, .readings span:first-child b { font-size: 14px }
+      .readings span + span { padding-left: 7px }
+    }
+    @media (max-width: 960px) {
+      .plans { grid-template-columns: 1fr 1fr }
+      .providers { grid-template-columns: 1fr; gap: 6px }
+      .providers article { display: grid; align-items: center; grid-template-columns: 1fr 1fr 1.35fr 2fr; gap: 8px; padding: 13px; border-radius: 10px }
+      .providers h3 { font-size: 14px }
+      .providers p, .verdict { margin: 0 }
+      .verdict { justify-self: start; font-size: 10px }
+      .strip-title span { display: none }
+      #trial { grid-template-columns: 1fr; gap: 16px }
+      .controls > :last-child { display: none }
+    }
+    @media (max-width: 760px) {
+      .lead { display: block; position: relative }
+      .lead > :first-child { position: relative; z-index: 1 }
+      .plot { position: absolute; top: -5px; right: -3%; width: 44%; height: 112px; opacity: .62; mask-image: linear-gradient(90deg, transparent, black 70%) }
+      .plot text { display: none }
+      .radar h1 { font-size: min(10cqi, 50px); margin: 10px 0 12px }
+      .lead p { font-size: 14px; line-height: 1.55 }
+      .controls { margin-top: 16px }
+      .routing { margin-top: 16px; padding: 10px 12px; gap: 3%; grid-template-columns: 1.45fr 1fr 6% 1fr }
+      .routing small, .kicker { font-size: 10px }
+      .strip-title { margin: 20px 0 10px; gap: 6px }
+      .strip-title h2 { font-size: 16px }
+      #probe-time { font-size: 10px }
+      .providers article { grid-template-columns: 1fr auto; gap: 4px 10px; padding: 9px 12px }
+      .readings { grid-column: 2; grid-row: 1; justify-self: end }
+      .verdict { justify-self: end; grid-column: 2; grid-row: 2 }
+      .providers p { font-size: 12px; line-height: 1.4; grid-column: 1; grid-row: 2 }
+      .plans { grid-template-columns: 1fr }
+      #trial .wt-btn-mint { width: 100%; font-size: 12px }
+      .commands div { padding: 10px; flex-wrap: wrap; gap: 8px }
+      .commands code { font-size: 11px }
+    }
+    .feed-summary { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-top: 18px }
+    .feed-summary p { font: 12px/1.55 var(--mono); flex: 1 1 280px }
+    #navigation a:nth-child(4) { padding-left: 0; border: 0 }
+    .jump-bar a { border-radius: 8px }
   </style>
   <script type="application/ld+json">
   {
@@ -98,7 +219,7 @@
           },
           {
             "@type": "Offer",
-            "name": "Polar Pro · $19/mo · 118 Paid Edge APIs · 13 Edge Gateways",
+            "name": "Polar Pro · $19/mo · 122 Paid Edge APIs · 13 Edge Gateways",
             "price": "19",
             "priceCurrency": "USD",
             "url": "https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K"
@@ -121,7 +242,7 @@
             "name": "What does a Webin Studio key cover?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A trial gives you 25 calls for 24 hours. Polar Pro includes 10,000 calls per month across 118 Paid Edge APIs and 13 Edge Gateways. You can also connect through 15 Official MCP Servers or install the unified client from PyPI (webin-mcp v1.2.0)."
+              "text": "A trial gives you 25 calls for 24 hours. Polar Pro includes 10,000 calls per month across 122 Paid Edge APIs and 13 Edge Gateways. You can also connect through 15 Official MCP Servers or install the unified client from PyPI (webin-mcp v1.4.0)."
             }
           }
         ]
@@ -136,15 +257,13 @@
     <div class="container navbar">
       <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
       <nav id="navigation" aria-label="Main">
-        <a href="./index.html">Hub</a>
-        <a href="./index.html#pricing">Pricing</a>
-        <a href="./index.html#playgrounds">All 15 Playgrounds</a>
-        <a href="./cloud-status-radar.html" aria-current="page">Cloud Status Radar</a>
-        <a href="./georisk-radar.html">GeoRisk Radar</a>
-        <a href="./macro-liquidity.html">Macro Liquidity</a>
-        <a href="./fda-catalysts.html">FDA Catalysts</a>
+        <a href="./index.html">API Hub</a>
+        <a href="#cs-failover">Workbench</a>
+        <a href="#cs-code">Code &amp; MCP</a>
+        <a href="./openai-outage-failover-api.html">OpenAI failover</a>
+        <a href="#access">Pricing</a>
       </nav>
-      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">$19/mo Pro Key <span aria-hidden="true">↗</span></a>
+      <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Go Pro · $19/mo <span aria-hidden="true">↗</span></a>
       <button id="menu" type="button" aria-label="Toggle navigation" aria-controls="navigation" aria-expanded="false">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
       </button>
@@ -152,85 +271,132 @@
   </header>
 
   <main>
-    <section class="hero" aria-labelledby="page-title">
-      <div class="container">
-        <div class="overview">
-          <div class="intro">
-            <div class="eyebrow"><i class="pulse-dot is-pulsing" aria-hidden="true"></i><span>13 Edge Gateways · 118 Paid APIs · Cloudflare Workers</span></div>
-            <h1 id="page-title">Cloud &amp; AI <em>Outage Radar</em></h1>
-            <p>Track 28 vendors and plan failover across 6 LLM providers (OpenAI, Anthropic, GCP/Gemini, AWS Bedrock, Groq, Cohere). Score your stack, review active incidents, check global internet disruptions with Georgia Tech IODA and test public endpoint latency.</p>
+    <div class="container">
+      <section class="radar" aria-labelledby="page-title"
+        data-stack-url="https://api.webinstudio.co.kr/v1/preview/status/stack-health?vendors=openai,anthropic,cloudflare,aws,github"
+        data-route-url="https://api.webinstudio.co.kr/v1/preview/status/ai-failover?preferred_llm=openai">
+        <div class="lead">
+          <div>
+            <div class="kicker"><svg viewBox="0 0 24 16" aria-hidden="true"><path d="M0 9h5l3-7 5 12 4-9 2 4h5"/></svg>28 vendors · 6 LLM providers</div>
+            <h1 id="page-title">Cloud &amp; AI <span>Outage Radar</span></h1>
+            <p>Check provider status and active incidents before you switch models. Probe five public feeds in one click, with no signup or API key.</p>
+            <div class="controls">
+              <button type="button" id="probe-now">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><path d="m12 12 8-8"/></svg>
+                <span>Probe Live Now</span>
+              </button>
+              <a href="#trial">Get free key <span aria-hidden="true">↓</span></a>
+              <a href="#cs-failover">Workbench <span aria-hidden="true">↘</span></a>
+            </div>
           </div>
-          <div class="live-status-card">
-            <svg class="orbit" viewBox="0 0 220 180" aria-hidden="true" fill="none">
+          <div class="scope">
+            <svg class="plot" viewBox="0 0 520 232" preserveAspectRatio="xMidYMid slice" aria-hidden="true" fill="none">
               <defs>
-                <radialGradient id="signal-halo">
-                  <stop stop-color="#21dcb2" stop-opacity=".28"/>
-                  <stop offset="1" stop-color="#38bdf8" stop-opacity="0"/>
-                </radialGradient>
-                <linearGradient id="route" x1="0" y1="1" x2="1" y2="0">
-                  <stop stop-color="#38bdf8"/><stop offset="1" stop-color="#43e5b2"/>
+                <pattern id="grid" width="26" height="26" patternUnits="userSpaceOnUse" y="12">
+                  <path d="M26 0H0V26" stroke="#28374d"/>
+                </pattern>
+                <linearGradient id="beam" x2="1" y2=".3">
+                  <stop stop-color="#10b981" stop-opacity="0"/><stop offset="1" stop-color="#10b981" stop-opacity=".24"/>
                 </linearGradient>
               </defs>
-              <g stroke-linecap="round" stroke-linejoin="round">
-                <g transform="translate(106 90)" stroke="#59cffa">
-                  <circle r="82" fill="url(#signal-halo)" stroke-opacity=".35" stroke-dasharray="1 5"/>
-                  <circle r="66" stroke-opacity=".22"/>
-                  <circle r="48" stroke-opacity=".4" stroke-dasharray="3 4"/>
-                  <path d="M-66 0A66 66 0 0 1 0-66M66 0A66 66 0 0 1 0 66" stroke="url(#route)" stroke-width="2"/>
-                  <path d="M-95 0H95M0-88V88" stroke-opacity=".22"/>
-                </g>
-                <g stroke="url(#route)" stroke-width="1.6">
-                  <path d="M14 109H46L65 90H96L149 37H188"/>
-                  <path d="M96 90L149 143H188M60 43L106 90L59 137" stroke-dasharray="4 5"/>
-                  <path d="M86 108a14 14 0 0 1-2-28 22 22 0 0 1 43 4 12 12 0 0 1-1 24Z" fill="#0c2433" stroke-width="2.5"/>
-                </g>
-                <path d="M86 94h10l6-13 8 20 5-10h11" stroke="#82ffda" stroke-width="2.5"/>
-                <g fill="#cefff3" stroke="#43e5b2" stroke-opacity=".32" stroke-width="7">
-                  <circle cx="46" cy="109" r="4"/><circle cx="149" cy="37" r="4"/><circle cx="188" cy="37" r="5"/>
-                </g>
-                <g fill="#c4efff" stroke="#38bdf8" stroke-opacity=".32" stroke-width="6">
-                  <circle cx="60" cy="43" r="3"/><circle cx="59" cy="137" r="3"/>
-                  <circle cx="149" cy="143" r="3"/><circle cx="188" cy="143" r="5"/>
-                </g>
-                <circle cx="188" cy="37" r="13" stroke="#43e5b2" stroke-opacity=".65"/>
-                <circle cx="188" cy="143" r="13" stroke="#38bdf8" stroke-dasharray="2 4"/>
+              <rect width="520" height="232" fill="url(#grid)"/>
+              <g stroke="#2b5066" transform="translate(260 116)">
+                <path d="M-260 0H260M0-116V116M-116-116l232 232M-116 116l232-232" stroke-dasharray="2 5"/>
+                <circle r="158" stroke-dasharray="1 5"/><circle r="132" stroke="#203247"/>
+                <circle r="110" stroke-dasharray="1 5" stroke-width="5"/>
+                <circle r="103"/><circle r="76"/><circle r="49"/><circle r="22"/>
+                <path d="M-108 0a108 108 0 0 1 54-93.5M108 0a108 108 0 0 1-54 93.5" stroke="#38bdf8" stroke-width="2"/>
+                <g class="sweep"><path d="M0 0V-104A104 104 0 0 1 90-52Z" fill="url(#beam)" stroke="none"/><path d="M0 0 90-52" stroke="#43e5b2"/></g>
+                <path d="M-7 0H7M0-7V7M-218 0h12m-6-6V6M206 0h12m-6-6V6" stroke="#85d8ff"/>
               </g>
+          <g transform="translate(202 62)" id="node-openai">
+            <circle r="10" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".4"/>
+            <circle r="4" fill="currentColor"/>
+            <text x="-16" y="4" text-anchor="end">OpenAI</text>
+          </g>
+          <g transform="translate(347 89)" id="node-anthropic">
+            <circle r="10" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".4"/>
+            <circle r="4" fill="currentColor"/>
+            <text x="16" y="4" text-anchor="start">Anthropic</text>
+          </g>
+          <g transform="translate(169 160)" id="node-cloudflare">
+            <circle r="10" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".4"/>
+            <circle r="4" fill="currentColor"/>
+            <text x="-16" y="4" text-anchor="end">Cloudflare</text>
+          </g>
+          <g transform="translate(290 188)" id="node-aws">
+            <circle r="10" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".4"/>
+            <circle r="4" fill="currentColor"/>
+            <text x="16" y="4" text-anchor="start">AWS</text>
+          </g>
+          <g transform="translate(266 43)" id="node-github">
+            <circle r="10" fill="currentColor" fill-opacity=".09" stroke="currentColor" stroke-opacity=".4"/>
+            <circle r="4" fill="currentColor"/>
+            <text x="16" y="4" text-anchor="start">GitHub</text>
+          </g>
             </svg>
-            <div role="status" aria-live="polite">
-              <span class="status-pill status-pill-loading" id="cs-status-pill"><span class="pulse-dot" aria-hidden="true"></span>Connecting…</span>
-              <p id="cs-status-detail">Checking six cloud and network feeds…</p>
+            <div class="routing" role="status">
+              <div>AI failover <small>OpenAI preferred</small></div>
+              <div><small>Primary</small><strong id="route-primary">—</strong></div>
+              <svg viewBox="0 0 44 16" aria-hidden="true"><path d="M0 8h42m-6-6 6 6-6 6"/></svg>
+              <div><small>Fallback</small><strong id="route-fallback">—</strong></div>
             </div>
-            <button class="btn btn-sm" id="btn-cs-refresh-all" type="button">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 1 0-2 6M20 4v7h-7"/></svg>
-              Refresh All Feeds
-            </button>
           </div>
         </div>
-
-        <div class="access">
-          <section class="trial">
-            <div class="plan-label"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2 4 14h7l-1 8 10-13h-7z"/></svg>Free trial</div>
-            <h2>25 free API calls for 24 hours</h2>
-            <p>No sign-up or credit card required. Your key applies automatically and refreshes all six feeds, using six calls.</p>
-            <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/v1/status/ai-failover?preferred_llm=anthropic"></div>
-          </section>
-          <section class="pro">
-            <div class="plan-label">
-              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7l10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5"/></svg>
-              Polar Pro <a href="./index.html#pricing" title="See the Hub’s example budget comparison">Save 94%</a>
-            </div>
-            <h2>Unlock All 118 APIs + 13 Gateways</h2>
-            <p>One key covers 10,000 calls per month across REST and MCP. <a href="./index.html#pricing">Compare plans</a></p>
-            <div class="plan-actions">
-              <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener" aria-label="Unlock All 118 APIs + 13 Gateways — $19/mo Pro Key (Save 94%)">$19/mo Pro Key <span aria-hidden="true">→</span></a>
-              <a href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI <span aria-hidden="true">↗</span></a>
-              <a href="https://pypi.org/project/webin-mcp/" target="_blank" rel="noopener">PyPI · <code>uvx webin-mcp</code> <span aria-hidden="true">↗</span></a>
-              <a href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize <span aria-hidden="true">↗</span></a>
-              <a href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot <span aria-hidden="true">↗</span></a>
-            </div>
-          </section>
+        <div class="strip-title">
+          <h2>Provider telemetry</h2>
+          <span>Edge latency &amp; active incidents</span>
+          <output id="probe-time">Connecting…</output>
         </div>
-
+        <div class="providers">
+          <article data-provider="openai">
+            <h3><span>OpenAI</span></h3>
+            <span class="verdict">PENDING</span>
+            <div class="readings"><span><b data-ms>—</b> ms</span><span><b data-count>—</b> active</span></div>
+            <p>Checking incidents…</p>
+          </article>
+          <article data-provider="anthropic">
+            <h3><span>Anthropic</span></h3>
+            <span class="verdict">PENDING</span>
+            <div class="readings"><span><b data-ms>—</b> ms</span><span><b data-count>—</b> active</span></div>
+            <p>Checking incidents…</p>
+          </article>
+          <article data-provider="cloudflare">
+            <h3><span>Cloudflare</span></h3>
+            <span class="verdict">PENDING</span>
+            <div class="readings"><span><b data-ms>—</b> ms</span><span><b data-count>—</b> active</span></div>
+            <p>Checking incidents…</p>
+          </article>
+          <article data-provider="aws">
+            <h3><span>AWS</span></h3>
+            <span class="verdict">PENDING</span>
+            <div class="readings"><span><b data-ms>—</b> ms</span><span><b data-count>—</b> active</span></div>
+            <p>Checking incidents…</p>
+          </article>
+          <article data-provider="github">
+            <h3><span>GitHub</span></h3>
+            <span class="verdict">PENDING</span>
+            <div class="readings"><span><b data-ms>—</b> ms</span><span><b data-count>—</b> active</span></div>
+            <p>Checking incidents…</p>
+          </article>
+        </div>
+      </section>
+      <section id="trial" aria-labelledby="trial-title">
+        <div>
+          <h2 id="trial-title">25 free API calls for 24 hours</h2>
+          <p>No signup or credit card. Generating a key runs six workbench checks. Trial keys are shared across guides in this browser.</p>
+          <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/status/ai-failover?preferred_llm=openai"></div>
+        </div>
+        <div class="commands">
+          <div><code id="quick-curl">curl -fsS -H "X-API-Key: YOUR_KEY" "https://api.webinstudio.co.kr/v1/status/ai-failover?preferred_llm=openai"</code><button type="button" data-command="quick-curl">Copy curl</button></div>
+          <div><code id="quick-mcp">uvx webin-mcp --install claude</code><button type="button" data-command="quick-mcp">Copy uvx</button></div>
+        </div>
+      </section>
+        <div class="feed-summary">
+          <span class="status-pill status-pill-loading" id="cs-status-pill" role="status">Connecting…</span>
+          <p id="cs-status-detail">Checking six workbench feeds…</p>
+          <button class="btn btn-sm" id="btn-cs-refresh-all" type="button">Refresh all feeds</button>
+        </div>
         <details class="api-key-drawer">
           <summary>
             <span>Use your own <code>X-Webin-Api-Key</code></span>
@@ -243,12 +409,11 @@
               <button class="btn btn-ghost btn-sm" id="btn-clear-cs-key" type="button">Clear Key</button>
             </div>
             <p class="api-key-note" id="cs-key-note">
-              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>webinstudio-cloud-status-api.thenthenthen.workers.dev</code>. The curl and MCP snippets include your active key. Clear it before sharing them.
+              This tab keeps your key in memory and sends it only in the <code>X-Webin-Api-Key</code> header to <code>api.webinstudio.co.kr</code>. Applying a key refreshes six feeds. The curl examples include your active key. Clear it before sharing them.
             </p>
           </div>
         </details>
-      </div>
-    </section>
+    </div>
 
     <nav class="jump-bar" aria-label="Workbench panels">
       <div class="container">
@@ -281,8 +446,8 @@
           <div class="panel-body">
             <div class="search-bar-row">
               <select class="field-select" id="select-failover-llm" aria-label="Preferred LLM provider">
-                <option value="anthropic" selected>Prefer Anthropic (Claude)</option>
-                <option value="openai">Prefer OpenAI (GPT)</option>
+                <option value="anthropic">Prefer Anthropic (Claude)</option>
+                <option value="openai" selected>Prefer OpenAI (GPT)</option>
                 <option value="gcp">Prefer GCP (Gemini / Vertex)</option>
                 <option value="aws">Prefer AWS (Bedrock)</option>
                 <option value="groq">Prefer Groq (LPU)</option>
@@ -292,8 +457,8 @@
             </div>
             <div class="preset-chips" role="group" aria-label="Preferred LLM">
               <span class="preset-chips-label">Preferred LLM</span>
-              <button class="chip-btn is-active" type="button" data-failover-preset="anthropic">Anthropic</button>
-              <button class="chip-btn" type="button" data-failover-preset="openai">OpenAI</button>
+              <button class="chip-btn" type="button" data-failover-preset="anthropic">Anthropic</button>
+              <button class="chip-btn is-active" type="button" data-failover-preset="openai">OpenAI</button>
               <button class="chip-btn" type="button" data-failover-preset="gcp">GCP / Gemini</button>
               <button class="chip-btn" type="button" data-failover-preset="aws">AWS Bedrock</button>
               <button class="chip-btn" type="button" data-failover-preset="groq">Groq</button>
@@ -949,6 +1114,45 @@
           </div>
         </section>
 
+        <section id="access" aria-labelledby="access-title">
+          <h2 id="access-title">Choose how to run the API</h2>
+          <div class="plans">
+            <article>
+              <h3>Free Trial Key</h3>
+              <strong>$0</strong>
+              <p>25 live calls / 24h · No signup, no credit card. Try REST or install <code>uvx webin-mcp</code> v1.4.0.</p>
+            <code>POST https://api.webinstudio.co.kr/v1/trial-key</code>
+              <a href="#trial">Get a free key ↑</a>
+            </article>
+            <article>
+              <h3>Webin Pro All-Access</h3>
+              <strong>$19/mo</strong>
+              <p>10,000 calls/mo across 122 Paid Edge APIs &amp; 13 Edge Gateways.</p>
+              <p class="expense-trust-strip">Business VAT invoice via Polar.sh (MoR) · 1-click cancel · 14-day refund</p>
+              <a href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K">Get Pro via Polar ↗</a>
+            </article>
+            <article>
+              <h3>Pay-Per-Call x402</h3>
+              <strong>Base USDC</strong>
+              <p>Autonomous agents can pay per request with HTTP 402 micropayments in USDC on Base Mainnet. Zero monthly commitment.</p>
+              <a href="./.well-known/x402.json">View x402 manifest ↗</a>
+            </article>
+            <article>
+              <h3>Apify Store</h3>
+              <strong>Apify credits</strong>
+              <p>Run Webin Studio actors and scrapers with your Apify credits. Schedule runs from your Apify workspace.</p>
+              <a href="https://apify.com/webinstudio">Browse actors ↗</a>
+            </article>
+          </div>
+          <nav aria-label="Developer resources">
+            <a href="https://api.webinstudio.co.kr/openapi.json">OpenAPI</a>
+            <a href="https://pypi.org/project/webin-mcp/">PyPI · webin-mcp v1.4.0</a>
+            <a href="https://rapidapi.com/organization/webinstudio-plugins">RapidAPI</a>
+            <a href="https://mcpize.com/marketplace">MCPize</a>
+            <a href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar">MIT Python CLI Starter Bot ↗</a>
+          </nav>
+        </section>
+
         <section class="upgrade-band" aria-labelledby="heading-cs-upgrade">
           <div>
             <span class="plan-label">Preview vs. full access</span>
@@ -1003,14 +1207,14 @@
             </details>
             <details class="raw-details">
               <summary>What does a Webin Studio key cover?</summary>
-              <p>A trial gives you 25 calls for 24 hours. Polar Pro includes 10,000 calls per month across 118 Paid Edge APIs and 13 Edge Gateways. You can also connect through 15 Official MCP Servers or install the unified client from PyPI (webin-mcp v1.2.0).</p>
+              <p>A trial gives you 25 calls for 24 hours. Polar Pro includes 10,000 calls per month across 122 Paid Edge APIs and 13 Edge Gateways. You can also connect through 15 Official MCP Servers or install the unified client from PyPI (webin-mcp v1.4.0).</p>
             </details>
           </div>
           <div class="upgrade-actions">
-            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · 118 APIs <span>$19/mo →</span></a>
+            <a class="btn btn-primary" href="https://buy.polar.sh/polar_cl_97McTbxJFyqKeW2kDPBGeaOxA2OtVDEKLjIZ00KV52K" target="_blank" rel="noopener">Polar Pro · 122 Paid Edge APIs <span>$19/mo →</span></a>
             <a class="btn" href="https://rapidapi.com/organization/webinstudio-plugins" target="_blank" rel="noopener">RapidAPI <span>Hub ↗</span></a>
             <a class="btn" href="https://mcpize.com/marketplace" target="_blank" rel="noopener">MCPize <span>Marketplace ↗</span></a>
-            <a class="btn" href="https://pypi.org/project/webin-mcp/" target="_blank" rel="noopener">PyPI webin-mcp <span>v1.2.0 ↗</span></a>
+            <a class="btn" href="https://pypi.org/project/webin-mcp/" target="_blank" rel="noopener">PyPI webin-mcp <span>v1.4.0 ↗</span></a>
             <a class="btn" href="https://github.com/webinstudio-plugins/webin-mcp-starter-kits/tree/main/cloud-status-outage-radar" target="_blank" rel="noopener">MIT Python CLI Starter Bot <span>GitHub ↗</span></a>
             <a class="related" href="./georisk-radar.html">Try GeoRisk Radar →</a>
           </div>
@@ -1024,12 +1228,13 @@
       <div class="footer-grid">
         <div>
           <a class="brand" href="./index.html"><svg viewBox="0 0 42 32" aria-hidden="true"><path fill="#34e2ad" d="M0 3h8l6 17 6-17h7L17 30h-7z"/><path fill="#10b981" d="M23 20 29 3h8l-10 27h-7z"/></svg>Webin Studio</a>
-          <p>118 Paid Edge APIs · 13 Edge Gateways · 15 Official MCP Servers · <a href="./index.html#playgrounds">15 Live Playgrounds</a></p>
+          <p>122 Paid Edge APIs · 13 Edge Gateways · 15 Official MCP Servers · <a href="./index.html#playgrounds">15 Live Playgrounds</a></p>
           <address>Webin Studio (145-65-00656)<br>602-D003, 6F, 26 Guji-ro, Gimhae-si, Gyeongsangnam-do, Republic of Korea</address>
         </div>
         <div class="footer-links">
           <strong>Developer resources</strong>
-          <a href="https://webinstudio-cloud-status-api.thenthenthen.workers.dev/openapi.json" target="_blank" rel="noopener">Cloud Status OpenAPI 3.1</a>
+          <a href="https://api.webinstudio.co.kr/openapi.json" target="_blank" rel="noopener">OpenAPI 3.1</a>
+          <a href="./.well-known/x402.json">x402 manifest</a>
           <a href="./.well-known/agent-card.json">A2A Agent Card</a>
           <a href="https://rapidapi.com/organization/webinstudio-plugins">RapidAPI Hub</a>
           <a href="https://mcpize.com/marketplace">MCPize Marketplace</a>
@@ -1049,45 +1254,9 @@
     </div>
   </footer>
 
-  <script type="module" src="./live/cloud-status-radar-app.js"></script>
   <script type="module" src="./live/trial-key-widget.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/gsap.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.7/dist/ScrollTrigger.min.js"></script>
   <script type="module" src="./live/playground-motion.js"></script>
-  <script type="module">
-    import { PLAYGROUND_KEY_BINDINGS } from './live/trial-key-widget.js';
-
-    // Register this drawer locally until the shared widget includes Cloud Status.
-    if (!PLAYGROUND_KEY_BINDINGS.some(binding => binding.inputId === 'input-cs-api-key')) {
-      PLAYGROUND_KEY_BINDINGS.push({
-        inputId: 'input-cs-api-key',
-        applyBtnId: 'btn-apply-cs-key',
-        label: 'Cloud Status /v1/status/*'
-      });
-    }
-
-    // The widget recreates its quota label after each response.
-    const trial = document.querySelector('[data-webin-trial-widget]');
-    function syncTrialCatalog() {
-      const quota = trial.querySelector('[data-wt-remaining]');
-      if (quota) quota.textContent = quota.textContent.replace(/\d+ Gateways \(\d+ APIs\)/, '13 Gateways (118 APIs)');
-    }
-    window.addEventListener('webin:trial-key-applied', () => {
-      syncTrialCatalog();
-      const upgrade = trial.querySelector('.wt-links a');
-      if (upgrade) upgrade.textContent = 'Polar Pro · $19/mo · 118 APIs';
-    });
-    window.addEventListener('webin:trial-remaining', syncTrialCatalog);
-
-    // Remove the widget's copy of the displayed trial key when switching keys or clearing the drawer.
-    function resetTrialDisplay() {
-      const key = trial.querySelector('[data-wt-key]');
-      if (!key?.textContent || key.textContent === document.getElementById('input-cs-api-key').value.trim()) return;
-      key.textContent = '';
-      trial.querySelector('[data-wt-result]').hidden = true;
-      trial.querySelector('[data-wt-mint]').textContent = 'Get Instant Free 25-Call API Key (No Signup)';
-      delete window.__webinTrialApiKey;
-    }
-    document.getElementById('btn-clear-cs-key').addEventListener('click', resetTrialDisplay);
-    document.getElementById('btn-apply-cs-key').addEventListener('click', resetTrialDisplay);
-  </script>
 </body>
 </html>

@@ -1,9 +1,10 @@
 // Webin Studio — Live Domain Security, Email Deliverability (SPF/DMARC/DKIM/BIMI),
 // ICANN RDAP WHOIS & RIPE Stat BGP/RPKI ASN Intelligence Playground (#10)
-// Connects directly to webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/net/* or full /v1/net/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
-export const DOMAIN_API_ORIGIN = 'https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev';
+export const DOMAIN_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const DOMAIN_MCP_ORIGIN = 'https://webinstudio-domain-bgp-intel-api.thenthenthen.workers.dev';
 
 export const DOMAIN_CTAS = {
   rapidApiUrl:
@@ -452,7 +453,7 @@ curl -sS -X POST "${DOMAIN_API_ORIGIN}/v1/trial-key"
 
 # 3. Full Uncapped Paid Call (Free Trial Key, Polar $19/mo All-Access Key, or RapidAPI #12)
 curl -sS "${DOMAIN_API_ORIGIN}/v1/net/domain-risk-triage?domain=${encodeURIComponent(triageDomain)}" \\
-  -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
+  -H "X-API-Key: ${keyPlaceholder}"`,
 
     python: `# Zero-dependency Python 3.9+ (or run Starter Bot #9: ${DOMAIN_CTAS.starterBotUrl})
 import json, os, urllib.parse, urllib.request
@@ -491,7 +492,7 @@ print("SOC Verdict:", triage["trustVerdict"], "| Risk Score:", triage["riskScore
     },
     "webin-domain-bgp-direct": {
       "type": "streamable-http",
-      "url": "${DOMAIN_API_ORIGIN}/mcp",
+      "url": "${DOMAIN_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "${keyPlaceholder}"
       }

@@ -39,8 +39,9 @@ selector.add(new Option('All-Access (118 APIs · uvx webin-mcp)', 'all'));
 for (const row of $$('[data-gateway]')) {
   const { gateway: id, sample, category } = row.dataset;
   const link = row.querySelector('h3 a');
-  const origin = link.origin;
   const reference = $('#routes-' + id);
+  const mcpAnchor = reference?.querySelector('a[href$="/mcp"]');
+  const origin = mcpAnchor ? mcpAnchor.origin : CUSTOM_API_ORIGIN;
   const routes = Array.from(reference.querySelectorAll('.routes a'));
   const routeMatch = document.createElement('a');
   routeMatch.className = 'route-match';

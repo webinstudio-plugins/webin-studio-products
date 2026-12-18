@@ -1,8 +1,9 @@
 // Webin Studio — Cloud & AI Outage Radar · 28 vendors · 6 LLM providers
-// Connects directly to webinstudio-cloud-status-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/status/* or full /v1/status/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
-export const STATUS_API_ORIGIN = 'https://webinstudio-cloud-status-api.thenthenthen.workers.dev';
+export const STATUS_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const STATUS_MCP_ORIGIN = 'https://webinstudio-cloud-status-api.thenthenthen.workers.dev';
 
 export const STATUS_CTAS = {
   rapidApiUrl: 'https://rapidapi.com/organization/webinstudio-plugins',
@@ -494,29 +495,24 @@ export function getStatusCodeSnippets(state = {}) {
   const hours = String(state.outagesHours || '24').trim();
   const entityType = String(state.outagesEntity || 'all').trim();
   const probeUrl = String(state.probeUrl || 'https://stripe.com').trim();
-  const keyPlaceholder = state.apiKey ? String(state.apiKey).trim() : 'WEBIN_TRIAL_OR_POLAR_KEY';
+  const key = String(state.apiKey || '').trim();
+  const keyPlaceholder = /^[\w.-]+$/.test(key) ? key : 'YOUR_KEY';
 
   return {
-    curl: `# 1. Zero-Signup Free Live Previews (no key required)
-curl -sS "${STATUS_API_ORIGIN}/v1/preview/status/ai-failover?preferred_llm=${encodeURIComponent(preferredLlm)}"
-curl -sS "${STATUS_API_ORIGIN}/v1/preview/status/vendor?vendor=${encodeURIComponent(vendor)}"
-curl -sS "${STATUS_API_ORIGIN}/v1/preview/status/stack-health?vendors=${encodeURIComponent(stack)}"
-curl -sS "${STATUS_API_ORIGIN}/v1/preview/status/incidents-feed?category=${encodeURIComponent(category)}"
-curl -sS "${STATUS_API_ORIGIN}/v1/preview/status/internet-outages?hours=${encodeURIComponent(hours)}&entity_type=${encodeURIComponent(entityType)}"
-curl -sS "${STATUS_API_ORIGIN}/v1/preview/status/endpoint-probe?url=${encodeURIComponent(probeUrl)}"
-
-# 2. Mint an Instant Free 25-Call Cross-Gateway Trial Key (works across all 13 gateways / 118 APIs!)
-curl -sS -X POST "${STATUS_API_ORIGIN}/v1/trial-key"
-
-# 3. Full Uncapped Paid Call (Free Trial Key or Polar $19/mo All-Access Key unlocking 118 APIs)
-curl -sS "${STATUS_API_ORIGIN}/v1/status/ai-failover?preferred_llm=${encodeURIComponent(preferredLlm)}" \\
-  -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
+    curl: `# Get 25 trial calls via POST ${STATUS_API_ORIGIN}/v1/trial-key
+# Run one command per call.
+curl -fsS -H "X-API-Key: ${keyPlaceholder}" "${STATUS_API_ORIGIN}/v1/status/ai-failover?preferred_llm=${encodeURIComponent(preferredLlm)}"
+curl -fsS -H "X-API-Key: ${keyPlaceholder}" "${STATUS_API_ORIGIN}/v1/status/vendor?vendor=${encodeURIComponent(vendor)}"
+curl -fsS -H "X-API-Key: ${keyPlaceholder}" "${STATUS_API_ORIGIN}/v1/status/stack-health?vendors=${encodeURIComponent(stack)}"
+curl -fsS -H "X-API-Key: ${keyPlaceholder}" "${STATUS_API_ORIGIN}/v1/status/incidents-feed?category=${encodeURIComponent(category)}"
+curl -fsS -H "X-API-Key: ${keyPlaceholder}" "${STATUS_API_ORIGIN}/v1/status/internet-outages?hours=${encodeURIComponent(hours)}&entity_type=${encodeURIComponent(entityType)}"
+curl -fsS -H "X-API-Key: ${keyPlaceholder}" "${STATUS_API_ORIGIN}/v1/status/endpoint-probe?url=${encodeURIComponent(probeUrl)}"`,
 
     python: `# Zero-dependency Python 3.9+ (or run the Python starter bot at ${STATUS_CTAS.starterBotUrl})
 import json, os, urllib.parse, urllib.request
 
 BASE = "${STATUS_API_ORIGIN}"
-API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (118 APIs)
+API_KEY = os.environ.get("WEBIN_API_KEY", "")  # Free WEBIN_TRIAL_... or Polar $19/mo (122 Paid Edge APIs)
 
 def status_get(resource: str, params: dict):
     prefix = "/v1/status/" if API_KEY else "/v1/preview/status/"
@@ -539,7 +535,7 @@ print("Stack Score:", stack["availabilityScore"], "| Tier:", stack["blastRadiusT
 probe = status_get("endpoint-probe", {"url": "${probeUrl.replace(/"/g, '\\"')}"})
 print("Probe:", probe["verdict"], "| HTTP", probe["httpStatus"], "| TTFB:", probe["ttfbMs"], "ms")`,
 
-    mcp: `// Option A (Recommended): 1-Command Unified All-Access Bridge (PyPI webin-mcp v1.2.0 — 13 Gateways · 118 APIs)
+    mcp: `// PyPI webin-mcp v1.4.0 — 13 Edge Gateways · 122 Paid Edge APIs
 // Terminal: uvx webin-mcp --install claude   (or cursor / windsurf / vscode)
 {
   "mcpServers": {
@@ -550,18 +546,19 @@ print("Probe:", probe["verdict"], "| HTTP", probe["httpStatus"], "| TTFB:", prob
   }
 }
 
-// Option B: Direct Streamable HTTP MCP — Official MCP Registry (${STATUS_CTAS.registryId})
+${state.includeDirectMcp === false ? '' : `// Direct Streamable HTTP MCP — Official MCP Registry (${STATUS_CTAS.registryId})
 {
   "mcpServers": {
     "webin-cloud-status-outage": {
       "type": "streamable-http",
-      "url": "${STATUS_API_ORIGIN}/mcp",
+      "url": "${STATUS_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "${keyPlaceholder}"
       }
     }
   }
 }
+`}
 // Ask Claude: "Run status_ai_failover to rank all 6 LLM providers with ${preferredLlm} preferred, check stack_health for ${stack}, and probe ${probeUrl}."`,
   };
 }
@@ -569,11 +566,126 @@ print("Probe:", probe["verdict"], "| HTTP", probe["httpStatus"], "| TTFB:", prob
 // =========================================================================
 // Browser Controller
 // =========================================================================
-if (typeof document !== 'undefined') {
+// The public radar stays independent of the key and filters in either API tester.
+function mountRadar() {
+  const byId = id => document.getElementById(id);
+  const { stackUrl, routeUrl } = document.querySelector('.radar').dataset;
+  const probe = byId('probe-now');
+  const timing = byId('probe-time');
+  const cards = document.querySelectorAll('[data-provider]');
+  const names = { openai: 'OpenAI', anthropic: 'Anthropic', aws: 'AWS', gcp: 'GCP', groq: 'Groq', cohere: 'Cohere' };
+  const tones = { HEALTHY: 'good', MINOR_OUTAGE: 'warn', DEGRADED: 'warn', MAJOR_OUTAGE: 'bad', CRITICAL: 'bad' };
+
+  function showProviders(vendors, pending = false) {
+    for (const card of cards) {
+      const slug = card.dataset.provider;
+      const vendor = vendors?.find(v => v?.slug === slug);
+      const verdict = vendor?.statusVerdict || (pending ? 'PENDING' : 'UNAVAILABLE');
+      const tone = tones[verdict] || 'unknown';
+      card.dataset.tone = byId('node-' + slug).dataset.tone = tone;
+      card.querySelector('.verdict').textContent = verdict;
+      card.querySelector('[data-ms]').textContent = vendor?.latencyMs ?? '—';
+      card.querySelector('[data-count]').textContent = vendor?.activeIncidentCount ?? '—';
+      card.querySelector('p').textContent = vendor?.topIncident?.name ||
+        (pending ? 'Checking incidents…' : vendor?.activeIncidentCount === 0 ? 'No active incidents' : 'Incident details unavailable');
+    }
+  }
+
+  async function preview(url) {
+    const start = performance.now();
+    const response = await fetch(url, {
+      credentials: 'omit', cache: 'no-store', signal: AbortSignal.timeout(12000),
+    });
+    if (!response.ok) throw new Error('HTTP ' + response.status);
+    const payload = await response.json();
+    if (!payload?.data || payload.data.ok === false) throw new Error('Unavailable');
+    return { payload, ms: (performance.now() - start).toFixed(1), time: new Date() };
+  }
+
+  async function refresh(route = preview(routeUrl)) {
+    probe.disabled = true;
+    probe.querySelector('span').textContent = 'Probing…';
+    timing.textContent = 'Connecting…';
+    showProviders(null, true);
+    const primary = byId('route-primary');
+    const fallback = byId('route-fallback');
+    primary.textContent = fallback.textContent = '—';
+    await Promise.all([
+      preview(stackUrl).then(({ payload: { data }, ms, time }) => {
+        if (!Array.isArray(data.vendors) || !data.vendors.length) throw new Error('Empty stack');
+        showProviders(data.vendors);
+        timing.textContent = ms + ' ms RTT · ' + time.toISOString().slice(11, 19) + ' UTC';
+        timing.title = 'Stack health round trip · ' + time.toISOString();
+      }).catch(() => {
+        showProviders(null);
+        timing.textContent = 'Probe failed · retry';
+        timing.removeAttribute('title');
+      }),
+      route.then(({ payload: { data } }) => {
+        primary.textContent = names[data.recommendedLlmProvider] || 'None';
+        fallback.textContent = names[data.fallbackLlmProvider] || 'None';
+      }).catch(() => { primary.textContent = 'Offline'; }),
+    ]);
+    probe.querySelector('span').textContent = 'Probe Live Now';
+    probe.disabled = false;
+  }
+  probe.addEventListener('click', () => refresh());
+  const initialRoute = preview(routeUrl);
+  refresh(initialRoute);
+
+  // Follow the widget through hydration, mint, quota updates and drawer clears.
+  const trial = document.querySelector('[data-webin-trial-widget]');
+  const curl = byId('quick-curl');
+  const template = curl.textContent;
+  function syncTrial() {
+    const key = trial.querySelector('[data-wt-key]')?.textContent;
+    const quota = trial.querySelector('[data-wt-remaining]');
+    const active = /^WEBIN_TRIAL_[\w.-]+$/.test(key) && !trial.querySelector('[data-wt-result]').hidden &&
+      !quota?.textContent.startsWith('0 /');
+    curl.textContent = active ? template.replace('YOUR_KEY', key) : template;
+    if (quota && /\(\d+ APIs\)/.test(quota.textContent)) {
+      quota.textContent = quota.textContent.replace(/\(\d+ APIs\)/, '(122 Paid Edge APIs)');
+    }
+    const applied = trial.querySelector('[data-wt-applied]');
+    if (applied?.textContent.startsWith('Auto-Applied')) applied.textContent = 'Trial applied to this workbench';
+    const mint = trial.querySelector('[data-wt-mint]');
+    if (mint?.textContent.includes('Get Instant Free')) mint.textContent = 'Generate free trial key';
+  }
+  new MutationObserver(syncTrial).observe(trial, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
+  syncTrial();
+  const clearKey = byId('btn-clear-cs-key') || byId('pseo-key-clear');
+  clearKey.addEventListener('click', () => {
+    const key = trial.querySelector('[data-wt-key]');
+    if (!key?.textContent) return;
+    // Use the widget's reset path to clear its private copy as well as the visible command.
+    window.dispatchEvent(new CustomEvent('webin:trial-remaining', { detail: { remaining: 0 } }));
+    key.textContent = '';
+    trial.querySelector('[data-wt-result]').hidden = true;
+  });
+  for (const button of document.querySelectorAll('[data-command]')) {
+    const label = button.textContent;
+    button.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(byId(button.dataset.command).textContent);
+        button.textContent = 'Copied!';
+      } catch {
+        button.textContent = 'Select to copy';
+      }
+      setTimeout(() => { button.textContent = label; }, 1600);
+    });
+  }
+  return initialRoute;
+}
+
+const initialRoute = typeof document !== 'undefined' && document.getElementById('probe-now')
+  ? mountRadar()
+  : null;
+
+if (typeof document !== 'undefined' && document.getElementById('cs-failover')) {
   const getEl = (id) => document.getElementById(id);
 
   const state = {
-    preferredLlm: 'anthropic',
+    preferredLlm: 'openai',
     vendorSlug: 'openai',
     stackVendors: STACK_PRESETS[0].vendors,
     incidentsCategory: 'all',
@@ -637,7 +749,7 @@ if (typeof document !== 'undefined') {
   }
 
   function updateSnippetPanel() {
-    const snippets = getStatusCodeSnippets(state);
+    const snippets = getStatusCodeSnippets({ ...state, includeDirectMcp: false });
     const pre = getEl('cs-code-pre');
     if (pre) pre.textContent = snippets[state.activeSnippetLang] || snippets.curl;
     document.querySelectorAll('.cs-code-tab').forEach((btn) => {
@@ -1051,7 +1163,7 @@ if (typeof document !== 'undefined') {
     }
   }
 
-  async function refreshAllFeeds() {
+  async function refreshAllFeeds(route = null) {
     const isTrial = state.apiKey.startsWith('WEBIN_TRIAL_');
     setStatus(
       'loading',
@@ -1062,13 +1174,14 @@ if (typeof document !== 'undefined') {
     // A quick pick can finish while the other feeds are still loading.
     const requested = { ...state };
     const results = await Promise.allSettled([
-      fetchStatusJson('ai-failover', { preferred_llm: state.preferredLlm }),
+      route ? route.then(result => result.payload) : fetchStatusJson('ai-failover', { preferred_llm: state.preferredLlm }),
       fetchStatusJson('vendor', { vendor: state.vendorSlug }),
       fetchStatusJson('stack-health', { vendors: state.stackVendors }),
       fetchStatusJson('incidents-feed', { category: state.incidentsCategory }),
       fetchStatusJson('internet-outages', { hours: state.outagesHours, entity_type: state.outagesEntity }),
       fetchStatusJson('endpoint-probe', { url: state.probeUrl }),
     ]);
+    if (requested.apiKey !== state.apiKey) return;
     const elapsedMs = Math.round(performance.now() - t0);
 
     let okCount = 0;
@@ -1098,7 +1211,7 @@ if (typeof document !== 'undefined') {
       clearError();
       setStatus(
         'live',
-        state.apiKey ? (isTrial ? 'Free Trial Key Active (/v1/status/*)' : 'Pro Key Active (Uncapped)') : 'Live Edge Connected',
+        state.apiKey ? (isTrial ? 'Free Trial Key Active (/v1/status/*)' : 'Pro Key Active') : 'Live Edge Connected',
         `${okCount}/6 Cloud & AI Outage feeds verified in ${elapsedMs}ms · ${state.apiKey ? 'Full /v1/status/*' : 'Zero-signup /v1/preview/status/*'}`
       );
     } else if (okCount > 0) {
@@ -1193,7 +1306,7 @@ if (typeof document !== 'undefined') {
           badge.textContent = 'Free Trial Key Active (Full /v1/status/*)';
           badge.className = 'badge badge-mor';
         } else {
-          badge.textContent = 'Pro Key Active (Uncapped /v1/status/*)';
+          badge.textContent = 'Pro Key Active (/v1/status/*)';
           badge.className = 'badge badge-mor';
         }
       }
@@ -1218,5 +1331,5 @@ if (typeof document !== 'undefined') {
   wireEvents();
   syncActiveChips();
   updateSnippetPanel();
-  refreshAllFeeds();
+  refreshAllFeeds(initialRoute);
 }

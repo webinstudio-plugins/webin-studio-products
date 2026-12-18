@@ -1,8 +1,9 @@
 // Webin Studio — Live US Fed Liquidity (TGA/ON RRP/SOFR), Treasury Debt, ECB FX & Global Macro Playground
-// Connects directly to webinstudio-macro-liquidity-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/macro/* or uncapped /v1/macro/* when visitor enters X-Webin-Api-Key in memory).
 
-export const MACRO_API_ORIGIN = 'https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev';
+export const MACRO_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const MACRO_MCP_ORIGIN = 'https://webinstudio-macro-liquidity-api.thenthenthen.workers.dev';
 
 export const MACRO_CTAS = {
   rapidApiUrl:
@@ -672,7 +673,7 @@ print("Countries returned:", [p["iso3"] for p in wb["profiles"]])`,
     },
     "webin-macro-liquidity-direct": {
       "type": "streamable-http",
-      "url": "${MACRO_API_ORIGIN}/mcp",
+      "url": "${MACRO_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "WEBIN_API_YOUR_PRO_KEY"
       }

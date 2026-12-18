@@ -1,7 +1,7 @@
 // Webin Studio — Live Polymarket × Kalshi × Manifold Arbitrage & Perp Funding Radar
 // Connects directly to Cloudflare Workers /v1/preview/* edge endpoints (zero signup, zero API key).
 
-export const GATEWAY_ORIGIN = 'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev';
+export const GATEWAY_ORIGIN = 'https://api.webinstudio.co.kr';
 export const ODDS_PREVIEW_URL = `${GATEWAY_ORIGIN}/v1/preview/prediction-market-odds`;
 export const FUNDING_PREVIEW_URL = `${GATEWAY_ORIGIN}/v1/preview/crypto-funding-pulse`;
 

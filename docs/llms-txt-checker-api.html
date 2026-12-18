@@ -251,11 +251,11 @@
             <button type="button" class="copy" data-copy-target="code-python"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 8h12v13H8zM4 16V3h12"/></svg>Copy</button>
           </div>
           <div data-code-panel="python" id="panel-python" role="tabpanel" aria-labelledby="tab-python">
-            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+            <pre tabindex="0"><code id="code-python"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
 <span class="kw">import</span> json, os
 <span class="kw">from</span> urllib.request <span class="kw">import</span> Request, urlopen
 
-url = <span class="str">"https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/ai-crawler-policy?domain=stripe.com"</span>
+url = <span class="str">"https://api.webinstudio.co.kr/v1/asm/ai-crawler-policy?domain=stripe.com"</span>
 req = Request(url, headers={<span class="str">"X-Webin-Api-Key"</span>: os.environ[<span class="str">"WEBIN_API_KEY"</span>]})
 <span class="kw">with</span> urlopen(req, timeout=20) <span class="kw">as</span> response:
     payload = json.load(response)
@@ -265,8 +265,8 @@ print(report[<span class="str">"crawlerPolicies"</span>])
 print(report[<span class="str">"securityTxt"</span>])</code></pre>
           </div>
           <div data-code-panel="node" id="panel-node" role="tabpanel" aria-labelledby="tab-node" hidden>
-            <pre tabindex="0"><code id="code-node"><span class="comment">// # Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">const</span> url = <span class="str">"https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/ai-crawler-policy?domain=stripe.com"</span>;
+            <pre tabindex="0"><code id="code-node"><span class="comment">// # Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
+<span class="kw">const</span> url = <span class="str">"https://api.webinstudio.co.kr/v1/asm/ai-crawler-policy?domain=stripe.com"</span>;
 <span class="kw">const</span> res = <span class="kw">await</span> fetch(url, {
   headers: { <span class="str">"X-Webin-Api-Key"</span>: process.env.WEBIN_API_KEY },
   signal: AbortSignal.timeout(20000)
@@ -277,18 +277,18 @@ print(report[<span class="str">"securityTxt"</span>])</code></pre>
 console.log(report.llmsTxt, report.crawlerPolicies, report.securityTxt);</code></pre>
           </div>
           <div data-code-panel="curl" id="panel-curl" role="tabpanel" aria-labelledby="tab-curl" hidden>
-            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
-<span class="kw">curl</span> -fsS -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> <span class="str">'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/ai-crawler-policy?domain=stripe.com'</span></code></pre>
+            <pre tabindex="0"><code id="code-curl"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
+<span class="kw">curl</span> -fsS -H <span class="str">"X-API-Key: YOUR_KEY"</span> <span class="str">'https://api.webinstudio.co.kr/v1/asm/ai-crawler-policy?domain=stripe.com'</span></code></pre>
           </div>
           <div data-code-panel="gha" id="panel-gha" role="tabpanel" aria-labelledby="tab-gha" hidden>
-            <pre tabindex="0"><code id="code-gha"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key</span>
+            <pre tabindex="0"><code id="code-gha"><span class="comment"># Free 25-call key (no signup): curl -s -X POST https://api.webinstudio.co.kr/v1/trial-key</span>
 - name: Check llms.txt and AI crawler rules
   env:
     WEBIN_API_KEY: <span class="str">${{ secrets.WEBIN_API_KEY }}</span>
   shell: bash
   run: |
-    <span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-Webin-Api-Key: $WEBIN_API_KEY"</span> \
-      <span class="str">'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/ai-crawler-policy?domain=stripe.com'</span> |
+    <span class="kw">curl</span> -fsS --max-time 20 -H <span class="str">"X-API-Key: YOUR_KEY"</span> \
+      <span class="str">'https://api.webinstudio.co.kr/v1/asm/ai-crawler-policy?domain=stripe.com'</span> |
       <span class="kw">jq -e</span> <span class="str">'(.data // .) |
         .llmsTxt.present == true and
         .crawlerPolicies.GPTBot == "PARTIAL" and
@@ -372,7 +372,7 @@ console.log(report.llmsTxt, report.crawlerPolicies, report.securityTxt);</code><
         </div>
         <p class="expense-trust-strip">10,000 calls/mo · Business VAT Invoice via Polar.sh (MoR) · Expense on company card · Cancel in 1 click · 14-day refund guarantee</p>
         <p>Try 25 production calls for free. See the matched group and path rules for all 12 crawlers before adding the check to CI.</p>
-        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev/v1/asm/ai-crawler-policy?domain=stripe.com"></div>
+        <div class="webin-trial-mount" data-webin-trial-widget data-quick-endpoint="https://api.webinstudio.co.kr/v1/asm/ai-crawler-policy?domain=stripe.com"></div>
         <nav class="row" aria-label="Related tools">
           <a href="./web-asm-scanner.html">Web ASM playground</a>
           <a href="./securityheaders-api-alternative.html">SecurityHeaders alternative</a>

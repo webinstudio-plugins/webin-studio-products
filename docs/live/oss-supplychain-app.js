@@ -1,9 +1,10 @@
 // Webin Studio — Live Open-Source Supply Chain, OpenSSF Scorecard, Google deps.dev
 // License/Dependency Tree & Package Health Intelligence Playground (#11)
-// Connects directly to webinstudio-oss-supplychain-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/oss/* or full /v1/oss/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
-export const OSS_API_ORIGIN = 'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev';
+export const OSS_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const OSS_MCP_ORIGIN = 'https://webinstudio-oss-supplychain-api.thenthenthen.workers.dev';
 
 export const OSS_CTAS = {
   rapidApiUrl:
@@ -557,7 +558,7 @@ curl -sS -X POST "${OSS_API_ORIGIN}/v1/trial-key"
 
 # 3. Full Uncapped Paid Call (Free Trial Key, Polar $19/mo All-Access Key, or RapidAPI #13)
 curl -sS "${OSS_API_ORIGIN}/v1/oss/supply-chain-triage?ecosystem=${encodeURIComponent(triageEco)}&name=${encodeURIComponent(triageName)}" \\
-  -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
+  -H "X-API-Key: ${keyPlaceholder}"`,
 
     python: `# Zero-dependency Python 3.9+ (or run Starter Bot #10: ${OSS_CTAS.starterBotUrl})
 import json, os, urllib.parse, urllib.request
@@ -596,7 +597,7 @@ print("SPDX Legal Status:", spdx["legalApprovalStatus"])`,
     },
     "webin-oss-supplychain-direct": {
       "type": "streamable-http",
-      "url": "${OSS_API_ORIGIN}/mcp",
+      "url": "${OSS_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "${keyPlaceholder}"
       }

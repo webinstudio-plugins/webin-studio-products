@@ -1,8 +1,9 @@
 // Webin Studio — Live Global Corporate KYB, GLEIF LEI Ownership & US Treasury OFAC Sanctions Screener
-// Connects directly to webinstudio-kyb-sanctions-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/kyb/* or uncapped /v1/kyb/* when visitor enters X-Webin-Api-Key in memory).
 
-export const KYB_API_ORIGIN = 'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev';
+export const KYB_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const KYB_MCP_ORIGIN = 'https://webinstudio-kyb-sanctions-api.thenthenthen.workers.dev';
 
 export const KYB_CTAS = {
   rapidApiUrl:
@@ -557,7 +558,7 @@ print("Wallet Verdict:", wallet["verdict"], "| Sanctioned:", wallet["sanctioned"
     },
     "webin-kyb-sanctions-direct": {
       "type": "streamable-http",
-      "url": "${KYB_API_ORIGIN}/mcp",
+      "url": "${KYB_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "WEBIN_API_YOUR_PRO_KEY"
       }

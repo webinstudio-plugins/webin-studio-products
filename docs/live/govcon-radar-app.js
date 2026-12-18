@@ -1,8 +1,9 @@
 // Webin Studio — Live US Federal Contracts, Defense Awards, GovCon Recompete Radar & Federal Register Playground
-// Connects directly to webinstudio-govcon-intel-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/govcon/* or uncapped /v1/govcon/* when visitor enters X-Webin-Api-Key in memory).
 
-export const GOVCON_API_ORIGIN = 'https://webinstudio-govcon-intel-api.thenthenthen.workers.dev';
+export const GOVCON_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const GOVCON_MCP_ORIGIN = 'https://webinstudio-govcon-intel-api.thenthenthen.workers.dev';
 
 export const GOVCON_CTAS = {
   rapidApiUrl:
@@ -681,7 +682,7 @@ print("Federal Register Matches:", regs["totalMatches"], "| Open for Comment:", 
     },
     "webin-govcon-intel-direct": {
       "type": "streamable-http",
-      "url": "${GOVCON_API_ORIGIN}/mcp",
+      "url": "${GOVCON_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "WEBIN_API_YOUR_PRO_KEY"
       }

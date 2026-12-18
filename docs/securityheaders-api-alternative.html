@@ -511,7 +511,7 @@
             <button class="copy" data-copy="example"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 9h12v12H9zM15 6V3H3v12h3"/></svg> Copy</button>
           </div>
           <pre role="tabpanel" tabindex="0" aria-labelledby="tab-curl" id="code-curl"><code><span class="comment"># Free 25-call key · POST https://api.webinstudio.co.kr/v1/trial-key</span>
-curl -fsS -H "X-Webin-Api-Key: $WEBIN_API_KEY" "https://api.webinstudio.co.kr/v1/security-headers-compat?url=https://stripe.com"</code></pre>
+curl -fsS -H "X-API-Key: YOUR_KEY" "https://api.webinstudio.co.kr/v1/security-headers-compat?url=https://stripe.com"</code></pre>
           <pre role="tabpanel" tabindex="0" aria-labelledby="tab-batch" id="code-batch" hidden><code><span class="comment"># Free 25-call key · POST https://api.webinstudio.co.kr/v1/trial-key</span>
 set -o pipefail
 curl -fsS -X POST "https://api.webinstudio.co.kr/v1/security-headers-batch" \

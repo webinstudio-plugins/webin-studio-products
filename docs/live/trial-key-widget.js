@@ -1,11 +1,11 @@
 // Webin Studio — 1-Click Instant Free Trial Key Widget
-// Calls POST https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key ONLY on user click
+// Calls POST https://api.webinstudio.co.kr/v1/trial-key ONLY on user click
 // (zero network calls on page load), displays the WEBIN_TRIAL_... key with remaining-calls badge,
 // persists ONLY temporary WEBIN_TRIAL_... keys in localStorage (NEVER paid WEBIN_API_... keys!) so
 // multi-page browsing shares 1 trial key without hitting HTTP 429, and surfaces Polar $19/mo Pro CTAs.
 
 export const TRIAL_KEY_ENDPOINT =
-  'https://webinstudio-x402-mcp-gateway.thenthenthen.workers.dev/v1/trial-key';
+  'https://api.webinstudio.co.kr/v1/trial-key';
 
 export const TRIAL_STORAGE_KEY = 'webin_trial_key_v1';
 
@@ -18,7 +18,7 @@ export const RAPIDAPI_HUB_URL =
 export const MCPIZE_URL = 'https://mcpize.com/marketplace';
 
 export const DEFAULT_QUICK_ENDPOINT =
-  'https://webinstudio-cve-kev-intel-api.thenthenthen.workers.dev/v1/vuln/cve-triage?cve=CVE-2021-44228';
+  'https://api.webinstudio.co.kr/v1/vuln/cve-triage?cve=CVE-2021-44228';
 
 export function isTrialApiKey(value) {
   return typeof value === 'string' && value.trim().startsWith('WEBIN_TRIAL_');
@@ -135,7 +135,7 @@ export const PLAYGROUND_KEY_BINDINGS = [
 export function buildQuickStartCurl(apiKey, endpointUrl = DEFAULT_QUICK_ENDPOINT) {
   const safeKey = String(apiKey || 'WEBIN_TRIAL_YOUR_KEY').trim();
   const safeUrl = String(endpointUrl || DEFAULT_QUICK_ENDPOINT).trim();
-  return `curl -H "X-Webin-Api-Key: ${safeKey}" "${safeUrl}"`;
+  return `curl -H "X-API-Key: ${safeKey}" "${safeUrl}"`;
 }
 
 export function formatRemainingBadge(remaining, callsIncluded = 25) {

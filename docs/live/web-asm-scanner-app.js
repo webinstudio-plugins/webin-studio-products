@@ -1,9 +1,10 @@
 // Webin Studio — Live Website Tech Stack (BuiltWith/Wappalyzer Alt), HTTP Security Headers Grader,
 // TLS Certificate Transparency Subdomains & AI Crawler Policy Playground (#13 — 12 Gateways · 112 Paid APIs)
-// Connects directly to webinstudio-web-asm-techstack-api.thenthenthen.workers.dev
+// Connects directly to api.webinstudio.co.kr
 // (zero-signup /v1/preview/asm/* or full /v1/asm/* with instant free WEBIN_TRIAL_... or Polar X-Webin-Api-Key in memory).
 
-export const ASM_API_ORIGIN = 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev';
+export const ASM_API_ORIGIN = 'https://api.webinstudio.co.kr';
+export const ASM_MCP_ORIGIN = 'https://webinstudio-web-asm-techstack-api.thenthenthen.workers.dev';
 
 export const ASM_CTAS = {
   rapidApiUrl: 'https://rapidapi.com/organization/webinstudio-plugins',
@@ -646,7 +647,7 @@ curl -sS -X POST "${ASM_API_ORIGIN}/v1/trial-key"
 
 # 3. Full Uncapped Paid Call (Free Trial Key or Polar $19/mo All-Access Key unlocking 112 APIs)
 curl -sS "${ASM_API_ORIGIN}/v1/asm/site-dossier?domain=${encodeURIComponent(dossierDomain)}" \\
-  -H "X-Webin-Api-Key: ${keyPlaceholder}"`,
+  -H "X-API-Key: ${keyPlaceholder}"`,
 
     python: `# Zero-dependency Python 3.9+ (or run Starter Bot #12: ${ASM_CTAS.starterBotUrl})
 import json, os, urllib.parse, urllib.request
@@ -680,7 +681,7 @@ print("ASM Dossier:", dossier["postureScore"], dossier["postureGrade"], dossier[
   "mcpServers": {
     "webin-web-asm-techstack": {
       "type": "streamable-http",
-      "url": "${ASM_API_ORIGIN}/mcp",
+      "url": "${ASM_MCP_ORIGIN}/mcp",
       "headers": {
         "X-Webin-Api-Key": "${keyPlaceholder}"
       }
